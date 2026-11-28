@@ -93,6 +93,46 @@ export async function checkCommand(): Promise<void> {
     }
   }
 
+  // Client-safe security analysis. Same rules and same reachable set as
+  // `tw build`, so `tw check --ignore TW311` silences it here and a developer
+  // can see the findings without a full build.
+  {
+    try {
+      const { scanSourceForSecrets, collectClientReachable } = await import("./secret-scan");
+      const { resolve } = await import("node:path");
+      const entries = twFiles.slice();
+      const reachable = collectClientReachable(
+        entries,
+        (f) => readFileSync(f, "utf-8"),
+        (f) => existsSync(f),
+        (spec, from) => {
+          const base = resolve(dirname(from), spec);
+          for (const ext of ["", ".ts", ".js", ".tsx", ".jsx", ".tw"]) {
+            if (existsSync(base + ext) && statSync(base + ext).isFile()) return base + ext;
+          }
+          return null;
+        },
+      );
+      const compilerForStrip: any = await import("@tw/compiler").catch(() => null);
+      for (const f of reachable) {
+        if (!/\.(tw|ts|js|tsx|jsx)$/.test(f) || f.includes("node_modules")) continue;
+        let src = readFileSync(f, "utf-8");
+        if (f.endsWith(".tw") && compilerForStrip) {
+          try {
+            const parsed: any = compilerForStrip.compileSync(src, { filePath: f });
+            if (parsed?.ast) src = compilerForStrip.stripServerBlockRegions(src, compilerForStrip.collectServerBlocks(parsed.ast));
+          } catch { /* an unparsable page is reported by the .tw pass */ }
+        }
+        for (const v of scanSourceForSecrets(src, f)) {
+          if (ignored.has(v.code)) continue;
+          console.debug(`    ! ${v.code} line ${v.line}, col ${v.col}: ${v.message}`);
+          console.debug(`      ${f.replace(rootDir + "/", "")}`);
+          totalWarnings++;
+        }
+      }
+    } catch { /* advisory pass -- never fail the run */ }
+  }
+
   // Load the compiler ONCE, and fall back to the basic syntax check ONLY when
   // the module genuinely cannot be imported. The old outer `catch` wrapped the
   // whole run: a compiler that loaded and then threw mid-loop silently re-ran

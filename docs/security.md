@@ -306,11 +306,26 @@ module differently. TW316 points out the combination that deserves a second look
 the marker on a file that also carries a secret-shaped value — and says so in
 those words. It does not enforce anything.
 
+### Where the scan runs
+
+| command | runs the scan? |
+|---|---|
+| `tw build` | **yes** — advisory output after the TW1007 gate |
+| `tw check` | **yes** — same rules, same reachable set |
+| `tw dev` | **no** |
+| `tw serve` | **no** |
+
+Dev and serve do not scan. That is deliberate: dev restarts on every edit and
+the scan would print the same findings on every save, and serve runs in
+production where a scan at request time would cost more than it is worth. Build
+and check are the two places a finding can be acted on.
+
 ### Silencing a finding
 
 ```
 tw check --ignore TW311,TW312
 ```
 
-`--ignore` exists in `tw check` only. `tw build` has no equivalent yet, which is
-the reason every code here is advisory.
+`--ignore` exists in `tw check` only, which is why the scan runs there too — it
+is the one place a finding can be silenced. `tw build` has no equivalent yet,
+and that is the reason every code here is advisory rather than an error.

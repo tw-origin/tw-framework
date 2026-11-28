@@ -184,6 +184,35 @@ export function scanBundleForSecrets(
   return out;
 }
 
+
+/**
+ * Walk the client graph from page/layout files, following relative imports only.
+ * Shared by `tw build` and `tw check` so both scan exactly the same set.
+ */
+export function collectClientReachable(
+  entries: string[],
+  readFile: (f: string) => string,
+  exists: (f: string) => boolean,
+  resolveFrom: (spec: string, from: string) => string | null,
+): Set<string> {
+  const seen = new Set<string>();
+  const queue = [...entries];
+  while (queue.length) {
+    const f = queue.pop()!;
+    if (seen.has(f)) continue;
+    seen.add(f);
+    let src = "";
+    try { src = readFile(f); } catch { continue; }
+    for (const m of src.matchAll(/(?:import|export)[^"']*from\s*["']([^"']+)["']|import\s*["']([^"']+)["']/g)) {
+      const spec = m[1] ?? m[2];
+      if (!spec.startsWith(".")) continue;
+      const r = resolveFrom(spec, f);
+      if (r && exists(r) && !seen.has(r)) queue.push(r);
+    }
+  }
+  return seen;
+}
+
 /** True when the two package lists share an entry (they must not). */
 export function overlapsDenylist(denylist: readonly string[], hints: readonly string[] = SERVER_ONLY_HINTS): string[] {
   const norm = (p: string) => p.replace(/\/$/, "");
