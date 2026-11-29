@@ -181,6 +181,34 @@ Short form (long form: skills/add-diagnostic):
 5. Tests: one case where it fires, one where the same construct compiles
    silently.
 
+### Release: the `npm-release` environment
+
+`.github/workflows/release.yml` me `publish` job par `environment: npm-release`
+laga hai, taaki tag push hone par npm publish **turant** na ho -- kisi ko
+approve karna pade. Isse pehle 2.1.0 mein exactly yahi hua tha: tag push hua
+aur ek toota hua `create-tw-framework` npm par chala gaya.
+
+**Ye environment repo Settings mein pehle se banana padega:**
+
+```
+Settings -> Environments -> New environment -> npm-release
+  -> Required reviewers: (kam se kam ek naam)
+  -> Save protection rules
+```
+
+**Sabse ahem baat:** agar ye environment Settings mein **maujood nahi hai**, to
+GitHub workflow ko fail nahi karta -- wo **chup-chaap ek unprotected environment
+bana deta hai** aur publish bina kisi approval ke chala jaata hai. Yaani YAML
+me `environment:` likhna apne aap mein koi protection nahi deta.
+
+Isliye har release se pehle do cheezein check karo:
+
+1. Settings -> Environments mein `npm-release` dikhta hai
+2. Uske Required reviewers mein kam se kam ek naam hai
+
+Naam badalna ho to YAML aur Settings dono jagah ek saath badlo, warna gate
+chup-chaap khatam ho jaayega.
+
 ### Pre-commit checklist
 
 Run these before every commit. They are the same commands CI runs, so a green

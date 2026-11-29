@@ -20,6 +20,11 @@ jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
+    # Har publish se pehle ek insaan ko approve karna padega. Ye environment
+    # repo Settings -> Environments mein REQUIRED REVIEWERS ke saath hona
+    # chahiye; naam galat ya missing ho to GitHub chup-chaap ek UNPROTECTED
+    # environment bana deta hai aur gate bekaar ho jaata hai.
+    environment: npm-release
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,6 +69,13 @@ jobs:
 
       - name: Build node bundle
         run: cd apps/cli && bun scripts/build-node.ts
+
+      # `bun test` packed tarballs ko chhoota hi nahi, isliye 2.1.0 mein ek
+      # toota hua create-tw-framework npm par chala gaya. Ye step dono packages
+      # pack karta hai, tarballs install karta hai, project scaffold karta hai
+      # aur build karta hai -- publish se PEHLE, aur fail hone par job rok deta hai.
+      - name: Scaffold smoke test
+        run: bash scripts/check-scaffold.sh
 
       # Idempotent: version pehle se npm par ho to skip, warna publish.
       # Publish FAIL ho to job fail hoti hai — fail chhupta nahi.
