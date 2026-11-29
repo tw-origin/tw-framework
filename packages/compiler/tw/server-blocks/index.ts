@@ -455,7 +455,20 @@ function importBindingNames(stmt: string): string[] {
 /** Resolve a block's imports relative to the page file, using the .twm loader's
  * TS module path. In dev, a changed file is re-imported (cache-busted). */
 /** The two compile-time markers, matched as whole import statements only. */
-const MARKER_IMPORT_RE = /^[ \t]*import\s*["']@tw\/(?:server-only|client-safe)["'][ \t]*;?[ \t]*\r?\n?/gm;
+// The trailing newline is deliberately NOT part of the match. Deleting it
+// shortened the file by a line, so every stack frame below a marker was off by
+// one once the temp filename stopped hiding it. The line is blanked instead and
+// the newline stays, exactly like stripServerBlockRegions().
+const MARKER_IMPORT_RE = /^[ \t]*import\s*["']@tw\/(?:server-only|client-safe)["'][ \t]*;?[ \t]*(?=\r?\n|$)/gm;
+
+/**
+ * Remove the @tw/server-only and @tw/client-safe marker imports from a module's
+ * source, keeping every other line exactly where it was.
+ */
+export function stripModuleMarkers(source: string): string {
+  MARKER_IMPORT_RE.lastIndex = 0;
+  return source.replace(MARKER_IMPORT_RE, "");
+}
 
 export async function resolveServerImports(
   block: ServerBlock,
@@ -495,9 +508,10 @@ export async function resolveServerImports(
           }
         }
         const raw = readFileSync(realAbs, "utf-8");
+        MARKER_IMPORT_RE.lastIndex = 0;
         if (MARKER_IMPORT_RE.test(raw)) {
           MARKER_IMPORT_RE.lastIndex = 0;
-          override = raw.replace(MARKER_IMPORT_RE, "");
+          override = stripModuleMarkers(raw);
         }
       } catch { /* unreadable: let the loader report it */ }
       mod = override === undefined ? await twImportTs(abs, bust) : await twImportTs(abs, bust, { source: override });
