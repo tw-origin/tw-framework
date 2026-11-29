@@ -7,6 +7,7 @@
 
 import { join, resolve, dirname } from "node:path";
 import { MIME_TYPES, withCharset } from "@tw/shared";
+import { rewriteTempPaths, rewriteError } from "@tw/shared/tw/error-paths";
 import { devErrorPage, CLIENT_OVERLAY_SCRIPT } from "../dev-overlay";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { scanComponents as scanComponentsShared, collectPrivateComponentDirs } from "../components";
@@ -1024,7 +1025,7 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
             return new Response(devErrorPage({
               title: "Server Error",
               message: e?.message ?? String(e),
-              stack: e?.stack,
+              stack: rewriteTempPaths(String(e?.stack ?? "")),
               file: twFile,
             }), { status: 500, headers: { "Content-Type": "text/html; charset=utf-8" } });
           }
@@ -1152,7 +1153,7 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
           return new Response(devErrorPage({
             title: "Server Error",
             message: e?.message ?? String(e),
-            stack: e?.stack,
+            stack: rewriteTempPaths(String(e?.stack ?? "")),
             file: typeof resolved?.file === "string" ? resolved.file : undefined,
           }), { status: 500, headers: { "Content-Type": "text/html; charset=utf-8" } });
         }

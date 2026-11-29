@@ -64,6 +64,7 @@ import { createImageHandler } from "@tw/optImage";
 import { configureI18n } from "./i18n";
 import { WebSocketManager } from "./websocket-manager";
 import { getSignalHub } from "./routing";
+import { rewriteTempPaths } from "@tw/shared/tw/error-paths";
 import { join } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { parseRules } from "./routing/twm-rules";
@@ -1242,7 +1243,7 @@ export class TWServer {
           return response;
         }
       } catch (err: any) {
-        console.error(`[api] Error: ${err.message}\n${err.stack ?? ""}`);
+        console.error(rewriteTempPaths(`[api] Error: ${err.message}\n${err.stack ?? ""}`));
         // Do not leak internal error details to the client.
         return new Response(JSON.stringify({ error: "Internal server error" }), {
           status: 500,
@@ -1437,7 +1438,7 @@ export class TWServer {
         if (errorHandler) {
           return errorHandler(err, ctx);
         }
-        console.error(`Route error: ${err.message}\n${err.stack ?? ""}`);
+        console.error(rewriteTempPaths(`Route error: ${err.message}\n${err.stack ?? ""}`));
         return new Response(JSON.stringify({ error: "Internal server error" }), {
           status: 500,
           headers: { "Content-Type": "application/json" },

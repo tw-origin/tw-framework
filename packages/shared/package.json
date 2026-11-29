@@ -8,7 +8,8 @@
   "exports": {
     ".": "./tw/index.ts",
     "./tw/*": "./tw/*",
-    "./tw/node-import": "./tw/node-import.ts"
+    "./tw/node-import": "./tw/node-import.ts",
+    "./tw/error-paths": "./tw/error-paths.ts"
   },
   "dependencies": {},
   "license": "MIT"

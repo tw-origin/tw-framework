@@ -9,7 +9,7 @@
 import { join, dirname, basename, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
-import { writeFileSync, rmSync } from "node:fs";
+import { writeFileSync, readFileSync, rmSync } from "node:fs";
 
 /**
  * Load a TS/JS module.
@@ -68,6 +68,16 @@ export async function twImportTs(tsPath: string, bust?: number, opts?: { source?
     sourcemap: "inline",
     logLevel: "silent",
   });
+
+  // Capture the map now: the bundle is deleted in the finally block, and a late
+  // throw still has to resolve back to the original file.
+  try {
+    const nodeModule: any = await import("node:module");
+    (globalThis as any).__TW_NODE_MODULE = nodeModule;
+    const { extractInlineSourceMap, registerNodeMap } = await import("./error-paths");
+    const map = extractInlineSourceMap(readFileSync(cachePath, "utf-8"));
+    if (map) registerNodeMap(pathToFileURL(cachePath).href, map);
+  } catch { /* no map -- frames keep the bundle path */ }
 
   try {
     return await import(pathToFileURL(cachePath).href + q);

@@ -2,6 +2,7 @@
 
 import { join } from "node:path";
 import { existsSync } from "node:fs";
+import { rewriteTempPaths } from "@tw/shared/tw/error-paths";
 
 export async function serveCommand(): Promise<void> {
   const args = process.argv.slice(3);
@@ -183,7 +184,7 @@ export async function serveCommand(): Promise<void> {
     // middleware.twm or plugin -- must surface. It used to be swallowed here
     // and downgraded to a static file server, which hid the failure and served
     // a site with no SSR, APIs or middleware.
-    console.error("[TW] Failed to start server:", e?.stack ?? e?.message ?? e);
+    console.error("[TW] Failed to start server:", rewriteTempPaths(String(e?.stack ?? e?.message ?? e)));
     process.exit(1);
   }
 }
