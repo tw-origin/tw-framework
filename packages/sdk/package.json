@@ -1,8 +1,8 @@
 {
   "name": "@tw/sdk",
   "private": true,
-  "version": "2.0.5",
-  "description": "TW Framework SDK \u2014 createApp, defineComponent, full public API for building production TW applications",
+  "version": "2.1.0",
+  "description": "TW Framework SDK — createApp, defineComponent, full public API for building production TW applications",
   "type": "module",
   "main": "./tw/index.ts",
   "types": "./tw/index.ts",

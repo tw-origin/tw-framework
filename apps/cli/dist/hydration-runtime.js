@@ -23,10 +23,18 @@
     try { var c = globalThis.__twClient; return (c && c.$page) || {}; } catch (e) { return {}; }
   };
 
+  var warnedExprs = {};
   function evalExpr(expr) {
     try {
       return (new Function("state", "tw", "with (tw) { with (state) { return (" + expr + "); } }"))(state, twClientScope());
     } catch (e) {
+      // Silent failures were a debugging nightmare: a typo in an
+      // expression just blanked every span it touched. Warn once per
+      // expression, then stay quiet.
+      if (!warnedExprs[expr]) {
+        warnedExprs[expr] = 1;
+        try { console.warn("[tw] expression failed:", expr, "-", e.message); } catch (we) { /* ignore */ }
+      }
       return undefined;
     }
   }
@@ -48,17 +56,27 @@
   // --- Conditional blocks -----------------------------------------------------
 
   function refreshIfs(scope) {
+    // A conditional inside a live list belongs to that list: its expression uses
+    // the loop variable, which is bound only while the list renders. Evaluating
+    // it here (variable out of scope) hid the correct branch for every item, so
+    // the whole list showed the else branch.
+    var ownedByLoop = function (el) { return !!(el.closest && el.closest("tw-for")); };
     var ifs = (scope || document).querySelectorAll("[data-tw-if]");
     for (var i = 0; i < ifs.length; i++) {
       var el = ifs[i];
+      if (ownedByLoop(el)) continue;
       var val = evalExpr(el.getAttribute("data-tw-if"));
+      // Not client state (a server { } value): keep the branch the server chose.
+      if (val === undefined) continue;
       var show = !!val && val !== "false" && val !== "0" && val !== "";
       el.style.display = show ? "" : "none";
     }
     var nots = (scope || document).querySelectorAll("[data-tw-not]");
     for (var j = 0; j < nots.length; j++) {
       var el2 = nots[j];
+      if (ownedByLoop(el2)) continue;
       var val2 = evalExpr(el2.getAttribute("data-tw-not"));
+      if (val2 === undefined) continue;
       var hide = !!val2 && val2 !== "false" && val2 !== "0" && val2 !== "";
       el2.style.display = hide ? "none" : "";
     }
@@ -73,7 +91,10 @@
     var holder = document.createElement("tw-render");
     holder.innerHTML = tpl;
     var spans = holder.querySelectorAll("[data-tw-i]");
-    for (var i = 0; i < spans.length; i++) setSpanText(spans[i], spans[i].getAttribute("data-tw-i"));
+    for (var i = 0; i < spans.length; i++) {
+      if (evalExpr(spans[i].getAttribute("data-tw-i")) === undefined) continue;
+      setSpanText(spans[i], spans[i].getAttribute("data-tw-i"));
+    }
 
     // Nested if/not inside the loop body (evaluated while loopVar is bound)
     var all = holder.querySelectorAll("*");
@@ -82,12 +103,16 @@
       var ifAttr = el.getAttribute && el.getAttribute("data-tw-if");
       if (ifAttr !== null && ifAttr !== undefined && el.hasAttribute("data-tw-if")) {
         var v1 = evalExpr(ifAttr);
-        el.style.display = (v1 && v1 !== "false" && v1 !== "0" && v1 !== "") ? "" : "none";
+        // `undefined` means the expression could not be evaluated here (a name
+        // out of scope). Forcing "none" then hid a branch the build had already
+        // resolved correctly, so the whole list showed the wrong branch. Leave
+        // the markup alone when there is no answer.
+        if (v1 !== undefined) el.style.display = (v1 && v1 !== "false" && v1 !== "0" && v1 !== "") ? "" : "none";
       }
       var notAttr = el.getAttribute("data-tw-not");
       if (notAttr !== null && notAttr !== undefined && el.hasAttribute("data-tw-not")) {
         var v2 = evalExpr(notAttr);
-        el.style.display = (v2 && v2 !== "false" && v2 !== "0" && v2 !== "") ? "none" : "";
+        if (v2 !== undefined) el.style.display = (v2 && v2 !== "false" && v2 !== "0" && v2 !== "") ? "none" : "";
       }
     }
 
@@ -120,6 +145,10 @@
     for (var i = 0; i < loops.length; i++) {
       var el = loops[i];
       var arr = evalExpr(el.getAttribute("data-tw-list"));
+      // `undefined` means the name is not client state -- a value a server { }
+      // block produced, which is never serialised into __tw_state. Treating it
+      // as [] wiped the items the server had already rendered.
+      if (arr === undefined) continue;
       var v = el.getAttribute("data-tw-var");
       var tpl = el.getAttribute("data-tw-tpl") || "";
       if (!Array.isArray(arr)) arr = [];
@@ -129,6 +158,11 @@
       }
       el.__twRefs = [];
       var html = "";
+      // The loop var is BORROWED state space: save the user's own value
+      // (if any) and restore it after -- the old code deleted it, so a
+      // loop over a var named like an existing state key destroyed it.
+      var __twPrevV = state[v];
+      var __twHadV = Object.prototype.hasOwnProperty.call(state, v);
       for (var k = 0; k < arr.length; k++) {
         var ref = "__tw_item_" + (++twItemSeq);
         state[ref] = arr[k];
@@ -136,7 +170,8 @@
         state[v] = arr[k];
         html += renderTemplateString(tpl, v, ref);
       }
-      delete state[v];
+      if (__twHadV) state[v] = __twPrevV;
+      else delete state[v];
       if (el.__twLen !== arr.length + ":" + html.length || el.__twHtml !== html) {
         el.innerHTML = html;
         el.__twLen = arr.length + ":" + html.length;
@@ -151,13 +186,31 @@
     try { applyActiveClass(); } catch (e) { /* non-DOM context */ }
     try { scanPrefetch(); } catch (e) { /* non-DOM context */ }
     var spans = document.querySelectorAll("[data-tw-i]");
-    for (var i = 0; i < spans.length; i++) setSpanText(spans[i], spans[i].getAttribute("data-tw-i"));
+    for (var i = 0; i < spans.length; i++) {
+      // A span inside a live list belongs to that list: its expression uses the
+      // loop variable, which is only bound while the list renders. Evaluating it
+      // here (with the variable out of scope) blanked the text the build had
+      // already produced correctly.
+      if (spans[i].closest && spans[i].closest("tw-for")) continue;
+      // Same rule: an expression that is not client state leaves the
+      // server-rendered text alone instead of blanking it.
+      if (evalExpr(spans[i].getAttribute("data-tw-i")) === undefined) continue;
+      setSpanText(spans[i], spans[i].getAttribute("data-tw-i"));
+    }
     var inputs = document.querySelectorAll("[data-tw-model]");
     for (var j = 0; j < inputs.length; j++) {
       var key = inputs[j].getAttribute("data-tw-model");
       if (key in state) {
         var v = state[key];
-        if (String(inputs[j].value) !== String(v)) inputs[j].value = v;
+        var isCheck = inputs[j].type === "checkbox" || inputs[j].type === "radio";
+        if (isCheck) {
+          // Boolean binding for checkboxes/radios (these used to
+          // read .value ("on") and never reflect boolean state).
+          if (inputs[j].type === "radio") inputs[j].checked = String(v) === inputs[j].value;
+          else inputs[j].checked = !!v;
+        } else if (String(inputs[j].value) !== String(v)) {
+          inputs[j].value = v;
+        }
       }
     }
     refreshLoops();
@@ -170,6 +223,11 @@
     "keyup", "keypress", "focus", "blur", "mouseenter", "mouseleave", "wheel"];
 
   EVENTS.forEach(function (ev) {
+    // Delegate on the BUBBLE phase so the innermost handler runs first
+    // (capture=true inverted the expected order for nested
+    // data-tw-event elements). focus/blur do not bubble -- those two
+    // keep the capture phase.
+    var useCapture = ev === "focus" || ev === "blur";
     document.addEventListener(ev, function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -180,16 +238,28 @@
       if (host.getAttribute("data-tw-event-" + ev + "-prevent") === "true") e.preventDefault();
       if (host.getAttribute("data-tw-event-" + ev + "-stop") === "true") e.stopPropagation();
       window.__twEvent = { target: t, value: t.value, type: ev };
-      runHandler(code);
+      try { runHandler(code); } finally {
+        // Event context is scoped to THIS handler only (the
+        // stale window.__twEvent leaked the previous event's target and
+        // value into later handlers that read it).
+        try { delete window.__twEvent; } catch (ee) { window.__twEvent = undefined; }
+      }
       refresh();
-    }, true);
+    }, useCapture);
   });
 
   // Two-way: input with data-tw-model writes to state
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (t && t.getAttribute && t.getAttribute("data-tw-model")) {
-      state[t.getAttribute("data-tw-model")] = t.value;
+      var mk = t.getAttribute("data-tw-model");
+      if (t.type === "checkbox" || t.type === "radio") {
+        // checkbox -> boolean; radio -> its value when checked (
+        // the old code wrote the literal string "on").
+        state[mk] = t.type === "checkbox" ? !!t.checked : (t.checked ? t.value : state[mk]);
+      } else {
+        state[mk] = t.value;
+      }
       refresh();
     }
   });
@@ -260,6 +330,22 @@
       if (oldRoot.replaceWith) oldRoot.replaceWith(imported);
       else oldRoot.innerHTML = newRoot.innerHTML;
     }
+    // innerHTML-inserted <script> tags never execute (pages
+    // relying on scripts silently died after an SPA swap). Re-create
+    // each script node so the browser runs it.
+    try {
+      var liveRoot = document.querySelector("[data-tw-root]") || document.body;
+      var swapped = liveRoot.querySelectorAll("script");
+      for (var si = 0; si < swapped.length; si++) {
+        var os = swapped[si];
+        var ns = document.createElement("script");
+        for (var ai = 0; ai < os.attributes.length; ai++) {
+          ns.setAttribute(os.attributes[ai].name, os.attributes[ai].value);
+        }
+        ns.textContent = os.textContent;
+        if (os.parentNode) os.parentNode.replaceChild(ns, os);
+      }
+    } catch (e) { /* script re-run is best-effort */ }
 
     var t = newDoc ? newDoc.querySelector("title") : null;
     if (t) document.title = t.textContent;
@@ -329,9 +415,16 @@
   //   data-tw-prefetch="always"   -> fetched immediately on load
   //   data-tw-prefetch="viewport" -> fetched when the link scrolls into view
   //   data-tw-no-prefetch          -> never fetched
+  var prefetchOrder = [];
   function twPrefetch(href) {
     if (!href || !sameOrigin(href) || prefetched[href]) return;
     prefetched[href] = true;
+    // Bound the cache (it grew forever on long SPA sessions).
+    prefetchOrder.push(href);
+    while (prefetchOrder.length > 60) {
+      var old2 = prefetchOrder.shift();
+      delete prefetched[old2];
+    }
     try { fetch(href).catch(function () {}); } catch (e) { /* ignore */ }
   }
 
@@ -432,29 +525,101 @@
       refresh();
     }
 
-    var es = null;
-    function open() {
-      es = new EventSource(
+    // Transport is chosen by the manifest (strategy signals.transport):
+    //   "sse"       -> EventSource (default)
+    //   "ws"        -> WebSocket
+    //   "long-poll" -> repeated fetch of /_tw/poll
+    var transport = manifest.transport || "sse";
+    // v2: exponential backoff reconnect -- 1s, 2s, 4s, 8s, cap 10s.
+    // Every successfully applied frame resets the delay.
+    var backoffMs = 1000, reconnectTimer = null;
+    var closer = null;
+
+    function scheduleReconnect(open) {
+      reconnectTimer = setTimeout(open, backoffMs);
+      backoffMs = Math.min(backoffMs * 2, 10000);
+    }
+
+    function openSSE() {
+      var es = new EventSource(
         "/_tw/stream?s=" + encodeURIComponent(names.join(",")) + "&since=" + lastSeq
       );
       es.onmessage = function (ev) {
-        try { apply(JSON.parse(ev.data)); } catch (e) { /* malformed frame */ }
+        try { apply(JSON.parse(ev.data)); backoffMs = 1000; } catch (e) { /* malformed */ }
       };
       es.onerror = function () {
-        // EventSource retries on its own, but with the original URL; close
-        // and reopen so the connection resumes from lastSeq.
         try { es.close(); } catch (e) { /* already closed */ }
-        setTimeout(open, 1500);
+        es = null;
+        if (activeStream) scheduleReconnect(openSSE);
       };
+      closer = function () { try { es.close(); } catch (e) { /* already closed */ } };
+    }
+
+    function openWS() {
+      var proto = location.protocol === "https:" ? "wss" : "ws";
+      var ws = new WebSocket(
+        proto + "://" + location.host + "/_tw/ws?s=" +
+        encodeURIComponent(names.join(",")) + "&since=" + lastSeq
+      );
+      ws.onmessage = function (ev) {
+        try { apply(JSON.parse(ev.data)); backoffMs = 1000; } catch (e) { /* malformed */ }
+      };
+      ws.onclose = function () {
+        ws = null;
+        if (activeStream) scheduleReconnect(openWS);
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) { /* already closed */ } };
+      closer = function () { try { ws.close(); } catch (e) { /* already closed */ } };
+    }
+
+    function openLongPoll() {
+      var ctl = null, stopped = false;
+      function tick() {
+        if (stopped) return;
+        ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        fetch("/_tw/poll?s=" + encodeURIComponent(names.join(",")) + "&since=" + lastSeq, {
+          signal: ctl ? ctl.signal : undefined,
+          cache: "no-store",
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var frames = (data && data.frames) || [];
+            for (var i = 0; i < frames.length; i++) {
+              try { apply(JSON.parse(frames[i])); } catch (e) { /* malformed */ }
+            }
+            backoffMs = 1000;
+            tick(); // immediately re-poll -- this is the "stream"
+          })
+          .catch(function () {
+            if (stopped) return;
+            reconnectTimer = setTimeout(tick, backoffMs);
+            backoffMs = Math.min(backoffMs * 2, 10000);
+          });
+      }
+      tick();
+      closer = function () { stopped = true; try { ctl && ctl.abort(); } catch (e) { /* no ctl */ } };
+    }
+
+    function open() {
+      if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+      if (transport === "ws") openWS();
+      else if (transport === "long-poll") openLongPoll();
+      else openSSE();
     }
     open();
     activeStream = {
       close: function () {
-        try { es.close(); } catch (e) { /* already closed */ }
+        if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+        if (closer) { try { closer(); } catch (e) { /* already closed */ } }
         activeStream = null;
       },
     };
-    window.__tw.signalStream = { reconnect: open, lastSeq: function () { return lastSeq; } };
+    window.__tw.signalStream = {
+      transport: transport,
+      reconnect: open,
+      lastSeq: function () { return lastSeq; },
+      backoffMs: function () { return backoffMs; },
+    };
   }
 
   // expose for debugging / userland

@@ -1,8 +1,8 @@
 {
   "name": "@tw/runtime",
   "private": true,
-  "version": "2.0.5",
-  "description": "TW Framework runtime \u2014 VDOM engine, diff/patch, reactivity, hydration",
+  "version": "2.1.0",
+  "description": "TW Framework runtime — VDOM engine, diff/patch, reactivity, hydration",
   "type": "module",
   "main": "./tw/index.ts",
   "dependencies": {},

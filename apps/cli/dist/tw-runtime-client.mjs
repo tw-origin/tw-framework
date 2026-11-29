@@ -2,10 +2,38 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-// packages/runtime/tw/dependency-graph.ts
+// ../../packages/runtime/tw/dependency-graph.ts
 var currentEffect = null;
 var batchDepth = 0;
 var batchedEffects = /* @__PURE__ */ new Set();
+var pendingSubs = null;
+var isFlushing = false;
+function flushPendingSubs() {
+  if (isFlushing || !pendingSubs) return;
+  isFlushing = true;
+  try {
+    let guard = 0;
+    while (pendingSubs && pendingSubs.size > 0 && guard++ < 1e5) {
+      const batchOf = pendingSubs;
+      pendingSubs = /* @__PURE__ */ new Set();
+      for (const sub of batchOf) {
+        try {
+          sub();
+        } catch (e) {
+          console.error("[TW Reactivity] Signal subscriber error:", e);
+        }
+      }
+    }
+  } finally {
+    isFlushing = false;
+    pendingSubs = null;
+  }
+}
+function enqueueSubs(subs) {
+  if (!pendingSubs) pendingSubs = /* @__PURE__ */ new Set();
+  for (const s of subs) pendingSubs.add(s);
+  if (batchDepth === 0) flushPendingSubs();
+}
 function startBatch() {
   batchDepth++;
 }
@@ -15,13 +43,7 @@ function endBatch() {
     batchDepth = 0;
     const effects = Array.from(batchedEffects);
     batchedEffects.clear();
-    for (const eff of effects) {
-      try {
-        eff();
-      } catch (e) {
-        console.error("[TW Reactivity] Batch effect error:", e);
-      }
-    }
+    enqueueSubs(effects);
   }
 }
 function batch(fn) {
@@ -50,19 +72,9 @@ var SignalImpl = class {
     if (this.equals(this.value, value)) return;
     this.value = value;
     if (batchDepth > 0) {
-      for (const sub of this.subscribers) {
-        batchedEffects.add(sub);
-      }
-    } else {
-      const subs = Array.from(this.subscribers);
-      for (const sub of subs) {
-        try {
-          sub();
-        } catch (e) {
-          console.error("[TW Reactivity] Signal subscriber error:", e);
-        }
-      }
+      for (const sub of this.subscribers) batchedEffects.add(sub);
     }
+    enqueueSubs(this.subscribers);
   }
   update(fn) {
     this.set(fn(this.value));
@@ -79,7 +91,7 @@ var SignalImpl = class {
 };
 function signal(value, equals) {
   const impl = new SignalImpl(value, equals);
-  const getter = (() => impl.get());
+  const getter = () => impl.get();
   getter.set = (v) => impl.set(v);
   getter.update = (fn) => impl.update(fn);
   getter.peek = () => impl.peek();
@@ -136,14 +148,11 @@ var ComputedImpl = class {
     return this.cachedValue;
   }
   notify() {
-    const subs = Array.from(this.subscribers);
-    for (const sub of subs) {
-      try {
-        sub();
-      } catch (e) {
-        console.error("[TW Reactivity] Computed subscriber error:", e);
-      }
+    if (batchDepth > 0) {
+      for (const sub of this.subscribers) batchedEffects.add(sub);
+      return;
     }
+    enqueueSubs(this.subscribers);
   }
   set(_value) {
     throw new Error("Cannot set a computed signal");
@@ -163,7 +172,7 @@ var ComputedImpl = class {
 };
 function computed(fn, equals) {
   const impl = new ComputedImpl(fn, equals);
-  const getter = (() => impl.get());
+  const getter = () => impl.get();
   getter.set = (v) => impl.set(v);
   getter.update = (fn2) => impl.update(fn2);
   getter.peek = () => impl.peek();
@@ -358,7 +367,7 @@ function createScope() {
   return new ReactiveScope();
 }
 
-// packages/runtime/tw/animation-frame.ts
+// ../../packages/runtime/tw/animation-frame.ts
 var easings = {
   linear: (t2) => t2,
   easeInQuad: (t2) => t2 * t2,
@@ -660,7 +669,7 @@ function animateProperty(obj, property, from, to, duration, options) {
   });
 }
 
-// packages/runtime/tw/async-components.ts
+// ../../packages/runtime/tw/async-components.ts
 var AsyncComponentLoader = class {
   constructor(options) {
     __publicField(this, "_timeoutTimer", null);
@@ -801,7 +810,6 @@ var SuspenseManager = class {
     });
     this.boundaries.push(boundary);
     this.currentBoundary = boundary;
-    void promise;
     return boundary;
   }
   /**
@@ -869,7 +877,7 @@ async function withSuspense(fallback, fn) {
   }
 }
 
-// packages/runtime/tw/cache-manager.ts
+// ../../packages/runtime/tw/cache-manager.ts
 var MemoryCache = class {
   constructor(maxSize = 500) {
     __publicField(this, "cache", /* @__PURE__ */ new Map());
@@ -1164,7 +1172,7 @@ function cacheStats() {
   return getCacheManager().getStats();
 }
 
-// packages/runtime/tw/clipboard-utils.ts
+// ../../packages/runtime/tw/clipboard-utils.ts
 var ClipboardManager = class {
   constructor() {
     __publicField(this, "isSupported", false);
@@ -1344,7 +1352,7 @@ async function pasteFromClipboard() {
   return getClipboardManager().readText();
 }
 
-// packages/runtime/tw/performance/metrics.ts
+// ../../packages/runtime/tw/performance/metrics.ts
 var LCP_THRESHOLDS = { good: 2500, poor: 4e3 };
 var FID_THRESHOLDS = { good: 100, poor: 300 };
 var CLS_THRESHOLDS = { good: 0.1, poor: 0.25 };
@@ -1500,7 +1508,130 @@ function observeAllVitals(callback) {
   return () => cleanups.forEach((cleanup) => cleanup());
 }
 
-// packages/runtime/tw/ssr-streaming.ts
+// ../../packages/runtime/tw/hooks.ts
+var states = /* @__PURE__ */ new WeakMap();
+var current = null;
+function stateFor(instance) {
+  let st = states.get(instance);
+  if (!st) {
+    st = { slots: [], cursor: 0, pending: [], cleanups: /* @__PURE__ */ new Map() };
+    states.set(instance, st);
+  }
+  return st;
+}
+function slot(instance, init) {
+  const st = stateFor(instance);
+  const index = st.cursor++;
+  if (index >= st.slots.length) st.slots[index] = init();
+  return { st, index, value: st.slots[index] };
+}
+function assertInRender(name) {
+  if (current === null) {
+    throw new Error(`${name}() must be called inside a component render function.`);
+  }
+  return current;
+}
+function runWithHooks(instance, fn, opts = {}) {
+  const prev = current;
+  current = instance;
+  const st = stateFor(instance);
+  st.cursor = 0;
+  st.pending = [];
+  try {
+    return fn();
+  } finally {
+    current = prev;
+    if (opts.effects !== false) runEffects(instance);
+  }
+}
+function runEffects(instance) {
+  const st = states.get(instance);
+  if (!st || st.pending.length === 0) return;
+  const queued = st.pending;
+  st.pending = [];
+  queued.forEach((effect2, i) => {
+    const prevCleanup = st.cleanups.get(i);
+    if (prevCleanup) {
+      try {
+        prevCleanup();
+      } catch {
+      }
+    }
+    const cleanup = effect2();
+    if (typeof cleanup === "function") st.cleanups.set(i, cleanup);
+    else st.cleanups.delete(i);
+  });
+}
+function disposeHooks(instance) {
+  const st = states.get(instance);
+  if (!st) return;
+  for (const cleanup of st.cleanups.values()) {
+    try {
+      cleanup();
+    } catch {
+    }
+  }
+  states.delete(instance);
+}
+function useState(initial) {
+  const instance = assertInRender("useState");
+  const { value } = slot(instance, () => typeof initial === "function" ? initial() : initial);
+  const set = (next) => {
+    var _a;
+    const st = stateFor(instance);
+    const index = st.slots.indexOf(value);
+    const resolved = typeof next === "function" ? next(st.slots[index]) : next;
+    st.slots[index] = resolved;
+    (_a = instance.__twRerender) == null ? void 0 : _a.call(instance);
+  };
+  return [value, set];
+}
+function useReducer(reducer, initial) {
+  const instance = assertInRender("useReducer");
+  const { value } = slot(instance, () => initial);
+  const dispatch = (action) => {
+    var _a;
+    const st = stateFor(instance);
+    const index = st.slots.indexOf(value);
+    st.slots[index] = reducer(st.slots[index], action);
+    (_a = instance.__twRerender) == null ? void 0 : _a.call(instance);
+  };
+  return [value, dispatch];
+}
+function useMemo(factory, deps) {
+  const instance = assertInRender("useMemo");
+  const st = stateFor(instance);
+  const index = st.cursor++;
+  const prev = st.slots[index];
+  if (prev && sameDeps(prev.deps, deps)) return prev.value;
+  const value = factory();
+  st.slots[index] = { deps, value };
+  return value;
+}
+function useCallback(fn, deps) {
+  return useMemo(() => fn, deps);
+}
+function useRef(initial) {
+  const instance = assertInRender("useRef");
+  const { value } = slot(instance, () => ({ current: initial }));
+  return value;
+}
+function useEffect(effect2, deps) {
+  const instance = assertInRender("useEffect");
+  const st = stateFor(instance);
+  const index = st.cursor++;
+  const prev = st.slots[index];
+  const skip = deps !== void 0 && prev !== void 0 && sameDeps(prev, deps);
+  st.slots[index] = deps != null ? deps : [];
+  if (!skip) st.pending.push(effect2);
+}
+function sameDeps(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return false;
+  return true;
+}
+
+// ../../packages/runtime/tw/ssr-streaming.ts
 var encoder = new TextEncoder();
 function toUint8(chunk) {
   return encoder.encode(chunk);
@@ -1627,9 +1758,10 @@ function renderToStream(node, options = {}) {
       }
     }
   });
+  const [htmlBranch, returnStream] = stream.tee();
   const html = (async () => {
     const parts = [];
-    const reader = stream.tee()[0].getReader();
+    const reader = htmlBranch.getReader();
     try {
       while (true) {
         const { done, value } = await reader.read();
@@ -1642,7 +1774,7 @@ function renderToStream(node, options = {}) {
     return parts.join("");
   })();
   const htmlSafe = html.catch(() => chunks.join(""));
-  return { html: htmlSafe, stream };
+  return { html: htmlSafe, stream: returnStream };
 }
 function renderToReadableStream(node, options = {}) {
   const generator = streamVNode(node);
@@ -1670,7 +1802,6 @@ function renderToReadableStream(node, options = {}) {
       }
     },
     cancel(reason) {
-      void reason;
     }
   });
 }
@@ -1679,7 +1810,7 @@ async function renderStreamToString(node, options = {}) {
   return html;
 }
 
-// packages/runtime/tw/vdom.ts
+// ../../packages/runtime/tw/vdom.ts
 var _vnodeId = 0;
 function nextId() {
   return ++_vnodeId;
@@ -1856,7 +1987,7 @@ function isSameVNode(n1, n2) {
 function getKey(vnode) {
   return vnode.key;
 }
-var VNODE_SYMBOL = /* @__PURE__ */ Symbol("vnode");
+var VNODE_SYMBOL = Symbol("vnode");
 function markVNode(vnode) {
   Object.defineProperty(vnode, "__v_isVNode", {
     value: true,
@@ -1867,7 +1998,7 @@ function markVNode(vnode) {
   return vnode;
 }
 
-// packages/runtime/tw/render.ts
+// ../../packages/runtime/tw/render.ts
 var VOID_ELEMENTS = /* @__PURE__ */ new Set([
   "area",
   "base",
@@ -1984,6 +2115,7 @@ function childrenToArray(children) {
   return [children];
 }
 function vnodeToString(node) {
+  var _a;
   if (node == null || node === false || node === true) return "";
   if (typeof node === "string") return escapeText2(node);
   if (typeof node === "number") return escapeText2(node);
@@ -1993,6 +2125,9 @@ function vnodeToString(node) {
     return out;
   }
   const { tag, props, children } = node;
+  if (node.type === "text") {
+    return escapeText2((_a = node.text) != null ? _a : "");
+  }
   if (typeof tag === "symbol" || tag === "fragment" || tag === null) {
     let out = "";
     for (const child of children) out += vnodeToString(child);
@@ -2059,11 +2194,17 @@ function renderToStreamAsync(node) {
   return renderToStream(node);
 }
 
-// packages/runtime/tw/component.ts
+// ../../packages/runtime/tw/component.ts
 var TWComponent = class {
   constructor(props) {
     __publicField(this, "props");
     __publicField(this, "state");
+    /** A client renderer (or test) can subscribe to re-renders caused by hooks. */
+    __publicField(this, "onUpdate");
+    /** Set during a `setup()` render; re-run when a hook's state changes. */
+    __publicField(this, "_renderFn");
+    /** Called by the hooks runtime when a hook changes this component's state. */
+    __publicField(this, "__twRerender");
     /** Bound during render so hooks (`useStore`, etc.) can locate the instance. */
     __publicField(this, "_internals");
     this.props = props;
@@ -2075,8 +2216,10 @@ var TWComponent = class {
     };
   }
   setState(partial) {
+    var _a;
     const update = typeof partial === "function" ? partial(this.state) : partial;
     this.state = { ...this.state, ...update };
+    (_a = this.__twRerender) == null ? void 0 : _a.call(this);
   }
   /** SSR: render this component to an HTML string. */
   toHTML() {
@@ -2109,19 +2252,27 @@ function defineComponent(options) {
         }
       }
       render() {
-        if (options.render) {
-          return options.render.call(this);
-        }
-        if (options.setup) {
-          const renderFn = options.setup.call(null, this.props, {
-            emit: () => {
-            },
-            attrs: {},
-            slots: {}
-          });
-          return renderFn();
-        }
-        return null;
+        this.__twRerender = () => {
+          var _a2;
+          const tree2 = this.render();
+          (_a2 = this.onUpdate) == null ? void 0 : _a2.call(this, tree2);
+        };
+        return runWithHooks(this, () => {
+          if (options.render) {
+            return options.render.call(this);
+          }
+          if (options.setup) {
+            const renderFn = options.setup.call(null, this.props, {
+              emit: () => {
+              },
+              attrs: {},
+              slots: {}
+            });
+            this._renderFn = renderFn;
+            return renderFn();
+          }
+          return null;
+        }, { effects: false });
       }
       componentDidMount() {
         if (options.mounted) options.mounted.call(this);
@@ -2132,10 +2283,11 @@ function defineComponent(options) {
     }
     const instance = new OptionsComponent(props != null ? props : {});
     const tree = instance.render();
-    if (Array.isArray(tree)) {
-      return h2("fragment", null, ...tree);
+    const vnode = Array.isArray(tree) ? h2("fragment", null, ...tree) : tree;
+    if (vnode && typeof vnode === "object") {
+      Object.defineProperty(vnode, "__instance", { value: instance, enumerable: false, configurable: true });
     }
-    return tree;
+    return vnode;
   };
   Object.defineProperty(factory, "name", {
     value: (_a = options.name) != null ? _a : "AnonymousComponent",
@@ -2246,7 +2398,7 @@ function shallowEqual(a, b) {
   return true;
 }
 function memo(component, compare = shallowEqual) {
-  const memoized = ((props) => {
+  const memoized = (props) => {
     if (memoized._lastProps !== void 0 && memoized._lastResult !== void 0 && compare(memoized._lastProps, props)) {
       return memoized._lastResult;
     }
@@ -2254,7 +2406,7 @@ function memo(component, compare = shallowEqual) {
     memoized._lastProps = props;
     memoized._lastResult = result;
     return result;
-  });
+  };
   memoized._wrapped = component;
   memoized._compare = compare;
   return memoized;
@@ -2358,7 +2510,7 @@ function h2(tag, props, ...children) {
   };
 }
 
-// packages/runtime/tw/context.ts
+// ../../packages/runtime/tw/context.ts
 var contextRegistry = /* @__PURE__ */ new Map();
 var contextStack = [];
 function useContext(context) {
@@ -2429,7 +2581,7 @@ function clearAllContexts() {
   contextStack.length = 0;
 }
 
-// packages/runtime/tw/debug-utils.ts
+// ../../packages/runtime/tw/debug-utils.ts
 var LEVEL_PRIORITY = {
   trace: 0,
   debug: 1,
@@ -2611,7 +2763,7 @@ var Debugger = class {
   getSlowest() {
     if (this.measurements.length === 0) return null;
     return this.measurements.reduce(
-      (slowest, current) => current.duration > slowest.duration ? current : slowest
+      (slowest, current2) => current2.duration > slowest.duration ? current2 : slowest
     );
   }
   /**
@@ -2850,7 +3002,7 @@ function inspectObject(obj, depth) {
   return getDebugger().inspect(obj, depth);
 }
 
-// packages/runtime/tw/devtools.ts
+// ../../packages/runtime/tw/devtools.ts
 var TWDevTools = class {
   constructor() {
     __publicField(this, "enabled", false);
@@ -2994,16 +3146,18 @@ function isDevToolsEnabled() {
   return (_a = globalDevTools == null ? void 0 : globalDevTools.isEnabled) != null ? _a : false;
 }
 
-// packages/runtime/tw/diff.ts
+// ../../packages/runtime/tw/diff.ts
 function diffTextNode(oldNode, newText) {
   if (oldNode.text === newText) return null;
   return { kind: "text", text: newText };
 }
 var HTML_ESCAPE_MAP = {
-  "&": "&",
-  "<": "<",
-  ">": ">",
-  '"': '"',
+  // These four mapped to THEMSELVES, so a <script> tag passed through
+  // untouched -- only ' was actually escaped.
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
   "'": "&#39;"
 };
 var HTML_ESCAPE_REGEX = /[&<>"']/g;
@@ -3324,7 +3478,7 @@ function removeAllEventListeners(vnode) {
   }
 }
 
-// packages/runtime/tw/diff-optimized.ts
+// ../../packages/runtime/tw/diff-optimized.ts
 var KEYED_OP_KIND = {
   INSERT: "create",
   REMOVE: "remove",
@@ -3559,7 +3713,7 @@ function generateKeyedPatches(oldChildren, newChildren) {
   return patches;
 }
 
-// packages/runtime/tw/diff-engine.ts
+// ../../packages/runtime/tw/diff-engine.ts
 var defaultDOMOps = {
   createElement: (tag) => document.createElement(tag),
   createTextNode: (text) => document.createTextNode(text),
@@ -4156,7 +4310,7 @@ function createDiffEngine(domOps) {
   return new DiffEngine(domOps);
 }
 
-// packages/runtime/tw/directives.ts
+// ../../packages/runtime/tw/directives.ts
 var DirectiveRegistry = class {
   constructor() {
     __publicField(this, "directives", /* @__PURE__ */ new Map());
@@ -4435,7 +4589,7 @@ function registerBuiltinDirectives() {
   registerDirective("tw-lazy", lazyDirective);
 }
 
-// packages/runtime/tw/dom-utils.ts
+// ../../packages/runtime/tw/dom-utils.ts
 function addClass(el, ...classes) {
   el.classList.add(...classes);
 }
@@ -4614,7 +4768,7 @@ function getScrollParent(el) {
   return document.documentElement;
 }
 
-// packages/runtime/tw/drag-drop.ts
+// ../../packages/runtime/tw/drag-drop.ts
 var DraggableManager = class {
   constructor(element, options = {}) {
     __publicField(this, "element");
@@ -4926,7 +5080,7 @@ function makeSortable(container, options) {
   return new SortableManager(container, options);
 }
 
-// packages/runtime/tw/error-recovery.ts
+// ../../packages/runtime/tw/error-recovery.ts
 var ErrorRecoveryManager = class {
   constructor() {
     __publicField(this, "instances", /* @__PURE__ */ new Map());
@@ -5117,7 +5271,7 @@ function createErrorBoundary(fallback, onError) {
   };
 }
 
-// packages/runtime/tw/event-bus.ts
+// ../../packages/runtime/tw/event-bus.ts
 var EventBus = class {
   constructor() {
     __publicField(this, "listeners", /* @__PURE__ */ new Map());
@@ -5144,11 +5298,11 @@ var EventBus = class {
     if (event.includes("*")) {
       const regex = patternToRegex(event);
       const patternListener = {
-        handler: ((data, meta) => {
+        handler: (data, meta) => {
           if (regex.test(meta.name)) {
             handler(data, meta.name);
           }
-        }),
+        },
         priority: (_d = options.priority) != null ? _d : 0,
         once: (_e = options.once) != null ? _e : false,
         namespace: (_f = options.namespace) != null ? _f : "default"
@@ -5319,7 +5473,7 @@ function createEventBus() {
   return new EventBus();
 }
 
-// packages/runtime/tw/event-delegation.ts
+// ../../packages/runtime/tw/event-delegation.ts
 var EventDelegator = class {
   constructor(root) {
     __publicField(this, "root");
@@ -5568,7 +5722,7 @@ function buildSelector(event, handlerId) {
   return `[data-${event}="${handlerId}"]`;
 }
 
-// packages/runtime/tw/fetch-utils.ts
+// ../../packages/runtime/tw/fetch-utils.ts
 var HttpClient = class {
   constructor(baseURL = "", defaultOptions = {}) {
     __publicField(this, "baseURL");
@@ -5846,7 +6000,7 @@ async function uploadFile(url, file, options = {}) {
   });
 }
 
-// packages/runtime/tw/focus-trap.ts
+// ../../packages/runtime/tw/focus-trap.ts
 var FocusTrap = class {
   constructor(container, options = {}) {
     __publicField(this, "container");
@@ -6056,7 +6210,7 @@ function autoFocus(container, selector) {
   return false;
 }
 
-// packages/runtime/tw/form-validation.ts
+// ../../packages/runtime/tw/form-validation.ts
 var validators = {
   required: (message = "This field is required") => (value) => {
     if (value === null || value === void 0 || value === "") return message;
@@ -6195,8 +6349,8 @@ var TWForm = class {
    * Set the value of a field.
    */
   setValue(name, value) {
-    const current = this.formValues.peek();
-    this.formValues.set({ ...current, [name]: value });
+    const current2 = this.formValues.peek();
+    this.formValues.set({ ...current2, [name]: value });
     const field = this.fields.get(name);
     if (field) {
       const state = field.stateSignal.peek();
@@ -6374,8 +6528,8 @@ var TWForm = class {
         disabled: false
       })
     });
-    const current = this.formValues.peek();
-    this.formValues.set({ ...current, [name]: initialValue });
+    const current2 = this.formValues.peek();
+    this.formValues.set({ ...current2, [name]: initialValue });
   }
   /**
    * Remove a field.
@@ -6383,8 +6537,8 @@ var TWForm = class {
   removeField(name) {
     this.fields.delete(name);
     delete this.config.fields[name];
-    const current = this.formValues.peek();
-    const newValues = { ...current };
+    const current2 = this.formValues.peek();
+    const newValues = { ...current2 };
     delete newValues[name];
     this.formValues.set(newValues);
   }
@@ -6402,7 +6556,7 @@ function createFormFromSchema(schema) {
   return new TWForm({ fields: schema });
 }
 
-// packages/runtime/tw/gesture-recognition.ts
+// ../../packages/runtime/tw/gesture-recognition.ts
 var GestureRecognizer = class {
   constructor(element, options = {}) {
     __publicField(this, "element");
@@ -6659,7 +6813,7 @@ function onPinch(element, handler, options) {
   return () => recognizer.destroy();
 }
 
-// packages/runtime/tw/hydration.ts
+// ../../packages/runtime/tw/hydration.ts
 var DEFAULT_SELECTOR = "[data-tw-hydrate]";
 var HYDRATE_ATTR = "data-tw-hydrate";
 function findHydrationTargets(root, selector) {
@@ -6821,8 +6975,19 @@ async function hydrateElementById(id, component, root = typeof document !== "und
   );
 }
 function markForHydration(element, componentId, props) {
+  if (!element || typeof componentId !== "string") return;
   element.setAttribute(HYDRATE_ATTR, componentId);
-  element.setAttribute("data-tw-props", JSON.stringify(props));
+  let serialised = null;
+  if (props && typeof props === "object") {
+    try {
+      serialised = JSON.stringify(props);
+    } catch {
+      serialised = null;
+    }
+  }
+  if (serialised !== null && serialised !== void 0) {
+    element.setAttribute("data-tw-props", serialised);
+  }
 }
 function unmarkForHydration(element) {
   element.removeAttribute(HYDRATE_ATTR);
@@ -6830,7 +6995,7 @@ function unmarkForHydration(element) {
   element.removeAttribute("data-tw-hydrated");
 }
 
-// packages/runtime/tw/i18n-runtime.ts
+// ../../packages/runtime/tw/i18n-runtime.ts
 var I18n = class {
   constructor(options = {}) {
     __publicField(this, "locale");
@@ -7085,7 +7250,7 @@ function useTranslation(key, params) {
   return computed(() => getI18n().t(key, params));
 }
 
-// packages/runtime/tw/id-generator.ts
+// ../../packages/runtime/tw/id-generator.ts
 function uuid() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -7257,7 +7422,7 @@ function clearRegisteredIds() {
   usedIds.clear();
 }
 
-// packages/runtime/tw/image-optimizer.ts
+// ../../packages/runtime/tw/image-optimizer.ts
 var ImageOptimizer = class {
   constructor() {
     __publicField(this, "supportedFormats", /* @__PURE__ */ new Set());
@@ -7460,7 +7625,7 @@ function preloadImage(url) {
   getImageOptimizer().preload(url);
 }
 
-// packages/runtime/tw/intersection-observer.ts
+// ../../packages/runtime/tw/intersection-observer.ts
 var VisibilityManager = class {
   constructor() {
     __publicField(this, "observers", /* @__PURE__ */ new Map());
@@ -7645,7 +7810,7 @@ function getScrollDirection() {
   return getScrollDirectionDetector().getDirection();
 }
 
-// packages/runtime/tw/keep-alive.ts
+// ../../packages/runtime/tw/keep-alive.ts
 var KeepAlive = class {
   constructor(options = {}) {
     __publicField(this, "cache", /* @__PURE__ */ new Map());
@@ -7853,7 +8018,7 @@ function createKeepAlive(options) {
   return new KeepAlive(options);
 }
 
-// packages/runtime/tw/keyboard-shortcuts.ts
+// ../../packages/runtime/tw/keyboard-shortcuts.ts
 var KeyboardShortcutManager = class {
   constructor() {
     __publicField(this, "shortcuts", /* @__PURE__ */ new Map());
@@ -8090,7 +8255,7 @@ function getShortcutHelp() {
   return getKeyboardManager().getHelp();
 }
 
-// packages/runtime/tw/logger.ts
+// ../../packages/runtime/tw/logger.ts
 var LEVELS = {
   trace: 0,
   debug: 1,
@@ -8319,7 +8484,7 @@ function createLogger(options) {
   return new Logger(options);
 }
 
-// packages/runtime/tw/media-query.ts
+// ../../packages/runtime/tw/media-query.ts
 var defaultBreakpoints = {
   xs: 0,
   sm: 640,
@@ -8451,7 +8616,7 @@ function useConnectionType() {
   return result;
 }
 
-// packages/runtime/tw/memory-pool.ts
+// ../../packages/runtime/tw/memory-pool.ts
 var ObjectPool = class {
   constructor(factory, reset, maxSize = 1e3) {
     __publicField(this, "pool", []);
@@ -8662,7 +8827,7 @@ function destroyMemoryManager() {
   }
 }
 
-// packages/runtime/tw/modal-dialog.ts
+// ../../packages/runtime/tw/modal-dialog.ts
 var ModalManager = class {
   constructor() {
     __publicField(this, "modals", /* @__PURE__ */ new Map());
@@ -8924,7 +9089,7 @@ function closeAllModals() {
   getModalManager().closeAll();
 }
 
-// packages/runtime/tw/pagination.ts
+// ../../packages/runtime/tw/pagination.ts
 var OffsetPagination = class {
   constructor(options) {
     __publicField(this, "currentPage");
@@ -9108,7 +9273,7 @@ function createCursorPagination(fetchFn, pageSize) {
   return new CursorPagination(fetchFn, pageSize);
 }
 
-// packages/runtime/tw/plugin-system.ts
+// ../../packages/runtime/tw/plugin-system.ts
 var PluginManager = class {
   constructor() {
     __publicField(this, "plugins", /* @__PURE__ */ new Map());
@@ -9281,7 +9446,7 @@ function createAnalyticsPlugin(trackFn) {
   };
 }
 
-// packages/runtime/tw/portal.ts
+// ../../packages/runtime/tw/portal.ts
 var Portal = class {
   constructor(id, options = {}) {
     __publicField(this, "id");
@@ -9415,7 +9580,7 @@ function createTeleportNode(target, children) {
   return { type: "element", tag: "teleport", props: { to: target }, children };
 }
 
-// packages/runtime/tw/profiler.ts
+// ../../packages/runtime/tw/profiler.ts
 var Profiler = class {
   constructor() {
     __publicField(this, "enabled", false);
@@ -9664,7 +9829,7 @@ function getProfilerStats() {
   return getProfiler().getStats();
 }
 
-// packages/runtime/tw/provide-inject.ts
+// ../../packages/runtime/tw/provide-inject.ts
 var ProviderNode = class _ProviderNode {
   constructor(id, parent = null) {
     __publicField(this, "id");
@@ -9801,7 +9966,7 @@ function disposeProviderTree() {
   }
 }
 
-// packages/runtime/tw/reactivity.ts
+// ../../packages/runtime/tw/reactivity.ts
 var CLIENT_RUNTIME = "tw-vdom-client-v1";
 function isReactive(v) {
   return v !== null && typeof v === "object" && v.__isReactive === true;
@@ -9839,7 +10004,7 @@ function blueprintToHydrationData(bp, state = {}) {
   };
 }
 
-// packages/runtime/tw/router.ts
+// ../../packages/runtime/tw/router.ts
 function compilePath(path, caseSensitive = false) {
   const keys = [];
   const normalised = path === "/" ? "/" : path.replace(/\/$/, "");
@@ -9913,7 +10078,7 @@ function createRouter(options) {
   const listeners = [];
   const initialPath = (_c = options.initial) != null ? _c : typeof window !== "undefined" ? mode === "hash" ? window.location.hash.slice(1) || "/" : window.location.pathname.slice(base.length) || "/" : "/";
   const initial = resolve(initialPath);
-  let current = initial;
+  let current2 = initial;
   function resolve(path) {
     const [pathPart, searchPart = "", hashPart = ""] = path.split(/(?=[?#])/);
     const cleanPath = pathPart || "/";
@@ -9935,10 +10100,10 @@ function createRouter(options) {
   }
   async function push(path) {
     const to = resolve(path);
-    const ok = await runGuards(to, current);
+    const ok = await runGuards(to, current2);
     if (!ok) return;
-    const from = current;
-    current = to;
+    const from = current2;
+    current2 = to;
     if (typeof window !== "undefined" && mode === "history") {
       window.history.pushState({}, "", (base || "") + to.fullPath);
     } else if (typeof window !== "undefined" && mode === "hash") {
@@ -9949,10 +10114,10 @@ function createRouter(options) {
   }
   async function replace(path) {
     const to = resolve(path);
-    const ok = await runGuards(to, current);
+    const ok = await runGuards(to, current2);
     if (!ok) return;
-    const from = current;
-    current = to;
+    const from = current2;
+    current2 = to;
     if (typeof window !== "undefined" && mode === "history") {
       window.history.replaceState({}, "", (base || "") + to.fullPath);
     } else if (typeof window !== "undefined" && mode === "hash") {
@@ -9998,22 +10163,21 @@ function createRouter(options) {
     if (appObj.provide) appObj.provide("router", routerInstance);
     if ((_a2 = appObj.config) == null ? void 0 : _a2.globalProperties) {
       appObj.config.globalProperties.$router = routerInstance;
-      appObj.config.globalProperties.$route = current;
+      appObj.config.globalProperties.$route = current2;
     }
     if (typeof window !== "undefined") {
       window.addEventListener("popstate", () => {
         const path = mode === "hash" ? window.location.hash.slice(1) || "/" : window.location.pathname.slice(base.length) || "/";
         const next = resolve(path);
-        const from = current;
-        current = next;
+        const from = current2;
+        current2 = next;
         for (const listener of listeners) listener(next);
-        void from;
       });
     }
   }
   const routerInstance = {
     get currentRoute() {
-      return current;
+      return current2;
     },
     options,
     push,
@@ -10044,6 +10208,192 @@ function useRouter() {
 }
 function useRoute() {
   return useRouter().currentRoute;
+}
+function usePathname(opts) {
+  const path = useRouter().currentRoute.path;
+  if (!opts) return path;
+  return matchPathPattern(path, opts.pattern);
+}
+function matchPathPattern(path, pattern) {
+  const pSeg = path.split("/").filter(Boolean);
+  const tSeg = pattern.split("/").filter(Boolean);
+  const catchAllAt = tSeg.findIndex((t2) => t2.startsWith("[...") || t2.startsWith(":..."));
+  if (catchAllAt === -1) {
+    if (pSeg.length !== tSeg.length) return { matches: false, params: {}, score: 0 };
+  } else if (pSeg.length < tSeg.length) {
+    return { matches: false, params: {}, score: 0 };
+  }
+  const params = {};
+  let literal = 0;
+  for (let i = 0; i < tSeg.length; i++) {
+    const t2 = tSeg[i];
+    const isParam = t2.startsWith("[") && t2.endsWith("]") || t2.startsWith(":");
+    if (isParam) {
+      const name = t2.startsWith("[") ? t2.slice(1, -1).replace(/^\.\.\./, "") : t2.slice(1);
+      const isCatchAll = t2.startsWith("[...") || t2.startsWith(":...");
+      params[name] = isCatchAll ? pSeg.slice(i).map((seg) => decodeURIComponent(seg)).join("/") : decodeURIComponent(pSeg[i]);
+    } else if (t2 !== pSeg[i]) {
+      return { matches: false, params: {}, score: 0 };
+    } else {
+      literal++;
+    }
+  }
+  return { matches: true, params, score: tSeg.length === 0 ? 1 : literal / tSeg.length };
+}
+function coerce(value, parse) {
+  if (value === void 0) return void 0;
+  switch (parse) {
+    case "int": {
+      const n = Number.parseInt(value, 10);
+      return Number.isNaN(n) ? void 0 : n;
+    }
+    case "float": {
+      const n = Number.parseFloat(value);
+      return Number.isNaN(n) ? void 0 : n;
+    }
+    case "bool":
+      return value === "1" || value.toLowerCase() === "true";
+    case "json": {
+      try {
+        return JSON.parse(value);
+      } catch {
+        return void 0;
+      }
+    }
+    case "date": {
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? void 0 : d;
+    }
+    default:
+      return value;
+  }
+}
+function useParams() {
+  return { ...useRouter().currentRoute.params };
+}
+function useParam(key, opts) {
+  var _a;
+  const raw = useRouter().currentRoute.params[key];
+  return coerce(raw, (_a = opts == null ? void 0 : opts.parse) != null ? _a : "string");
+}
+function useParamInt(key) {
+  return useParam(key, { parse: "int" });
+}
+function useParamBool(key) {
+  return useParam(key, { parse: "bool" });
+}
+function useParamList(key) {
+  const raw = useRouter().currentRoute.params[key];
+  return raw ? raw.split(",").map((s) => s.trim()).filter(Boolean) : [];
+}
+function useSearchParams() {
+  const router = useRouter();
+  const current2 = () => {
+    var _a;
+    return (_a = router.currentRoute.query) != null ? _a : {};
+  };
+  const flat = () => {
+    const out = [];
+    for (const [k, v] of Object.entries(current2())) {
+      if (Array.isArray(v)) for (const item of v) out.push([k, item]);
+      else if (v !== void 0) out.push([k, String(v)]);
+    }
+    return out;
+  };
+  const pending = /* @__PURE__ */ new Map();
+  const build = () => {
+    var _a;
+    const base = /* @__PURE__ */ new Map();
+    for (const [k, v] of flat()) {
+      const list = (_a = base.get(k)) != null ? _a : [];
+      list.push(v);
+      base.set(k, list);
+    }
+    for (const [k, v] of pending) base.set(k, v);
+    const qs = new URLSearchParams();
+    for (const [k, list] of base) for (const v of list) qs.append(k, v);
+    return qs.toString();
+  };
+  return {
+    get: (n) => {
+      var _a;
+      return pending.has(n) ? (_a = pending.get(n)[0]) != null ? _a : null : (() => {
+        var _a2;
+        const v = current2()[n];
+        return v === void 0 ? null : Array.isArray(v) ? (_a2 = v[0]) != null ? _a2 : null : String(v);
+      })();
+    },
+    getAll: (n) => pending.has(n) ? [...pending.get(n)] : (() => {
+      const v = current2()[n];
+      return v === void 0 ? [] : Array.isArray(v) ? [...v] : [String(v)];
+    })(),
+    has: (n) => pending.has(n) ? pending.get(n).length > 0 : current2()[n] !== void 0,
+    keys: () => [.../* @__PURE__ */ new Set([...flat().map(([k]) => k), ...pending.keys()])],
+    entries: () => {
+      const qs = new URLSearchParams(build());
+      return [...qs.entries()];
+    },
+    toString: () => build(),
+    set: (n, v) => {
+      pending.set(n, [v]);
+    },
+    append: (n, v) => {
+      var _a;
+      pending.set(n, [...(_a = pending.get(n)) != null ? _a : [], v]);
+    },
+    delete: (n) => {
+      pending.set(n, []);
+    },
+    toggle: (n, v = "1") => {
+      var _a;
+      const cur = (_a = pending.get(n)) != null ? _a : current2()[n] !== void 0 ? [String(current2()[n])] : [];
+      pending.set(n, cur.includes(v) ? [] : [v]);
+    },
+    update: (values) => {
+      for (const [k, v] of Object.entries(values)) {
+        if (v === null || v === void 0) {
+          pending.set(k, []);
+          continue;
+        }
+        pending.set(k, Array.isArray(v) ? v.map(String) : [String(v)]);
+      }
+    },
+    commit: async () => {
+      const qs = build();
+      const { path, hash } = router.currentRoute;
+      await router.push(qs ? `${path}?${qs}${hash || ""}` : `${path}${hash || ""}`);
+      pending.clear();
+    }
+  };
+}
+function useRouteSegments() {
+  const router = useRouter();
+  const path = router.currentRoute.path;
+  const raw = path.split("/").filter(Boolean);
+  const segments = raw.map((value, index) => {
+    var _a, _b;
+    if (value.startsWith("(") && value.endsWith(")")) {
+      return { value, index, isDynamic: false, type: "group" };
+    }
+    const catchAll = (_a = /^\[\.\.\.(.+)\]$/.exec(value)) != null ? _a : /^\*(.+)$/.exec(value);
+    if (catchAll) return { value, index, isDynamic: true, param: catchAll[1], type: "catch-all" };
+    const dyn = (_b = /^\[(.+)\]$/.exec(value)) != null ? _b : /^:(.+)$/.exec(value);
+    if (dyn) return { value, index, isDynamic: true, param: dyn[1], type: "dynamic" };
+    return { value, index, isDynamic: false, type: "static" };
+  });
+  const groups = segments.filter((s) => s.type === "group").map((s) => s.value.slice(1, -1));
+  return {
+    path,
+    segments: segments.filter((s) => s.type !== "group"),
+    groups,
+    isActive(href, opts) {
+      const target = href.split("?")[0].replace(/\/$/, "") || "/";
+      const here = path.replace(/\/$/, "") || "/";
+      if (opts == null ? void 0 : opts.exact) return here === target;
+      if (target === "/") return here === "/";
+      return here === target || here.startsWith(target + "/");
+    }
+  };
 }
 function routerLink(props) {
   var _a, _b, _c;
@@ -10110,7 +10460,7 @@ function redirectTo(path) {
   return useRouter().replace(path);
 }
 
-// packages/runtime/tw/scheduler.ts
+// ../../packages/runtime/tw/scheduler.ts
 var PRIORITY_RANK = Object.freeze({
   high: 3,
   normal: 2,
@@ -10292,7 +10642,7 @@ function flushSync() {
   flush();
 }
 
-// packages/runtime/tw/service-worker.ts
+// ../../packages/runtime/tw/service-worker.ts
 var ServiceWorkerManager = class {
   constructor(options = {}) {
     __publicField(this, "registration", null);
@@ -10546,7 +10896,7 @@ self.addEventListener("message", (event) => {
 `;
 }
 
-// packages/runtime/tw/slots.ts
+// ../../packages/runtime/tw/slots.ts
 var SlotRegistry = class {
   constructor() {
     __publicField(this, "slots", /* @__PURE__ */ new Map());
@@ -10570,15 +10920,15 @@ var SlotRegistry = class {
     var _a;
     const componentSlots = this.slots.get(this.currentComponent);
     if (!componentSlots) return null;
-    const slot = componentSlots.get(name);
-    if (!slot) return null;
+    const slot2 = componentSlots.get(name);
+    if (!slot2) return null;
     try {
-      const mergedProps = { ...slot.props, ...props };
-      const result = slot.render(mergedProps);
-      return result != null ? result : slot.fallback;
+      const mergedProps = { ...slot2.props, ...props };
+      const result = slot2.render(mergedProps);
+      return result != null ? result : slot2.fallback;
     } catch (e) {
       console.error(`[TW Slots] Error rendering slot '${name}':`, e);
-      return (_a = slot.fallback) != null ? _a : null;
+      return (_a = slot2.fallback) != null ? _a : null;
     }
   }
   hasSlot(name) {
@@ -10606,8 +10956,8 @@ var SlotRegistry = class {
       hasSlot: (name) => this.hasSlot(name),
       renderSlot: (name, props) => this.renderSlot(name, props),
       getSlotProps: (name) => {
-        const slot = this.getSlot(name);
-        return (slot == null ? void 0 : slot.props) || {};
+        const slot2 = this.getSlot(name);
+        return (slot2 == null ? void 0 : slot2.props) || {};
       }
     };
   }
@@ -10655,7 +11005,7 @@ function createFallback(text) {
   return { type: "text", text };
 }
 
-// packages/runtime/tw/store.ts
+// ../../packages/runtime/tw/store.ts
 var ReactiveValue = class {
   constructor(initial) {
     __publicField(this, "_value");
@@ -10673,6 +11023,14 @@ var ReactiveValue = class {
   update(updater) {
     this.set(updater(this._value));
   }
+  /**
+   * Re-notify subscribers without replacing the value. An array or object that
+   * was mutated in place (`this.items.push(x)`) has the same identity, so
+   * `set()` short-circuits and nothing downstream hears about it.
+   */
+  touch() {
+    this._notify();
+  }
   subscribe(listener) {
     this._listeners.add(listener);
     return () => {
@@ -10680,9 +11038,11 @@ var ReactiveValue = class {
     };
   }
   _notify() {
+    var _a;
+    const current2 = (_a = this.value) != null ? _a : this._value;
     for (const l of this._listeners) {
       try {
-        l();
+        l(current2);
       } catch {
       }
     }
@@ -10727,7 +11087,11 @@ function defineStore(idOrDefinition, maybeDefinition) {
     const getterDeps = Object.values(reactiveState);
     for (const key of Object.keys(getters)) {
       const getter = getters[key];
-      getterValues[key] = computed4(getterDeps, getter);
+      getterValues[key] = computed4(getterDeps, () => {
+        const snap = {};
+        for (const k of Object.keys(reactiveState)) snap[k] = reactiveState[k].value;
+        return getter.call(snap, snap);
+      });
     }
     const subscribers = /* @__PURE__ */ new Set();
     const actionListeners = /* @__PURE__ */ new Set();
@@ -10752,10 +11116,45 @@ function defineStore(idOrDefinition, maybeDefinition) {
         return () => set.delete(cb);
       }
     };
+    const MUTATORS = /* @__PURE__ */ new Set(["push", "pop", "shift", "unshift", "splice", "sort", "reverse", "fill", "copyWithin"]);
+    const tracking = /* @__PURE__ */ new WeakMap();
+    const track = (value, prop) => {
+      if (value === null || typeof value !== "object") return value;
+      const existing2 = tracking.get(value);
+      if (existing2) return existing2;
+      const wrapped = new Proxy(value, {
+        get(t2, key, recv) {
+          const v = Reflect.get(t2, key, recv);
+          if (typeof v === "function" && MUTATORS.has(String(key))) {
+            return (...args) => {
+              var _a2;
+              const out = v.apply(t2, args);
+              (_a2 = reactiveState[prop]) == null ? void 0 : _a2.touch();
+              return out;
+            };
+          }
+          return v;
+        },
+        set(t2, key, v) {
+          var _a2;
+          const ok = Reflect.set(t2, key, v);
+          (_a2 = reactiveState[prop]) == null ? void 0 : _a2.touch();
+          return ok;
+        },
+        deleteProperty(t2, key) {
+          var _a2;
+          const ok = Reflect.deleteProperty(t2, key);
+          (_a2 = reactiveState[prop]) == null ? void 0 : _a2.touch();
+          return ok;
+        }
+      });
+      tracking.set(value, wrapped);
+      return wrapped;
+    };
     const stateProxy = new Proxy({}, {
       get(_target, prop) {
         var _a2;
-        return (_a2 = reactiveState[prop]) == null ? void 0 : _a2.value;
+        return track((_a2 = reactiveState[prop]) == null ? void 0 : _a2.value, prop);
       },
       set(_target, prop, value) {
         if (reactiveState[prop]) {
@@ -10771,7 +11170,7 @@ function defineStore(idOrDefinition, maybeDefinition) {
       const fn = actions[key];
       boundActions[key] = (...args) => {
         actionListeners.forEach((cb) => cb({ name: key, args }));
-        return fn.call(ctx, stateProxy, ...args);
+        return fn.call(stateProxy, stateProxy, ...args);
       };
     }
     for (const rv of Object.values(reactiveState)) {
@@ -10859,7 +11258,7 @@ function createGlobalState(initial) {
   };
 }
 
-// packages/runtime/tw/theme-manager.ts
+// ../../packages/runtime/tw/theme-manager.ts
 var lightTheme = {
   name: "light",
   mode: "light",
@@ -11001,8 +11400,8 @@ var ThemeManager = class {
    * Toggle between light and dark.
    */
   toggle() {
-    const current = this.mode.peek();
-    const effective = current === "auto" ? this.systemPreference.peek() : current;
+    const current2 = this.mode.peek();
+    const effective = current2 === "auto" ? this.systemPreference.peek() : current2;
     this.setMode(effective === "dark" ? "light" : "dark");
   }
   /**
@@ -11120,7 +11519,7 @@ function isDarkMode() {
   return getThemeManager().isDark();
 }
 
-// packages/runtime/tw/toast-notifications.ts
+// ../../packages/runtime/tw/toast-notifications.ts
 var ToastManager = class {
   constructor() {
     __publicField(this, "clickHandlers", []);
@@ -11378,7 +11777,7 @@ function dismissAllToasts() {
   getToastManager().dismissAll();
 }
 
-// packages/runtime/tw/transitions.ts
+// ../../packages/runtime/tw/transitions.ts
 var TransitionManager = class {
   constructor(root) {
     __publicField(this, "root");
@@ -11763,7 +12162,7 @@ function initTransitionManager(root) {
   return globalTransitionManager;
 }
 
-// packages/runtime/tw/virtual-list.ts
+// ../../packages/runtime/tw/virtual-list.ts
 var VirtualList = class {
   constructor(container, options) {
     __publicField(this, "container");
@@ -11840,7 +12239,9 @@ var VirtualList = class {
     return this.container.scrollTop;
   }
   getFirstVisibleIndex() {
-    return this.visibleRange.start;
+    var _a, _b;
+    const last = Math.max(0, ((_b = (_a = this.options) == null ? void 0 : _a.itemCount) != null ? _b : 0) - 1);
+    return Math.min(Math.max(this.visibleRange.start, 0), last);
   }
   getLastVisibleIndex() {
     return this.visibleRange.end;
@@ -12061,7 +12462,7 @@ function createVirtualList(container, options) {
   return list;
 }
 
-// packages/runtime/tw/watch-deep.ts
+// ../../packages/runtime/tw/watch-deep.ts
 function deepEqual(a, b) {
   if (a === b) return true;
   if (a === null || b === null) return false;
@@ -12201,7 +12602,7 @@ function watchOnce(source, callback, options) {
   return watch2(source, callback, { ...options, once: true });
 }
 
-// packages/runtime/tw/websocket-manager.ts
+// ../../packages/runtime/tw/websocket-manager.ts
 var TWWebSocket = class {
   constructor(name, options) {
     __publicField(this, "name");
@@ -12454,7 +12855,7 @@ function closeAllConnections() {
   connections.clear();
 }
 
-// packages/runtime/tw/worker-pool.ts
+// ../../packages/runtime/tw/worker-pool.ts
 var WorkerPool = class {
   constructor(options = {}) {
     __publicField(this, "workers", []);
@@ -12667,7 +13068,7 @@ function createInlineWorker(fn) {
   return new Worker(url);
 }
 
-// packages/runtime/tw/i18n/index.ts
+// ../../packages/runtime/tw/i18n/index.ts
 var DEFAULT_OPTIONS = {
   defaultLocale: "en",
   fallbackLocale: "en",
@@ -12797,12 +13198,12 @@ var I18nManager = class {
     const messages = this.messages.get(locale);
     if (!messages) return void 0;
     const parts = key.split(".");
-    let current = messages;
+    let current2 = messages;
     for (const part of parts) {
-      if (typeof current === "string" || current === void 0) return void 0;
-      current = current[part];
+      if (typeof current2 === "string" || current2 === void 0) return void 0;
+      current2 = current2[part];
     }
-    return current;
+    return current2;
   }
   applyPluralization(locale, message, count) {
     var _a;
@@ -13546,7 +13947,7 @@ var GestureRecognizer2 = class {
   }
 };
 
-// packages/runtime/tw/index.ts
+// ../../packages/runtime/tw/index.ts
 var VERSION = "0.0.1-hardened19-upgraded";
 var VDOM = class {
   constructor() {
@@ -13705,6 +14106,7 @@ export {
   disableDevTools,
   dismissAllToasts,
   dismissToast,
+  disposeHooks,
   disposeProviderTree,
   easings,
   effect,
@@ -13832,6 +14234,7 @@ export {
   mapContext,
   markForHydration,
   markVNode,
+  matchPathPattern,
   measureTime,
   measureTimeAsync,
   memo,
@@ -13914,6 +14317,8 @@ export {
   resolveSlots,
   routerLink,
   routerView,
+  runEffects,
+  runWithHooks,
   schedule,
   scrollTo,
   sequentialId,
@@ -13959,24 +14364,38 @@ export {
   untrack,
   uploadFile,
   useBreakpoint,
+  useCallback,
   useCanHover,
   useConnectionType,
   useContext,
   useContextSignal,
   useDevicePixelRatio,
   useDocumentVisible,
+  useEffect,
   useIsOnline,
   useIsTouchDevice,
   useLocale,
   useMediaQuery,
+  useMemo,
   useOrientation,
+  useParam,
+  useParamBool,
+  useParamInt,
+  useParamList,
+  useParams,
+  usePathname,
   usePlugin,
   usePrefersColorScheme,
   usePrefersDark,
   usePrefersReducedMotion,
+  useReducer,
+  useRef,
   useRoute,
+  useRouteSegments,
   useRouter,
+  useSearchParams,
   useSlots,
+  useState,
   useStore,
   useStoreAction,
   useTheme,

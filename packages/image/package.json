@@ -1,8 +1,8 @@
 {
   "name": "@tw/optImage",
   "private": true,
-  "version": "2.0.5",
-  "description": "TW Framework image engine \u2014 optImage component, on-demand resize, WebP/AVIF, disk cache",
+  "version": "2.1.0",
+  "description": "TW Framework image engine — optImage component, on-demand resize, WebP/AVIF, disk cache",
   "type": "module",
   "main": "./tw/index.ts",
   "dependencies": {},

@@ -4,6 +4,100 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.1.0]
+
+A minor release on top of 2.0.5. It adds two CSS validation passes, a
+client-safe security scan and eleven diagnostic codes, and it fixes four
+behaviours where `tw dev` disagreed with `tw serve`. Error stacks now point at
+the file you wrote instead of the loader's temp name.
+
+### Fixed
+
+- **`tw dev` page-level imports.** A page importing from `lib/` and using the
+  binding inside `server { }` answered 500 in dev while the build succeeded.
+  Dev resolved only block-local imports, so the name was unbound at run time.
+  Both paths now share `resolveBlockImports()`.
+- **`tw dev` unenumerated params.** A dynamic route whose `params.twm` does not
+  enumerate the requested value rendered in dev but 404'd in serve. Both call
+  the same `isUnenumeratedParam()`.
+- **`tw dev` `notFound()`.** A block calling `notFound()` was treated as a
+  server error and answered 500. It now answers 404 with the project's
+  not-found page, custom `home/not-found.tw` included.
+- **A marker import shortened the file.** Removing `@tw/server-only` /
+  `@tw/client-safe` also removed the newline, so every stack frame below a
+  marker was off by one. The line is blanked now; CRLF stays intact.
+- **Node temp bundles leaked.** `twImportTs` wrote `tmpdir()/tw-<safe>.mjs` and
+  never removed it -- one file per import. Deleted once the import resolves; the
+  source map moved inline so a late throw still maps.
+- **Temp filenames in stacks.** `.<name>.tw-override-<pid>-<seq>-<rand>` and
+  `tw-<safe>.mjs` now resolve to the original file, line and column, at every
+  site that prints a stack.
+
+### Behavior changes
+
+- **`serve` sends `charset=utf-8` on text types.** `text/css` becomes
+  `text/css; charset=utf-8`; JSON likewise. Binary types (png, svg+xml, woff2,
+  pdf) are unchanged. This is a production header change -- a client that
+  matches content types strictly should be checked.
+- **`tw dev` answers 404** where it used to render or answer 500 (see above).
+- **Marker imports leave a blank line** instead of disappearing. Generated
+  output is unchanged; only stack line numbers move, and they move to the
+  correct value.
+- **Node no longer leaves temp bundles** in `tmpdir()`.
+- **Stacks show the original path** rather than a temp name.
+- **`tw check` now runs the client-safe scan**, so `tw check --ignore TW311`
+  now works.
+
+### Added
+
+- **Structural CSS checks in `tw check`.** `TW306` (a declaration in a `.css`
+  file has no colon), `TW307` (an empty value), `TW308` (an unrecognized
+  at-rule, a warning). No dependency.
+- **Value-level CSS warnings.** `TW310` reports a value that does not match the
+  property's grammar. `css-tree` is optional -- the framework declares no
+  dependency on it and `dependencies` stays `{}`. When your project has it
+  installed, `tw check` finds it and uses it, resolved from your project root;
+  when it does not, the pass is skipped with one line saying so.
+- **Client-safe security analysis.** `tw build` and `tw check` scan the modules
+  that reach the browser:
+
+  | code | severity | what |
+  |---|---|---|
+  | TW311 | warning | a private key or AWS key pair in a client-reachable module |
+  | TW312 | warning | a live-looking key (`sk_live_`, `ghp_`, `xoxb-`, JWT) |
+  | TW313 | warning | a secret-named export holding a literal |
+  | TW314 | warning | a server-only env var read in client-reachable code |
+  | TW315 | warning | a server-only package in the client graph |
+  | TW316 | info | `@tw/client-safe` on a file carrying a secret-shaped value |
+  | TW317 | warning | a secret env value found verbatim in the client bundle |
+
+  This is an extra layer, not a guarantee. It cannot see a secret assembled at
+  run time. Every code is advisory: `tw build` has no `--ignore` yet, so
+  `TW311` -- the only code covering unambiguous shapes -- stays a warning until
+  build can be told to skip a code.
+
+### Known issues
+
+- **`style scoped { }` block form is dropped.** The block parses without error,
+  produces no CSS, and the rule silently disappears. The `<style scoped>` tag
+  form works.
+- **The scoped-selector rewrite mishandles `:is()`, `:not()`, `:has()`,
+  `&:hover`, `&::before` and `*`.** Reachable in user projects through the tag
+  form.
+- **TSS shorthand gaps.** `fd`, `list`, `c-inherit` and `radius` are used in the
+  examples but are in neither `TSS_SHORTHANDS` nor the docs, so those examples
+  emit literal invalid CSS.
+- **No `--ignore` in `tw build`.**
+- **`fd: var(--x)` is not flagged** -- a `var()` value is skipped wholesale,
+  which also skips the property check.
+- **The scanner cannot see concatenated or dynamic secrets**, `import.meta.env`
+  is unsupported, and `TW317` is dormant because nothing inlines env into a
+  client bundle yet.
+- **The `TW308` at-rule list is incomplete** (Tailwind v4's `@theme`,
+  `@utility`, `@variant` are missing). That is why it is a warning.
+- **One test compiles 146 fixtures in a single case**, now with an explicit 30s
+  timeout; the real fix is to split it.
+
 ## [2.0.5]
 
 A patch release on top of 2.0.4. Two features that were blocked by bugs, and a
