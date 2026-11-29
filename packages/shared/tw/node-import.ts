@@ -62,8 +62,18 @@ export async function twImportTs(tsPath: string, bust?: number, opts?: { source?
     platform: "node",
     target: "node18",
     outfile: cachePath,
+    // The bundle is deleted as soon as it is imported, so the map has to travel
+    // inside the file -- a sibling .map would be gone by the time a stack is
+    // read, and node:module could no longer resolve a late throw.
+    sourcemap: "inline",
     logLevel: "silent",
   });
 
-  return import(pathToFileURL(cachePath).href + q);
+  try {
+    return await import(pathToFileURL(cachePath).href + q);
+  } finally {
+    // Safe to remove: the module is already evaluated and in memory. Keeping the
+    // file left one tw-*.mjs in tmpdir per import, forever.
+    try { rmSync(cachePath, { force: true }); } catch { /* best effort */ }
+  }
 }
