@@ -166,6 +166,14 @@ jobs:
       - name: Build node bundle
         run: cd apps/cli && bun scripts/build-node.ts
 
+      # `bun test` never touches the packed tarballs, so a broken `exports` map
+      # or bin path reaches users before CI sees it. 2.1.0 shipped a
+      # create-tw-framework that could not scaffold anything for exactly that
+      # reason. This packs both packages, installs the tarballs in a temp dir,
+      # scaffolds a project, builds it and generates an adapter.
+      - name: Scaffold + adapter smoke test
+        run: bash scripts/check-scaffold.sh
+
       - name: Every example builds
         run: |
           for dir in examples/*/; do
