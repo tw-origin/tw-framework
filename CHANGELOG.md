@@ -4,6 +4,50 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.1.1]
+
+A patch release. `create-tw-framework@2.1.0` could not scaffold a project at
+all; that is fixed here. No other behaviour changes.
+
+```bash
+npm install tw-framework@2.1.1
+```
+
+### Fixed
+
+- **`create-tw-framework` failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`.**
+  `create.mjs` resolves the CLI with `require.resolve("tw-framework/package.json")`,
+  but `tw-framework`'s `exports` map listed only `.`, `./server` and `./testing`,
+  so the subpath was refused and the scaffold exited with "Could not resolve the
+  tw-framework CLI". `./package.json` is now exported. Anyone who ran
+  `npx create-tw-framework` against 2.1.0 got no project; use 2.1.1.
+
+### Added
+
+- **A scaffold smoke test in the release path.** `scripts/check-scaffold.sh`
+  packs both packages, installs the tarballs into a temp directory, runs
+  `create-tw-framework`, asserts a project appears, checks that `tw --version`
+  reports the expected version, and builds it. Nothing in `bun test` exercises
+  the packed tarballs, which is why the 2.1.0 failure only showed up for users.
+
+### Diagnostics — severity reference
+
+Checked against `packages/compiler/tw/diagnostics/codes.ts`.
+
+| code | severity | what it catches | since |
+|---|---|---|---|
+| TW306 | **error** | a declaration in a `.css` file has no colon | 2.1.0 |
+| TW307 | **error** | a declaration has an empty value | 2.1.0 |
+| TW308 | warning | an unrecognized at-rule | 2.1.0 |
+| TW310 | warning | a value does not match the property's grammar (needs `css-tree`) | 2.1.0 |
+| TW311 | warning | a private key or AWS key pair in a client-reachable module | 2.1.0 |
+| TW312 | warning | a live-looking key (`sk_live_`, `ghp_`, `xoxb-`, JWT) | 2.1.0 |
+| TW313 | warning | a secret-named export holding a literal | 2.1.0 |
+| TW314 | warning | a server-only env var read in client-reachable code | 2.1.0 |
+| TW315 | warning | a server-only package in the client graph | 2.1.0 |
+| TW316 | info | `@tw/client-safe` on a file carrying a secret-shaped value | 2.1.0 |
+| TW317 | warning | a secret env value found verbatim in the client bundle | 2.1.0 |
+
 ## [2.1.0]
 
 A minor release on top of 2.0.5. It adds two CSS validation passes, a

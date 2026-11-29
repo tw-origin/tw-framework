@@ -1,8 +1,8 @@
 {
   "name": "@tw/compiler",
   "private": true,
-  "version": "2.1.0",
-  "description": "TW Framework compiler — lexer, parser, AST, codegen, optimizer, transforms, eval, diagnostics, semantic, cache, grammar",
+  "version": "2.1.1",
+  "description": "TW Framework compiler \u2014 lexer, parser, AST, codegen, optimizer, transforms, eval, diagnostics, semantic, cache, grammar",
   "type": "module",
   "main": "./tw/index.ts",
   "exports": {

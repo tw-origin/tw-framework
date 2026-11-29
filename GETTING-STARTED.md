@@ -205,7 +205,7 @@ my-app/
     "ship": "tw ship"
   },
   "dependencies": {
-    "tw-framework": "^2.1.0"
+    "tw-framework": "^2.1.1"
   }
 }
 ```

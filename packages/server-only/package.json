@@ -1,8 +1,8 @@
 {
   "name": "@tw/server-only",
   "private": true,
-  "version": "2.1.0",
-  "description": "TW Framework server-only marker — importing this module marks the importer as server-only",
+  "version": "2.1.1",
+  "description": "TW Framework server-only marker \u2014 importing this module marks the importer as server-only",
   "type": "module",
   "main": "./tw/index.ts",
   "dependencies": {},

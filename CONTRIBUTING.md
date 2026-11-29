@@ -192,6 +192,8 @@ bun test                                  # unit + e2e
 bun scripts/generate-errors-json.ts       # only when you touched a code table
 node -e "const r=require('./errors.json'); if(r.count!==Object.keys(r.codes).length)process.exit(1)"
 bun install --frozen-lockfile             # only when you touched package.json
+bash scripts/check-scaffold.sh            # before a release: packs both
+                                          # packages and scaffolds a project
 ```
 
 Two of these exist because a stale generated file has already broken a build:
@@ -205,6 +207,11 @@ Two of these exist because a stale generated file has already broken a build:
   lockfile makes `bun install --frozen-lockfile` fail for everyone else, with
   `dependencies in package.json changed since bun.lock was saved`. Run
   `bun install` and commit the lockfile in the same change.
+- **`scripts/check-scaffold.sh`** — `bun test` never touches the packed
+  tarballs, so a broken `exports` map or a bad `bin` path reaches users before
+  it reaches CI. 2.1.0 shipped a `create-tw-framework` that could not scaffold
+  anything for exactly this reason. Run it before any release that changes
+  packaging.
 
 ## 9. Performance work
 

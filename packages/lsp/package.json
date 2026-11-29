@@ -1,8 +1,8 @@
 {
   "name": "@tw/lsp",
   "private": true,
-  "version": "2.1.0",
-  "description": "TW Framework language server — completion, hover, go-to-def, formatting",
+  "version": "2.1.1",
+  "description": "TW Framework language server \u2014 completion, hover, go-to-def, formatting",
   "type": "module",
   "main": "./tw/index.ts",
   "dependencies": {

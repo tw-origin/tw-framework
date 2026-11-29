@@ -1,7 +1,7 @@
 {
   "name": "create-tw-framework",
-  "version": "2.1.0",
-  "description": "The easiest way to get started with TW Framework — scaffolds a complete, ready-to-run TW application in seconds.",
+  "version": "2.1.1",
+  "description": "The easiest way to get started with TW Framework \u2014 scaffolds a complete, ready-to-run TW application in seconds.",
   "bin": {
     "create-tw-framework": "./dist/create.mjs"
   },
@@ -32,7 +32,7 @@
   "author": "Mlk Raj",
   "license": "MIT",
   "dependencies": {
-    "tw-framework": "^2.1.0"
+    "tw-framework": "^2.1.1"
   },
   "engines": {
     "node": ">=18"

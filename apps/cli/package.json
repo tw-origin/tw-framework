@@ -1,7 +1,7 @@
 {
   "name": "tw-framework",
-  "version": "2.1.0",
-  "description": "Full-stack web framework — own template language (.tw), styling (.tss), compiler and VDOM; runs on Bun and Node",
+  "version": "2.1.1",
+  "description": "Full-stack web framework \u2014 own template language (.tw), styling (.tss), compiler and VDOM; runs on Bun and Node",
   "type": "module",
   "main": "./dist/tw.mjs",
   "bin": {
@@ -53,7 +53,8 @@
   "exports": {
     ".": "./dist/tw.mjs",
     "./server": "./dist/tw-server.mjs",
-    "./testing": "./dist/testing.cjs"
+    "./testing": "./dist/testing.cjs",
+    "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts"
 }

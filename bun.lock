@@ -20,7 +20,7 @@
     },
     "apps/cli": {
       "name": "tw-framework",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "bin": {
         "tw": "./dist/tw.mjs",
         "tw-framework": "./dist/tw.mjs",
@@ -34,25 +34,25 @@
     },
     "apps/create-tw-framework": {
       "name": "create-tw-framework",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "bin": {
         "create-tw-framework": "./dist/create.mjs",
       },
       "dependencies": {
-        "tw-framework": "^2.1.0",
+        "tw-framework": "^2.1.1",
       },
     },
     "packages/adapters": {
       "name": "@tw/adapters",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/client-safe": {
       "name": "@tw/client-safe",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/compiler": {
       "name": "@tw/compiler",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "dependencies": {
         "@tw/Form": "workspace:*",
         "@tw/Head": "workspace:*",
@@ -64,60 +64,60 @@
     },
     "packages/form": {
       "name": "@tw/Form",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/head": {
       "name": "@tw/Head",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/image": {
       "name": "@tw/optImage",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/link": {
       "name": "@tw/RouterLink",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/lsp": {
       "name": "@tw/lsp",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "dependencies": {
         "@tw/compiler": "workspace:*",
       },
     },
     "packages/og": {
       "name": "@tw/og",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/plugin-health": {
       "name": "@tw/plugin-health",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "peerDependencies": {
         "tw-framework": ">=2.0.0",
       },
     },
     "packages/plugin-sitemap": {
       "name": "@tw/plugin-sitemap",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "peerDependencies": {
         "tw-framework": ">=2.0.0",
       },
     },
     "packages/plugins": {
       "name": "@tw/plugins",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/runtime": {
       "name": "@tw/runtime",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/script": {
       "name": "@tw/Script",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/sdk": {
       "name": "@tw/sdk",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "dependencies": {
         "@tw/compiler": "workspace:*",
         "@tw/og": "workspace:*",
@@ -130,14 +130,14 @@
     },
     "packages/security": {
       "name": "@tw/security",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "dependencies": {
         "@tw/shared": "workspace:*",
       },
     },
     "packages/server": {
       "name": "@tw/server",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "dependencies": {
         "@tw/compiler": "workspace:*",
         "@tw/optImage": "workspace:*",
@@ -146,11 +146,11 @@
     },
     "packages/server-only": {
       "name": "@tw/server-only",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
     "packages/shared": {
       "name": "@tw/shared",
-      "version": "2.1.0",
+      "version": "2.1.1",
     },
   },
   "packages": {

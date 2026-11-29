@@ -1,7 +1,7 @@
 {
   "name": "tw-framework",
-  "version": "2.1.0",
-  "description": "TW Framework — full-stack web framework with its own template language, styling language, compiler and VDOM",
+  "version": "2.1.1",
+  "description": "TW Framework \u2014 full-stack web framework with its own template language, styling language, compiler and VDOM",
   "private": true,
   "type": "module",
   "workspaces": [

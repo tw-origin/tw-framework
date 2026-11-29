@@ -1,8 +1,8 @@
 {
   "name": "@tw/security",
   "private": true,
-  "version": "2.1.0",
-  "description": "TW Framework security — CSP builder, HTML sanitizer, CSRF, rate limiter, input validation",
+  "version": "2.1.1",
+  "description": "TW Framework security \u2014 CSP builder, HTML sanitizer, CSRF, rate limiter, input validation",
   "type": "module",
   "main": "./tw/index.ts",
   "dependencies": {

@@ -236487,7 +236487,7 @@ var init_types4 = __esm({
 var TW_VERSION, TW_GENERATOR_META;
 var init_version = __esm({
   "../../packages/compiler/tw/codegen/version.ts"() {
-    TW_VERSION = "2.1.0";
+    TW_VERSION = "2.1.1";
     TW_GENERATOR_META = `<meta name="generator" content="TW Framework ${TW_VERSION}">`;
   }
 });
@@ -295762,7 +295762,7 @@ async function createPackageJson(dir, name) {
       ship: "tw ship"
     },
     dependencies: {
-      "tw-framework": "^2.1.0"
+      "tw-framework": "^2.1.1"
     },
     devDependencies: {
       typescript: "^5.4.0",
@@ -295849,7 +295849,7 @@ dist/
 async function createReadme(dir, name) {
   const content = `# ${name}
 
-Built with TW Framework 2.1.0.
+Built with TW Framework 2.1.1.
 
 ## Getting Started
 
@@ -298487,7 +298487,7 @@ function ensureTestingShim(rootDir) {
     if (existsSync33(marker)) return;
     const { mkdirSync: mkdirSync12, writeFileSync: writeFileSync15 } = _require("node:fs");
     mkdirSync12(join37(shimPkgDir, "tw"), { recursive: true });
-    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.1.0", private: true }, null, 2));
+    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.1.1", private: true }, null, 2));
     let testingBundle = null;
     try {
       const here = new URL(".", import.meta.url).pathname;

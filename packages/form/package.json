@@ -1,6 +1,6 @@
 {
   "name": "@tw/Form",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "TW Framework builtin component",
   "exports": {
     ".": "./tw/index.ts"
