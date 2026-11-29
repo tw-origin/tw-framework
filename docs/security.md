@@ -315,10 +315,11 @@ those words. It does not enforce anything.
 | `tw dev` | **no** |
 | `tw serve` | **no** |
 
-Dev and serve do not scan. That is deliberate: dev restarts on every edit and
-the scan would print the same findings on every save, and serve runs in
-production where a scan at request time would cost more than it is worth. Build
-and check are the two places a finding can be acted on.
+The scan runs once, at build time, over the client graph that the build has
+already walked. `tw dev` and `tw serve` never build that graph: dev compiles one
+page at a time as you edit, and serve replays an artifact that was built earlier.
+Neither has the reachable set the rules need, so these warnings come from
+`tw build` and `tw check` only.
 
 ### Silencing a finding
 
