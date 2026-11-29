@@ -85,6 +85,14 @@ jobs:
         run: |
           cd apps/cli
           VER=$(node -p "require('./package.json').version")
+          # An empty VER makes `npm view "tw-framework@$VER"` resolve to the latest
+          # published version, so the guard below would silently skip a release
+          # that never happened. Fail loudly instead.
+          VER="${VER//[[:space:]]/}"
+          if [ -z "$VER" ]; then
+            echo "::error::Could not read the version from apps/cli/package.json" >&2
+            exit 1
+          fi
           if npm view "tw-framework@$VER" version >/dev/null 2>&1; then
             echo "tw-framework@$VER already on npm — skipping"
           else
@@ -97,6 +105,14 @@ jobs:
         run: |
           cd apps/create-tw-framework
           VER=$(node -p "require('./package.json').version")
+          # An empty VER makes `npm view "create-tw-framework@$VER"` resolve to the latest
+          # published version, so the guard below would silently skip a release
+          # that never happened. Fail loudly instead.
+          VER="${VER//[[:space:]]/}"
+          if [ -z "$VER" ]; then
+            echo "::error::Could not read the version from apps/create-tw-framework/package.json" >&2
+            exit 1
+          fi
           if npm view "create-tw-framework@$VER" version >/dev/null 2>&1; then
             echo "create-tw-framework@$VER already on npm — skipping"
           else
