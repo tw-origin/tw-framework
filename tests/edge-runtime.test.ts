@@ -87,10 +87,14 @@ describe("edge adapter: the edge surface", () => {
 
 describe("edge adapter: limits", () => {
   test("a slow handler hits the timeout", async () => {
-    const edge = createEdgeAdapter(async () => {
-      await new Promise((r) => setTimeout(r, 100));
-      return { status: 200, json: {} };
-    }, { timeoutMs: 10 });
+    // The handler must never settle. A 100ms sleep against a 10ms timeout leaves
+    // only a 10x margin, and on a loaded runner the timer can be delayed past
+    // the sleep -- then the handler wins the race and the promise resolves
+    // instead of rejecting, which made this test flaky in CI.
+    const edge = createEdgeAdapter(
+      () => new Promise(() => {}),
+      { timeoutMs: 10 },
+    );
     await expect(edge({ url: "http://x/", method: "GET" })).rejects.toThrow(/exceeded/);
   });
 
