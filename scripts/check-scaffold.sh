@@ -17,20 +17,20 @@ trap 'rm -rf "$WORK"' EXIT
 
 say() { printf '\n  %s\n' "$*"; }
 
-say "1/5 building the CLI bundle"
+say "1/6 building the CLI bundle"
 (cd apps/cli && bun scripts/build-node.ts >/dev/null)
 
-say "2/5 packing tw-framework@$EXPECTED"
+say "2/6 packing tw-framework@$EXPECTED"
 (cd apps/cli && npm pack --silent --pack-destination "$WORK" >/dev/null)
 TW_TGZ="$WORK/$(ls "$WORK" | grep '^tw-framework-' | head -1)"
 [ -f "$TW_TGZ" ] || { echo "  no tw-framework tarball produced" >&2; exit 1; }
 
-say "3/5 packing create-tw-framework@$EXPECTED"
+say "3/6 packing create-tw-framework@$EXPECTED"
 (cd apps/create-tw-framework && npm pack --silent --pack-destination "$WORK" >/dev/null)
 CREATE_TGZ="$WORK/$(ls "$WORK" | grep '^create-tw-framework-' | head -1)"
 [ -f "$CREATE_TGZ" ] || { echo "  no create-tw-framework tarball produced" >&2; exit 1; }
 
-say "4/5 installing the tarballs and scaffolding"
+say "4/6 installing the tarballs and scaffolding"
 mkdir -p "$WORK/proj"
 cd "$WORK/proj"
 npm init -y >/dev/null 2>&1
@@ -42,7 +42,7 @@ npm install --silent --no-fund --no-audit "$TW_TGZ" "$CREATE_TGZ" >/dev/null 2>&
 }
 [ -d myapp ] || { echo "  scaffold produced no project" >&2; exit 1; }
 
-say "5/5 building the scaffolded project"
+say "5/6 building the scaffolded project"
 cd "$WORK/proj/myapp"
 VERSION_OUT="$(node ../node_modules/tw-framework/dist/tw.mjs --version)"
 echo "  tw --version: $VERSION_OUT"
@@ -61,4 +61,15 @@ if ! find .tw -name '*.html' -print -quit | grep -q .; then
 fi
 echo "  html files: $(find .tw -name '*.html' | wc -l)"
 
-printf '\n  scaffold OK -- create-tw-framework@%s, tw %s, build succeeded\n\n' "$EXPECTED" "$EXPECTED"
+# The adapters ship as files next to the bundle (dist/adapters/), not as a
+# package. resolvePkgDir() finds them through __TW_BUNDLE_DIR, so a layout
+# change there breaks `tw adapter` without breaking the build. Generate one.
+say "6/6 generating a deployment adapter"
+node ../node_modules/tw-framework/dist/tw.mjs adapter node >/dev/null 2>&1 || {
+  echo "  tw adapter node failed -- the adapter files are not where the bundle looks" >&2
+  exit 1
+}
+[ -f server.mjs ] || { echo "  tw adapter node produced no server.mjs" >&2; exit 1; }
+echo "  server.mjs: $(wc -c < server.mjs) bytes"
+
+printf '\n  scaffold OK -- create-tw-framework@%s, tw %s, build + adapter succeeded\n\n' "$EXPECTED" "$EXPECTED"
