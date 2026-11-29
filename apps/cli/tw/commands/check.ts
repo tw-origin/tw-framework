@@ -1,6 +1,7 @@
 /** tw check -- type check and diagnostics. */
 
 import { maskSourceStringsAndComments } from "@tw/shared";
+import { rewriteError } from "@tw/shared/tw/error-paths";
 import { join, dirname } from "node:path";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { scanComponents, registerImportedComponents } from "../components";
@@ -141,7 +142,7 @@ export async function checkCommand(): Promise<void> {
   try {
     compilerMod = await import("@tw/compiler");
   } catch (e: any) {
-    console.debug("  Compiler unavailable (" + (e?.message ?? e) + ") -- running basic checks...\n");
+    console.debug("  Compiler unavailable (" + (rewriteError(e)?.message ?? e) + ") -- running basic checks...\n");
   }
 
   if (compilerMod) {
@@ -231,7 +232,7 @@ export async function checkCommand(): Promise<void> {
         }
       } catch (err: any) {
         totalErrors++;
-        console.debug(`  X ${relativePath}: ${err.message}`);
+        console.debug(`  X ${relativePath}: ${rewriteError(err)?.message}`);
       }
     }
   } else {

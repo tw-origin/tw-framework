@@ -1,11 +1,16 @@
 import { describe, test, expect, afterEach } from "bun:test";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { rewriteTempPaths, rewriteError, rewriteBunTempPaths } from "../packages/shared/tw/error-paths.ts";
 
 // Temp filenames must never reach a developer. Bun's name is reversible from the
 // string alone; Node's is not, so the inline map captured at import time does it.
+
+function bundles(): string[] {
+  try { return readdirSync(tmpdir()).filter((f) => f.startsWith("tw-") && f.endsWith(".mjs")); }
+  catch { return []; }
+}
 
 const dirs: string[] = [];
 afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); });
@@ -58,8 +63,11 @@ describe("Node: a late throw after cleanup still maps to the original", () => {
       const p = join(dir, "orig.ts");
       writeFileSync(p, 'export function boom(): never {\n  throw new Error("late");\n}\n');
       const { twImportTs } = await import("../packages/shared/tw/node-import.ts");
+      const before = bundles();
       const mod = await twImportTs(p, 9090);
-      // the bundle file is already gone by now
+      // the bundle was deleted as soon as the import resolved
+      expect(bundles().length).toBe(before.length);
+      // ...and the throw still resolves back to the original file
       let stack = "";
       try { mod.boom(); } catch (e: any) { stack = rewriteTempPaths(String(e.stack)); }
       expect(stack).not.toMatch(/tw-\w+\.mjs/);
@@ -85,4 +93,38 @@ describe("Node: a late throw after cleanup still maps to the original", () => {
       g.__TW_NODE = prev;
     }
   }, 60000);
+});
+
+describe("rewriteError never throws and never touches a foreign error", () => {
+  test("a frozen error is returned without throwing", () => {
+    const e: any = new Error("frozen at /app/.mod.tw-override-1-0-abc123.ts");
+    Object.freeze(e);
+    expect(() => { rewriteError(e); }).not.toThrow();
+    // frozen means the write silently did nothing -- that is the contract
+    expect(e.message).toContain("tw-override");
+  });
+
+  test("a frozen inner error does not stop the others being mapped", () => {
+    const frozenInner: any = new Error("inner /a/.x.tw-override-2-0-def456.ts");
+    Object.freeze(frozenInner);
+    const plainInner: any = new Error("inner /a/.y.tw-override-3-0-ghi789.ts");
+    const agg: any = new AggregateError([frozenInner, plainInner], "agg");
+    expect(() => { rewriteError(agg); }).not.toThrow();
+    expect(plainInner.message).not.toContain("tw-override");
+  });
+
+  test("a user's own error is returned untouched", () => {
+    const e: any = new Error("my own failure");
+    e.stack = "Error: my own failure\n    at handler (/app/src/app.ts:42:7)";
+    const beforeMsg = e.message, beforeStack = e.stack;
+    const out = rewriteError(e);
+    expect(out).toBe(e);                    // same object, not a copy
+    expect(e.message).toBe(beforeMsg);
+    expect(e.stack).toBe(beforeStack);
+  });
+
+  test("rewriteError is a no-op on null/undefined", () => {
+    expect(rewriteError(null)).toBeNull();
+    expect(rewriteError(undefined)).toBeUndefined();
+  });
 });

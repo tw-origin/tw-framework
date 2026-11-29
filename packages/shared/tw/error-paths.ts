@@ -73,14 +73,32 @@ export function rewriteTempPaths(text: string): string {
  */
 export function rewriteError(err: any): any {
   if (!err) return err;
+  // Each field is guarded on its own: a frozen or read-only error must not stop
+  // the others from being mapped, and must never throw at a catch site.
+  const set = (obj: any, key: string, value: string) => {
+    try { obj[key] = value; } catch { /* frozen / read-only -- leave it */ }
+  };
+  const map = (value: unknown): string | null => {
+    if (typeof value !== "string") return null;
+    try { return rewriteTempPaths(value); } catch { return null; }
+  };
   try {
-    if (typeof err.stack === "string") err.stack = rewriteTempPaths(err.stack);
-    if (typeof err.message === "string") err.message = rewriteTempPaths(err.message);
+    const stack = map(err.stack);
+    if (stack !== null) set(err, "stack", stack);
+    const message = map(err.message);
+    if (message !== null) set(err, "message", message);
     if (Array.isArray(err.errors)) {
       for (const inner of err.errors) {
-        if (typeof inner?.message === "string") inner.message = rewriteTempPaths(inner.message);
-        if (inner?.position?.file) inner.position.file = rewriteTempPaths(inner.position.file);
-        if (typeof inner?.stack === "string") inner.stack = rewriteTempPaths(inner.stack);
+        try {
+          const im = map(inner?.message);
+          if (im !== null) set(inner, "message", im);
+          if (inner?.position?.file) {
+            const f = map(inner.position.file);
+            if (f !== null) set(inner.position, "file", f);
+          }
+          const ist = map(inner?.stack);
+          if (ist !== null) set(inner, "stack", ist);
+        } catch { /* one bad inner error must not stop the rest */ }
       }
     }
   } catch { /* best effort -- never mask the original error */ }

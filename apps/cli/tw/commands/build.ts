@@ -16,6 +16,7 @@
  */
 
 import { join, resolve, dirname, extname } from "node:path";
+import { rewriteError } from "@tw/shared/tw/error-paths";
 import { createHash } from "node:crypto";
 import { parseCacheBody as parseCacheBodyShared, resolveCache as resolveCacheShared, maskSourceStringsAndComments } from "@tw/shared";
 import { scanComponents as scanComponentsShared, registerImportedComponents } from "../components";
@@ -743,7 +744,7 @@ export async function buildCommand(): Promise<void> {
           console.log("  \x1b[36m\u26A1\x1b[0m island: " + p.fi.name + " (" + p.engine + ", " + how + ")");
         } catch (err: any) {
           console.log("\n  \x1b[31m\u2717 Build failed \u2014 island " + p.fi.name + "\x1b[0m");
-          console.log("    " + (err?.message ?? String(err)));
+          console.log("    " + (rewriteError(err)?.message ?? String(err)));
           process.exit(1);
         }
       }
@@ -1127,7 +1128,7 @@ export async function buildCommand(): Promise<void> {
           }
         }
       } catch (e: any) {
-        console.log("  \x1b[33m! " + routePath + ": " + (e && e.message ? e.message : e) + "\x1b[0m");
+        console.log("  \x1b[33m! " + routePath + ": " + (rewriteError(e)?.message ?? String(e)) + "\x1b[0m");
         errorCount++;
       }
       continue;
@@ -1182,7 +1183,7 @@ export async function buildCommand(): Promise<void> {
             imports = await resolveBlockImports(resolveServerImports, { source, blocks: sb, pageFile, dev: false });
           } catch (e: any) {
             console.error("  \x1b[31m\u2717\x1b[0m " + pageFile.replace(rootDir + "/", "") +
-              "  a page-level import used by a server block could not be resolved: " + (e?.message ?? e));
+              "  a page-level import used by a server block could not be resolved: " + (rewriteError(e)?.message ?? e));
             errorCount++;
             continue;
           }

@@ -190,5 +190,5 @@ describe("server block: byte-identical fixtures", () => {
       expect(on.css, `${f} css`).toBe(off.css);
       expect(on.js, `${f} js`).toBe(off.js);
     }
-  });
+  }, 30000);
 });

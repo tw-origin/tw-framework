@@ -426,5 +426,20 @@ tw dev
 | isr.md | Incremental Static Regeneration — `revalidate N` for pages and routes, stale-while-revalidate, `x-tw-cache` headers |
 | metadata.md | Metadata API — frontmatter `description`/`keywords`/`og_*` auto-rendered to `<meta>` tags |
 | rewrites.md | Rewrites — `tw.config.ts` `rewrites` rules (exact, `:param`, glob), internal URL rewriting |
+
+### Internal packages — not a public API
+
+`@tw/shared` is the framework's internal constants and helper package. It is
+published so the compiler, server and CLI can share code, not because its
+subpaths are a supported surface. Two in particular are internal:
+
+| subpath | what it is |
+|---|---|
+| `@tw/shared/tw/node-import` | `twImportTs()` — the runtime TS loader used for `lib/*.ts` and `tw.config.ts` |
+| `@tw/shared/tw/error-paths` | `rewriteError()` / `rewriteTempPaths()` — turn the loader's temp filenames back into the file you wrote |
+
+Their shape can change between releases without a deprecation. Import them only
+from framework code.
+
 | tailwind.md | Tailwind CSS — utility classes in dot syntax (numbers, fractions), the generate-then-import pipeline, `@apply` for variants |
 | signal-streaming.md | Signal Streaming — `render signalStream`, signal permissions (public/private/serverOnly), the `/_tw/stream` protocol, batching and resume |
