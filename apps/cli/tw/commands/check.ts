@@ -85,6 +85,19 @@ export async function checkCommand(): Promise<void> {
             console.debug(`      ${rel}`);
             if (isWarning) totalWarnings++; else totalErrors++;
           }
+
+          // TW318: a token that is neither a shorthand nor a CSS property
+          // compiles to a declaration the browser drops. Warning-only, so an
+          // existing project's build is unaffected.
+          const unknowns = typeof mod.findUnknownProperties === "function"
+            ? mod.findUnknownProperties(src, f)
+            : [];
+          for (const u of unknowns) {
+            if (ignored.has("TW318")) continue;
+            console.debug(`    ! TW318 line ${u.line}, col ${u.column}: ${u.message}`);
+            console.debug(`      ${rel}`);
+            totalWarnings++;
+          }
         }
       }
     } catch { /* the compiler could not be loaded -- the .tw pass reports that */ }

@@ -1,5 +1,5 @@
 import { describe, test, expect } from "bun:test";
-import { findUnknownProperties, suggestShorthand } from "@tw/compiler";
+import { compileTSS, findUnknownProperties, suggestShorthand } from "@tw/compiler";
 
 // A token that is neither a TSS shorthand nor a CSS property compiles to
 // `<token>: value`, which the browser drops without a word. This is how
@@ -50,6 +50,14 @@ describe("TW318: unknown TSS tokens", () => {
     const [hit] = check("zzz 2px");
     expect(hit.property).toBe("zzz");
     expect(hit.suggestion).toBeNull();
+  });
+
+  test("TW318 is a warning: compileTSS still succeeds", () => {
+    // Existing projects must not start failing to build because of a token the
+    // property list does not know -- it may be newer than the pinned mdn-data.
+    const css = String(compileTSS(".x { fd column; color red }"));
+    expect(css).toContain("fd: column");
+    expect(css).toContain("color: red");
   });
 
   test("suggestShorthand is the alias map first", () => {
