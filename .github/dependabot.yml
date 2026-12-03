@@ -4,15 +4,29 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Majors stay out of the groups and arrive as their own PRs. The old single
+    # dev-deps group let one major (TypeScript 7) block ten safe updates.
     groups:
-      dev-deps:
+      dev-deps-patch:
         patterns: ["*"]
-    # TypeScript 7 removed `baseUrl` and `alwaysStrict: false`, which this
-    # repo's tsconfig.json still sets -- a major bump fails typecheck in all 11
-    # packages. Migrating is its own change; until then Dependabot must not open
-    # a PR that cannot go green. Patch and minor updates still come through.
+        update-types: ["patch"]
+      dev-deps-minor:
+        patterns: ["*"]
+        update-types: ["minor"]
     ignore:
+      # TypeScript 7 removed `baseUrl` and `alwaysStrict: false`, which this
+      # repo's tsconfig.json still sets, so a major bump fails typecheck in all
+      # 11 packages. TS 7 migration is its own piece of work.
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # The property list in packages/compiler/tw/codegen/css-properties.ts is
+      # generated from mdn-data at a pinned version. Bumping it means editing
+      # MDN_VERSION in scripts/generate-css-properties.ts and regenerating, so
+      # the version is moved by hand, never by a bot.
+      - dependency-name: "mdn-data"
+      # The repo targets Node 20. Types must not run ahead of the runtime the
+      # code actually runs on.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
