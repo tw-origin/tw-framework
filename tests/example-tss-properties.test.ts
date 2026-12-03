@@ -1,7 +1,8 @@
 import { describe, test, expect } from "bun:test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { compileTSS, TSS_SHORTHANDS } from "@tw/compiler";
+import { compileTSS } from "@tw/compiler";
+import { CSS_PROPERTIES } from "../packages/compiler/tw/codegen/css-properties";
 
 // The examples are documentation: people copy them. A token that is not a TSS
 // shorthand and not a CSS property compiles straight through as `<token>: value`,
@@ -25,38 +26,7 @@ function tssFiles(dir: string): string[] {
 
 // Properties the framework's own shorthands expand to, plus the long-form names
 // the examples legitimately write. Anything outside this set is suspect.
-const KNOWN = new Set<string>([
-  ...Object.values(TSS_SHORTHANDS),
-  "flex-direction", "border-radius", "list-style", "text-decoration",
-  "grid-template-columns", "grid-template-rows", "aspect-ratio",
-  "border-bottom", "border-top", "border-left", "border-right",
-  "border-width", "border-style", "border-color", "border-collapse",
-  "background-color", "background-image", "background-size", "background-position",
-  "background-repeat", "background-clip", "background-attachment",
-  "object-fit", "object-position", "overflow-x", "overflow-y",
-  "flex", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
-  "align-items", "align-self", "align-content", "justify-content", "justify-items",
-  "place-items", "place-content", "text-align", "text-transform", "text-indent",
-  "text-overflow", "white-space", "word-break", "word-spacing", "word-wrap",
-  "font-family", "font-size", "font-weight", "font-style", "font-variant",
-  "line-height", "letter-spacing", "vertical-align", "text-shadow",
-  "box-shadow", "box-sizing", "border-box", "outline-offset",
-  "transition", "transition-property", "transition-duration",
-  "transition-timing-function", "transition-delay",
-  "animation", "animation-name", "animation-duration", "animation-delay",
-  "animation-iteration-count", "animation-timing-function", "animation-fill-mode",
-  "transform", "transform-origin", "filter", "backdrop-filter", "will-change",
-  "pointer-events", "user-select", "cursor", "content", "visibility", "opacity",
-  "position", "inset", "float", "clear", "direction", "unicode-bidi",
-  "grid-column", "grid-row", "grid-gap", "gap", "column-gap", "row-gap",
-  "grid-auto-flow", "grid-auto-columns", "grid-auto-rows", "grid-area",
-  "scroll-behavior", "scrollbar-width", "scrollbar-color", "scroll-margin",
-  "list-style-type", "list-style-position", "list-style-image",
-  "min-width", "max-width", "min-height", "max-height",
-  "border-top-left-radius", "border-top-right-radius",
-  "border-bottom-left-radius", "border-bottom-right-radius",
-  "border-image", "clip-path", "mask", "isolation", "mix-blend-mode",
-]);
+
 
 describe("examples: every emitted property is a real CSS property", () => {
   const files = tssFiles(join(ROOT, "examples"));
@@ -78,7 +48,7 @@ describe("examples: every emitted property is a real CSS property", () => {
         for (const m of body.matchAll(/(?:^|;)\s*([a-zA-Z-]+)\s*:/g)) {
           const prop = m[1];
           if (prop.startsWith("--")) continue;      // custom property
-          if (KNOWN.has(prop)) continue;
+          if (CSS_PROPERTIES.has(prop)) continue;
           bad.push(`${file.replace(ROOT + "/", "")}: ${prop}`);
         }
       }

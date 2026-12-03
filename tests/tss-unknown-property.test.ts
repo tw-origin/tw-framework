@@ -25,8 +25,13 @@ describe("TW318: unknown TSS tokens", () => {
     expect(check("list none")[0].suggestion).toBe("list-style");
   });
 
-  test("c-inherit comes from the alias map", () => {
-    expect(check("c-inherit none")[0].suggestion).toBe("c");
+  test("c-inherit is flagged but gets no suggestion", () => {
+    // There is no shorthand it stands for: the token was deleted from the two
+    // example rules rather than mapped, because the same rule exists elsewhere
+    // without it. Suggesting `c` would have implied it meant `color`.
+    const [hit] = check("c-inherit none");
+    expect(hit.property).toBe("c-inherit");
+    expect(hit.suggestion).toBeNull();
   });
 
   test("custom properties are not flagged", () => {

@@ -554,7 +554,6 @@ export const TSS_ALIASES: Record<string, string> = {
   fd: "fx-d",
   radius: "br",
   list: "list-style",
-  "c-inherit": "c",
 };
 
 export interface UnknownProperty {
