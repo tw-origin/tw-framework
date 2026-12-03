@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T09:55:54.902Z",
-  "count": 136,
+  "generatedAt": "2026-12-03T06:46:15.737Z",
+  "count": 137,
   "codes": {
     "TW001": {
       "message": "Unexpected token",
@@ -696,6 +696,11 @@
       "message": "The @tw/client-safe marker is on a file that carries a secret-shaped value",
       "severity": "info",
       "category": "security"
+    },
+    "TW318": {
+      "message": "A TSS token is neither a shorthand nor a CSS property, so it compiles to an ignored declaration",
+      "severity": "warning",
+      "category": "syntax"
     },
     "TW317": {
       "message": "A secret environment value appears verbatim in the client bundle",

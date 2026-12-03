@@ -535,3 +535,97 @@ export function validateCssStructure(source: string, filePath: string): CssFindi
   }
   return findings;
 }
+
+// ---------------------------------------------------------------------------
+// Unknown-property detection (TW318)
+//
+// A token that is neither a TSS shorthand nor a CSS property compiles straight
+// through as `<token>: value`, and the browser drops it silently. That is how
+// `fd column` and `radius 8px` reached shipped examples and the scaffold.
+//
+// Warning, not error: a project may use a property newer than the pinned
+// mdn-data, and we must not break its build for that.
+// ---------------------------------------------------------------------------
+
+import { CSS_PROPERTIES } from "./css-properties";
+
+/** Tokens that look like a shorthand but are not one, mapped to the real one. */
+export const TSS_ALIASES: Record<string, string> = {
+  fd: "fx-d",
+  radius: "br",
+  list: "list-style",
+  "c-inherit": "c",
+};
+
+export interface UnknownProperty {
+  property: string;
+  line: number;
+  column: number;
+  suggestion: string | null;
+  message: string;
+}
+
+function editDistance(a: string, b: string): number {
+  const dp: number[] = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j];
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return dp[b.length];
+}
+
+/**
+ * The alias map runs first: `fd` is one edit from `fs` and `fw`, so distance
+ * alone would suggest the wrong shorthand.
+ */
+export function suggestShorthand(token: string): string | null {
+  const alias = TSS_ALIASES[token];
+  if (alias) return alias;
+  let best: string | null = null;
+  let bestD = Infinity;
+  for (const key of Object.keys(TSS_SHORTHANDS)) {
+    // First character must match: `zzz` is two edits from `bxz` but sharing no
+    // prefix, and suggesting it would be noise.
+    if (key[0] !== token[0]) continue;
+    if (Math.abs(key.length - token.length) > 1) continue;
+    const d = editDistance(token, key);
+    if (d < bestD) { bestD = d; best = key; }
+  }
+  return bestD <= 2 ? best : null;
+}
+
+export function findUnknownProperties(source: string, filePath = "<tss>"): UnknownProperty[] {
+  const out: UnknownProperty[] = [];
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const open = raw.lastIndexOf("{");
+    if (open === -1) continue;
+    const body = raw.slice(open + 1);
+    const re = /(?:^|;)\s*([a-zA-Z][\w-]*)\s+[^;{}]+/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(body)) !== null) {
+      const token = m[1];
+      if (token.startsWith("--")) continue;
+      if (TSS_SHORTHANDS[token]) continue;
+      if (CSS_PROPERTIES.has(token)) continue;
+      const suggestion = suggestShorthand(token);
+      out.push({
+        property: token,
+        line: i + 1,
+        column: open + 2 + m.index + (m[0].startsWith(";") ? 2 : 1),
+        suggestion,
+        message:
+          `TW318: "${token}" is neither a TSS shorthand nor a CSS property, so it compiles to ` +
+          `"${token}: …" and the browser drops it.` +
+          (suggestion ? `\n  → Did you mean "${suggestion}" (${TSS_SHORTHANDS[suggestion] ?? suggestion})?` : ""),
+      });
+    }
+  }
+  return out;
+}

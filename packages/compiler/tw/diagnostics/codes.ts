@@ -187,6 +187,7 @@ export const ERROR_CODES: Record<ErrorCode, { message: string; severity: Diagnos
   TW314: { message: "A server-only environment variable is read in client-reachable code", severity: "warning", category: "security" },
   TW315: { message: "A server-only package is imported by client-reachable code", severity: "warning", category: "security" },
   TW316: { message: "The @tw/client-safe marker is on a file that carries a secret-shaped value", severity: "info", category: "security" },
+  TW318: { message: "A TSS token is neither a shorthand nor a CSS property, so it compiles to an ignored declaration", severity: "warning", category: "syntax" },
   TW317: { message: "A secret environment value appears verbatim in the client bundle", severity: "warning", category: "security" },
   TW310: { message: "A declaration value does not match the property's grammar", severity: "warning", category: "semantic" },
   TW308: { message: "Unrecognized at-rule in a stylesheet", severity: "warning", category: "syntax" },
