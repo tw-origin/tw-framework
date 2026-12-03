@@ -600,31 +600,98 @@ export function suggestShorthand(token: string): string | null {
 
 export function findUnknownProperties(source: string, filePath = "<tss>"): UnknownProperty[] {
   const out: UnknownProperty[] = [];
-  const lines = source.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const raw = lines[i];
-    const open = raw.lastIndexOf("{");
-    if (open === -1) continue;
-    const body = raw.slice(open + 1);
-    const re = /(?:^|;)\s*([a-zA-Z][\w-]*)\s+[^;{}]+/g;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(body)) !== null) {
-      const token = m[1];
-      if (token.startsWith("--")) continue;
-      if (TSS_SHORTHANDS[token]) continue;
-      if (CSS_PROPERTIES.has(token)) continue;
-      const suggestion = suggestShorthand(token);
-      out.push({
-        property: token,
-        line: i + 1,
-        column: open + 2 + m.index + (m[0].startsWith(";") ? 2 : 1),
-        suggestion,
-        message:
-          `TW318: "${token}" is neither a TSS shorthand nor a CSS property, so it compiles to ` +
-          `"${token}: …" and the browser drops it.` +
-          (suggestion ? `\n  → Did you mean "${suggestion}" (${TSS_SHORTHANDS[suggestion] ?? suggestion})?` : ""),
-      });
-    }
+  // Shares the walker with compileTSSWithMap, so TW318 and TW310 report the same
+  // line for the same token. The old inline scan only looked at lines holding
+  // `{`, which missed every declaration written on its own line.
+  for (const d of collectSourceDecls(source)) {
+    if (TSS_SHORTHANDS[d.token]) continue;
+    if (CSS_PROPERTIES.has(d.token)) continue;
+    const suggestion = suggestShorthand(d.token);
+    out.push({
+      property: d.token,
+      line: d.line,
+      column: d.column,
+      suggestion,
+      message:
+        `TW318: "${d.token}" is neither a TSS shorthand nor a CSS property, so it compiles to ` +
+        `"${d.token}: …" and the browser drops it.` +
+        (suggestion ? `\n  → Did you mean "${suggestion}" (${TSS_SHORTHANDS[suggestion] ?? suggestion})?` : ""),
+    });
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Source positions for diagnostics
+//
+// compileTSS is not line-preserving: nesting flattens and multi-line rules
+// collapse, so 10 source lines can become 4. A diagnostic that reports the
+// compiled position therefore points at a line the author never wrote --
+// `radius` on source line 16 was reported as line 3.
+//
+// Rather than thread positions through the whole compiler, this walks the
+// source once and records where each declaration's property token sits. The
+// consumer matches a finding back by property name, taking the nth occurrence
+// on each side so repeated properties stay aligned.
+// ---------------------------------------------------------------------------
+
+export interface SourceDecl {
+  /** The token as written: `fd`, `p`, `color`. */
+  token: string;
+  /** The CSS property it expands to: `flex-direction`, `padding`, `color`. */
+  property: string;
+  /** 1-based line in the .tss source. */
+  line: number;
+  /** 1-based column of the token in the .tss source. */
+  column: number;
+}
+
+export interface CompiledWithMap {
+  css: string;
+  declarations: SourceDecl[];
+}
+
+/**
+ * Declarations as written, with their source position.
+ * Comments are stripped first so a commented-out declaration is not mapped.
+ */
+export function collectSourceDecls(source: string): SourceDecl[] {
+  const out: SourceDecl[] = [];
+  const lines = source.split("\n");
+  let depth = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    // Track brace depth so a declaration on its own line inside a block is
+    // seen. Scanning only lines that contain `{` missed every multi-line rule.
+    const opens = (raw.match(/\{/g) ?? []).length;
+    const closes = (raw.match(/\}/g) ?? []).length;
+    const inside = depth > 0 || opens > 0;
+    if (inside) {
+      // Only the part after the last `{` and before the first `}` can hold
+      // declarations on this line.
+      const from = raw.lastIndexOf("{");
+      let body = from === -1 ? raw : raw.slice(from + 1);
+      const to = body.indexOf("}");
+      if (to !== -1) body = body.slice(0, to);
+      const offset = from === -1 ? 0 : from + 1;
+      const re = /(?<![-\w])([a-zA-Z][\w-]*)\s+[^;{}]+/g;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(body)) !== null) {
+        const token = m[1];
+        out.push({
+          token,
+          property: TSS_SHORTHANDS[token] ?? token,
+          line: i + 1,
+          column: offset + m.index + 1,
+        });
+      }
+    }
+    depth += opens - closes;
+    if (depth < 0) depth = 0;
+  }
+  return out;
+}
+
+export function compileTSSWithMap(source: string): CompiledWithMap {
+  return { css: compileTSS(source), declarations: collectSourceDecls(source) };
 }

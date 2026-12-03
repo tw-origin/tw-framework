@@ -52,6 +52,10 @@ const DESCRIPTOR_AT_RULES = new Set([
 export async function validateCssValues(
   css: string,
   load: CssTreeLoader = defaultLoader,
+  // Where each property was written in the .tss source. compileTSS flattens
+  // nesting and collapses multi-line rules, so the compiled position points at
+  // a line the author never wrote. With a map, findings report the source.
+  sourceDecls?: { property: string; line: number; column: number }[],
 ): Promise<CssValueResult> {
   let csstree: any;
   try {
@@ -77,6 +81,8 @@ export async function validateCssValues(
     // `@property { syntax: "<color>" }` is not the `syntax` property. The lexer
     // only knows properties, so it calls every descriptor unknown.
     const skip = new Set<any>();
+    // nth occurrence of each property, so repeats stay aligned
+    const ordinal = new Map<string, number>();
     csstree.walk(ast, {
       visit: "Atrule",
       enter(node: any) {
@@ -114,11 +120,16 @@ export async function validateCssValues(
         if (problem && /not applicable|not supported|Lexer matching/i.test(problem)) problem = null;
         if (!problem) return;
 
+        const seen = ordinal.get(prop) ?? 0;
+        ordinal.set(prop, seen + 1);
+        const mapped = sourceDecls
+          ? sourceDecls.filter((d) => d.property === prop)[seen]
+          : undefined;
         findings.push({
           code: "TW310",
           message: `${prop}: ${problem}`,
-          line: node.loc?.start?.line ?? 1,
-          col: node.loc?.start?.column ?? 1,
+          line: mapped?.line ?? node.loc?.start?.line ?? 1,
+          col: mapped?.column ?? node.loc?.start?.column ?? 1,
         });
       },
     });

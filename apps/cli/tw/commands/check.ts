@@ -64,9 +64,15 @@ export async function checkCommand(): Promise<void> {
           // Value-level pass: optional, warning-only, on the CSS as written --
           // before any scoped-selector rewrite, so positions point at the file.
           try {
+            // For .tss, hand over the source positions: compileTSS flattens
+            // nesting and collapses multi-line rules, so the compiled position
+            // points at a line the author never wrote.
+            const isTss = /\.tss$/i.test(f);
+            const compiled = isTss ? mod.compileTSSWithMap(src) : null;
             const values = await mod.validateCssValues(
-              /\.tss$/i.test(f) ? mod.compileTSS(src) : src,
+              compiled ? compiled.css : src,
               await projectCssTreeLoader(rootDir),
+              compiled ? compiled.declarations : undefined,
             );
             if (values?.skipped) valueChecksSkipped++;
             for (const d of values?.findings ?? []) {

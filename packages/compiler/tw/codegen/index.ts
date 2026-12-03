@@ -37,7 +37,7 @@ export { TemplateBuilder, generateArrowTemplate, generatePartials, generateStati
 export type { CodegenContext, CodegenMetadata, CodegenMode, CodegenResult, HydrationMarker } from "./types";
 export { VDOMCodeBuilder, generateNodeVDOM, generateStaticVDOM, generateVDOMCode } from "./vdom-gen";
 export { generate, generateVDOM, generateWithLayout, generateWithLayoutChain } from "./vdom";
-export { compileTSS, TSS_SHORTHANDS, validateCssStructure, findUnknownProperties, suggestShorthand, TSS_ALIASES, type CssFinding, type UnknownProperty } from "./tss";
+export { compileTSS, compileTSSWithMap, collectSourceDecls, TSS_SHORTHANDS, validateCssStructure, findUnknownProperties, suggestShorthand, TSS_ALIASES, type CssFinding, type UnknownProperty } from "./tss";
 export { validateCssValues, type CssValueFinding, type CssValueResult } from "./css-values";
 
 export { computeCssAssets, routeToCssName } from "./css-assets";
