@@ -50,9 +50,16 @@ case "$VERSION_OUT" in
   *"$EXPECTED"*) : ;;
   *) echo "  expected $EXPECTED in the version output" >&2; exit 1 ;;
 esac
-node ../node_modules/tw-framework/dist/tw.mjs build >/dev/null || {
-  echo "  tw build failed in the scaffolded project" >&2; exit 1
-}
+# Never swallow the build output. The first version of this script sent stdout
+# to /dev/null, so when CI failed all it could say was "tw build failed" -- the
+# reason was gone. Capture it and print the tail.
+BUILD_LOG="$WORK/build.log"
+if ! node ../node_modules/tw-framework/dist/tw.mjs build >"$BUILD_LOG" 2>&1; then
+  echo "  tw build failed in the scaffolded project -- last 40 lines:" >&2
+  tail -40 "$BUILD_LOG" >&2
+  exit 1
+fi
+echo "  build ok ($(wc -l < "$BUILD_LOG") lines of output)"
 # The scaffold's landing page is not necessarily .tw/index.html -- it depends on
 # the routes the template ships. Assert that the build produced HTML at all.
 if ! find .tw -name '*.html' -print -quit | grep -q .; then
@@ -65,10 +72,12 @@ echo "  html files: $(find .tw -name '*.html' | wc -l)"
 # package. resolvePkgDir() finds them through __TW_BUNDLE_DIR, so a layout
 # change there breaks `tw adapter` without breaking the build. Generate one.
 say "6/6 generating a deployment adapter"
-node ../node_modules/tw-framework/dist/tw.mjs adapter node >/dev/null 2>&1 || {
-  echo "  tw adapter node failed -- the adapter files are not where the bundle looks" >&2
+ADAPTER_LOG="$WORK/adapter.log"
+if ! node ../node_modules/tw-framework/dist/tw.mjs adapter node >"$ADAPTER_LOG" 2>&1; then
+  echo "  tw adapter node failed -- the adapter files are not where the bundle looks. Output:" >&2
+  tail -40 "$ADAPTER_LOG" >&2
   exit 1
-}
+fi
 [ -f server.mjs ] || { echo "  tw adapter node produced no server.mjs" >&2; exit 1; }
 echo "  server.mjs: $(wc -c < server.mjs) bytes"
 
