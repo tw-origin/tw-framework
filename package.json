@@ -28,18 +28,18 @@
     "parity": "bun scripts/check-parity.ts"
   },
   "devDependencies": {
-    "@happy-dom/global-registrator": "^15.0.0",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^20.0.0",
-    "esbuild": "^0.21.0",
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
-    "mdn-data": "2.25.0",
-    "preact": "^11.0.1",
-    "preact-render-to-string": "^6.8.0",
-    "prettier": "^3.3.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "typescript": "^5.4.0"
+    "mdn-data": "2.38.1",
+    "preact": "^11.2.0",
+    "preact-render-to-string": "^6.8.3",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=18",
