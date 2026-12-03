@@ -17,7 +17,7 @@
 .cta a { bg #111; c #fff; td none; p 10px 16px; br 10px; fw 700; fs 14px }
 .cta a + a { bg #fff; c #111; border 1px solid #111 }
 .grid { d grid; grid-template-columns repeat(4, 1fr); gap 16px; mb 36px }
-.card { bg #f8f9fb; br 14px; p 16px; d flex; fd column; gap 6px }
+.card { bg #f8f9fb; br 14px; p 16px; d flex; fx-d column; gap 6px }
 .card h3 { fs 16px }
 .card p { c #667; fs 13px; min-h 36px }
 .price { fw 800; fs 17px }

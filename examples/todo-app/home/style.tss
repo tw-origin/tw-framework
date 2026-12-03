@@ -4,7 +4,7 @@
 .counter { bg #f6f7f9; br 14px; p 22px; mb 20px; d flex; ai center; gap 24px }
 .num { fs 48px; fw 800; min-w 72px; ta center }
 .controls { d flex; gap 10px }
-.controls button { p 10px 14px; br 10px; bg #111; c #fff; fw 600; c-inherit none }
+.controls button { p 10px 14px; br 10px; bg #111; c #fff; fw 600 }
 .filters { d flex; ai center; gap 8px; mb 20px; fs 14px }
 .filters button { p 6px 10px; br 8px; bg #eef1f5 }
 .active { c #16a34a; fw 600 }

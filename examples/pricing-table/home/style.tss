@@ -7,7 +7,7 @@
 .tier h3 { fs 18px; mb 8px }
 .price { fs 34px; fw 800 }
 .per { c #889; fs 13px }
-.feat { pl 0; list none; mt 14px }
+.feat { pl 0; list-style none; mt 14px }
 .feat li { pb 6px; fs 13px }
 .tier a { d block; mt 14px; p 10px; br 10px; bg #111; c #fff; td none; fw 700 }
 .tier.hot a { bg #fff; c #111 }

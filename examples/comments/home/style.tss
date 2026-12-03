@@ -4,7 +4,7 @@
 .post { border-left 3px solid #111; pl 16px; mb 24px }
 .post h2 { fs 18px; mb 6px }
 .post p { c #445; fs 14px; mb 10px }
-.comments { pl 0; ml 0; list none }
+.comments { pl 0; ml 0; list-style none }
 .comments li { pb 4px; fs 13px; c #556 }
 .how h2 { fs 16px; mb 6px }
 .how p { fs 14px; c #445 }

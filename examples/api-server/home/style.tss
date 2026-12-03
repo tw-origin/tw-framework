@@ -1,5 +1,5 @@
 .head { mb 24px }
-.routes { d flex; fd column; gap 14px; mb 28px }
+.routes { d flex; fx-d column; gap 14px; mb 28px }
 .route { bg #f6f7f9; br 12px; p 16px }
 .method { bg #111; c #fff; br 6px; p 2px 8px; fs 11px; fw 700; mr 8px }
 .path { fw 700; fs 15px }
