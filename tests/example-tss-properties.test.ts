@@ -34,7 +34,7 @@ const KNOWN = new Set<string>([
   "background-color", "background-image", "background-size", "background-position",
   "background-repeat", "background-clip", "background-attachment",
   "object-fit", "object-position", "overflow-x", "overflow-y",
-  "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
+  "flex", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
   "align-items", "align-self", "align-content", "justify-content", "justify-items",
   "place-items", "place-content", "text-align", "text-transform", "text-indent",
   "text-overflow", "white-space", "word-break", "word-spacing", "word-wrap",

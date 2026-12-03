@@ -1081,7 +1081,7 @@ a { color #58a6ff; text-decoration none }
 
 .post-card {
   bd 1px solid #30363d
-  radius 8px
+  br 8px
   p 1rem 1.25rem
   mb 1rem
 
