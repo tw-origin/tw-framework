@@ -7,6 +7,13 @@ updates:
     groups:
       dev-deps:
         patterns: ["*"]
+    # TypeScript 7 removed `baseUrl` and `alwaysStrict: false`, which this
+    # repo's tsconfig.json still sets -- a major bump fails typecheck in all 11
+    # packages. Migrating is its own change; until then Dependabot must not open
+    # a PR that cannot go green. Patch and minor updates still come through.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
