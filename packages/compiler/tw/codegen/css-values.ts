@@ -104,6 +104,12 @@ export async function validateCssValues(
         // Custom properties have no grammar to check against.
         if (prop.startsWith("--")) return;
 
+        // Count every occurrence in walk order, before any early return. The
+        // map is matched by nth occurrence, so counting only the ones that turn
+        // out invalid made the second `color` report the first `color`'s line.
+        const seen = ordinal.get(prop) ?? 0;
+        ordinal.set(prop, seen + 1);
+
         // `var()` makes the value undecidable at build time. This also skips the
         // property check, which is the documented limitation (docs/css-validation.md).
         let raw = "";
@@ -120,14 +126,16 @@ export async function validateCssValues(
         if (problem && /not applicable|not supported|Lexer matching/i.test(problem)) problem = null;
         if (!problem) return;
 
-        const seen = ordinal.get(prop) ?? 0;
-        ordinal.set(prop, seen + 1);
         const mapped = sourceDecls
           ? sourceDecls.filter((d) => d.property === prop)[seen]
           : undefined;
         findings.push({
           code: "TW310",
-          message: `${prop}: ${problem}`,
+          message:
+            `${prop}: ${problem}` +
+            (sourceDecls && !mapped
+              ? " (position is the compiled CSS line -- no matching source declaration)"
+              : ""),
           line: mapped?.line ?? node.loc?.start?.line ?? 1,
           col: mapped?.column ?? node.loc?.start?.column ?? 1,
         });
