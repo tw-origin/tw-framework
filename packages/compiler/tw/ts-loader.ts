@@ -17,9 +17,34 @@ type TS = typeof import("typescript");
 
 let cached: TS | null = null;
 
+/**
+ * A path createRequire() will accept.
+ *
+ * In the ESM bundle `import.meta.url` is a real file URL. In the CJS bundle
+ * esbuild replaces `import.meta` with `{}`, so `.url` is undefined and
+ * createRequire(undefined) throws -- getTS() would have failed silently for
+ * every `tw-framework/testing` user. __filename is the CJS equivalent.
+ */
+function requireBase(): string {
+  const meta = import.meta as { url?: string };
+  if (meta && typeof meta.url === "string" && meta.url) return meta.url;
+  if (typeof __filename === "string" && __filename) return __filename;
+  return process.cwd() + "/";
+}
+
 export function getTS(): TS {
   if (cached) return cached;
-  const req = nodeCreateRequire(import.meta.url);
-  cached = req("typescript") as TS;
+  const req = nodeCreateRequire(requireBase());
+  try {
+    cached = req("typescript") as TS;
+  } catch (err) {
+    // Say what is missing and how to fix it instead of a bare MODULE_NOT_FOUND.
+    throw new Error(
+      'tw-framework needs the "typescript" package at runtime. ' +
+        'It should have been installed as a dependency -- run `npm install typescript` ' +
+        "(or `bun add typescript`) in this project.",
+      { cause: err },
+    );
+  }
   return cached;
 }
