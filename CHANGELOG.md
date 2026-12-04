@@ -4,6 +4,52 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **TypeScript is a dependency now, not three bundled copies.** `tw-framework`
+  shipped `tw.mjs`, `tw-server.mjs` and `testing.cjs` with TypeScript inlined
+  into each one -- 9.5 MB, roughly 78% of every file. It is now `--external` and
+  declared at `~5.9.3`, so npm installs one copy and node resolves it.
+
+  | | before | after |
+  |---|---|---|
+  | tarball, packed | 6.35 MB | 1.76 MB |
+  | tarball, unpacked | 36.75 MB | 8.37 MB |
+  | installed | 47 MB | 41 MB |
+
+  The 78% figure is the **download** size only. The installed footprint moves
+  far less, because TypeScript occupies ~23 MB on disk either way; the win is
+  that it is no longer shipped three times.
+
+- **The CLI loads TypeScript only when it needs it.** Externalising it exposed a
+  top-level import that put TypeScript's parse on every command. `getTS()` now
+  loads and caches it on first use.
+
+  | | before | after |
+  |---|---|---|
+  | `tw --version` | 1091 ms | 270 ms |
+  | `tw help` | 1224 ms | 324 ms |
+
+  Both measured in one session, five runs each, median. The scaffold guard prints
+  a different figure (about 420-460 ms) because it runs inside a freshly
+  extracted temp directory where the filesystem cache is cold; the comparison
+  above is the meaningful one, both sides measured the same way.
+
+- **`tw-framework/testing` was broken in the published package.** `testing.cjs`
+  is CommonJS, where esbuild replaces `import.meta` with `{}`, so the lazy
+  loader's `createRequire(import.meta.url)` received `undefined` and threw. It
+  now falls back to `__filename`. A missing `typescript` package reports what is
+  missing and how to install it instead of a bare `MODULE_NOT_FOUND`.
+
+### Note
+
+Serverless adapters (`tw-framework/server` on Vercel and similar) resolve
+TypeScript from `node_modules` at runtime, so the deployed function bundle now
+has to include it. How much that adds to a function's size is **UNVERIFIED** --
+it has not been measured.
+
 ## [2.1.1]
 
 A patch release. `create-tw-framework@2.1.0` could not scaffold a project at
