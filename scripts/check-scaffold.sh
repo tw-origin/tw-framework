@@ -85,7 +85,7 @@ echo "  server.mjs: $(wc -c < server.mjs) bytes"
 # --- guards -----------------------------------------------------------------
 # These catch regressions the build above cannot see.
 
-say "guard 1/4 -- TypeScript is only imported lazily"
+say "guard 1/3 -- TypeScript is only imported lazily"
 # A top-level `import ... from "typescript"` puts ~600 ms on every command,
 # including `tw --version`. ts-loader.ts is the only module allowed to name it.
 STRAY="$(cd "$ROOT" && grep -rn 'from "typescript"' packages apps --include=*.ts 2>/dev/null \
@@ -97,7 +97,7 @@ if [ -n "$STRAY" ]; then
 fi
 echo "  no static typescript import outside ts-loader.ts"
 
-say "guard 2/4 -- the CLI runs without typescript installed"
+say "guard 2/3 -- the CLI runs without typescript installed"
 # getTS() loads it on demand, so anything that does not compile must work when
 # the package is absent. This is also what caught the CJS import.meta bug.
 TSPKG="node_modules/typescript"
@@ -120,15 +120,19 @@ else
   exit 1
 fi
 
-say "guard 3/4 -- the CJS bundle loads"
-# testing.cjs is CommonJS, where esbuild replaces import.meta with {}. A lazy
-# loader built on import.meta.url throws there and nowhere else.
-if ! CJS_OUT="$(node -e 'require("tw-framework/testing")' 2>&1)"; then
-  echo "  require(\"tw-framework/testing\") failed:" >&2; echo "$CJS_OUT" >&2; exit 1
-fi
-echo "  require(\"tw-framework/testing\") ok"
+# guard 3/4 was "require(\"tw-framework/testing\") loads". It was removed: it
+# passed even with the __filename fallback taken out of getTS(), because loading
+# the module does not call getTS() -- only a server block does. A check that
+# cannot fail is worse than no check.
+#
+# The CJS-only import.meta bug it was meant to catch is covered by guard 2 for
+# the ESM bundle; for testing.cjs there is no reachable path to assert on today,
+# because both public entry points (testPage, testRoute) take a rootDir and die
+# earlier on packages/server/tw/testing/index.ts:159, which joins a
+# node_modules/tw-framework/packages/... path that the tarball does not ship.
+# Re-add a CJS check once that is fixed.
 
-say "guard 4/4 -- tw --version timing (printed, never fails)"
+say "guard 3/3 -- tw --version timing (printed, never fails)"
 # Not a gate: CI runners vary too much for a threshold to be meaningful here.
 # The number is printed so a trend is visible in the log.
 TIMES=""
