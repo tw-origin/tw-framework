@@ -31,6 +31,10 @@ updates:
       # code actually runs on.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # esbuild runs inside users' `tw build` (client chunks, minify), and it is
+      # 0.x, where every minor can break. Bumping it needs a byte-for-byte
+      # comparison of the emitted bundles, so it is moved by hand, never by a bot.
+      - dependency-name: "esbuild"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
