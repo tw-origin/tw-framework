@@ -37,12 +37,6 @@ Notable changes to TW Framework. The format follows
   extracted temp directory where the filesystem cache is cold; the comparison
   above is the meaningful one, both sides measured the same way.
 
-- **`tw-framework/testing` was broken in the published package.** `testing.cjs`
-  is CommonJS, where esbuild replaces `import.meta` with `{}`, so the lazy
-  loader's `createRequire(import.meta.url)` received `undefined` and threw. It
-  now falls back to `__filename`. A missing `typescript` package reports what is
-  missing and how to install it instead of a bare `MODULE_NOT_FOUND`.
-
 ### Note
 
 Serverless adapters (`tw-framework/server` on Vercel and similar) resolve
