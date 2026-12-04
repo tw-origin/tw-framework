@@ -7,7 +7,8 @@
  * VALUE (it could be a secret) -- only the location and the kind.
  */
 
-import * as ts from "typescript";
+import type * as ts from "typescript";
+import { getTS } from "../ts-loader";
 
 export type NonSerializableKind =
   | "function" | "symbol" | "bigint" | "number" | "map" | "set" | "weakmap"
@@ -96,21 +97,21 @@ export function collectReferencedNames(templateSource: string): Set<string> {
 export function scanNonSerializableInitializers(body: string, referenced: Set<string>): { name: string; kind: string }[] {
   const out: { name: string; kind: string }[] = [];
   if (!body.trim()) return out;
-  const sf = ts.createSourceFile("s.ts", body, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = getTS().createSourceFile("s.ts", body, getTS().ScriptTarget.Latest, true, getTS().ScriptKind.TS);
   const visit = (node: ts.Node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+    if (getTS().isVariableDeclaration(node) && getTS().isIdentifier(node.name) && node.initializer) {
       const n = node.name.text;
       if (referenced.has(n)) {
         const init = node.initializer;
-        if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) out.push({ name: n, kind: "function" });
+        if (getTS().isArrowFunction(init) || getTS().isFunctionExpression(init)) out.push({ name: n, kind: "function" });
         else if (ts.isClassExpression(init)) out.push({ name: n, kind: "class-instance" });
-        else if (ts.isNewExpression(init) && ts.isIdentifier(init.expression)
+        else if (ts.isNewExpression(init) && getTS().isIdentifier(init.expression)
           && ["Map", "Set", "WeakMap", "WeakSet", "Promise"].includes(init.expression.text)) out.push({ name: n, kind: init.expression.text.toLowerCase() });
-        else if (ts.isCallExpression(init) && ts.isIdentifier(init.expression) && init.expression.text === "Symbol") out.push({ name: n, kind: "symbol" });
+        else if (ts.isCallExpression(init) && getTS().isIdentifier(init.expression) && init.expression.text === "Symbol") out.push({ name: n, kind: "symbol" });
         else if (ts.isBigIntLiteral(init)) out.push({ name: n, kind: "bigint" });
       }
     }
-    ts.forEachChild(node, visit);
+    getTS().forEachChild(node, visit);
   };
   visit(sf);
   return out;
@@ -120,22 +121,22 @@ export function scanNonSerializableInitializers(body: string, referenced: Set<st
 export function scanEnvInMarkup(body: string, referenced: Set<string>): string[] {
   const out: string[] = [];
   if (!body.trim()) return out;
-  const sf = ts.createSourceFile("s.ts", body, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = getTS().createSourceFile("s.ts", body, getTS().ScriptTarget.Latest, true, getTS().ScriptKind.TS);
   const readsEnv = (n: ts.Node): boolean => {
     let found = false;
     const walk = (x: ts.Node) => {
       if (found) return;
-      if (ts.isIdentifier(x) && x.text === "env") found = true;
-      ts.forEachChild(x, walk);
+      if (getTS().isIdentifier(x) && x.text === "env") found = true;
+      getTS().forEachChild(x, walk);
     };
     walk(n);
     return found;
   };
   const visit = (node: ts.Node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+    if (getTS().isVariableDeclaration(node) && getTS().isIdentifier(node.name) && node.initializer) {
       if (referenced.has(node.name.text) && readsEnv(node.initializer)) out.push(node.name.text);
     }
-    ts.forEachChild(node, visit);
+    getTS().forEachChild(node, visit);
   };
   visit(sf);
   return out;
