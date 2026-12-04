@@ -19,7 +19,8 @@
     "./cache": "./tw/cache/index.ts",
     "./grammar": "./tw/grammar/index.ts",
     "./utils": "./tw/utils/index.ts",
-    "./native": "./tw/native/index.ts"
+    "./native": "./tw/native/index.ts",
+    "./ts-loader": "./tw/ts-loader.ts"
   },
   "dependencies": {
     "@tw/shared": "workspace:*",

@@ -27,7 +27,8 @@
 
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve, extname, relative, sep } from "node:path";
-import * as ts from "typescript";
+import type * as ts from "typescript";
+import { getTS } from "@tw/compiler/ts-loader";
 
 export const SERVER_ONLY_MARKER = "@tw/server-only";
 /**
@@ -76,27 +77,27 @@ export interface BoundaryViolation {
 export function collectModuleImports(src: string): { specifier: string; kind: string; names: string[]; source: string }[] {
   const out: { specifier: string; kind: string; names: string[]; source: string }[] = [];
   if (!src.trim()) return out;
-  const sf = ts.createSourceFile("m.ts", src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const sf = getTS().createSourceFile("m.ts", src, getTS().ScriptTarget.Latest, true, getTS().ScriptKind.TSX);
   const names = (node: ts.ImportDeclaration): string[] => {
     const clause = node.importClause;
     if (!clause) return []; // side-effect import: nothing bound
     const out2: string[] = [];
     if (clause.name) out2.push(clause.name.text);
     const nb = clause.namedBindings;
-    if (nb && ts.isNamespaceImport(nb)) out2.push(nb.name.text);
-    else if (nb && ts.isNamedImports(nb)) for (const el of nb.elements) out2.push((el.name ?? el.propertyName)!.text);
+    if (nb && getTS().isNamespaceImport(nb)) out2.push(nb.name.text);
+    else if (nb && getTS().isNamedImports(nb)) for (const el of nb.elements) out2.push((el.name ?? el.propertyName)!.text);
     return out2;
   };
   const visit = (node: ts.Node) => {
-    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+    if (getTS().isImportDeclaration(node) && getTS().isStringLiteral(node.moduleSpecifier)) {
       out.push({ specifier: node.moduleSpecifier.text, kind: "import", names: names(node), source: node.getText(sf) });
-    } else if (ts.isExportDeclaration(node) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+    } else if (getTS().isExportDeclaration(node) && node.moduleSpecifier && getTS().isStringLiteral(node.moduleSpecifier)) {
       out.push({ specifier: node.moduleSpecifier.text, kind: "export-from", names: [], source: node.getText(sf) });
-    } else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword
-      && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
+    } else if (getTS().isCallExpression(node) && node.expression.kind === getTS().SyntaxKind.ImportKeyword
+      && node.arguments[0] && getTS().isStringLiteral(node.arguments[0])) {
       out.push({ specifier: node.arguments[0].text, kind: "dynamic", names: [], source: node.getText(sf) });
     }
-    ts.forEachChild(node, visit);
+    getTS().forEachChild(node, visit);
   };
   visit(sf);
   return out;

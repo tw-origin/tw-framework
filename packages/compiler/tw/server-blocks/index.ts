@@ -9,7 +9,8 @@ import { ERROR_CODES } from "../diagnostics/codes";
  */
 
 import { validateSerializable, containsSecret, toJsonSafe, ServerSerializationError, scanNonSerializableInitializers, scanEnvInMarkup, lintSql, lintSsrf, collectReferencedNames, secretEnvValues } from "./serialize";
-import * as ts from "typescript";
+import type * as ts from "typescript";
+import { getTS } from "../ts-loader";
 import { readFileSync, existsSync } from "node:fs";
 import type { Program, ServerBlock } from "../ast/nodes";
 
@@ -146,16 +147,16 @@ const REQUEST_IDENTIFIERS = new Set(["headers", "cookies", "query", "params"]);
 export function scanRequestAccess(body: string): Set<string> {
   const found = new Set<string>();
   if (!body.trim()) return found;
-  const sf = ts.createSourceFile("s.ts", body, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = getTS().createSourceFile("s.ts", body, getTS().ScriptTarget.Latest, true, getTS().ScriptKind.TS);
   const visit = (node: ts.Node) => {
     // Direct member/element access (`cookies.x`, `headers["y"]`). A bare
     // binding (`const c = cookies`) is left to the runtime trap, which fires
     // on the first property access.
-    if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
+    if (getTS().isPropertyAccessExpression(node) || getTS().isElementAccessExpression(node)) {
       const obj = node.expression;
-      if (ts.isIdentifier(obj) && REQUEST_IDENTIFIERS.has(obj.text)) found.add(obj.text);
+      if (getTS().isIdentifier(obj) && REQUEST_IDENTIFIERS.has(obj.text)) found.add(obj.text);
     }
-    ts.forEachChild(node, visit);
+    getTS().forEachChild(node, visit);
   };
   visit(sf);
   return found;
@@ -192,8 +193,8 @@ function runOne(block: ServerBlock, bindings: Record<string, unknown>): Promise<
   const src =
     `async function __tw_server_block(${params.join(", ")}) {\n${body}\n` +
     `return { ${names.map((n) => `${JSON.stringify(n)}: typeof ${n} !== "undefined" ? ${n} : undefined`).join(", ")} };\n}`;
-  const js = ts.transpileModule(src, {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+  const js = getTS().transpileModule(src, {
+    compilerOptions: { target: getTS().ScriptTarget.ES2022, module: getTS().ModuleKind.ESNext },
   }).outputText;
   // The code is the project's own authored source — the same trust level as any
   // server code the app runs (mirrors the .twm loader).
@@ -707,19 +708,19 @@ export function scanRuntimeCalls(body: string): {
 } {
   const out = { getSession: false, requireUser: false, redirect: false, notFound: false, redirectLiterals: [] as string[] };
   if (!body.trim()) return out;
-  const sf = ts.createSourceFile("s.ts", body, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = getTS().createSourceFile("s.ts", body, getTS().ScriptTarget.Latest, true, getTS().ScriptKind.TS);
   const visit = (node: ts.Node) => {
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
+    if (getTS().isCallExpression(node) && getTS().isIdentifier(node.expression)) {
       const n = node.expression.text;
       if (n === "getSession") out.getSession = true;
       else if (n === "requireUser") out.requireUser = true;
       else if (n === "redirect") {
         out.redirect = true;
         const a0 = node.arguments[0];
-        if (a0 && ts.isStringLiteral(a0)) out.redirectLiterals.push(a0.text);
+        if (a0 && getTS().isStringLiteral(a0)) out.redirectLiterals.push(a0.text);
       } else if (n === "notFound") out.notFound = true;
     }
-    ts.forEachChild(node, visit);
+    getTS().forEachChild(node, visit);
   };
   visit(sf);
   return out;
@@ -730,24 +731,24 @@ export function scanCachedCredentialHeaders(body: string): string[] {
   const out: string[] = [];
   if (!body.trim()) return out;
   const creds = new Set(["authorization", "proxy-authorization", "cookie"]);
-  const sf = ts.createSourceFile("s.ts", body, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = getTS().createSourceFile("s.ts", body, getTS().ScriptTarget.Latest, true, getTS().ScriptKind.TS);
   const visit = (node: ts.Node) => {
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "fetch") {
+    if (getTS().isCallExpression(node) && getTS().isIdentifier(node.expression) && node.expression.text === "fetch") {
       const arg1 = node.arguments[1];
-      if (arg1 && ts.isObjectLiteralExpression(arg1)) {
-        const hasCache = arg1.properties.some((p) => ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && p.name.text === "cache");
-        const headersProp = arg1.properties.find((p) => ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && p.name.text === "headers");
-        if (hasCache && headersProp && ts.isPropertyAssignment(headersProp) && ts.isObjectLiteralExpression(headersProp.initializer)) {
+      if (arg1 && getTS().isObjectLiteralExpression(arg1)) {
+        const hasCache = arg1.properties.some((p) => getTS().isPropertyAssignment(p) && getTS().isIdentifier(p.name) && p.name.text === "cache");
+        const headersProp = arg1.properties.find((p) => getTS().isPropertyAssignment(p) && getTS().isIdentifier(p.name) && p.name.text === "headers");
+        if (hasCache && headersProp && getTS().isPropertyAssignment(headersProp) && getTS().isObjectLiteralExpression(headersProp.initializer)) {
           for (const hp of headersProp.initializer.properties) {
-            if (ts.isPropertyAssignment(hp) && (ts.isStringLiteral(hp.name) || ts.isIdentifier(hp.name))) {
-              const name = ts.isStringLiteral(hp.name) ? hp.name.text : hp.name.text;
+            if (getTS().isPropertyAssignment(hp) && (getTS().isStringLiteral(hp.name) || getTS().isIdentifier(hp.name))) {
+              const name = getTS().isStringLiteral(hp.name) ? hp.name.text : hp.name.text;
               if (creds.has(name.toLowerCase())) out.push(name);
             }
           }
         }
       }
     }
-    ts.forEachChild(node, visit);
+    getTS().forEachChild(node, visit);
   };
   visit(sf);
   return out;
