@@ -81,4 +81,61 @@ fi
 [ -f server.mjs ] || { echo "  tw adapter node produced no server.mjs" >&2; exit 1; }
 echo "  server.mjs: $(wc -c < server.mjs) bytes"
 
+
+# --- guards -----------------------------------------------------------------
+# These catch regressions the build above cannot see.
+
+say "guard 1/4 -- TypeScript is only imported lazily"
+# A top-level `import ... from "typescript"` puts ~600 ms on every command,
+# including `tw --version`. ts-loader.ts is the only module allowed to name it.
+STRAY="$(cd "$ROOT" && grep -rn 'from "typescript"' packages apps --include=*.ts 2>/dev/null \
+  | grep -v 'import type' | grep -v 'ts-loader\.ts' | grep -v '^packages/.*: *\*' || true)"
+if [ -n "$STRAY" ]; then
+  echo "  a module imports typescript at module scope -- this makes every command pay for it:" >&2
+  echo "$STRAY" >&2
+  exit 1
+fi
+echo "  no static typescript import outside ts-loader.ts"
+
+say "guard 2/4 -- the CLI runs without typescript installed"
+# getTS() loads it on demand, so anything that does not compile must work when
+# the package is absent. This is also what caught the CJS import.meta bug.
+TSPKG="node_modules/typescript"
+TSHIDDEN="node_modules/typescript.__hidden"
+if [ -d "$TSPKG" ]; then
+  mv "$TSPKG" "$TSHIDDEN"
+  restore_ts() { [ -d "$TSHIDDEN" ] && mv "$TSHIDDEN" "$TSPKG"; }
+  trap restore_ts EXIT
+  if ! OUT="$(node ../node_modules/tw-framework/dist/tw.mjs --version 2>&1)"; then
+    echo "  tw --version failed without typescript:" >&2; echo "$OUT" >&2; exit 1
+  fi
+  if ! node ../node_modules/tw-framework/dist/tw.mjs help >/dev/null 2>&1; then
+    echo "  tw help failed without typescript" >&2; exit 1
+  fi
+  restore_ts
+  trap - EXIT
+  echo "  tw --version and tw help both work with typescript absent"
+else
+  echo "  typescript was not installed in the scaffolded project -- cannot test absence" >&2
+  exit 1
+fi
+
+say "guard 3/4 -- the CJS bundle loads"
+# testing.cjs is CommonJS, where esbuild replaces import.meta with {}. A lazy
+# loader built on import.meta.url throws there and nowhere else.
+if ! CJS_OUT="$(node -e 'require("tw-framework/testing")' 2>&1)"; then
+  echo "  require(\"tw-framework/testing\") failed:" >&2; echo "$CJS_OUT" >&2; exit 1
+fi
+echo "  require(\"tw-framework/testing\") ok"
+
+say "guard 4/4 -- tw --version timing (printed, never fails)"
+# Not a gate: CI runners vary too much for a threshold to be meaningful here.
+# The number is printed so a trend is visible in the log.
+TIMES=""
+for _ in 1 2 3 4 5; do
+  S=$(date +%s%N); node ../node_modules/tw-framework/dist/tw.mjs --version >/dev/null 2>&1; E=$(date +%s%N)
+  TIMES="$TIMES $(( (E-S)/1000000 ))"
+done
+echo "  tw --version ms:$TIMES"
+
 printf '\n  scaffold OK -- create-tw-framework@%s, tw %s, build + adapter succeeded\n\n' "$EXPECTED" "$EXPECTED"
