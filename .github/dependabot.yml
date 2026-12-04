@@ -17,8 +17,11 @@ updates:
       # TypeScript 7 removed `baseUrl` and `alwaysStrict: false`, which this
       # repo's tsconfig.json still sets, so a major bump fails typecheck in all
       # 11 packages. TS 7 migration is its own piece of work.
+      # The tests and the range shipped in apps/cli/package.json must be the
+      # same TypeScript, so both are pinned to ~5.9.3 and only patch updates
+      # come through. A minor or major needs a deliberate bump in both places.
       - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       # The property list in packages/compiler/tw/codegen/css-properties.ts is
       # generated from mdn-data at a pinned version. Bumping it means editing
       # MDN_VERSION in scripts/generate-css-properties.ts and regenerating, so
