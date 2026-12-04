@@ -16,7 +16,7 @@
         "prettier": "^3.3.0",
         "react": "^19.3.0",
         "react-dom": "^19.3.0",
-        "typescript": "^5.4.0",
+        "typescript": "~5.9.3",
       },
     },
     "apps/cli": {
