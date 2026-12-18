@@ -6,7 +6,24 @@ Notable changes to TW Framework. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`TW318`: a TSS token that is neither a shorthand nor a CSS property is now
+  reported.** It used to compile to a declaration the browser silently drops --
+  `fd column` became `fd: column`, which does nothing. `tw check` now warns and
+  suggests the token that was meant, from a small alias map: `fd` -> `fx-d`,
+  `radius` -> `br`, `list` -> `list-style`. It is a warning and does not break a
+  build, because a project may legitimately use a property newer than the
+  property list shipped here.
+
 ### Changed
+
+- **`tw check` reports the `.tss` line, not the compiled one.** `TW310` and
+  `TW318` used to point at a line in the generated CSS: nesting flattens and
+  multi-line rules collapse, so a declaration written on source line 3 was
+  reported at 1:41. Both now carry the original line and column. When a finding
+  cannot be matched back to a source declaration the message says so, rather
+  than showing a compiled position that looks like a source one.
 
 - **TypeScript is a dependency now, not three bundled copies.** `tw-framework`
   shipped `tw.mjs`, `tw-server.mjs` and `testing.cjs` with TypeScript inlined
@@ -36,6 +53,26 @@ Notable changes to TW Framework. The format follows
   a different figure (about 420-460 ms) because it runs inside a freshly
   extracted temp directory where the filesystem cache is cold; the comparison
   above is the meaningful one, both sides measured the same way.
+
+### Fixed
+
+- **Examples and the blog scaffold emitted CSS the browser drops.** They used
+  tokens that are not shorthands -- `fd`, `list`, `radius` -- which compiled to
+  `fd: ...` and similar. They now use the real shorthands (`fx-d`, `list-style`,
+  `br`). Two `c-inherit none` declarations, which also did nothing, were removed.
+  Projects created from the blog template of `create-tw-framework` carried
+  `radius 8px`; the other templates were not affected.
+
+### Internal
+
+- The scaffold smoke test runs on every push and no longer discards the build
+  output when it fails, so the reason is in the log.
+- CI fails if any example or scaffold template emits a `TW318`.
+- Dependabot uses the `bun` ecosystem, with patch and minor groups, and ignores
+  `typescript` (minor and major), `mdn-data`, `esbuild`, and `@types/node`
+  (major).
+- A test asserts the `mdn-data` version in `package.json`, the generator's
+  `MDN_VERSION` and the generated file's header all agree.
 
 ### Note
 
