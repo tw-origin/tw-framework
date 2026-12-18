@@ -130,7 +130,11 @@ export async function runNodeTests(files: string[], rootDir: string): Promise<nu
       platform: "node",
       target: "node18",
       outfile: outPath,
-      external: ["bun:test", "esbuild"],
+      // css-tree is an optional dependency the framework never declares; the
+      // compiler imports it dynamically and skips the value pass when it is
+      // absent. Leaving it to esbuild made `tw test` fail outright in any
+      // project without it: "Could not resolve \"css-tree\"".
+      external: ["bun:test", "esbuild", "css-tree"],
       inject: [adapterPath],
       logLevel: "silent",
     });
