@@ -17,6 +17,7 @@
 
 import { join, dirname } from "node:path";
 import { existsSync, readdirSync, statSync, readFileSync } from "node:fs";
+import * as compilerModule from "@tw/compiler";
 
 // --- Route file resolution (mirrors the dev walker, minimal) ------------------
 
@@ -117,7 +118,7 @@ export async function testPage(
   if (!resolved) return { status: 404, html: "" };
 
   // Locate the compiler via the repo's standard search path
-  const { compileSync, generateWithLayoutChain, registerComponentTemplate, clearComponentRegistry } = await findCompiler();
+  const { compileSync, generateWithLayoutChain, registerComponentTemplate, clearComponentRegistry } = getCompiler();
   clearComponentRegistry();
   const compDir = join(rootDir, "components");
   if (existsSync(compDir)) {
@@ -154,18 +155,17 @@ export async function testPage(
   return { status: 200, html };
 }
 
-async function findCompiler(): Promise<any> {
-  const candidates = [
-    join(rootDirGlobal, "node_modules/tw-framework/packages/compiler/tw/index.ts"),
-    join(rootDirGlobal, "packages/compiler/tw/index.ts"),
-    process.env.TW_COMPILER_PATH ?? "",
-  ].filter(Boolean);
-  for (const c of candidates) if (existsSync(c)) return import(c);
-  // Fallback: resolve relative to this module (monorepo dev). import.meta.dir
-  // is Bun-only; a compiled CJS bundle of this file uses __dirname instead.
-  const selfDir: string = (import.meta as any).dir
-    ?? (typeof __dirname !== "undefined" ? __dirname : "");
-  return import(join(selfDir, "../../../compiler/tw/index.ts"));
+// The compiler used to be located at run time -- by trying paths inside the
+// consumer's project, then TW_COMPILER_PATH, then a path relative to this
+// module. In a published tarball all three missed and the relative one resolved
+// to <project>/compiler/tw/index.ts, so testPage threw MODULE_NOT_FOUND for
+// every user from 1.0.0 onwards. The repo's own tests never saw it because
+// `tw test` sets TW_COMPILER_PATH before spawning its child.
+//
+// The compiler is already bundled into testing.cjs (1.1 MB of its 2.5 MB), so
+// importing it statically costs nothing and removes the search entirely.
+function getCompiler(): typeof import("@tw/compiler") {
+  return compilerModule;
 }
 
 const rootDirGlobal = process.cwd();

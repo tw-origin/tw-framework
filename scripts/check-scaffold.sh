@@ -142,4 +142,32 @@ for _ in 1 2 3 4 5; do
 done
 echo "  tw --version ms:$TIMES"
 
+
+say "guard -- testPage and testRoute work from the installed package"
+# findCompiler() used to resolve the compiler at run time and missed in every
+# published tarball, so testPage threw MODULE_NOT_FOUND for users while the
+# repo's own tests stayed green (tw test sets TW_COMPILER_PATH). This runs the
+# same call a user makes, against the installed package.
+TESTPAGE_LOG="$WORK/testpage.log"
+# Resolve the local tarball, not the registry copy the scaffold installs for
+# itself -- the same `../node_modules` the build step above uses.
+if ! node -e '
+const { testPage, testRoute } = require(require("node:path").resolve("../node_modules/tw-framework/dist/testing.cjs"));
+const path = require("node:path");
+const root = process.cwd();
+(async () => {
+  const page = await testPage(root, "/");
+  if (!page || page.status !== 200) throw new Error("testPage status " + (page && page.status));
+  if (typeof page.html !== "string" || !page.html.length) throw new Error("testPage returned no html");
+  const route = await testRoute(root, "GET", "/__no_such_route__");
+  if (!route || typeof route.status !== "number") throw new Error("testRoute returned no status");
+  console.log("  testPage 200 (" + page.html.length + " bytes), testRoute " + route.status);
+})().catch(e => { console.error(e.message); process.exit(1); });
+' >"$TESTPAGE_LOG" 2>&1; then
+  echo "  testPage/testRoute failed from the installed package:" >&2
+  tail -20 "$TESTPAGE_LOG" >&2
+  exit 1
+fi
+cat "$TESTPAGE_LOG"
+
 printf '\n  scaffold OK -- create-tw-framework@%s, tw %s, build + adapter succeeded\n\n' "$EXPECTED" "$EXPECTED"
