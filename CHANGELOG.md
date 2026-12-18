@@ -63,6 +63,15 @@ Notable changes to TW Framework. The format follows
   Projects created from the blog template of `create-tw-framework` carried
   `radius 8px`; the other templates were not affected.
 
+- **`testPage` threw in every installed package.** `tw-framework/testing` looked
+  for the compiler at run time and, inside an installed package, resolved it to
+  `<project>/compiler/tw/index.ts`, which is not in the tarball. `testPage` failed
+  with "Cannot find module" from 2.0.0, where `tw-framework/testing` first
+  shipped, through 2.1.1, and `tw test` failed the same way outside the monorepo.
+  The compiler is already bundled into `testing.cjs`,
+  so it is imported directly, and the scaffold smoke test now calls `testPage` and
+  `testRoute` on every push.
+
 ### Internal
 
 - The scaffold smoke test runs on every push and no longer discards the build
