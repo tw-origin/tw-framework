@@ -170,4 +170,43 @@ const root = process.cwd();
 fi
 cat "$TESTPAGE_LOG"
 
+
+say "guard -- tw test runs without css-tree installed"
+# css-tree is optional and the framework never declares it. The esbuild step
+# that compiles a project's test files used to try to resolve it anyway, so any
+# project without it could not run `tw test` at all.
+#
+# This runs from $WORK/proj, not myapp: that is where node_modules/tw-framework
+# is the tarball just built. myapp gets the registry copy from
+# create-tw-framework, and a test there would exercise the published package
+# instead of this build. The import must be static -- a computed require() is
+# left alone by esbuild and never reaches the code being tested.
+mkdir -p "$WORK/proj/home" "$WORK/proj/tests"
+[ -f "$WORK/proj/home/page.tw" ] || printf 'page { title "t" render static }\nh1 "hi"\n' > "$WORK/proj/home/page.tw"
+cat > "$WORK/proj/tests/scaffold-smoke.test.ts" <<'TS'
+import { test, expect } from "bun:test";
+import { testPage, testRoute } from "tw-framework/testing";
+test("testPage renders", async () => {
+  const r = await testPage(process.cwd(), "/");
+  expect(r.status).toBe(200);
+});
+test("testRoute answers", async () => {
+  const r = await testRoute(process.cwd(), "GET", "/__no_such_route__");
+  expect(typeof r.status).toBe("number");
+});
+TS
+if [ -d "$WORK/proj/node_modules/css-tree" ]; then
+  mv "$WORK/proj/node_modules/css-tree" "$WORK/proj/node_modules/css-tree.__hidden"
+fi
+TW_TEST_LOG="$WORK/tw-test.log"
+if ! (cd "$WORK/proj" && node node_modules/tw-framework/dist/tw.mjs test >"$TW_TEST_LOG" 2>&1); then
+  echo "  tw test failed without css-tree:" >&2
+  tail -20 "$TW_TEST_LOG" >&2
+  exit 1
+fi
+grep -E "pass, |fail" "$TW_TEST_LOG" | tail -1
+if [ -d "$WORK/proj/node_modules/css-tree.__hidden" ]; then
+  mv "$WORK/proj/node_modules/css-tree.__hidden" "$WORK/proj/node_modules/css-tree"
+fi
+
 printf '\n  scaffold OK -- create-tw-framework@%s, tw %s, build + adapter succeeded\n\n' "$EXPECTED" "$EXPECTED"
