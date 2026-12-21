@@ -23,7 +23,7 @@ import { loadNative, hasNative, type NativeCompileResult } from "./loader";
 import { findRustBinary, hasChildProcess, compilePooled, destroyPool } from "./child-process";
 
 function safeJsonParse<T>(json: string, fallback: T): T {
-  try { return safeJsonParse(json, null) as T; }
+  try { return JSON.parse(json) as T; }
   catch { return fallback; }
 }
 
