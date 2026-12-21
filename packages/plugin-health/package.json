@@ -1,6 +1,6 @@
 {
   "name": "@tw/plugin-health",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Official TW plugin \u2014 health and readiness endpoints for load balancers and orchestrators",
   "type": "module",
   "main": "./src/index.ts",

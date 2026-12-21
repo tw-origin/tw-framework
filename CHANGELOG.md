@@ -4,7 +4,18 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.2.0]
+
+A minor release. `tw check` now reports a TSS token that is neither a shorthand
+nor a CSS property, and points at the line you wrote rather than the generated
+CSS. TypeScript is a declared dependency instead of three bundled copies, which
+takes the tarball from 6.35 MB to 1.76 MB. Two testing bugs are fixed:
+`testPage` threw in every installed package, and `tw test` could not run without
+`css-tree`.
+
+```bash
+npm install tw-framework@2.2.0
+```
 
 ### Added
 
@@ -94,8 +105,8 @@ Notable changes to TW Framework. The format follows
 
 Serverless adapters (`tw-framework/server` on Vercel and similar) resolve
 TypeScript from `node_modules` at runtime, so the deployed function bundle now
-has to include it. How much that adds to a function's size is **UNVERIFIED** --
-it has not been measured.
+has to include it. How much that adds to a function's size has not been
+measured.
 
 ## [2.1.1]
 
