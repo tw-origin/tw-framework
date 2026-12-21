@@ -325,7 +325,6 @@ backgrounds and the dark banner on dark ones:
 ## Contact
 
 - **Email:** mlkraj290@gmail.com
-- **Instagram:** [@tw____official](https://instagram.com/tw____official)
 
 ## License
 
