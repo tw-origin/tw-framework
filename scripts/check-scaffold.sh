@@ -100,8 +100,12 @@ echo "  no static typescript import outside ts-loader.ts"
 say "guard 2/3 -- the CLI runs without typescript installed"
 # getTS() loads it on demand, so anything that does not compile must work when
 # the package is absent. This is also what caught the CJS import.meta bug.
-TSPKG="node_modules/typescript"
-TSHIDDEN="node_modules/typescript.__hidden"
+# The CLI under test lives in ../node_modules/tw-framework, so that is where
+# its typescript is installed. The scaffolded app has its own node_modules only
+# when the template's pinned tw-framework version is on npm -- during a release
+# it is not yet, so looking there found nothing and the guard could not run.
+TSPKG="../node_modules/typescript"
+TSHIDDEN="../node_modules/typescript.__hidden"
 if [ -d "$TSPKG" ]; then
   mv "$TSPKG" "$TSHIDDEN"
   restore_ts() { [ -d "$TSHIDDEN" ] && mv "$TSHIDDEN" "$TSPKG"; }
