@@ -72,6 +72,13 @@ Notable changes to TW Framework. The format follows
   so it is imported directly, and the scaffold smoke test now calls `testPage` and
   `testRoute` on every push.
 
+- **`tw test` failed in any project without `css-tree`.** `tw test` bundles each
+  test file with esbuild and tried to resolve `css-tree`, an optional dependency,
+  so it stopped with `Could not resolve "css-tree"` in an installed package
+  whose project did not have it. It is external now, like `esbuild` and
+  `bun:test`; the compiler already skips its value check when `css-tree` is
+  absent. The scaffold smoke test now runs `tw test` without `css-tree`.
+
 ### Internal
 
 - The scaffold smoke test runs on every push and no longer discards the build
