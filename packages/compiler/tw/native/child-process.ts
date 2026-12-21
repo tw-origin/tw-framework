@@ -10,7 +10,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 function safeJsonParse<T>(json: string, fallback: T): T {
-  try { return safeJsonParse(json, null) as T; }
+  try { return JSON.parse(json) as T; }
   catch { return fallback; }
 }
 
