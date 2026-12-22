@@ -27,6 +27,12 @@ jobs:
       - name: Evals (outcome / scale / invariant / fuzz)
         run: bun evals/run.ts
 
+      # The CLI cold-start metric measures apps/cli/dist/tw.mjs. That bundle is
+      # otherwise only built in the node-bundle job, so without this step the
+      # bench would read whatever dist happens to be committed.
+      - name: Build node bundle (for the CLI cold-start bench)
+        run: cd apps/cli && bun scripts/build-node.ts
+
       - name: Bench regression gate (25% tolerance vs baselines)
         run: bun bench/run.ts --check
 
