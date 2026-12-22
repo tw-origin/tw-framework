@@ -8,7 +8,7 @@
  * Each bench prints `RESULT <metric> <value>` lines which this runner parses.
  */
 const { readFileSync, writeFileSync, mkdirSync, existsSync } = await import("node:fs");
-const BENCHES = ["compile.bench.ts", "render.bench.ts", "routes.bench.ts", "cache.bench.ts"];
+const BENCHES = ["compile.bench.ts", "render.bench.ts", "routes.bench.ts", "cache.bench.ts", "cli-cold-start.bench.ts"];
 const TOLERANCE = 0.25; // fail only if value < baseline * (1 - 0.25)
 
 const results: Record<string, number> = {};
