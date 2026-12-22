@@ -5,6 +5,10 @@
  * dist/tw.mjs. A top-level `import "typescript"` in the CLI once took
  * `tw --version` from 1091 ms to 2226 ms and every bench stayed green.
  *
+ * It spawns `node`, not process.execPath: run.ts launches this file with bun, so
+ * execPath is the bun binary, while the bundle's shebang is `#!/usr/bin/env node`
+ * and that is what users run. Bun starts the same bundle about 40% faster.
+ *
  * Prints: human lines + `RESULT cli.version_per_sec <n>` (parsed by run.ts).
  *
  * Report-only: this metric is deliberately absent from baselines.json. run.ts
@@ -23,12 +27,19 @@ if (!existsSync(entry)) {
   process.exit(1);
 }
 
+const nodeProbe = spawnSync("node", ["--version"], { encoding: "utf-8" });
+if (nodeProbe.status !== 0) {
+  console.error("  `node` is not on PATH; the CLI cold start is measured under node");
+  process.exit(1);
+}
+const NODE_VERSION = nodeProbe.stdout.trim();
+
 const WARMUP = 3;
 const RUNS = 15;
 
 function once(): number {
   const t = performance.now();
-  const r = spawnSync(process.execPath, [entry, "--version"], { encoding: "utf-8" });
+  const r = spawnSync("node", [entry, "--version"], { encoding: "utf-8" });
   const ms = performance.now() - t;
   if (r.status !== 0) {
     console.error("  tw --version failed:", (r.stderr || "").split("\n")[0]);
@@ -46,7 +57,7 @@ samples.sort((a, b) => a - b);
 const pick = (p: number) => samples[Math.min(samples.length - 1, Math.floor(samples.length * p))];
 const median = pick(0.5);
 
-console.log(`  runs ${RUNS} (+${WARMUP} warm-up), node ${process.version}`);
+console.log(`  runs ${RUNS} (+${WARMUP} warm-up), node ${NODE_VERSION}`);
 console.log(`  min ${samples[0].toFixed(0)} ms   p25 ${pick(0.25).toFixed(0)} ms   median ${median.toFixed(0)} ms   p75 ${pick(0.75).toFixed(0)} ms`);
 console.log(`  cli.version_per_sec ${Math.round(1000 / median)}   (higher is better)`);
 
