@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T06:46:15.737Z",
-  "count": 137,
+  "generatedAt": "2026-12-29T04:55:13.207Z",
+  "count": 138,
   "codes": {
     "TW001": {
       "message": "Unexpected token",
@@ -699,6 +699,11 @@
     },
     "TW318": {
       "message": "A TSS token is neither a shorthand nor a CSS property, so it compiles to an ignored declaration",
+      "severity": "warning",
+      "category": "syntax"
+    },
+    "TW319": {
+      "message": "A line in a .tss block did not form a declaration and was ignored",
       "severity": "warning",
       "category": "syntax"
     },

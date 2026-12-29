@@ -63,12 +63,13 @@ export async function checkCommand(): Promise<void> {
           const found = validate(src, f);
           // Value-level pass: optional, warning-only, on the CSS as written --
           // before any scoped-selector rewrite, so positions point at the file.
+          let compiled: any = null;
           try {
             // For .tss, hand over the source positions: compileTSS flattens
             // nesting and collapses multi-line rules, so the compiled position
             // points at a line the author never wrote.
             const isTss = /\.tss$/i.test(f);
-            const compiled = isTss ? mod.compileTSSWithMap(src) : null;
+            compiled = isTss ? mod.compileTSSWithMap(src) : null;
             const values = await mod.validateCssValues(
               compiled ? compiled.css : src,
               await projectCssTreeLoader(rootDir),
@@ -101,6 +102,19 @@ export async function checkCommand(): Promise<void> {
           for (const u of unknowns) {
             if (ignored.has("TW318")) continue;
             console.debug(`    ! TW318 line ${u.line}, col ${u.column}: ${u.message}`);
+            console.debug(`      ${rel}`);
+            totalWarnings++;
+          }
+
+          // TW319: a line in a block that produced no CSS -- a bare token or a
+          // stray selector fragment. Warning only.
+          for (const ig of compiled?.ignored ?? []) {
+            if (ignored.has("TW319")) continue;
+            console.debug(
+              `    ! TW319 line ${ig.line}, col ${ig.column}: ` +
+                `"${ig.text}" did not form a declaration and was ignored; ` +
+                `join it to the previous line with a trailing \\ or ,`,
+            );
             console.debug(`      ${rel}`);
             totalWarnings++;
           }

@@ -111,6 +111,54 @@ function collapseWhitespace(text: string): string {
 }
 
 /** Expand a single declaration `bg #fff` -> `background: #fff`. */
+/** A line that looked like a declaration but compiled to nothing (TW319). */
+export interface IgnoredLine {
+  line: number;
+  column: number;
+  text: string;
+}
+
+/**
+ * Merge lines that continue the previous one. A line continues when the line
+ * before it ends on a comma, leaves a parenthesis open, or ends with a
+ * backslash outside a string (the backslash is dropped from the joined text).
+ *
+ * Exported so it can be unit-tested on its own.
+ */
+export function joinContinuations(lines: string[]): string[] {
+  return joinEntries(lines.map((text) => ({ text, line: 0, column: 0 }))).map((e) => e.text);
+}
+
+function joinEntries<T extends { text: string }>(entries: T[]): T[] {
+  const out: T[] = [];
+  let depth = 0;
+  let inStr: string | null = null;
+  let cont = false;
+  for (const e of entries) {
+    const line = e.text.trim();
+    if (!line) continue;
+    if (cont && out.length) out[out.length - 1] = { ...out[out.length - 1], text: out[out.length - 1].text + " " + line };
+    else out.push({ ...e, text: line });
+    let esc = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === inStr) inStr = null; continue; }
+      if (c === '"' || c === "'") { inStr = c; continue; }
+      if (c === "(") depth++;
+      else if (c === ")") depth = Math.max(0, depth - 1);
+    }
+    // A CSS string never spans a raw newline, so state does not carry over --
+    // but whether THIS line ended inside a string still decides the backslash.
+    const endedInStr = inStr !== null;
+    inStr = null;
+    const lastChar = line.replace(/\s+$/, "").slice(-1);
+    const bs = !endedInStr && lastChar === "\\";
+    if (bs && out.length) out[out.length - 1] = { ...out[out.length - 1], text: out[out.length - 1].text.replace(/\s*\\$/, "") };
+    cont = !inStr && (depth > 0 || lastChar === "," || bs);
+  }
+  return out;
+}
+
 function compileDecl(decl: string): string {
   const trimmed = decl.trim();
   if (!trimmed) return "";
@@ -175,8 +223,11 @@ function stripTssComments(src: string): string {
     }
     if (c === "/" && src[i + 1] === "*") {
       const end = src.indexOf("*/", i + 2);
-      i = end === -1 ? n : end + 2;
+      const stop = end === -1 ? n : end + 2;
+      // Keep the newlines so line numbers stay true for diagnostics.
+      for (let k = i; k < stop; k++) if (src[k] === "\n") out += "\n";
       out += " ";
+      i = stop;
       continue;
     }
     out += c;
@@ -229,7 +280,7 @@ export function compileTSS(source: string): string {
       throw new Error("TW303: " + depth + " unclosed '{' in stylesheet -- a rule block is never closed\n  last line: " + (source.split("\n").pop() ?? "").trim().slice(0, 80));
     }
   }
-  const __twOut = __twCompileTSSInner(source);
+  const __twOut = __twCompileTSSInner(source).css;
   // an unsubstituted $var used to ship broken CSS silently
   // (`color: $main-color` where no such state var exists).
   const leftover = __twOut.match(/\$[A-Za-z_][\w-]*/g);
@@ -240,8 +291,9 @@ export function compileTSS(source: string): string {
   return __twOut;
 }
 
-function __twCompileTSSInner(source: string): string {
-  if (!source || !source.trim()) return "";
+function __twCompileTSSInner(source: string): { css: string; ignored: IgnoredLine[] } {
+  const ignored: IgnoredLine[] = [];
+  if (!source || !source.trim()) return { css: "", ignored };
   // Strip comments (string- and url()-aware)
   let src = stripTssComments(source);
 
@@ -285,12 +337,17 @@ function __twCompileTSSInner(source: string): string {
   const statements: string[] = [];
   const isStatementAtRule = (t: string): boolean => /^@(import|charset|namespace|layer)\b/.test(t);
 
-  const pushDecl = (text: string): void => {
+  const pushDecl = (text: string, at?: { line: number; column: number }): void => {
     const raw = text.trim();
     if (!raw) return;
     if (isStatementAtRule(raw)) { statements.push(raw.endsWith(";") ? raw : raw + ";"); return; }
     const d = compileDecl(raw);
-    if (!d) return;
+    if (!d) {
+      // A line that looked like a declaration but produced nothing. Blank
+      // lines and lone `;` never reach here (they are filtered or split off).
+      if (at) ignored.push({ line: at.line, column: at.column, text: raw });
+      return;
+    }
     const node = current();
     if (node) node.decls.push(d);
     else root.push({ kind: "rule", selector: "*", decls: [d], children: [] });
@@ -302,6 +359,21 @@ function __twCompileTSSInner(source: string): string {
   // fail this and were pasted into the previous declaration's value.
   const isDeclLine = (l: string): boolean =>
     /^(--[A-Za-z][\w-]*|-?[A-Za-z][\w-]*)(\s|:)/.test(l) && !/^[>+~]/.test(l);
+
+  // Source line for every index, so an ignored line can report its position.
+  const lineAt = new Int32Array(src.length + 1);
+  { let l = 1; for (let k = 0; k < src.length; k++) { lineAt[k] = l; if (src[k] === "\n") l++; } lineAt[src.length] = l; }
+  let bufStart = 0;
+  const splitBuf = (b: string, startLine: number): { text: string; line: number; column: number }[] => {
+    const parts = b.split("\n");
+    const out: { text: string; line: number; column: number }[] = [];
+    for (let k = 0; k < parts.length; k++) {
+      const t = parts[k].trim();
+      if (!t) continue;
+      out.push({ text: t, line: startLine + k, column: parts[k].indexOf(t) + 1 });
+    }
+    return out;
+  };
 
   let i = 0;
   let quote: string | null = null;
@@ -320,20 +392,23 @@ function __twCompileTSSInner(source: string): string {
     if (ch === "{") {
       let sel = buf.trim();
       buf = "";
+      bufStart = i + 1;
       if (!sel) { i++; continue; }
       // The buffer may mix declarations (written without `;`) with the nested
       // selector or at-rule. Earlier lines that look like declarations belong
       // to the CURRENT level; the last line is the selector. Multi-line values
       // (trailing `(` or `,`) are left intact so gradients work.
-      const lines = sel.split(/\n+/).map((l: string) => l.trim()).filter(Boolean);
+      const entries = joinEntries(splitBuf(sel, lineAt[bufStart]));
+      const lines = entries.map((e) => e.text);
       if (lines.length > 1) {
         const last = lines[lines.length - 1];
-        const prior = lines.slice(0, -1);
+        const priorEntries = entries.slice(0, -1);
+        const prior = priorEntries.map((e) => e.text);
         const priorComplete = !/[(,]\s*$/.test(prior[prior.length - 1] ?? "");
         // An at-rule as the last line is a selector too -- `.card { @media ... }`
         // used to be glued into one garbage selector.
         if (priorComplete && prior.every(isDeclLine)) {
-          for (const p of prior) pushDecl(p);
+          for (const e of priorEntries) pushDecl(e.text, e);
           sel = last;
         }
       }
@@ -354,31 +429,35 @@ function __twCompileTSSInner(source: string): string {
       // Flush trailing declarations (no `;` before `}`). Several may be
       // stacked on separate lines inside the block -- push each one.
       if (buf.trim()) {
-        const blines = buf.split(/\n+/).map((l: string) => l.trim()).filter(Boolean);
+        const bentries = joinEntries(splitBuf(buf, lineAt[bufStart]));
+        const blines = bentries.map((e) => e.text);
         // A value that continues onto the next line (an open `(` or a trailing
         // comma) must stay whole, so split only when every line is complete.
         const valueContinues = blines.some((l: string) => /[(,]\s*$/.test(l));
         if (blines.length > 1 && !valueContinues) {
           // One line at a time: a stray selector fragment or a bare property
           // must not eat the declarations that follow it.
-          for (const l of blines) pushDecl(l);
+          for (const e of bentries) pushDecl(e.text, e);
         } else {
-          pushDecl(buf);
+          // Joined lines live in blines, not in the raw buf.
+          pushDecl(blines.join(" "), bentries[0]);
         }
       }
       buf = "";
+      bufStart = i + 1;
       stack.pop();
       i++;
     } else if (ch === ";") {
-      if (buf.trim()) pushDecl(buf);
+      if (buf.trim()) pushDecl(buf, splitBuf(buf, lineAt[bufStart])[0]);
       buf = "";
+      bufStart = i + 1;
       i++;
     } else {
       buf += ch;
       i++;
     }
   }
-  if (buf.trim()) pushDecl(buf);
+  if (buf.trim()) pushDecl(buf, splitBuf(buf, lineAt[bufStart])[0]);
 
   const ser = (node: TssNode, parentSel: string): string[] => {
     if (node.kind === "rule") {
@@ -403,7 +482,7 @@ function __twCompileTSSInner(source: string): string {
 
   const out: string[] = [...statements];
   for (const node of root) out.push(...ser(node, ""));
-  return out.join("\n");
+  return { css: out.join("\n"), ignored };
 }
 
 /**
@@ -649,6 +728,8 @@ export interface SourceDecl {
 export interface CompiledWithMap {
   css: string;
   declarations: SourceDecl[];
+  /** Lines that looked like declarations but produced no CSS (TW319). */
+  ignored: IgnoredLine[];
 }
 
 /**
@@ -693,5 +774,9 @@ export function collectSourceDecls(source: string): SourceDecl[] {
 }
 
 export function compileTSSWithMap(source: string): CompiledWithMap {
-  return { css: compileTSS(source), declarations: collectSourceDecls(source) };
+  return {
+    css: compileTSS(source),
+    declarations: collectSourceDecls(source),
+    ignored: __twCompileTSSInner(source).ignored,
+  };
 }
