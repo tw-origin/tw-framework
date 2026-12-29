@@ -1,8 +1,7 @@
 # Navigation hooks
 
-Four hooks for reading (and changing) the current URL. Next.js ships
-`usePathname` / `useSearchParams` / `useParams` / `useSelectedLayoutSegment` as
-read-only imports; these parse for you, and `useSearchParams` writes back.
+Four hooks for reading (and changing) the current URL. They parse the URL for
+you, and `useSearchParams` writes back.
 
 ```ts
 import { usePathname, useSearchParams, useParams, useParamInt, useRouteSegments } from "@tw/runtime";

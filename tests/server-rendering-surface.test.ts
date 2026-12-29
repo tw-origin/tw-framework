@@ -1,4 +1,4 @@
-/** TW Framework -- Next.js Feature Parity Tests */
+/** TW Framework -- server rendering, VDOM, edge, image, font, i18n and build profiling. */
 
 import { describe, test, expect } from "bun:test";
 import {

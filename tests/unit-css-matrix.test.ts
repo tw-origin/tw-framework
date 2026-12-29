@@ -1,6 +1,6 @@
 /**
  * CSS matrix: every CSS_PROPERTIES entry compiles in TSS, shorthands
- * expand, functions/media/pseudo/units pass through (Next.js it.each).
+ * expand, functions/media/pseudo/units pass through (one test per entry).
  */
 import { describe, expect, test } from "bun:test";
 import { compileTSS } from "../packages/compiler/tw/index.ts";

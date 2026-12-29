@@ -1,5 +1,5 @@
 /**
- * TW Framework -- Next.js parity:
+ * TW Framework -- rewrites, actions and ISR:
  *   - Rewrites config (exact / :param / glob)
  *   - Server actions (POST ?_action=, named actions, fail-closed same-origin)
  *   - request.cookies helper in .twm handlers
@@ -7,7 +7,7 @@
  *   - Page ISR (frontmatter `revalidate N`, x-tw-cache MISS/HIT/STALE)
  *   - Metadata API (frontmatter description/keywords/og_* -> <meta> tags)
  *   - Redirect envelope (status + Location header)
- *   - Catch-all [...slug] route matching (parity with the scanner)
+ *   - Catch-all [...slug] route matching (matches the scanner)
  */
 import { describe, test, expect, afterAll } from "bun:test";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";

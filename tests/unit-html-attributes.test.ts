@@ -1,5 +1,5 @@
 /**
- * Next.js-style parameterized unit matrix (contributing/core/testing.md):
+ * Parameterized unit matrix:
  * fast, browser-free tests over the framework's builtin tables -- every
  * entry gets a real behavioral assertion (the `it.each` pattern).
  */
