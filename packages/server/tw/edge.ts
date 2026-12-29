@@ -4,10 +4,9 @@
  * TW's Edge runtime is a lightweight adapter that provides the same API
  * as the Bun/Node server, but on edge platforms.
  *
- * Why TW Edge is faster than Next.js Edge:
- * - Next.js Edge: runs React SSR (React-dom/server.edge, ~100KB)
- * - TW Edge: runs own SSR (direct HTML string concat, ~5KB)
- * - TW Edge cold start: ~1ms vs Next.js ~50ms
+ * The edge runtime is small:
+ * - SSR is a direct HTML string concat, ~5KB
+ * - cold start is ~1ms
  *
  * Usage:
  *   import { createEdgeHandler } from "@tw/server/edge";

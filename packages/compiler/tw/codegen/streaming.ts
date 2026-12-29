@@ -1,12 +1,10 @@
 /**
  * Streaming HTML generator -- chunked output for TTFB optimization.
  *
- * Next.js streams HTML using React Suspense boundaries. TW does the same
- * but with a simpler model: the generator emits chunks as it walks the AST,
- * flushing critical above-the-fold content immediately while deferring
- * slow/async subtrees.
+ * The generator emits chunks as it walks the AST, flushing critical
+ * above-the-fold content immediately while deferring slow/async subtrees.
  *
- * Key optimizations vs Next.js:
+ * Key optimizations:
  * - No virtual DOM in the hot path (direct string building)
  * - Pre-allocated buffer with exponential growth
  * - Zero-copy slicing for static text nodes

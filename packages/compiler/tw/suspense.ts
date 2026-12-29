@@ -146,13 +146,11 @@ export function renderErrorBoundary(config: ErrorBoundaryConfig, children: strin
 // --- Loading States ---------------------------------------------------
 
 /**
- * Create a loading.tsx equivalent.
- * In Next.js: `loading.tsx` file wraps page in Suspense.
- * In TW: `@render streaming;` + `<Suspense>` component.
+ * Create a loading state for a route segment.
+ * Use `@render streaming;` with the `<Suspense>` component.
  *
- * TW is more flexible -- you can have multiple Suspense boundaries
- * per page, each with different fallbacks and priorities.
- * Next.js only supports one loading.tsx per route segment.
+ * A page can have several Suspense boundaries, each with its own fallback
+ * and priority.
  */
 export function createLoadingState(
   segments: Array<{ name: string; fallback: string; priority: number }>

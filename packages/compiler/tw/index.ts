@@ -170,9 +170,9 @@ function withErrorHandling<T extends (...args: any[]) => any>(fn: T, name: strin
 
 // Grammar
 
-// Server Components (Next.js RSC parity)
+// Server Components
 
-// Suspense + ErrorBoundary (Next.js parity)
+// Suspense + ErrorBoundary
 
 // Build Profiler
 

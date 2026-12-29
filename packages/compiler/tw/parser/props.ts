@@ -2,10 +2,7 @@ import { escapeRegex } from "../utils/string/escape";
 /**
  * Component prop parser -- typed props, defaults, validation.
  *
- * In Next.js (React), props are typed via TypeScript interfaces:
- *   interface ButtonProps { color: string; size?: 'sm' | 'md' | 'lg'; }
- *
- * In TW, props are declared inline in the component definition:
+ * Props are declared inline in the component definition:
  *   @component Button {
  *     @props {
  *       color: string = 'blue'

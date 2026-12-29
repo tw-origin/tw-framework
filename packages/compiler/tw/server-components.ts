@@ -14,10 +14,9 @@
  * The codegen marks server components and skips client JS generation for them.
  * The SSR renderer handles them during server render.
  *
- * Performance vs Next.js RSC:
- * - Next.js: React Server Components protocol (JSON stream -> React reconciliation)
- * - TW: Direct HTML generation (no reconciliation step, no JSON serialization)
- * - Result: ~3x faster than Next.js RSC for same content
+ * The output is HTML generated directly:
+ * - no reconciliation step
+ * - no JSON serialization of the component tree
  */
 
 import { stripCommentsStringAware } from "@tw/shared";
@@ -129,8 +128,8 @@ export function clearRegistry() {
 /**
  * Render a server component tree to HTML.
  *
- * Key optimization vs Next.js:
- * - No JSON serialization of component tree (Next.js RSC protocol)
+ * Key optimizations:
+ * - No JSON serialization of the component tree
  * - No client-side reconciliation (React doesn't need to rebuild VDOM)
  * - Direct string concatenation (fastest possible HTML generation)
  * - Islands architecture: only interactive parts ship JS
@@ -239,8 +238,7 @@ function countServerComponents(source: string): number {
  * - visible: hydrate when visible (IntersectionObserver)
  * - idle: hydrate when browser is idle (requestIdleCallback)
  *
- * This is MORE granular than Next.js -- Next.js has no per-component
- * hydration strategy. It hydrates everything at once.
+ * The strategy is per component, not per page.
  */
 export function determineHydrationStrategy(
   component: string,
@@ -264,7 +262,8 @@ export function determineHydrationStrategy(
 
 /**
  * Parse client directives from component source.
- * Similar to Next.js 'use client' but with more options.
+ * Marks a component for hydration; the directive takes an optional
+ * strategy suffix.
  *
  * @client        -- always hydrate (interactive component)
  * @client:lazy   -- hydrate on idle
@@ -303,9 +302,8 @@ export function parseClientDirective(source: string): {
 /**
  * Stream server component HTML to the client in chunks.
  *
- * This is FASTER than Next.js streaming because:
- * - Next.js uses React's Suspense protocol (JSON -> React -> DOM)
- * - TW sends raw HTML chunks directly (no client-side reconciliation)
+ * Raw HTML chunks are sent directly:
+ * - no client-side reconciliation
  * - Browser can paint immediately on each chunk
  *
  * Returns an async generator that yields HTML chunks.

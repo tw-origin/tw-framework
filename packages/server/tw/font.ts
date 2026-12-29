@@ -1,9 +1,8 @@
 /**
  * Font Optimizer -- subset, preload, self-host fonts.
  *
- * TW's font optimizer is simpler than Next.js Font (next/font).
- * Next.js uses Fontsource + build-time subsetting (~100KB of code).
- * TW does runtime subsetting with a tiny (~2KB) runtime.
+ * Subsetting happens at runtime with a ~2KB runtime, so there is no
+ * build-time font pipeline to run.
  *
  * Features:
  * - Self-host Google Fonts (no external requests -- GDPR friendly)
@@ -57,12 +56,11 @@ export interface FontMetrics {
 /**
  * Optimize a font for self-hosting.
  *
- * Next.js approach: downloads font at build time, subsets, stores in .next/static.
- * TW approach: same, but stores in .tw/fonts and generates CSS at build time.
- * TW is faster because:
- * - No runtime font loading script (~20KB in Next.js)
+ * The font is downloaded and subset at build time, stored in .tw/fonts, and
+ * the CSS is generated at build time too:
+ * - no runtime font loading script
  * - CSS is inlined in HTML (no extra request)
- * - Fallback metrics prevent CLS (same as Next.js)
+ * - fallback metrics prevent CLS
  */
 export function optimizeFont(config: FontConfig): OptimizedFont {
   const display = config.display ?? "swap";

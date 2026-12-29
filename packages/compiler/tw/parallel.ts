@@ -1,9 +1,9 @@
 /**
  * Parallel Compilation -- compile multiple .tw files simultaneously using worker threads.
  *
- * TW's parallel compilation is faster than Next.js because:
- * - Next.js: Turbopack uses a thread pool but with Rust overhead per task
- * - TW: Bun spawns workers with near-zero overhead, or uses native threads via Rust
+ * Two ways to run the work in parallel:
+ * - Bun workers, spawned with near-zero overhead
+ * - native threads through the Rust backend
  *
  * For N files:
  * - Sequential: N x compile_time
@@ -147,9 +147,9 @@ function detectCoreCount(): number {
 /**
  * Incremental HMR -- only send the changed part of the output to the browser.
  *
- * TW's HMR is faster than Next.js because:
- * - Next.js: re-compiles entire module graph, sends full new module
- * - TW: diffs old vs new output, sends only the changed CSS/JS chunk
+ * Only the changed part goes to the browser:
+ * - the old and new output are diffed
+ * - only the changed CSS/JS chunk is sent over the WebSocket
  *
  * Example:
  *   User edits Button.tw
