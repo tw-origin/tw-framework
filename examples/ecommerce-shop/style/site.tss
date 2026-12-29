@@ -10,7 +10,7 @@
 .sitefoot .wrap { maxw 1080px; m 0 auto; padding 0 20px }
 .sitefoot .small { c #99a; fs 12px }
 .hero { mb 36px }
-.eyebrow { fs 12px; uppercase; ls 2px; c #99a; mb 8px }
+.eyebrow { fs 12px; tt uppercase; ls 2px; c #99a; mb 8px }
 .hero h1 { fs 36px; mb 10px; maxw 620px }
 .lede { c #445; maxw 600px; mb 18px; fs 16px }
 .cta { d flex; gap 12px; mb 8px }
@@ -21,7 +21,7 @@
 .card h3 { fs 16px }
 .card p { c #667; fs 13px; min-h 36px }
 .price { fw 800; fs 17px }
-.badge { fs 10px; uppercase; bg #111; c #fff; br 999px; p 2px 8px; w max-content }
+.badge { fs 10px; tt uppercase; bg #111; c #fff; br 999px; p 2px 8px; w max-content }
 .card a { mt auto; c #2563eb; fs 13px; fw 600 }
 .catrow { d grid; grid-template-columns repeat(3, 1fr); gap 16px; mb 36px }
 .cat { bg #f2f4f7; br 14px; p 22px; td none; c #223 }

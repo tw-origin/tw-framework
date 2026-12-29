@@ -33,6 +33,6 @@ describe("examples compile identically", () => {
   test("golden hash", () => {
     const { count, hash } = compileExamples();
     expect(count).toBe(68);
-    expect(hash).toBe("d723454dd64d8e40e3ba88ba9609ff8b8cc49b5e4bf07c0c5326bd377102a733");
+    expect(hash).toBe("bae128cc3816ba4295463b3a9592718c44bdbac3c66a567289b9e043110060a5");
   });
 });

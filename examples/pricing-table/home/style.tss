@@ -1,4 +1,4 @@
-.eyebrow { fs 12px; uppercase; ls 2px; c #99a; mb 8px }
+.eyebrow { fs 12px; tt uppercase; ls 2px; c #99a; mb 8px }
 .head h1 { fs 34px; mb 8px }
 .head p { c #445; maxw 560px; mb 32px }
 .tiers { d grid; grid-template-columns repeat(3, 1fr); gap 16px; mb 36px }
