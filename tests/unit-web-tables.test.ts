@@ -1,7 +1,7 @@
 /**
  * Web platform tables: MIME lookups, HTTP status codes, CSP directives in
  * the strict security preset, JS reserved words, and the shared hash
- * surface (Next.js it.each pattern).
+ * surface (one test per entry).
  */
 import { describe, expect, test } from "bun:test";
 import {

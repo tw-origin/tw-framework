@@ -1,5 +1,5 @@
 /**
- * End-to-end suite in the Next.js style (contributing/core/testing.md):
+ * End-to-end suite:
  * a complete isolated app is built (`tw build`) and served (`tw serve`)
  * on a random port; every assertion runs against real HTTP responses.
  * Pages, API routes, server actions, cache windows, middleware,

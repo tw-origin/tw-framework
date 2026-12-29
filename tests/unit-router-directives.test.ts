@@ -1,7 +1,7 @@
 /**
  * Route matching + compiler directive matrix: every route-shape pattern
  * matches its URLs and rejects others; every page-frontmatter directive
- * round-trips (Next.js it.each pattern).
+ * round-trips (one test per entry).
  */
 import { describe, expect, test } from "bun:test";
 import { compileSync } from "../packages/compiler/tw/index.ts";

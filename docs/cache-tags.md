@@ -144,16 +144,22 @@ fn actionPublish(request) {
 
 The dispatcher expires the family in the same request and answers with `x-tw-revalidated: products`. The client runtime already re-fetches the page after an action dispatch, so the user sees the fresh render without a manual reload — read-your-writes, with no new client API.
 
-## Comparison with Next.js 16
+## Cache directive reference
 
-| Concept | Next.js 16 | TW Framework |
-|---------|-----------|--------------|
-| opt-in cache marker | `"use cache"` string | `cache { }` directive / `fn cached` |
-| lifetime profile | `cacheLife('hours')` | `cache { life "hours" }` |
-| family tag | `cacheTag('x')` | `cache { tag "x" }` |
-| expire family | `revalidateTag('x')` | `revalidateTag("x")` from `"tw"` |
-| read-your-writes | `updateTag('x')` | action result `{ revalidateTag: "x" }` |
-| network boundary | `proxy.ts` | unchanged — `tw.config.ts` rewrites/redirects/headers + `middleware.twm` request logic were already separate |
+| What you want | Syntax |
+|---------------|--------|
+| opt in to caching | `cache { }` directive / `fn cached` |
+| pick a lifetime profile | `cache { life "hours" }` |
+| tag an entry | `cache { tag "x" }` |
+| expire a family now | `revalidateTag("x")` from `"tw"` |
+| read your own writes | action result `{ revalidateTag: "x" }` |
+
+The option names (`revalidate`, `stale`, `expire`, `tag`, `life`) are the same
+ones Next.js uses, so an existing config carries over unchanged.
+
+A request-level network boundary stays where it was: `tw.config.ts`
+rewrites/redirects/headers and `middleware.twm` request logic were already
+separate from the cache.
 
 ## Diagnostics
 

@@ -1,6 +1,6 @@
 /**
  * Event matrix: every EVENT_TYPES entry binds via on:<event>, every
- * EVENT_HANDLER_ATTRS entry passes through in HTML form (Next.js it.each).
+ * EVENT_HANDLER_ATTRS entry passes through in HTML form (one test per entry).
  */
 import { describe, expect, test } from "bun:test";
 import { compileSync } from "../packages/compiler/tw/index.ts";

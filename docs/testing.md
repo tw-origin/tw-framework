@@ -1,6 +1,6 @@
 # TW Framework — Testing
 
-This document covers one thing completely: how the framework's own test suite is organized and run — the unit matrix, the isolated e2e suite, and the conventions for adding tests. Modeled on Next.js's contributing/core/testing.md structure, adapted to TW's Bun-based toolchain.
+This document covers one thing completely: how the framework's own test suite is organized and run — the unit matrix, the isolated e2e suite, and the conventions for adding tests.
 
 ---
 
@@ -57,7 +57,7 @@ Known language quirks the matrix documents (not bugs, documented behavior):
 
 ## The Isolated E2E Suite
 
-`tests/e2e-isolated-app.test.ts` follows the Next.js `nextTestSetup` contract:
+`tests/e2e-isolated-app.test.ts` builds a complete app for each run:
 
 1. A complete fixture app is written into a fresh temp directory (pages, API routes, actions, middleware, tw.config.ts).
 2. `tw build` runs against it — a non-zero exit fails the suite.
