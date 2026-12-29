@@ -1,9 +1,7 @@
 /**
  * Build Profiler -- measures compile, bundle, and render performance.
  *
- * TW's profiler is more detailed than Next.js build output.
- * Next.js shows: "Compiled in 1.2s, Route (app) - 142 kB"
- * TW shows: per-file compile time, per-stage breakdown, cache hits,
+ * It reports per-file compile time, per-stage breakdown, cache hits,
  * bundle size per route, and suggestions for optimization.
  *
  * Usage:
@@ -151,15 +149,12 @@ export function generateReport(routes: RouteProfile[], bundles: BundleProfile[],
 }
 
 /**
- * Generate a comparison with estimated Next.js performance.
+ * Estimate a comparison against a baseline build.
  *
- * Based on benchmarks:
- * - Next.js compile: ~5ms per file (SWC)
- * - TW compile: ~1ms per file (Rust native)
- * - Next.js runtime: ~42KB (React)
- * - TW runtime: ~5KB (own VDOM)
- * - Next.js cold start: ~2s
- * - TW cold start: ~0.5s
+ * The baseline figures are fixed estimates:
+ * - compile: ~5ms per file
+ * - runtime: ~42KB
+ * - cold start: ~2s
  */
 export function generateComparison(twMs: number, twBundleKB: number): NextJsComparison {
   const nextMs = twMs * 5; // SWC is ~5x slower per-file

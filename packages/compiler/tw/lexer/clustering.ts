@@ -359,7 +359,7 @@ export async function* tokenizeStream(
  *   - Updated tokens (only changed region re-tokenized)
  *
  * This is the core of incremental compilation.
- * SWC does this for Next.js, TW does it natively.
+ * The re-tokenization runs in the lexer itself, with no separate tool.
  */
 /**
  * Incremental tokenizer -- re-tokenize only the changed region.

@@ -1,8 +1,7 @@
 /**
  * i18n -- internationalization with locale routing, translations, formatting.
  *
- * TW's i18n is built-in (no external dependency).
- * Next.js requires next-intl or react-i18next.
+ * i18n is built in -- no external dependency.
  *
  * Features:
  * - Locale-based routing (/en/about, /hi/about)

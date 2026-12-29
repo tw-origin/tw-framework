@@ -202,7 +202,7 @@ export class RouteRegistry {
       return "([^/]+)";
     });
 
-    // Handle [param] (Next.js style)
+    // Handle [param] segments
     processed = processed.replace(/\[([^\]]+)\]/g, (_, name) => {
       params.push(name);
       return "([^/]+)";

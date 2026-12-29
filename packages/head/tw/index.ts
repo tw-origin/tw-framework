@@ -1,10 +1,8 @@
 /**
  * @tw/Head — the TW Framework document-head engine.
  *
- * Next.js has no App-Router component for this (you pass a `metadata` object)
- * and the pages router version is a wrapper over raw tags. TW gives you a typed
- * component whose props compile to the right `<meta>` / `<link>` set, plus
- * `og()`, `twitter()` and `jsonLd()` builders so you never hand-write the
+ * A typed component whose props compile to the right `<meta>` / `<link>` set,
+ * plus `og()`, `twitter()` and `jsonLd()` builders so you never hand-write the
  * OpenGraph block again.
  *
  * Nothing from this package ships to the browser.

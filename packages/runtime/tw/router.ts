@@ -362,9 +362,8 @@ export function useRoute(): RouteLocation {
 // ---------------------------------------------------------------------------
 // Navigation hooks (docs/navigation-hooks.md)
 //
-// Next.js gives you usePathname / useSearchParams / useParams /
-// useSelectedLayoutSegment as four read-only imports. These do the same job
-// with the parsing built in, and useSearchParams can *write*.
+// Four hooks for reading the current URL, with the parsing built in.
+// useSearchParams can also write.
 // ---------------------------------------------------------------------------
 
 export interface PathnameMatch {

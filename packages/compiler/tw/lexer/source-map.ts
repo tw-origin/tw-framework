@@ -2,8 +2,7 @@
  * Source Map generation with VLQ (Variable Length Quantity) encoding.
  *
  * Source maps let debuggers map generated output back to original .tw source.
- * Next.js generates source maps via Webpack/Turbopack. TW generates them
- * directly in the codegen phase -- no separate tool needed.
+ * They are generated in the codegen phase -- no separate tool needed.
  *
  * VLQ encoding: Base64-encoded variable-length integers.
  * Each segment in the mappings string is: [genCol, sourceIdx, srcLine, srcCol, nameIdx?]

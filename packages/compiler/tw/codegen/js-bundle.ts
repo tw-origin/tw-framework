@@ -20,11 +20,11 @@
  * - Function inlining (inline simple helper functions)
  * - Tree shaking (remove unused exports)
  *
- * vs Next.js:
- * - Next.js ships ~40KB of React runtime. TW ships ~5KB.
- * - Next.js uses Fiber reconciliation. TW uses direct diff.
- * - Next.js wraps everything in React.createElement. TW uses h() shorthand.
- * - Next.js needs Babel/SWC to transpile JSX. TW generates JS directly.
+ * The output stays small because:
+ * - the runtime is ~5KB -- no component framework is shipped
+ * - the diff is a direct tree walk, not a reconciliation pass
+ * - elements are built with the h() shorthand, not a createElement call
+ * - JS is generated directly, so there is no JSX transpile step
  */
 
 import type { Program, ASTNode } from "../ast/nodes";

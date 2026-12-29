@@ -1,8 +1,7 @@
 /**
  * Image Optimizer -- resize, format conversion, lazy loading, responsive srcset.
  *
- * TW's image optimizer is simpler than Next.js Image but covers the key cases.
- * Next.js Image is ~50KB of runtime. TW's is ~3KB.
+ * The optimizer is ~3KB of runtime and covers the common cases.
  *
  * Features:
  * - Resize images on demand (query params: ?w=640&h=480)
@@ -144,7 +143,7 @@ export async function processImage(
 }
 
 function generateBlurPlaceholder(src: string): string {
-  // Generate a tiny (8x8) blurred LQIP image -- standard technique used by Next.js, Gatsby
+  // Generate a tiny (8x8) blurred LQIP image -- a common low-quality placeholder
   // In real implementation, would sample image and create base64
   return `data:image/svg+xml;base64,${Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect fill="#f0f0f0" width="8" height="8"/></svg>`

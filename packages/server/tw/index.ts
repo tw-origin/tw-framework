@@ -204,7 +204,7 @@ export class TWServer {
           typeof to === "string" ? { from, to } : { from, ...to });
       }
       // mistyped redirect fields were silently
-      // ignored -- a Next.js-style entry (source/destination/permanent)
+      // ignored -- an entry using source/destination/permanent
       // built fine and then 404'd at runtime. Map the known aliases AND
       // warn about anything still unrecognized.
       if (Array.isArray(cfgIn.redirects)) {
@@ -1460,13 +1460,13 @@ export class TWServer {
   }
 }
 
-// Edge Runtime (Next.js Edge parity)
+// Edge Runtime
 
-// Image Optimizer (Next.js Image parity)
+// Image Optimizer
 
-// Font Optimizer (Next.js Font parity)
+// Font Optimizer
 
-// i18n (Next.js i18n parity)
+// i18n
 
 // Compression (gzip/deflate/brotli)
 

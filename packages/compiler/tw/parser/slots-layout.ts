@@ -1,10 +1,6 @@
 /**
  * Slot & Layout parser -- slot resolution, layout chaining, template inheritance.
  *
- * In Next.js:
- *   - Layouts are `layout.tsx` files that wrap child pages
- *   - Slots are `@slot` folders for parallel routes
- *
  * In TW Framework:
  *   - Layouts are declared with `@layout 'name'` directive
  *   - Slots are `<slot name="main" />` elements in layout files
