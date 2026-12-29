@@ -227,6 +227,32 @@ Comments are stripped from production output.
 
 ---
 
+## Multi-line values
+
+A declaration may continue onto the next line when the line before it ends with
+a `,`, leaves a `(` open, or ends with a `\` outside a string (the `\` is
+dropped):
+
+```tss
+.a {
+  tr opacity 1s,
+     transform 1s
+  bg linear-gradient(
+    red,
+    blue)
+  p 10px \
+    12px
+}
+```
+
+A line that is merely indented does **not** continue the previous one. This is
+deliberate: `p 10px` followed by `12px` is two lines, not one value, and guessing
+from indentation would swallow a real declaration written without a `;`. Such a
+line produces nothing and is reported as `TW319`.
+
+Limitation: a `(` that is never closed keeps the value open to the end of the
+block. `TW310` reports the resulting value when `css-tree` is installed.
+
 ## Where TSS Files Live
 
 ```text
