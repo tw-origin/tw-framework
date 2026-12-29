@@ -8,7 +8,7 @@
 .product h3 { fs 17px }
 .desc { fs 13px; c #667; min-h 36px }
 .price { fs 18px; fw 700 }
-.badge { fs 10px; uppercase; bg #111; c #fff; br 999px; p 2px 8px; w max-content }
+.badge { fs 10px; tt uppercase; bg #111; c #fff; br 999px; p 2px 8px; w max-content }
 .product button { mt auto; p 10px; br 10px; bg #16a34a; c #fff; fw 600 }
 .about { bg #f6f7f9; br 14px; p 20px }
 .about ul { mt 8px; pl 18px }

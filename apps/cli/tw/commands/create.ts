@@ -657,7 +657,7 @@ a:hover { td underline }
 
   const homeTss = T(`// Home page (home/page.tw).
 .hero { mb 34px }
-.eyebrow { fs 12px; uppercase; ls 2px; c #99a; mb 8px }
+.eyebrow { fs 12px; tt uppercase; ls 2px; c #99a; mb 8px }
 .hero h1 { fs 34px; mb 10px }
 .lede { c #445; maxw 620px; fs 16px; mb 18px }
 .cta { d flex; gap 12px; mb 8px }

@@ -6,7 +6,7 @@
 .site { maxw 900px; m 0 auto; padding 28px 20px }
 .sitefoot { border-top 1px solid #eee; mt 40px; p 20px 0; c #99a; fs 13px; ta center }
 .hero h1 { fs 34px; mb 10px; maxw 560px }
-.eyebrow { fs 12px; uppercase; ls 2px; c #b45309; mb 8px }
+.eyebrow { fs 12px; tt uppercase; ls 2px; c #b45309; mb 8px }
 .lede { c #445; maxw 560px; fs 16px }
 .grid { d grid; grid-template-columns repeat(3, 1fr); gap 14px; mb 32px }
 .rcard { bg #faf5f0; br 14px; p 18px; td none; c #223 }

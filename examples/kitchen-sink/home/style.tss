@@ -1,4 +1,4 @@
-.eyebrow { fs 12px; uppercase; ls 2px; c #99a; mb 10px }
+.eyebrow { fs 12px; tt uppercase; ls 2px; c #99a; mb 10px }
 .head h1 { fs 34px; mb 10px }
 .head p { c #445; maxw 620px; mb 16px }
 .tabs { d flex; gap 8px; mb 8px }
