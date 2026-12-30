@@ -38,6 +38,15 @@ export function calculateTheTotalPrice(items) {
     expect(() => minifyJsSource(process.cwd(), bad)).not.toThrow();
   });
 
+  test("the fallback reports why, and returns the source unchanged", () => {
+    const bad = "function ( { not js";
+    const reasons: string[] = [];
+    const out = minifyJsSource(process.cwd(), bad, "es2019", (r) => reasons.push(r));
+    expect(out).toBe(bad);
+    expect(reasons).toHaveLength(1);
+    expect(reasons[0]).toContain("esbuild");
+  });
+
   test("the build command minifies the runtime it emits", () => {
     const build = readFileSync(join(import.meta.dir, "..", "apps", "cli", "tw", "commands", "build.ts"), "utf-8");
     expect(build).toContain("minifyJsSource");
