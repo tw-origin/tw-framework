@@ -4,6 +4,48 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.3.0]
+
+A minor release. TSS diagnostics now reach `tw build` and `tw dev`, not just
+`tw check`, and a `(` that is never closed is reported as `TW320`. `tw build`
+takes `--ignore` like `tw check`, a stylesheet shared by several pages no longer
+repeats its warning once per page, and a declaration can continue across lines.
+The blog, dashboard and minimal scaffolds and the webhook-log example are now
+full starters.
+
+```bash
+npm install tw-framework@2.3.0
+```
+
+### Added
+
+- **Multi-line TSS values.** A declaration continues onto the next line when the
+  line before it ends with `,`, leaves a `(` open, or ends with `\`.
+- **`TW320`:** a `(` that is never closed keeps the value open to the end of the
+  block and swallows the declarations after it.
+- **`TW321`:** a client JS file that could not be minified says so instead of
+  quietly emitting the unminified source.
+- **`tw build --ignore TW054,TW046`** silences a warning code, with the same
+  syntax as `tw check`.
+
+### Changed
+
+- `TW318`, `TW319` and `TW320` are reported by `tw build` and `tw dev`, not only
+  `tw check`.
+- A stylesheet imported by several pages reports its warning once per build.
+- `tw test` no longer builds a compiler bundle it never used; the Node path is
+  about a third faster.
+- The bench suite measures CLI cold start (`tw --version` from the built
+  bundle).
+
+### Fixed
+
+- `safeJsonParse` called itself instead of `JSON.parse` in three places, so it
+  never parsed anything.
+- `uppercase` was a bare token in nine example stylesheets and one scaffold
+  template, so no `text-transform` was ever emitted.
+- An inline style block's warning now carries the page's path.
+
 ## [2.2.0]
 
 A minor release. `tw check` now reports a TSS token that is neither a shorthand
