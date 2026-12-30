@@ -196,6 +196,18 @@ export function walkClientGraph(entryFiles: string[], opts: WalkOptions = {}): B
           if (!clientSafe) layer = "lib";
         }
       }
+      else if (/^lib(\/|$)/.test(spec)) {
+        // A bare `lib/x` is the project's lib/ root (docs/server-data.md) --
+        // the same server-only module a relative path into it reaches. The
+        // walk only looked at relative specifiers, so this form slipped past.
+        const resolvedBare = opts.rootDir ? resolveLocal(spec, opts.rootDir) : null;
+        const libRootBare = opts.rootDir ? resolve(opts.rootDir, "lib") : null;
+        if (resolvedBare && libRootBare && (resolvedBare === libRootBare || resolvedBare.startsWith(libRootBare + sep))) {
+          let clientSafeBare = false;
+          try { clientSafeBare = hasMarker(readFileSync(resolvedBare, "utf8"), CLIENT_SAFE_MARKER); } catch { /* unreadable */ }
+          if (!clientSafeBare) layer = "lib";
+        }
+      }
       else if (spec === SERVER_ONLY_MARKER) layer = "L4";
       else if (spec === CLIENT_SAFE_MARKER) continue; // the opt-out marker itself
       else if (spec.startsWith("node:") || DENY_NODE_BUILTINS.has(spec)) layer = "L1";
