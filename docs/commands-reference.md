@@ -192,6 +192,7 @@ Compiles all files and produces optimized output in `.tw/`.
 | Flag | Description | Default |
 |------|-------------|---------|
 | `--minify` | Minify output (HTML, CSS, JS) | true |
+| `--ignore TW054,TW046` | Do not print these warning codes (same syntax as `tw check`: repeatable, comma or space separated, `--ignore=X`). Errors are never filtered. | none |
 | `--no-minify` | Disable minification | false |
 | `--sourcemap` | Generate source maps | true |
 | `--no-sourcemap` | Disable source maps | false |
