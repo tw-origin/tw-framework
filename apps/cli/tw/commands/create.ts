@@ -1012,9 +1012,12 @@ main { flex 1; width 100% }
 // --- Blog Template -----------------------------------------------------
 
 async function createBlogProject(dir: string, name: string): Promise<void> {
-  // home/layout.tw
+  for (const d of [["home"], ["home", "about"], ["home", "blog", "[slug]"], ["home", "api", "posts"], ["home", "api", "posts", "[slug]"], ["components"], ["lib"], ["style"]]) {
+    await mkdir(join(dir, ...d), { recursive: true });
+  }
+
   const layoutTw = `import "@./style/global.tss"
-import Header from "@./components/Header.tw"
+import "@./style/site.tss"
 
 html {
   head {
@@ -1023,262 +1026,446 @@ html {
     title "{page.title}"
   }
   body {
-    Header { }
-    main { slot { } }
+    header.site-header {
+      a.brand "${name}" { href "/" }
+      nav.site-nav {
+        a.nav-link "Posts" { href "/" }
+        a.nav-link "About" { href "/about" }
+      }
+    }
+    main.site-main {
+      slot { }
+    }
+    footer.site-footer {
+      p "Built with TW Framework"
+    }
   }
 }
 `;
-
   await writeFile(join(dir, "home", "layout.tw"), layoutTw);
   console.log("  \u2713 home/layout.tw");
 
-  // home/page.tw -> /
-  const pageTw = `import "@./style/blog.tss"
+  const pageTw = `import "@./style/home.tss"
+import PostCard from "@./components/PostCard.tw"
+import { posts } from "@./lib/posts"
 
 page {
-  title "${name}"
+  title "${name} -- Posts"
   render static
 }
 
-state {
-  posts = [
-    { title: "First Post", slug: "first-post" },
-    { title: "Second Post", slug: "second-post" }
-  ]
+section.hero {
+  h1 "Latest posts"
+  p "Short notes on routing, caching and the compiler."
 }
 
-div.blog {
-
-  h1 "${name}"
-
-  for post in {posts} {
-    article.post-card {
-      h2 "{post.title}"
-      a.nav-link "Read more \u2192" {
-        href "/blog/{post.slug}"
-      }
-    }
-  }
-
+section.post-list {
+  {posts.map(post =>
+    PostCard { slug "{post.slug}" title "{post.title}" excerpt "{post.excerpt}" date "{post.date}" }
+  )}
 }
 `;
-
   await writeFile(join(dir, "home", "page.tw"), pageTw);
   console.log("  \u2713 home/page.tw");
 
-  // home/blog/[slug]/page.tw -> /blog/:slug
-  await mkdir(join(dir, "home", "blog", "[slug]"), { recursive: true });
-  const postTw = `import "@./style/post.tss"
+  const aboutTw = `import "@./style/home.tss"
 
 page {
-  title "Blog Post"
+  title "About -- ${name}"
+  render static
+}
+
+section.hero {
+  h1 "About"
+  p "A blog built with TW Framework. Posts live in lib/posts.ts; each one is a route under /blog."
+}
+`;
+  await writeFile(join(dir, "home", "about", "page.tw"), aboutTw);
+  console.log("  \u2713 home/about/page.tw");
+
+  const postTw = `import "@./style/post.tss"
+import { getPost } from "@./lib/posts"
+
+page {
+  title "Post"
   render ssr
 }
 
 article.post {
-  h1 "Blog Post"
-  p "This is a blog post page."
-  a.nav-link "\u2190 Back home" {
-    href "/"
-  }
+  h1 "{getPost(params.slug).title}"
+  p.meta "{getPost(params.slug).date}"
+  p "{getPost(params.slug).body}"
+  a.nav-link "\u2190 All posts" { href "/" }
 }
 `;
-
   await writeFile(join(dir, "home", "blog", "[slug]", "page.tw"), postTw);
   console.log("  \u2713 home/blog/[slug]/page.tw");
 
-  // home/api/posts/route.twm -> /api/posts
-  await mkdir(join(dir, "home", "api", "posts"), { recursive: true });
-  const apiTw = `fn get(request) {
-  return {
-    status: 200,
-    json: {
-      data: [
-        { id: 1, title: "First Post", slug: "first-post" },
-        { id: 2, title: "Second Post", slug: "second-post" }
-      ]
-    }
-  }
+  const notFoundTw = `import "@./style/home.tss"
+
+page {
+  title "Not found"
+  render static
+}
+
+section.hero {
+  h1 "404"
+  p "That post is not here."
+  a.nav-link "\u2190 Back to posts" { href "/" }
 }
 `;
+  await writeFile(join(dir, "home", "not-found.tw"), notFoundTw);
+  console.log("  \u2713 home/not-found.tw");
 
-  await writeFile(join(dir, "home", "api", "posts", "route.twm"), apiTw);
-  console.log("  \u2713 home/api/posts/route.twm");
-
-  // components/Header.tw
-  const headerTw = `import "@./style/header.tss"
-
-header.site-header {
-  nav.nav {
-    a.nav-link "Home" { href "/" }
-    a.nav-link "Posts" { href "/api/posts" }
-  }
+  const headerTw = `// Site header. The layout owns the markup; this component is the reusable
+// version for pages that want it inline.
+export default function Header() {
 }
 `;
-
   await writeFile(join(dir, "components", "Header.tw"), headerTw);
   console.log("  \u2713 components/Header.tw");
 
-  const globalTss = `* { margin 0; padding 0; box-sizing border-box }
-body { font-family system-ui, sans-serif; bg #0d1117; color #c9d1d9; line-height 1.6 }
-a { color #58a6ff; text-decoration none }
-`;
+  const postCardTw = `import "@./style/card.tss"
 
+export default function PostCard() {
+  article.card {
+    h2 "{title}"
+    p.card-excerpt "{excerpt}"
+    p.card-meta "{date}"
+    a.card-link "Read" { href "/blog/{slug}" }
+  }
+}
+`;
+  await writeFile(join(dir, "components", "PostCard.tw"), postCardTw);
+  console.log("  \u2713 components/PostCard.tw");
+
+  const postsTs = `export interface Post {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  body: string;
+}
+
+export const posts: Post[] = [
+  {
+    slug: "hello",
+    title: "Hello, TW Framework",
+    excerpt: "A page is a page.tw file. The folder decides the route.",
+    date: "2026-01-01",
+    body: "Every page.tw under home/ is a route. home/page.tw is /, home/about/page.tw is /about, and home/blog/[slug]/page.tw is /blog/:slug.",
+  },
+  {
+    slug: "caching",
+    title: "Cache windows",
+    excerpt: "revalidate tells the render cache how long an entry stays fresh.",
+    date: "2026-01-08",
+    body: "Add a cache block to a page or a fn cached handler and the render cache keeps the output until revalidate passes.",
+  },
+  {
+    slug: "tss",
+    title: "TSS in one paragraph",
+    excerpt: "Shorthands compile to real CSS. Unknown tokens are a warning, not silence.",
+    date: "2026-01-15",
+    body: "p 16px becomes padding: 16px. A token that is neither a shorthand nor a CSS property is reported as TW318 so it never disappears quietly.",
+  },
+];
+
+export function getPost(slug: string): Post {
+  return posts.find((p) => p.slug === slug) ?? posts[0];
+}
+`;
+  await writeFile(join(dir, "lib", "posts.ts"), postsTs);
+  console.log("  \u2713 lib/posts.ts");
+
+  const apiTw = `// GET /api/posts -- the same list the home page renders.
+import { posts } from "../../../../lib/posts"
+
+export async function GET() {
+  return Response.json({ count: posts.length, posts: posts.map((p) => ({ slug: p.slug, title: p.title })) })
+}
+`;
+  await writeFile(join(dir, "home", "api", "posts", "route.twm"), apiTw);
+  console.log("  \u2713 home/api/posts/route.twm");
+
+  const apiOneTw = `// GET /api/posts/:slug -- one post.
+import { getPost } from "../../../../../lib/posts"
+
+export async function GET(request) {
+  const slug = new URL(request.url).pathname.split("/").pop()
+  return Response.json(getPost(slug))
+}
+`;
+  await writeFile(join(dir, "home", "api", "posts", "[slug]", "route.twm"), apiOneTw);
+  console.log("  \u2713 home/api/posts/[slug]/route.twm");
+
+  const globalTss = `* { margin 0; padding 0; box-sizing border-box }
+
+body {
+  font-family system-ui, sans-serif
+  color #111827
+  background #ffffff
+  line-height 1.6
+}
+`;
   await writeFile(join(dir, "style", "global.tss"), globalTss);
   console.log("  \u2713 style/global.tss");
 
-  // style/header.tss -- imported by the generated pages/components; written so
-  // the import never dangles.
-  const headerTss = `// Site header styles (imported by components/Header.tw).
+  const siteTss = `.site-header {
+  maxw 720px
+  m 0 auto
+  p 20px
+  d flex
+  align-items center
+  justify-content space-between
+  border-bottom 1px solid #e5e7eb
+}
 
-.site-header {
-  bd-b 1px solid #30363d
-  p 1rem 1.5rem
+.brand {
+  fs 1.05rem
+  fw 600
+  c #111827
+  text-decoration none
+}
 
-  .nav {
-    d flex
-    g 1.25rem
+.site-nav {
+  d flex
+  gap 16px
+}
 
-    .nav-link {
-      c #c9d1d9
-      fw 500
+.nav-link {
+  c #4b5563
+  fs 0.9375rem
+  text-decoration none
+}
 
-      &:hover {
-        c #58a6ff
-      }
-    }
-  }
+.nav-link:hover { c #111827 }
+
+.site-main {
+  maxw 720px
+  m 0 auto
+  p 32px 20px
+}
+
+.site-footer {
+  maxw 720px
+  m 0 auto
+  p 20px
+  c #6b7280
+  fs 0.875rem
+  border-top 1px solid #e5e7eb
 }
 `;
-  await writeFile(join(dir, "style", "header.tss"), headerTss);
-  console.log("  \u2713 style/header.tss");
+  await writeFile(join(dir, "style", "site.tss"), siteTss);
+  console.log("  \u2713 style/site.tss");
 
-  // style/blog.tss -- imported by the generated pages/components; written so
-  // the import never dangles.
-  const blogTss = `// Blog listing page styles (imported by home/page.tw).
-
-.blog {
-  maxw 640px
-  m 0 auto
-  p 2rem 1rem
-
-  h1 {
-    fs 2rem
-    mb 1.5rem
-  }
+  const homeTss = `.hero {
+  mb 32px
 }
 
-.post-card {
-  bd 1px solid #30363d
-  br 8px
-  p 1rem 1.25rem
-  mb 1rem
+.hero h1 {
+  fs 2rem
+  lh 1.2
+  letter-spacing -0.02em
+  mb 8px
+}
 
-  h2 {
-    fs 1.25rem
-    mb 0.5rem
-  }
+.hero p {
+  c #4b5563
+  maxw 52ch
+}
 
-  .nav-link {
-    c #58a6ff
-    td none
-  }
+.post-list {
+  d flex
+  flex-direction column
+  gap 16px
 }
 `;
-  await writeFile(join(dir, "style", "blog.tss"), blogTss);
-  console.log("  \u2713 style/blog.tss");
+  await writeFile(join(dir, "style", "home.tss"), homeTss);
+  console.log("  \u2713 style/home.tss");
 
-  // style/post.tss -- imported by the generated pages/components; written so
-  // the import never dangles.
-  const postTss = `// Single post page styles (imported by home/blog/[slug]/page.tw).
+  const postTss = `.post h1 {
+  fs 1.75rem
+  lh 1.25
+  mb 8px
+}
 
-.post {
-  maxw 640px
-  m 0 auto
-  p 2rem 1rem
+.post .meta {
+  c #6b7280
+  fs 0.875rem
+  mb 24px
+}
 
-  h1 {
-    fs 1.75rem
-    mb 1rem
-  }
-
-  .post-body {
-    lh 1.6
-
-    p {
-      mb 1rem
-    }
-  }
-
-  .nav-link {
-    c #58a6ff
-    td none
-  }
+.post p {
+  maxw 68ch
+  mb 16px
 }
 `;
   await writeFile(join(dir, "style", "post.tss"), postTss);
   console.log("  \u2713 style/post.tss");
 
+  const cardTss = `.card {
+  border 1px solid #e5e7eb
+  br 10px
+  p 18px
 }
 
-// --- Dashboard Template -------------------------------------------------
+.card h2 {
+  fs 1.125rem
+  mb 6px
+}
 
-async function createDashboardProject(dir: string, name: string): Promise<void> {
-  // home/layout.tw -- dashboard shell
-  const layoutTw = `import "@./style/dashboard.tss"
+.card-excerpt {
+  c #4b5563
+  fs 0.9375rem
+  mb 8px
+}
 
-div.dashboard {
+.card-meta {
+  c #9ca3af
+  fs 0.8125rem
+  mb 10px
+}
 
-  aside.sidebar {
-    h3 "${name}"
-    nav {
-      a.nav-link "Dashboard" { href "/" }
-      a.nav-link "Settings" { href "/settings" }
-    }
-  }
-
-  main.main-content {
-    slot { }
-  }
-
+.card-link {
+  c #111827
+  fs 0.9375rem
+  fw 500
+  text-decoration none
 }
 `;
+  await writeFile(join(dir, "style", "card.tss"), cardTss);
+  console.log("  \u2713 style/card.tss");
 
+  const readme = `# ${name}
+
+A blog built with TW Framework.
+
+## Run
+
+\`\`\`bash
+npm run dev
+\`\`\`
+
+## Routes
+
+| Path | File |
+|------|------|
+| \`/\` | \`home/page.tw\` |
+| \`/about\` | \`home/about/page.tw\` |
+| \`/blog/:slug\` | \`home/blog/[slug]/page.tw\` |
+| \`/api/posts\` | \`home/api/posts/route.twm\` |
+| \`/api/posts/:slug\` | \`home/api/posts/[slug]/route.twm\` |
+
+Posts live in \`lib/posts.ts\`.
+`;
+  await writeFile(join(dir, "README.md"), readme);
+  console.log("  \u2713 README.md");
+}
+
+async function createDashboardProject(dir: string, name: string): Promise<void> {
+  for (const d of [["home"], ["home", "settings"], ["home", "reports"], ["home", "api", "stats"], ["components"], ["style"]]) {
+    await mkdir(join(dir, ...d), { recursive: true });
+  }
+
+  const layoutTw = `import "@./style/global.tss"
+import "@./style/dashboard.tss"
+
+html {
+  head {
+    meta charset "utf-8"
+    meta name "viewport" content "width=device-width, initial-scale=1"
+    title "{page.title}"
+  }
+  body {
+    div.dashboard {
+      aside.sidebar {
+        h3.sidebar-title "${name}"
+        nav.sidebar-nav {
+          a.nav-link "Overview" { href "/" }
+          a.nav-link "Reports" { href "/reports" }
+          a.nav-link "Settings" { href "/settings" }
+        }
+      }
+      div.shell {
+        header.shell-header {
+          h2.page-title "{page.title}"
+          span.user "Signed in as demo"
+        }
+        main.main-content {
+          slot { }
+        }
+      }
+    }
+  }
+}
+`;
   await writeFile(join(dir, "home", "layout.tw"), layoutTw);
   console.log("  \u2713 home/layout.tw");
 
-  // home/page.tw -> /
-  const pageTw = `page {
-  title "${name}"
+  const pageTw = `import "@./style/cards.tss"
+import StatCard from "@./components/StatCard.tw"
+
+page {
+  title "Overview"
   render static
 }
 
-state {
-  sidebarOpen = true
+section.stat-grid {
+  StatCard { label "Revenue" value "$48,210" delta "+12.4%" }
+  StatCard { label "Orders" value "1,284" delta "+3.1%" }
+  StatCard { label "Visitors" value "92,450" delta "-1.8%" }
+  StatCard { label "Refund rate" value "0.9%" delta "+0.1%" }
 }
 
-div.dashboard-home {
-  h1 "Dashboard"
-  p "Welcome to your dashboard."
+section.panel {
+  h2 "Recent activity"
+  p "Orders and signups from the last 24 hours land here."
 }
 `;
-
   await writeFile(join(dir, "home", "page.tw"), pageTw);
   console.log("  \u2713 home/page.tw");
 
-  // home/settings/page.tw -> /settings
-  await mkdir(join(dir, "home", "settings"), { recursive: true });
-  const settingsTw = `page {
+  const reportsTw = `import "@./style/cards.tss"
+
+page {
+  title "Reports"
+  render static
+}
+
+section.panel {
+  h2 "Reports"
+  p "Weekly and monthly summaries. Wire a route under home/api/ for the numbers."
+}
+
+section.stat-grid {
+  div.stat {
+    p.stat-label "This week"
+    p.stat-value "12,480"
+  }
+  div.stat {
+    p.stat-label "This month"
+    p.stat-value "48,910"
+  }
+}
+`;
+  await writeFile(join(dir, "home", "reports", "page.tw"), reportsTw);
+  console.log("  \u2713 home/reports/page.tw");
+
+  const settingsTw = `import "@./style/cards.tss"
+
+page {
   title "Settings"
   render static
 }
 
 state {
-  name = "Mlkraj"
-  email = "mlkraj@example.com"
+  name = "Demo Account"
+  email = "demo@example.com"
 }
 
-div.settings-form {
+section.panel {
+  h2 "Profile"
   div.field {
     label "Name"
     input.text type "text" value "{name}"
@@ -1287,25 +1474,249 @@ div.settings-form {
     label "Email"
     input.text type "email" value "{email}"
   }
-  button.btn on:click "save()" {
-    "Save Changes"
-  }
+  button.btn "Save changes"
 }
 `;
-
   await writeFile(join(dir, "home", "settings", "page.tw"), settingsTw);
   console.log("  \u2713 home/settings/page.tw");
 
-  const dashboardTss = `* { margin 0; padding 0; box-sizing border-box }
-body { font-family system-ui, sans-serif; bg #0d1117; color #c9d1d9 }
-.dashboard { d flex; min-height 100vh }
-.sidebar { w 240px; bg #161b22; p 1rem }
-.sidebar nav a { d block; color #c9d1d9; p 0.5rem; text-decoration none }
-.sidebar nav a:hover { color #58a6ff }
-.main-content { flex 1; p 2rem }
-.btn { bg #2563eb; color white; p 0.5rem 1rem; border none; br 4px; cursor pointer }
-`;
+  const notFoundTw = `import "@./style/cards.tss"
 
+page {
+  title "Not found"
+  render static
+}
+
+section.panel {
+  h2 "404"
+  p "That page is not part of the dashboard."
+  a.nav-link "Back to overview" { href "/" }
+}
+`;
+  await writeFile(join(dir, "home", "not-found.tw"), notFoundTw);
+  console.log("  \u2713 home/not-found.tw");
+
+  const statCardTw = `import "@./style/cards.tss"
+
+export default function StatCard() {
+  div.stat {
+    p.stat-label "{label}"
+    p.stat-value "{value}"
+    p.stat-delta "{delta}"
+  }
+}
+`;
+  await writeFile(join(dir, "components", "StatCard.tw"), statCardTw);
+  console.log("  \u2713 components/StatCard.tw");
+
+  const sidebarTw = `// Sidebar. The layout owns the markup; this component is the reusable version
+// for pages that want the nav inline.
+export default function Sidebar() {
+}
+`;
+  await writeFile(join(dir, "components", "Sidebar.tw"), sidebarTw);
+  console.log("  \u2713 components/Sidebar.tw");
+
+  const apiTw = `// GET /api/stats -- the numbers behind the stat cards.
+export async function GET() {
+  return Response.json({
+    revenue: 48210,
+    orders: 1284,
+    visitors: 92450,
+    refundRate: 0.009,
+  })
+}
+`;
+  await writeFile(join(dir, "home", "api", "stats", "route.twm"), apiTw);
+  console.log("  \u2713 home/api/stats/route.twm");
+
+  const globalTss = `* { margin 0; padding 0; box-sizing border-box }
+
+body {
+  font-family system-ui, sans-serif
+  color #111827
+  background #f9fafb
+  line-height 1.6
+}
+`;
+  await writeFile(join(dir, "style", "global.tss"), globalTss);
+  console.log("  \u2713 style/global.tss");
+
+  const dashboardTss = `.dashboard {
+  d flex
+  min-height 100vh
+}
+
+.sidebar {
+  w 240px
+  bg #111827
+  c #e5e7eb
+  p 20px
+  d flex
+  flex-direction column
+  gap 20px
+}
+
+.sidebar-title {
+  fs 1rem
+  fw 600
+  c #ffffff
+}
+
+.sidebar-nav {
+  d flex
+  flex-direction column
+  gap 4px
+}
+
+.sidebar-nav .nav-link {
+  c #9ca3af
+  fs 0.9375rem
+  text-decoration none
+  p 8px 10px
+  br 6px
+}
+
+.sidebar-nav .nav-link:hover {
+  bg #1f2937
+  c #ffffff
+}
+
+.shell {
+  flex 1
+  d flex
+  flex-direction column
+}
+
+.shell-header {
+  d flex
+  align-items center
+  justify-content space-between
+  p 18px 28px
+  bg #ffffff
+  border-bottom 1px solid #e5e7eb
+}
+
+.page-title {
+  fs 1.125rem
+  fw 600
+}
+
+.user {
+  c #6b7280
+  fs 0.875rem
+}
+
+.main-content {
+  p 28px
+}
+`;
   await writeFile(join(dir, "style", "dashboard.tss"), dashboardTss);
   console.log("  \u2713 style/dashboard.tss");
+
+  const cardsTss = `.stat-grid {
+  d grid
+  grid-template-columns repeat(4, 1fr)
+  gap 16px
+  mb 24px
+}
+
+.stat {
+  bg #ffffff
+  border 1px solid #e5e7eb
+  br 10px
+  p 18px
+}
+
+.stat-label {
+  c #6b7280
+  fs 0.8125rem
+  mb 6px
+}
+
+.stat-value {
+  fs 1.5rem
+  fw 600
+  letter-spacing -0.01em
+}
+
+.stat-delta {
+  c #059669
+  fs 0.8125rem
+  mt 6px
+}
+
+.panel {
+  bg #ffffff
+  border 1px solid #e5e7eb
+  br 10px
+  p 20px
+  mb 20px
+}
+
+.panel h2 {
+  fs 1rem
+  fw 600
+  mb 8px
+}
+
+.panel p {
+  c #4b5563
+  fs 0.9375rem
+}
+
+.field {
+  d flex
+  flex-direction column
+  gap 6px
+  mb 14px
+}
+
+.field label {
+  fs 0.875rem
+  c #374151
+}
+
+.text {
+  p 8px 10px
+  border 1px solid #d1d5db
+  br 6px
+  fs 0.9375rem
+}
+
+.btn {
+  bg #111827
+  c #ffffff
+  p 9px 16px
+  br 6px
+  fs 0.9375rem
+  border none
+}
+`;
+  await writeFile(join(dir, "style", "cards.tss"), cardsTss);
+  console.log("  \u2713 style/cards.tss");
+
+  const readme = `# ${name}
+
+A dashboard built with TW Framework.
+
+## Run
+
+\`\`\`bash
+npm run dev
+\`\`\`
+
+## Routes
+
+| Path | File |
+|------|------|
+| \`/\` | \`home/page.tw\` |
+| \`/reports\` | \`home/reports/page.tw\` |
+| \`/settings\` | \`home/settings/page.tw\` |
+| \`/api/stats\` | \`home/api/stats/route.twm\` |
+
+The sidebar and header come from \`home/layout.tw\`.
+`;
+  await writeFile(join(dir, "README.md"), readme);
+  console.log("  \u2713 README.md");
 }
