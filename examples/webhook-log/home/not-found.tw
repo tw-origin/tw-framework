@@ -1,0 +1,12 @@
+import "@./style/home.tss"
+
+page {
+  title "Not found"
+  render static
+}
+
+section.hero {
+  h1 "404"
+  p "That page is not part of the webhook log."
+  a.nav-link "Back to the overview" { href "/" }
+}

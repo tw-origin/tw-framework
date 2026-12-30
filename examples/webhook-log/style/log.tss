@@ -1,0 +1,12 @@
+.event-row {
+  d flex
+  justify-content space-between
+  border-bottom 1px solid #e5e7eb
+  p 10px 0
+  fs 0.875rem
+}
+
+.event-name { fw 600 }
+.event-at { c #6b7280 }
+.panel h2 { fs 1.05rem; mb 8px }
+.panel p { c #4b5563 }

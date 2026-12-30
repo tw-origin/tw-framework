@@ -1,0 +1,16 @@
+import "@./style/log.tss"
+
+page {
+  title "Live log -- Webhook Log"
+  render ssr
+}
+
+section.hero {
+  h1 "Live log"
+  p "Every event posted to /api/hook lands here. The list is read on each request, so it is never stale."
+}
+
+section.panel {
+  h2 "Try it"
+  p "curl -X POST http://localhost:3000/api/hook -H 'content-type: application/json' -d '{\"event\":\"deploy\"}'"
+}

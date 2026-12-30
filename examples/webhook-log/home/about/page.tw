@@ -1,0 +1,16 @@
+import "@./style/home.tss"
+
+page {
+  title "About -- Webhook Log"
+  render static
+}
+
+section.hero {
+  h1 "About"
+  p "The smallest honest event pipeline: POSTs append to a module log, GETs read it back. No cache anywhere -- the log is the fresh data."
+}
+
+section.why {
+  h2 "What it teaches"
+  p "POST receivers that store, GET viewers over the same state, and why a handler that reads request.body must not be fn cached."
+}
