@@ -148,10 +148,10 @@ echo "  tw --version ms:$TIMES"
 
 
 say "guard -- testPage and testRoute work from the installed package"
-# findCompiler() used to resolve the compiler at run time and missed in every
+# The compiler is resolved statically now, but it once missed in every
 # published tarball, so testPage threw MODULE_NOT_FOUND for users while the
-# repo's own tests stayed green (tw test sets TW_COMPILER_PATH). This runs the
-# same call a user makes, against the installed package.
+# repo's own tests stayed green. This runs the same call a user makes, against
+# the installed package.
 TESTPAGE_LOG="$WORK/testpage.log"
 # Resolve the local tarball, not the registry copy the scaffold installs for
 # itself -- the same `../node_modules` the build step above uses.

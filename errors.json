@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T06:31:55.947Z",
-  "count": 139,
+  "generatedAt": "2026-12-30T06:53:37.115Z",
+  "count": 140,
   "codes": {
     "TW001": {
       "message": "Unexpected token",
@@ -711,6 +711,11 @@
       "message": "A \"(\" in a .tss block is never closed, so the value runs to the end of the block",
       "severity": "warning",
       "category": "syntax"
+    },
+    "TW321": {
+      "message": "A client JS file could not be minified by esbuild, so the unminified source is emitted",
+      "severity": "warning",
+      "category": "build"
     },
     "TW317": {
       "message": "A secret environment value appears verbatim in the client bundle",
