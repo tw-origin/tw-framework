@@ -313,7 +313,11 @@ export async function compile(source: string, opts?: CompileOptions): Promise<Co
     }
 
     // .tss warnings raised while generating this file (TW318 / TW319 / TW320).
-    for (const w of ((result as any).warnings ?? []) as Diagnostic[]) diagnostics.push(w);
+    for (const w of ((result as any).warnings ?? []) as Diagnostic[]) {
+      // An inline style block has no file of its own; give it this page's path so
+      // two pages with the same warning are not treated as one.
+      diagnostics.push(w.filePath === "<style>" ? { ...w, filePath } : w);
+    }
   }
 
   // compiler.strict === false -> report errors as warnings.
@@ -398,7 +402,11 @@ export function compileSync(source: string, opts?: CompileOptions): CompileResul
     }
 
     // .tss warnings raised while generating this file (TW318 / TW319 / TW320).
-    for (const w of ((result as any).warnings ?? []) as Diagnostic[]) diagnostics.push(w);
+    for (const w of ((result as any).warnings ?? []) as Diagnostic[]) {
+      // An inline style block has no file of its own; give it this page's path so
+      // two pages with the same warning are not treated as one.
+      diagnostics.push(w.filePath === "<style>" ? { ...w, filePath } : w);
+    }
   }
 
   // compiler.strict === false -> report errors as warnings.
