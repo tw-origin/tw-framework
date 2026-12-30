@@ -207,7 +207,10 @@ export function minifyJsSource(
     mkdirSync(join(rootDir, OUT_ROOT), { recursive: true });
     writeFileSync(inPath, source);
     const r = spawnSync(bin, [inPath, "--minify", "--target=" + (target || "es2019"), "--format=iife", "--outfile=" + outPath], { cwd: rootDir });
-    if (r.status !== 0) { onFallback?.("esbuild exited with " + r.status); return source; }
+    if (r.status !== 0) {
+      onFallback?.(r.status === null ? "esbuild could not start" : "esbuild exited with " + r.status);
+      return source;
+    }
     const out = readFileSync(outPath, "utf-8");
     if (!out) { onFallback?.("esbuild produced no output"); return source; }
     return out;

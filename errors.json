@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T06:53:37.115Z",
+  "generatedAt": "2026-12-30T06:59:48.475Z",
   "count": 140,
   "codes": {
     "TW001": {
@@ -715,7 +715,7 @@
     "TW321": {
       "message": "A client JS file could not be minified by esbuild, so the unminified source is emitted",
       "severity": "warning",
-      "category": "build"
+      "category": "performance"
     },
     "TW317": {
       "message": "A secret environment value appears verbatim in the client bundle",

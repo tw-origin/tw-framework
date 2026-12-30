@@ -190,7 +190,7 @@ export const ERROR_CODES: Record<ErrorCode, { message: string; severity: Diagnos
   TW318: { message: "A TSS token is neither a shorthand nor a CSS property, so it compiles to an ignored declaration", severity: "warning", category: "syntax" },
   TW319: { message: "A line in a .tss block did not form a declaration and was ignored", severity: "warning", category: "syntax" },
   TW320: { message: "A \"(\" in a .tss block is never closed, so the value runs to the end of the block", severity: "warning", category: "syntax" },
-  TW321: { message: "A client JS file could not be minified by esbuild, so the unminified source is emitted", severity: "warning", category: "build" },
+  TW321: { message: "A client JS file could not be minified by esbuild, so the unminified source is emitted", severity: "warning", category: "performance" },
   TW317: { message: "A secret environment value appears verbatim in the client bundle", severity: "warning", category: "security" },
   TW310: { message: "A declaration value does not match the property's grammar", severity: "warning", category: "semantic" },
   TW308: { message: "Unrecognized at-rule in a stylesheet", severity: "warning", category: "syntax" },
