@@ -4,7 +4,7 @@ import { collectBuiltinImports, generateBuiltinTag, generateImageTag, resolveBui
 import { resolveForeignComponent, islandWrapper } from "./foreign-components";
 import { collectImports } from "../ast/walkers";
 import { evaluate, isTruthy as evalTruthy } from "../eval";
-import { compileTSS, validatePlainCss as _validatePlainCss } from "./tss";
+import { compileTSS, tssDiagnostics, validatePlainCss as _validatePlainCss } from "./tss";
 import { compileSCSS } from "./scss";
 // Node built-ins are imported statically (not via lazy require) so ESM bundles
 // keep working — a bare `require("node:fs")` is undefined inside an ESM bundle
@@ -348,6 +348,8 @@ export function collectTssImports(programs: Program[], ctx: CodegenContext): voi
             const src = readFileSync(abs, "utf-8");
             let css = /\.scss$/.test(abs) ? compileSCSS(src)
               : (/\.tss$/.test(abs) ? compileTSS(src) : _validatePlainCss(src, abs));
+            // Warnings from the stylesheet reach the build summary (TW318/319/320).
+            if (/\.tss$/.test(abs)) (ctx.tssWarnings ??= []).push(...tssDiagnostics(src, abs));
             if (css && /\.module\.(tss|css)$/.test(abs) && ctx.scopedStyles !== false) {
               const scopeMap: Record<string, string> = ((ctx as any).scopedClasses ??= {});
               css = css.replace(/\.(-?[A-Za-z_][\w-]*)/g, (_m: string, name: string) => {
@@ -1380,6 +1382,7 @@ function generateScriptBlock(node: ScriptBlock, ctx: CodegenContext): string {
 function generateStyleBlock(node: StyleBlock, ctx: CodegenContext): string {
   // Style blocks use TSS syntax (bg #fff) -- compile to real CSS.
   const css = compileTSS(node.content);
+  (ctx.tssWarnings ??= []).push(...tssDiagnostics(node.content, "<style>"));
   if (node.scoped && ctx.scopeId) {
     ctx.inlineStyles.push(addScope(css, ctx.scopeId));
   } else {

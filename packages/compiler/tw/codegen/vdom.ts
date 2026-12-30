@@ -476,7 +476,7 @@ export function generate(program: Program, stateVars?: Record<string, string>, g
     stateSeed,
     streamedSignals,
     derivedSpecs,
-    warnings: [],
+    warnings: (ctx.tssWarnings ?? []) as any,
     chunks: ctx.chunks,
     hydrationData: JSON.stringify(ctx.hydrationMarkers),
     metadata,

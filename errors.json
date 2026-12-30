@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T04:55:13.207Z",
-  "count": 138,
+  "generatedAt": "2026-12-30T06:31:55.947Z",
+  "count": 139,
   "codes": {
     "TW001": {
       "message": "Unexpected token",
@@ -704,6 +704,11 @@
     },
     "TW319": {
       "message": "A line in a .tss block did not form a declaration and was ignored",
+      "severity": "warning",
+      "category": "syntax"
+    },
+    "TW320": {
+      "message": "A \"(\" in a .tss block is never closed, so the value runs to the end of the block",
       "severity": "warning",
       "category": "syntax"
     },

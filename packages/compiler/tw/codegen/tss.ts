@@ -118,6 +118,31 @@ export interface IgnoredLine {
   text: string;
 }
 
+/** A "(" that is still open when the block ends (TW320). */
+export interface UnclosedParen {
+  line: number;
+  column: number;
+}
+
+// The position of the "(" that is never closed, if there is one. Strings are
+// skipped so `content "("` does not count.
+function findUnclosedParen(text: string, startLine: number): UnclosedParen | null {
+  let depth = 0;
+  let openIdx = -1;
+  let inStr: string | null = null;
+  let esc = false;
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === inStr) inStr = null; continue; }
+    if (c === '"' || c === "'") { inStr = c; continue; }
+    if (c === "(") { if (depth === 0) openIdx = k; depth++; }
+    else if (c === ")") depth = Math.max(0, depth - 1);
+  }
+  if (depth === 0 || openIdx < 0) return null;
+  const before = text.slice(0, openIdx).split("\n");
+  return { line: startLine + before.length - 1, column: before[before.length - 1].length + 1 };
+}
+
 /**
  * Merge lines that continue the previous one. A line continues when the line
  * before it ends on a comma, leaves a parenthesis open, or ends with a
@@ -291,9 +316,10 @@ export function compileTSS(source: string): string {
   return __twOut;
 }
 
-function __twCompileTSSInner(source: string): { css: string; ignored: IgnoredLine[] } {
+function __twCompileTSSInner(source: string): { css: string; ignored: IgnoredLine[]; unclosed: UnclosedParen[] } {
   const ignored: IgnoredLine[] = [];
-  if (!source || !source.trim()) return { css: "", ignored };
+  const unclosed: UnclosedParen[] = [];
+  if (!source || !source.trim()) return { css: "", ignored, unclosed };
   // Strip comments (string- and url()-aware)
   let src = stripTssComments(source);
 
@@ -443,6 +469,10 @@ function __twCompileTSSInner(source: string): { css: string; ignored: IgnoredLin
           pushDecl(blines.join(" "), bentries[0]);
         }
       }
+      if (buf.trim()) {
+        const uc = findUnclosedParen(buf, lineAt[bufStart]);
+        if (uc) unclosed.push(uc);
+      }
       buf = "";
       bufStart = i + 1;
       stack.pop();
@@ -457,7 +487,11 @@ function __twCompileTSSInner(source: string): { css: string; ignored: IgnoredLin
       i++;
     }
   }
-  if (buf.trim()) pushDecl(buf, splitBuf(buf, lineAt[bufStart])[0]);
+  if (buf.trim()) {
+    pushDecl(buf, splitBuf(buf, lineAt[bufStart])[0]);
+    const uc = findUnclosedParen(buf, lineAt[bufStart]);
+    if (uc) unclosed.push(uc);
+  }
 
   const ser = (node: TssNode, parentSel: string): string[] => {
     if (node.kind === "rule") {
@@ -482,7 +516,7 @@ function __twCompileTSSInner(source: string): { css: string; ignored: IgnoredLin
 
   const out: string[] = [...statements];
   for (const node of root) out.push(...ser(node, ""));
-  return { css: out.join("\n"), ignored };
+  return { css: out.join("\n"), ignored, unclosed };
 }
 
 /**
@@ -627,6 +661,7 @@ export function validateCssStructure(source: string, filePath: string): CssFindi
 // ---------------------------------------------------------------------------
 
 import { CSS_PROPERTIES } from "./css-properties";
+import type { Diagnostic } from "../diagnostics/types";
 
 /** Tokens that look like a shorthand but are not one, mapped to the real one. */
 export const TSS_ALIASES: Record<string, string> = {
@@ -730,6 +765,8 @@ export interface CompiledWithMap {
   declarations: SourceDecl[];
   /** Lines that looked like declarations but produced no CSS (TW319). */
   ignored: IgnoredLine[];
+  /** A "(" that is never closed, so the value runs to the end of the block (TW320). */
+  unclosed: UnclosedParen[];
 }
 
 /**
@@ -773,10 +810,60 @@ export function collectSourceDecls(source: string): SourceDecl[] {
   return out;
 }
 
+
+/**
+ * Warnings for one .tss source: TW318 (a token that is neither a shorthand nor
+ * a CSS property), TW319 (a line that produced no CSS) and TW320 (a "(" that
+ * is never closed). Warnings only -- the CSS is unchanged.
+ */
+export function tssDiagnostics(source: string, filePath = "<tss>"): Diagnostic[] {
+  const out: Diagnostic[] = [];
+  for (const u of findUnknownProperties(source, filePath)) {
+    out.push({
+      severity: "warning",
+      message: u.message,
+      line: u.line,
+      col: u.column,
+      filePath,
+      code: "TW318",
+      suggestions: u.suggestion ? [u.suggestion] : [],
+      category: "syntax",
+    });
+  }
+  const m = compileTSSWithMap(source);
+  for (const ig of m.ignored) {
+    out.push({
+      severity: "warning",
+      message: `"${ig.text}" did not form a declaration and was ignored; join it to the previous line with a trailing \\ or ,`,
+      line: ig.line,
+      col: ig.column,
+      filePath,
+      code: "TW319",
+      suggestions: [],
+      category: "syntax",
+    });
+  }
+  for (const uc of m.unclosed) {
+    out.push({
+      severity: "warning",
+      message: `"(" is never closed; the value runs to the end of the block and swallows the declarations after it`,
+      line: uc.line,
+      col: uc.column,
+      filePath,
+      code: "TW320",
+      suggestions: [],
+      category: "syntax",
+    });
+  }
+  return out;
+}
+
 export function compileTSSWithMap(source: string): CompiledWithMap {
+  const inner = __twCompileTSSInner(source);
   return {
     css: compileTSS(source),
     declarations: collectSourceDecls(source),
-    ignored: __twCompileTSSInner(source).ignored,
+    ignored: inner.ignored,
+    unclosed: inner.unclosed,
   };
 }

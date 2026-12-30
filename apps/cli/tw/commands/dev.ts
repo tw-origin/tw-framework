@@ -30,17 +30,18 @@ function findCompilerPath(): string {
   return resolve(process.cwd(), "packages/compiler/tw/index.ts");
 }
 
+let _tssDiagnostics: any;
 let { compileSync, registerComponentTemplate, clearComponentRegistry, generateWithLayout, generateWithLayoutChain, compileTSS: _compileTSS, beginCssRouteCapture, endCssRouteCapture, getCapturedCssRoutes, getCssChunks, hashCss, routeToCssName } = { compileSync: null, registerComponentTemplate: null, clearComponentRegistry: null, generateWithLayout: null, generateWithLayoutChain: null, compileTSS: null, beginCssRouteCapture: null, endCssRouteCapture: null, getCapturedCssRoutes: null, getCssChunks: null, hashCss: null, routeToCssName: null };
 try {
   const _m = await import("../../../../packages/compiler/tw/index.ts");
   compileSync = _m.compileSync; registerComponentTemplate = _m.registerComponentTemplate;
   clearComponentRegistry = _m.clearComponentRegistry; generateWithLayout = _m.generateWithLayout;
-  generateWithLayoutChain = _m.generateWithLayoutChain; _compileTSS = _m.compileTSS; beginCssRouteCapture = _m.beginCssRouteCapture; endCssRouteCapture = _m.endCssRouteCapture; getCapturedCssRoutes = _m.getCapturedCssRoutes; getCssChunks = _m.getCssChunks; hashCss = _m.hashCss; routeToCssName = _m.routeToCssName;
+  generateWithLayoutChain = _m.generateWithLayoutChain; _compileTSS = _m.compileTSS; _tssDiagnostics = _m.tssDiagnostics; beginCssRouteCapture = _m.beginCssRouteCapture; endCssRouteCapture = _m.endCssRouteCapture; getCapturedCssRoutes = _m.getCapturedCssRoutes; getCssChunks = _m.getCssChunks; hashCss = _m.hashCss; routeToCssName = _m.routeToCssName;
 } catch {
   const _m: any = await import(findCompilerPath());
   compileSync = _m.compileSync; registerComponentTemplate = _m.registerComponentTemplate;
   clearComponentRegistry = _m.clearComponentRegistry; generateWithLayout = _m.generateWithLayout;
-  generateWithLayoutChain = _m.generateWithLayoutChain; _compileTSS = _m.compileTSS; beginCssRouteCapture = _m.beginCssRouteCapture; endCssRouteCapture = _m.endCssRouteCapture; getCapturedCssRoutes = _m.getCapturedCssRoutes; getCssChunks = _m.getCssChunks; hashCss = _m.hashCss; routeToCssName = _m.routeToCssName;
+  generateWithLayoutChain = _m.generateWithLayoutChain; _compileTSS = _m.compileTSS; _tssDiagnostics = _m.tssDiagnostics; beginCssRouteCapture = _m.beginCssRouteCapture; endCssRouteCapture = _m.endCssRouteCapture; getCapturedCssRoutes = _m.getCapturedCssRoutes; getCssChunks = _m.getCssChunks; hashCss = _m.hashCss; routeToCssName = _m.routeToCssName;
 }
 
 // Route stylesheets captured per request: <name> -> css, served at /assets/.
@@ -460,6 +461,22 @@ export async function devCommand(): Promise<void> {
   const publicDir = join(rootDir, "public");
   const stylePath = join(rootDir, "style.css");
 
+  // TSS warnings are printed once per file, and again only when that file's
+  // warnings change -- a rebuild after editing an unrelated page stays quiet.
+  const tssWarned = new Map<string, string>();
+  const reportTssWarnings = (file: string, src: string): void => {
+    if (typeof _tssDiagnostics !== "function") return;
+    let diags: any[] = [];
+    try { diags = _tssDiagnostics(src, file) || []; } catch { return; }
+    const sig = diags.map((d) => d.code + ":" + d.line + ":" + d.col).join(",");
+    if ((tssWarned.get(file) ?? "") === sig) return;
+    tssWarned.set(file, sig);
+    for (const d of diags) {
+      console.log("    \x1b[33m!\x1b[0m " + d.code + " line " + d.line + ", col " + d.col + ": " + d.message);
+      console.log("      " + file);
+    }
+  };
+
   // Load CSS: documented convention is style/*.tss (see docs/project-tree.md)
   let css = DEFAULT_CSS;
   {
@@ -467,7 +484,11 @@ export async function devCommand(): Promise<void> {
     const parts: string[] = [];
     if (existsSync(styleDir)) {
       for (const f of readdirSync(styleDir).filter(f => f.endsWith(".tss")).sort()) {
-        try { parts.push(_compileTSS(readFileSync(join(styleDir, f), "utf-8"))); }
+        try {
+          const src = readFileSync(join(styleDir, f), "utf-8");
+          parts.push(_compileTSS(src));
+          reportTssWarnings(join(styleDir, f), src);
+        }
         catch (e: any) { console.log("    Warning: failed to compile " + f + ": " + e.message); }
       }
     }
