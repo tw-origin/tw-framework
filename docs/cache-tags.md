@@ -154,8 +154,9 @@ The dispatcher expires the family in the same request and answers with `x-tw-rev
 | expire a family now | `revalidateTag("x")` from `"tw"` |
 | read your own writes | action result `{ revalidateTag: "x" }` |
 
-The option names (`revalidate`, `stale`, `expire`, `tag`, `life`) are the same
-ones Next.js uses, so an existing config carries over unchanged.
+The `stale`, `revalidate` and `expire` fields of a profile are the same ones
+the `cacheLife` profiles in Next.js use, so a profile definition carries over
+unchanged. `life` and `tag` are specific to TW.
 
 A request-level network boundary stays where it was: `tw.config.ts`
 rewrites/redirects/headers and `middleware.twm` request logic were already
