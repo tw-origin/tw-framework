@@ -427,7 +427,7 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
     }
   } else if (existsSync(pluginsDir)) {
     for (const file of readdirSync(pluginsDir)) {
-      if (/\.ts$/.test(file) && !file.endsWith(".d.ts")) specs.push(file.replace(/\.ts$/, ""));
+      if (/\.(ts|js|mjs)$/.test(file) && !file.endsWith(".d.ts")) specs.push(file.replace(/\.(ts|js|mjs)$/, ""));
     }
   }
 
@@ -447,7 +447,12 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
       );
     }
     try {
-      const mod: any = await import(pathToFileURL(resolved.file).href);
+      // A .ts plugin needs a transform on Node (it cannot import TypeScript
+      // directly); twImportTs does that, and is a plain import on Bun. A .js or
+      // .mjs plugin loads as-is on both.
+      const mod: any = /\.ts$/.test(resolved.file)
+        ? await (await import("@tw/shared/tw/node-import")).twImportTs(resolved.file)
+        : await import(pathToFileURL(resolved.file).href);
       const plugin: TWPlugin | undefined = mod.default ?? mod.plugin;
       if (!plugin || typeof plugin.name !== "string") {
         (logger ?? console).warn?.(`  Plugin skipped (no name export): ${spec}`);

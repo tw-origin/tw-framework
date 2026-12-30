@@ -181,8 +181,8 @@ npm install tw-plugin-analytics
 ## How a package plugin runs
 
 A published plugin is the same object as a local one — the only difference is
-where the file lives. It loads as a TypeScript/JavaScript module at serve time,
-so **run the server with Bun** (`tw serve`, or `tw adapter bun`).
+where the file lives. It loads at serve time on both runtimes: a `.js` or `.mjs`
+plugin as-is, a `.ts` plugin transformed with esbuild on Node.
 
 The failure guarantees are unchanged: a plugin whose hook throws is disabled
 with a logged warning and the request continues; a package that fails to import
