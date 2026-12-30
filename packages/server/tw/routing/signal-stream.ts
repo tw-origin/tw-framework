@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 /**
  * Signal Streaming hub (docs/signal-streaming.md) — the server side of
  * `render signalStream` pages.
@@ -191,20 +194,35 @@ export class SignalHub {
   }
 
   /** Build the replay/snapshot preamble for a connecting client. */
-  connectPayloads(since: number, declared: Map<string, string>, session?: string): string[] {
+  connectPayloads(
+    since: number,
+    declared: Map<string, string>,
+    session?: string,
+    page?: { defaults?: Record<string, any>; kinds?: Record<string, string> },
+  ): string[] {
     const out: string[] = [];
     // v2: a FRESH client (no sequence yet) gets ONE snapshot frame instead
     // of a full history replay -- after N updates a new visitor used to
     // receive all N frames just to learn the current values.
-    if (since <= 0 && this.values.size > 0) {
+    //
+    // The frame is sent even when the hub holds nothing yet: the first visitor
+    // of a streamed page used to get an empty response until someone called
+    // setSignal(). Values the hub has no entry for fall back to the page's own
+    // default (__tw_state in the built page).
+    if (since <= 0) {
       const snap: Record<string, any> = {};
       for (const [name, value] of this.values) {
         if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) })
             && this.deliversTo(declared, [name])) snap[name] = value;
       }
-      if (Object.keys(snap).length > 0) {
-        out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
+      for (const [name, value] of Object.entries(page?.defaults ?? {})) {
+        if (name in snap) continue;
+        const kind = page?.kinds?.[name] ?? this.kinds.get(name) ?? "public";
+        // A private signal's default goes only to a client that declares it.
+        if (kind !== "public" && !declared.has(name)) continue;
+        snap[name] = value;
       }
+      out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
       return out;
     }
     const hasCoverage =
@@ -323,10 +341,41 @@ export function sseFrameWithId(payload: string): string {
  * inside TWServer -- `tw dev` had NO signal endpoint at all, so
  * `render signalStream` pages were dead in development. Shared now.
  */
+
+// A streamed page is built to <staticDir>/<route>/index.html and carries its
+// signal defaults in __tw_state and the signal kinds in __TW_SIGNALS__. Both
+// are read once per route and kept.
+const pageSignalCache = new Map<string, { defaults: Record<string, any>; kinds: Record<string, string> } | undefined>();
+
+export function loadPageSignals(
+  staticDir: string | undefined,
+  route: string | undefined,
+): { defaults: Record<string, any>; kinds: Record<string, string> } | undefined {
+  if (!staticDir || !route) return undefined;
+  const key = staticDir + "|" + route;
+  if (pageSignalCache.has(key)) return pageSignalCache.get(key);
+  let res: { defaults: Record<string, any>; kinds: Record<string, string> } | undefined;
+  try {
+    const rel = route === "/" ? "index.html" : route.replace(/^\/+/, "") + "/index.html";
+    const file = join(staticDir, rel);
+    if (existsSync(file)) {
+      const html = readFileSync(file, "utf-8");
+      const st = /<script id="__tw_state" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+      const sg = /<script id="__TW_SIGNALS__" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+      res = {
+        defaults: st ? JSON.parse(st[1]) : {},
+        kinds: sg ? (JSON.parse(sg[1]).signals ?? {}) : {},
+      };
+    }
+  } catch { /* no built page for this route -- hub values only */ }
+  pageSignalCache.set(key, res);
+  return res;
+}
+
 export function createSignalStream(
   request: Request,
   url: URL,
-  opts?: { maxClients?: number; maxHistory?: number },
+  opts?: { maxClients?: number; maxHistory?: number; staticDir?: string },
 ): Response {
   const hub = getSignalHub();
   if (opts && (!(hub as any).__cfg)) {
@@ -391,7 +440,8 @@ export function createSignalStream(
       };
       client.close = cleanup;
       // Resume: replay missed updates or send a fresh snapshot
-      for (const payload of hub.connectPayloads(since, declared, session)) {
+      const page = loadPageSignals(opts?.staticDir, url.searchParams.get("route") ?? undefined);
+      for (const payload of hub.connectPayloads(since, declared, session, page)) {
         try { controller.enqueue(sse(payload)); } catch { break; }
       }
       // Keep-alive comment every 25s so proxies do not idle the connection

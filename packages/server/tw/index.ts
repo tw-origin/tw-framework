@@ -571,7 +571,7 @@ export class TWServer {
             open: (ws: any) => {
               try {
                 const u = new URL(ws.data?.url ?? "http://localhost/_tw/ws");
-                ws.data.signalClient = attachSignalSocket(ws, u);
+                ws.data.signalClient = attachSignalSocket(ws, u, this.options.staticDir ?? join(this.options.rootDir, ".tw"));
               } catch { /* leave the socket unregistered */ }
             },
             message: (ws: any, raw: any) => {
@@ -992,7 +992,10 @@ export class TWServer {
    */
   private handleSignalStream(request: Request, url: URL): Response {
     const cfg = (this.options as any).config?.signalStream;
-    return createSignalStream(request, url, cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : undefined);
+    return createSignalStream(request, url, {
+      ...(cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : {}),
+      staticDir: this.options.staticDir ?? join(this.options.rootDir, ".tw"),
+    });
   }
 
   private async handleClientSignalWrite(request: Request): Promise<Response> {
@@ -1194,7 +1197,7 @@ export class TWServer {
     // "long-poll"). Answers with {"v":1,"frames":[...]} straight away when
     // frames are pending, otherwise holds the request open briefly.
     if (pathname === "/_tw/poll") {
-      return createSignalLongPoll(request, url);
+      return createSignalLongPoll(request, url, { staticDir: this.options.staticDir ?? join(this.options.rootDir, ".tw") });
     }
 
     // /_tw/signal — v2 client->server push (config-gated, public-only)
