@@ -108,6 +108,9 @@
     "packages/plugins": {
       "name": "@tw/plugins",
       "version": "2.3.0",
+      "dependencies": {
+        "@tw/shared": "workspace:*",
+      },
     },
     "packages/runtime": {
       "name": "@tw/runtime",
