@@ -62,4 +62,19 @@ describe("tw build warnings", () => {
     rmSync(dir, { recursive: true, force: true });
     expect(r.out).toContain("TW319");
   }, 90000);
+
+  test("two pages with the same inline style warning are two warnings", () => {
+    const dir = mkdtempSync(join(tmpdir(), "tw-warn-inline-"));
+    for (let i = 0; i < 2; i++) {
+      const sub = i === 0 ? "home" : join("home", "q");
+      mkdirSync(join(dir, sub), { recursive: true });
+      writeFileSync(
+        join(dir, sub, "page.tw"),
+        'page {\n  title "t"\n  render static\n}\n\nstyle {\n  .x { p 10px; uppercase }\n}\n\nh1 "hi"\n',
+      );
+    }
+    const r = build(dir);
+    rmSync(dir, { recursive: true, force: true });
+    expect(r.out.split("TW319").length - 1).toBe(2);
+  }, 90000);
 });
