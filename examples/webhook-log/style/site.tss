@@ -1,0 +1,37 @@
+.site-header {
+  maxw 760px
+  m 0 auto
+  p 20px
+  d flex
+  align-items center
+  justify-content space-between
+  border-bottom 1px solid #e5e7eb
+}
+
+.brand {
+  fs 1.05rem
+  fw 600
+  c #1f2937
+  text-decoration none
+}
+
+.site-nav { d flex; gap 16px }
+
+.nav-link {
+  c #4b5563
+  fs 0.9375rem
+  text-decoration none
+}
+
+.nav-link:hover { c #111827 }
+
+.site-main { maxw 760px; m 0 auto; p 32px 20px }
+
+.site-footer {
+  maxw 760px
+  m 0 auto
+  p 20px
+  c #6b7280
+  fs 0.875rem
+  border-top 1px solid #e5e7eb
+}

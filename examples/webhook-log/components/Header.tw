@@ -1,0 +1,4 @@
+// Header. The layout owns the markup; this component is the reusable version
+// for pages that want the nav inline.
+export default function Header() {
+}

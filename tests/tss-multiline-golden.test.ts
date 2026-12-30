@@ -32,7 +32,7 @@ function compileExamples(): { count: number; hash: string } {
 describe("examples compile identically", () => {
   test("golden hash", () => {
     const { count, hash } = compileExamples();
-    expect(count).toBe(68);
-    expect(hash).toBe("bae128cc3816ba4295463b3a9592718c44bdbac3c66a567289b9e043110060a5");
+    expect(count).toBe(70);
+    expect(hash).toBe("8b9c224cb7f53857c07faa07173ebec7a1baaf2206a411e63cc5f9828c1dd789");
   });
 });

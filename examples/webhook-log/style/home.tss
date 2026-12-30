@@ -1,0 +1,28 @@
+.hero { mb 28px }
+.hero h1 { fs 1.9rem; lh 1.2; mb 8px }
+.hero p { c #4b5563; maxw 58ch }
+
+.endpoints { mb 28px }
+.endpoints h2, .why h2 { fs 1.05rem; mb 10px }
+
+.route {
+  bg #f6f7f9
+  br 10px
+  p 12px
+  mb 8px
+  fs 0.875rem
+}
+
+.method {
+  bg #111827
+  c #ffffff
+  br 6px
+  p 2px 8px
+  fs 0.6875rem
+  fw 700
+  mr 8px
+}
+
+.path { fw 700; mr 8px }
+.note { c #6b7280 }
+.why p { c #4b5563; maxw 62ch }

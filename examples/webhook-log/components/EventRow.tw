@@ -1,0 +1,8 @@
+import "@./style/log.tss"
+
+export default function EventRow() {
+  div.event-row {
+    span.event-name "{event}"
+    span.event-at "{at}"
+  }
+}
