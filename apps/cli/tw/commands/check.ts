@@ -118,6 +118,18 @@ export async function checkCommand(): Promise<void> {
             console.debug(`      ${rel}`);
             totalWarnings++;
           }
+
+          // TW320: a "(" that is never closed, so the value runs to the end of
+          // the block and swallows the declarations after it.
+          for (const uc of compiled?.unclosed ?? []) {
+            if (ignored.has("TW320")) continue;
+            console.debug(
+              `    ! TW320 line ${uc.line}, col ${uc.column}: ` +
+                `"(" is never closed; the value runs to the end of the block and swallows the declarations after it`,
+            );
+            console.debug(`      ${rel}`);
+            totalWarnings++;
+          }
         }
       }
     } catch { /* the compiler could not be loaded -- the .tw pass reports that */ }

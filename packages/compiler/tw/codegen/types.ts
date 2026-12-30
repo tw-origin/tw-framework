@@ -4,6 +4,8 @@ export type CodegenMode = "ssr" | "csr" | "streaming" | "static" | "edge";
 
 
 
+import type { Diagnostic } from "../diagnostics/types";
+
 export interface CodegenContext {
   slotContent?: any;
   mode: CodegenMode;
@@ -37,6 +39,8 @@ export interface CodegenContext {
    * is what tells them apart when looking one up.
    */
   foreignSpecifiers?: Record<string, string>;
+  /** Warnings raised while compiling .tss (TW318 / TW319 / TW320). */
+  tssWarnings?: Diagnostic[];
 }
 
 

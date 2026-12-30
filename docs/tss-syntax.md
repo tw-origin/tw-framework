@@ -250,8 +250,9 @@ deliberate: `p 10px` followed by `12px` is two lines, not one value, and guessin
 from indentation would swallow a real declaration written without a `;`. Such a
 line produces nothing and is reported as `TW319`.
 
-Limitation: a `(` that is never closed keeps the value open to the end of the
-block. `TW310` reports the resulting value when `css-tree` is installed.
+A `(` that is never closed keeps the value open to the end of the block and
+swallows the declarations after it. `TW320` warns about that, and `TW310`
+reports the resulting value when `css-tree` is installed.
 
 ## Where TSS Files Live
 

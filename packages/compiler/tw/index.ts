@@ -311,6 +311,9 @@ export async function compile(source: string, opts?: CompileOptions): Promise<Co
         diagnostics.push({ severity: p.severity, message: p.message, line: p.line, col: p.col, filePath, code: p.code, suggestions: [], category: p.category } as any as Diagnostic);
       }
     }
+
+    // .tss warnings raised while generating this file (TW318 / TW319 / TW320).
+    for (const w of ((result as any).warnings ?? []) as Diagnostic[]) diagnostics.push(w);
   }
 
   // compiler.strict === false -> report errors as warnings.
@@ -393,6 +396,9 @@ export function compileSync(source: string, opts?: CompileOptions): CompileResul
         diagnostics.push({ severity: p.severity, message: p.message, line: p.line, col: p.col, filePath, code: p.code, suggestions: [], category: p.category } as any as Diagnostic);
       }
     }
+
+    // .tss warnings raised while generating this file (TW318 / TW319 / TW320).
+    for (const w of ((result as any).warnings ?? []) as Diagnostic[]) diagnostics.push(w);
   }
 
   // compiler.strict === false -> report errors as warnings.
@@ -447,7 +453,7 @@ export type { CacheOptions, DiskCacheEntry, MemoryCacheEntry } from "./cache";
 export { BUILTIN_COMPONENT_SPECIFIERS, collectBuiltinImports, generateImageTag, generateRouterLinkTag, generateBuiltinTag, resolveBuiltin, setBuiltinImageConfig, getBuiltinImageConfig } from "./codegen";
 export { detectTailwind, runTailwind } from "./codegen";
 export { registerForeignComponent, resolveForeignComponent, hasForeignComponents, clearForeignComponents, foreignComponentNames, islandWrapper } from "./codegen";
-export { ASTPrinter, CSSExtractor, CodegenOrchestrator, DEFAULT_CODEGEN_OPTIONS, JSBundleBuilder, Pipeline, SourceMapBuilder, SourceMapMerger, StreamingHTMLGenerator, SymbolTable, TemplateBuilder, TransformerPass, TypeChecker, VDOMCodeBuilder, chunksToHTML, createASTPrinter, createPipeline, createSourceMapBuilder, createSourceMapMerger, createSymbolTable, createTransformerPass, createTypeChecker, deepGenerate, extractCSS, generate, generateArrowTemplate, generateBootstrapCode, generateBundle, generateCSSOnly, generateHTML, generateHTMLOnly, beginCssRouteCapture, endCssRouteCapture, isCssCaptureActive, recordCssChunk, getCapturedCssRoutes, getCssChunks, clearCssCapture, hashCss, computeCssAssets, routeToCssName, generateJSOnly, generateNodeVDOM, generatePartials, generateRuntimeCode, generateSourceMap, generateStaticHTML, generateStaticVDOM, generateStreaming, generateTemplateFunction, generateVDOM, generateVDOMCode, generateWithLayout, generateWithLayoutChain, compileTSS, compileTSSWithMap, collectSourceDecls, joinContinuations, findUnknownProperties, suggestShorthand, TSS_ALIASES, compileSCSS, mergeCSS, minifyCSS, minifyHTML, minifyHTMLWithStats, registerComponentTemplate, clearComponentRegistry, splitCriticalChunks, streamHTML, validateCssStructure, validateCssValues } from "./codegen";
+export { ASTPrinter, CSSExtractor, CodegenOrchestrator, DEFAULT_CODEGEN_OPTIONS, JSBundleBuilder, Pipeline, SourceMapBuilder, SourceMapMerger, StreamingHTMLGenerator, SymbolTable, TemplateBuilder, TransformerPass, TypeChecker, VDOMCodeBuilder, chunksToHTML, createASTPrinter, createPipeline, createSourceMapBuilder, createSourceMapMerger, createSymbolTable, createTransformerPass, createTypeChecker, deepGenerate, extractCSS, generate, generateArrowTemplate, generateBootstrapCode, generateBundle, generateCSSOnly, generateHTML, generateHTMLOnly, beginCssRouteCapture, endCssRouteCapture, isCssCaptureActive, recordCssChunk, getCapturedCssRoutes, getCssChunks, clearCssCapture, hashCss, computeCssAssets, routeToCssName, generateJSOnly, generateNodeVDOM, generatePartials, generateRuntimeCode, generateSourceMap, generateStaticHTML, generateStaticVDOM, generateStreaming, generateTemplateFunction, generateVDOM, generateVDOMCode, generateWithLayout, generateWithLayoutChain, compileTSS, compileTSSWithMap, collectSourceDecls, joinContinuations, tssDiagnostics, findUnknownProperties, suggestShorthand, TSS_ALIASES, compileSCSS, mergeCSS, minifyCSS, minifyHTML, minifyHTMLWithStats, registerComponentTemplate, clearComponentRegistry, splitCriticalChunks, streamHTML, validateCssStructure, validateCssValues } from "./codegen";
 export type { BundleOptions, CSSExtractionResult, ChunkType, CodegenContext, CodegenMetadata, CodegenMode, CodegenOptions, CodegenResult, DeepCodegenResult, HTMLChunk, HydrationMarker, JSBundle, JSBundleMetadata, MinifyHTMLOptions, MinifyStats, SourceMap, SourceMapEntry, SourceMapMapping, SourceMapOptions } from "./codegen";
 export { BUILTIN_RULES, ERROR_CODES, RuleEngine, RulesEngine, countBySeverity, createDefaultRulesEngine, createDiagnostic, createRulesEngine, diagnose, formatDiagnostic, formatDiagnosticReport, formatDiagnostics, getBuiltinRuleCount, getBuiltinRulesByCategory, getBuiltinRulesBySeverity, getDiagnosticStats } from "./diagnostics";
 export type { AutofixSuggestion, Diagnostic, DiagnosticCategory, DiagnosticContext, DiagnosticMessage, DiagnosticReport, DiagnosticRule, DiagnosticSeverity, DiagnosticSuggestion, ErrorCode } from "./diagnostics";
