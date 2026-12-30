@@ -84,6 +84,7 @@ data: {"v":1,"seq":1843,"updates":[["price",151.2],["trend","bullish"]]}
 
 - **Batching**: updates set within the same 100ms window leave as one frame — the last write per signal wins.
 - **Sequence numbers**: every frame carries `seq`; the client tracks the last applied value.
+- **First frame**: a connect (`since=0`) always answers with one snapshot frame, even when the hub holds no value yet — the page's own defaults (`__tw_state`) fill the names the hub has not seen. The client sends `&route=` so the server can find that page.
 - **Resume**: on disconnect the client reconnects with `&since=<lastSeq>`. If the server's history window (1000 frames) still covers the gap, the missed frames replay; otherwise the client receives one snapshot frame (`{"snapshot":{"price":151.2}}`) and continues live.
 - **Permissions**: public updates broadcast to all connected clients; private updates go only to clients whose page declared that signal, and when the push carries `{ request }` (session-scoped), only to clients authenticated as that same session.
 - **Keep-alive**: a comment frame every 25 seconds keeps proxies from idling the connection.
@@ -98,7 +99,7 @@ data: {"v":1,"seq":1843,"updates":[["price",151.2],["trend","bullish"]]}
 ## Page Lifecycle
 
 1. The build pre-renders the page (like `static`) with initial values baked in — first paint needs no connection.
-2. On load, the runtime opens `/_tw/stream` with the page's declared signals.
+2. On load, the runtime opens `/_tw/stream` with the page's declared signals (and `&route=`); the first frame is a snapshot carrying the page defaults, so the page has values even before any `setSignal()`.
 3. Frames apply to the signal state; bindings refresh in place.
 4. SPA navigation closes the previous page's connection and opens one for the new page's manifest (or none, if the next page does not stream).
 

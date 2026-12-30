@@ -12,7 +12,7 @@
  * The hub itself is transport-agnostic: every transport just registers a
  * client, overrides `send`, and unregisters on close.
  */
-import { getSignalHub, sseFrameWithId } from "./signal-stream";
+import { getSignalHub, sseFrameWithId, loadPageSignals } from "./signal-stream";
 
 export type SignalTransportName = "sse" | "ws" | "long-poll";
 
@@ -36,7 +36,8 @@ export function parseStreamQuery(request: Request, url: URL) {
     if (m) session = decodeURIComponent(m[1].trim().replace(/^"|"$/g, ""));
   } catch { /* anonymous */ }
 
-  return { names, since, declared, session };
+  const route = url.searchParams.get("route") ?? undefined;
+  return { names, since, declared, session, route };
 }
 
 /**
@@ -48,7 +49,7 @@ export function parseStreamQuery(request: Request, url: URL) {
 export async function createSignalLongPoll(
   request: Request,
   url: URL,
-  opts?: { maxWaitMs?: number },
+  opts?: { maxWaitMs?: number; staticDir?: string },
 ): Promise<Response> {
   const hub = getSignalHub();
 
@@ -62,11 +63,12 @@ export async function createSignalLongPoll(
     });
   }
 
-  const { since, declared, session } = parseStreamQuery(request, url);
+  const { since, declared, session, route } = parseStreamQuery(request, url);
+  const page = loadPageSignals(opts?.staticDir, route);
   const frames: string[] = [];
 
   // Resume frames (replay or snapshot) are returned straight away.
-  for (const p of hub.connectPayloads(since, declared, session)) frames.push(p);
+  for (const p of hub.connectPayloads(since, declared, session, page)) frames.push(p);
 
   const maxWaitMs = opts?.maxWaitMs ?? 25_000;
   const client = hub.register(declared, session);
@@ -91,9 +93,9 @@ export async function createSignalLongPoll(
  * path calls `attachSignalSocket(ws, url)` once per connection.
  * Returns the hub client so the caller can unregister it on close.
  */
-export function attachSignalSocket(ws: { send(data: string): void; close(): void }, url: URL) {
+export function attachSignalSocket(ws: { send(data: string): void; close(): void }, url: URL, staticDir?: string) {
   const hub = getSignalHub();
-  const { since, declared, session } = parseStreamQuery(
+  const { since, declared, session, route } = parseStreamQuery(
     { headers: { get: () => null } } as unknown as Request,
     url,
   );
@@ -105,7 +107,7 @@ export function attachSignalSocket(ws: { send(data: string): void; close(): void
   client.close = () => { try { ws.close(); } catch { /* already closed */ } };
 
   // Resume: replay missed frames, else one snapshot.
-  for (const p of hub.connectPayloads(since, declared, session)) client.send(p);
+  for (const p of hub.connectPayloads(since, declared, session, loadPageSignals(staticDir, route))) client.send(p);
 
   return client;
 }

@@ -239,7 +239,11 @@ describe("session-scoped private signals", () => {
     const asAlice = hub.connectPayloads(0, declared, "alice-sess");
     const asBob = hub.connectPayloads(0, declared, "bob-sess");
     expect(asAlice.length).toBe(1);
-    expect(asBob.length).toBe(0);
+    expect(JSON.parse(asAlice[0]).snapshot).toEqual({ balance: 5 });
+    // A fresh connect always gets one frame; bob's snapshot is empty because
+    // the value belongs to alice's session.
+    expect(asBob.length).toBe(1);
+    expect(JSON.parse(asBob[0]).snapshot).toEqual({});
   });
 
   test("setSignal derives the session from a request's cookies", async () => {
