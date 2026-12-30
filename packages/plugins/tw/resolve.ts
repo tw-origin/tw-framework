@@ -99,15 +99,24 @@ export function resolvePlugin(spec: string, rootDir: string): ResolvedPlugin {
   // 1. an explicit path (with the same extension fallbacks a bundler uses)
   if (isExplicitPath(spec)) {
     const base = join(rootDir, spec);
-    for (const candidate of [base, base + ".ts", join(base, "index.ts")]) {
+    // .js/.mjs/.cjs too: a plugin shipped as plain JS needs no transform, so it
+    // loads on Node as well as Bun.
+    const candidates = [
+      base,
+      base + ".ts", base + ".js", base + ".mjs", base + ".cjs",
+      join(base, "index.ts"), join(base, "index.js"), join(base, "index.mjs"),
+    ];
+    for (const candidate of candidates) {
       if (existsSync(candidate)) return { spec, kind: "path", file: candidate };
     }
     return { spec, kind: "path", error: `path not found: ${spec}` };
   }
 
   // 2. a local plugin file (existing behaviour — a bare name means plugins/<name>.ts)
-  const local = join(rootDir, "plugins", spec + ".ts");
-  if (existsSync(local)) return { spec, kind: "local", file: local };
+  const localBase = join(rootDir, "plugins", spec);
+  for (const candidate of [localBase + ".ts", localBase + ".js", localBase + ".mjs"]) {
+    if (existsSync(candidate)) return { spec, kind: "local", file: candidate };
+  }
 
   // 3. an npm package
   const file = resolvePackageFile(spec, rootDir);
@@ -125,6 +134,6 @@ export function resolvePlugin(spec: string, rootDir: string): ResolvedPlugin {
   return {
     spec,
     kind: "local",
-    error: `not found: no plugins/${spec}.ts and no package "${spec}" installed`,
+    error: `not found: no plugins/${spec}.ts (or .js/.mjs) and no package "${spec}" installed`,
   };
 }

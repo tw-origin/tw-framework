@@ -280,7 +280,7 @@ const plugin: TWPlugin = {
 
 ## Runtime Requirement
 
-Plugins load as TypeScript modules at serve time — run the server with Bun (`tw serve`, `tw adapter bun`).
+Plugins load at serve time on both runtimes. A `.js` or `.mjs` plugin loads as-is; a `.ts` plugin is transformed with esbuild on Node and imported directly on Bun.
 
 ---
 
