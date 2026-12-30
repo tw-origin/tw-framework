@@ -346,6 +346,36 @@ function stripServerRegionsForScan(source: string): string {
 export async function buildCommand(): Promise<void> {
   const rootDir = process.cwd();
 
+  // `--ignore TW054,TW046` -- same syntax as `tw check` (repeatable, comma or
+  // space separated, `--ignore=X`). A warning whose code is listed is not
+  // printed. Errors are never filtered.
+  const ignoredWarnings = new Set<string>();
+  const buildArgs = process.argv.slice(2);
+  for (let ai = 0; ai < buildArgs.length; ai++) {
+    if (buildArgs[ai] === "--ignore" && buildArgs[ai + 1]) {
+      for (const c of String(buildArgs[ai + 1]).split(/[,\s]+/)) if (c) ignoredWarnings.add(c.trim().toUpperCase());
+      ai++;
+    } else if (buildArgs[ai].startsWith("--ignore=")) {
+      for (const c of buildArgs[ai].slice("--ignore=".length).split(/[,\s]+/)) if (c) ignoredWarnings.add(c.trim().toUpperCase());
+    }
+  }
+
+  // A .tss imported by several pages is compiled once per page, so the same
+  // warning arrives N times. Print the first of each.
+  const seenWarnings = new Set<string>();
+  const keepWarnings = (all: any[]): any[] => {
+    const out: any[] = [];
+    for (const d of all) {
+      if (d.severity === "error") continue;
+      if (ignoredWarnings.has(String(d.code).toUpperCase())) continue;
+      const key = d.code + "|" + d.filePath + "|" + d.line + ":" + d.col;
+      if (seenWarnings.has(key)) continue;
+      seenWarnings.add(key);
+      out.push(d);
+    }
+    return out;
+  };
+
   // .env support: `tw dev` and `tw serve` load KEY=VALUE lines into process.env
   // (without overwriting); build did not, so a value a page reads at build time
   // (server blocks, fetch tokens) differed between dev and the build. Load it
@@ -1099,7 +1129,7 @@ export async function buildCommand(): Promise<void> {
         }
         // SSR pages print warnings too, not just
         // the static-compile path.
-        const warns = (r.diagnostics || []).filter((d: any) => d.severity !== "error");
+        const warns = keepWarnings(r.diagnostics || []);
         if (warns.length > 0) {
           console.log("      \x1b[33m" + warns.length + " warning" + (warns.length === 1 ? "" : "s") + "\x1b[0m");
           for (const d of warns.slice(0, 3)) {
@@ -1486,7 +1516,7 @@ export async function buildCommand(): Promise<void> {
       // warnings were collected but never shown --
       // `tw check` flags <ul2> while `tw build` printed nothing. Surface
       // them (capped) so both surfaces agree.
-      const warnings = result.diagnostics.filter((d: any) => d.severity !== "error");
+      const warnings = keepWarnings(result.diagnostics);
       if (warnings.length > 0) {
         console.log("      \x1b[33m" + warnings.length + " warning" + (warnings.length === 1 ? "" : "s") + "\x1b[0m");
         for (const d of warnings.slice(0, 3)) {
@@ -1799,6 +1829,7 @@ const runtimeSrc = _bundleDir
       const raw = readFileSync(runtimeSrc, "utf-8");
       let code = raw;
       const warnNotMinified = (reason: string): void => {
+        if (ignoredWarnings.has("TW321")) return;
         console.warn(
           "  \x1b[33m~ TW321\x1b[0m .tw/__tw_runtime.js could not be minified by esbuild (" +
             reason +
