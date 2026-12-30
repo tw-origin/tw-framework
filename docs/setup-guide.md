@@ -93,7 +93,7 @@ If you did not use the CLI, create `package.json`:
     "ship": "tw ship"
   },
   "dependencies": {
-    "tw-framework": "^2.2.0"
+    "tw-framework": "^2.3.0"
   },
   "devDependencies": {
     "typescript": "^5.4.0",
