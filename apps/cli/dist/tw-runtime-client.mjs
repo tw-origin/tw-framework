@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-// ../../packages/runtime/tw/dependency-graph.ts
+// packages/runtime/tw/dependency-graph.ts
 var currentEffect = null;
 var batchDepth = 0;
 var batchedEffects = /* @__PURE__ */ new Set();
@@ -367,7 +367,7 @@ function createScope() {
   return new ReactiveScope();
 }
 
-// ../../packages/runtime/tw/animation-frame.ts
+// packages/runtime/tw/animation-frame.ts
 var easings = {
   linear: (t2) => t2,
   easeInQuad: (t2) => t2 * t2,
@@ -669,7 +669,7 @@ function animateProperty(obj, property, from, to, duration, options) {
   });
 }
 
-// ../../packages/runtime/tw/async-components.ts
+// packages/runtime/tw/async-components.ts
 var AsyncComponentLoader = class {
   constructor(options) {
     __publicField(this, "_timeoutTimer", null);
@@ -877,7 +877,7 @@ async function withSuspense(fallback, fn) {
   }
 }
 
-// ../../packages/runtime/tw/cache-manager.ts
+// packages/runtime/tw/cache-manager.ts
 var MemoryCache = class {
   constructor(maxSize = 500) {
     __publicField(this, "cache", /* @__PURE__ */ new Map());
@@ -1172,7 +1172,7 @@ function cacheStats() {
   return getCacheManager().getStats();
 }
 
-// ../../packages/runtime/tw/clipboard-utils.ts
+// packages/runtime/tw/clipboard-utils.ts
 var ClipboardManager = class {
   constructor() {
     __publicField(this, "isSupported", false);
@@ -1352,7 +1352,7 @@ async function pasteFromClipboard() {
   return getClipboardManager().readText();
 }
 
-// ../../packages/runtime/tw/performance/metrics.ts
+// packages/runtime/tw/performance/metrics.ts
 var LCP_THRESHOLDS = { good: 2500, poor: 4e3 };
 var FID_THRESHOLDS = { good: 100, poor: 300 };
 var CLS_THRESHOLDS = { good: 0.1, poor: 0.25 };
@@ -1508,7 +1508,7 @@ function observeAllVitals(callback) {
   return () => cleanups.forEach((cleanup) => cleanup());
 }
 
-// ../../packages/runtime/tw/hooks.ts
+// packages/runtime/tw/hooks.ts
 var states = /* @__PURE__ */ new WeakMap();
 var current = null;
 function stateFor(instance) {
@@ -1631,7 +1631,7 @@ function sameDeps(a, b) {
   return true;
 }
 
-// ../../packages/runtime/tw/ssr-streaming.ts
+// packages/runtime/tw/ssr-streaming.ts
 var encoder = new TextEncoder();
 function toUint8(chunk) {
   return encoder.encode(chunk);
@@ -1810,7 +1810,7 @@ async function renderStreamToString(node, options = {}) {
   return html;
 }
 
-// ../../packages/runtime/tw/vdom.ts
+// packages/runtime/tw/vdom.ts
 var _vnodeId = 0;
 function nextId() {
   return ++_vnodeId;
@@ -1998,7 +1998,7 @@ function markVNode(vnode) {
   return vnode;
 }
 
-// ../../packages/runtime/tw/render.ts
+// packages/runtime/tw/render.ts
 var VOID_ELEMENTS = /* @__PURE__ */ new Set([
   "area",
   "base",
@@ -2194,7 +2194,7 @@ function renderToStreamAsync(node) {
   return renderToStream(node);
 }
 
-// ../../packages/runtime/tw/component.ts
+// packages/runtime/tw/component.ts
 var TWComponent = class {
   constructor(props) {
     __publicField(this, "props");
@@ -2510,7 +2510,7 @@ function h2(tag, props, ...children) {
   };
 }
 
-// ../../packages/runtime/tw/context.ts
+// packages/runtime/tw/context.ts
 var contextRegistry = /* @__PURE__ */ new Map();
 var contextStack = [];
 function useContext(context) {
@@ -2581,7 +2581,7 @@ function clearAllContexts() {
   contextStack.length = 0;
 }
 
-// ../../packages/runtime/tw/debug-utils.ts
+// packages/runtime/tw/debug-utils.ts
 var LEVEL_PRIORITY = {
   trace: 0,
   debug: 1,
@@ -3002,7 +3002,7 @@ function inspectObject(obj, depth) {
   return getDebugger().inspect(obj, depth);
 }
 
-// ../../packages/runtime/tw/devtools.ts
+// packages/runtime/tw/devtools.ts
 var TWDevTools = class {
   constructor() {
     __publicField(this, "enabled", false);
@@ -3146,7 +3146,7 @@ function isDevToolsEnabled() {
   return (_a = globalDevTools == null ? void 0 : globalDevTools.isEnabled) != null ? _a : false;
 }
 
-// ../../packages/runtime/tw/diff.ts
+// packages/runtime/tw/diff.ts
 function diffTextNode(oldNode, newText) {
   if (oldNode.text === newText) return null;
   return { kind: "text", text: newText };
@@ -3478,7 +3478,7 @@ function removeAllEventListeners(vnode) {
   }
 }
 
-// ../../packages/runtime/tw/diff-optimized.ts
+// packages/runtime/tw/diff-optimized.ts
 var KEYED_OP_KIND = {
   INSERT: "create",
   REMOVE: "remove",
@@ -3713,7 +3713,7 @@ function generateKeyedPatches(oldChildren, newChildren) {
   return patches;
 }
 
-// ../../packages/runtime/tw/diff-engine.ts
+// packages/runtime/tw/diff-engine.ts
 var defaultDOMOps = {
   createElement: (tag) => document.createElement(tag),
   createTextNode: (text) => document.createTextNode(text),
@@ -4310,7 +4310,7 @@ function createDiffEngine(domOps) {
   return new DiffEngine(domOps);
 }
 
-// ../../packages/runtime/tw/directives.ts
+// packages/runtime/tw/directives.ts
 var DirectiveRegistry = class {
   constructor() {
     __publicField(this, "directives", /* @__PURE__ */ new Map());
@@ -4589,7 +4589,7 @@ function registerBuiltinDirectives() {
   registerDirective("tw-lazy", lazyDirective);
 }
 
-// ../../packages/runtime/tw/dom-utils.ts
+// packages/runtime/tw/dom-utils.ts
 function addClass(el, ...classes) {
   el.classList.add(...classes);
 }
@@ -4768,7 +4768,7 @@ function getScrollParent(el) {
   return document.documentElement;
 }
 
-// ../../packages/runtime/tw/drag-drop.ts
+// packages/runtime/tw/drag-drop.ts
 var DraggableManager = class {
   constructor(element, options = {}) {
     __publicField(this, "element");
@@ -5080,7 +5080,7 @@ function makeSortable(container, options) {
   return new SortableManager(container, options);
 }
 
-// ../../packages/runtime/tw/error-recovery.ts
+// packages/runtime/tw/error-recovery.ts
 var ErrorRecoveryManager = class {
   constructor() {
     __publicField(this, "instances", /* @__PURE__ */ new Map());
@@ -5271,7 +5271,7 @@ function createErrorBoundary(fallback, onError) {
   };
 }
 
-// ../../packages/runtime/tw/event-bus.ts
+// packages/runtime/tw/event-bus.ts
 var EventBus = class {
   constructor() {
     __publicField(this, "listeners", /* @__PURE__ */ new Map());
@@ -5473,7 +5473,7 @@ function createEventBus() {
   return new EventBus();
 }
 
-// ../../packages/runtime/tw/event-delegation.ts
+// packages/runtime/tw/event-delegation.ts
 var EventDelegator = class {
   constructor(root) {
     __publicField(this, "root");
@@ -5722,7 +5722,7 @@ function buildSelector(event, handlerId) {
   return `[data-${event}="${handlerId}"]`;
 }
 
-// ../../packages/runtime/tw/fetch-utils.ts
+// packages/runtime/tw/fetch-utils.ts
 var HttpClient = class {
   constructor(baseURL = "", defaultOptions = {}) {
     __publicField(this, "baseURL");
@@ -6000,7 +6000,7 @@ async function uploadFile(url, file, options = {}) {
   });
 }
 
-// ../../packages/runtime/tw/focus-trap.ts
+// packages/runtime/tw/focus-trap.ts
 var FocusTrap = class {
   constructor(container, options = {}) {
     __publicField(this, "container");
@@ -6210,7 +6210,7 @@ function autoFocus(container, selector) {
   return false;
 }
 
-// ../../packages/runtime/tw/form-validation.ts
+// packages/runtime/tw/form-validation.ts
 var validators = {
   required: (message = "This field is required") => (value) => {
     if (value === null || value === void 0 || value === "") return message;
@@ -6556,7 +6556,7 @@ function createFormFromSchema(schema) {
   return new TWForm({ fields: schema });
 }
 
-// ../../packages/runtime/tw/gesture-recognition.ts
+// packages/runtime/tw/gesture-recognition.ts
 var GestureRecognizer = class {
   constructor(element, options = {}) {
     __publicField(this, "element");
@@ -6813,7 +6813,7 @@ function onPinch(element, handler, options) {
   return () => recognizer.destroy();
 }
 
-// ../../packages/runtime/tw/hydration.ts
+// packages/runtime/tw/hydration.ts
 var DEFAULT_SELECTOR = "[data-tw-hydrate]";
 var HYDRATE_ATTR = "data-tw-hydrate";
 function findHydrationTargets(root, selector) {
@@ -6995,7 +6995,7 @@ function unmarkForHydration(element) {
   element.removeAttribute("data-tw-hydrated");
 }
 
-// ../../packages/runtime/tw/i18n-runtime.ts
+// packages/runtime/tw/i18n-runtime.ts
 var I18n = class {
   constructor(options = {}) {
     __publicField(this, "locale");
@@ -7250,7 +7250,7 @@ function useTranslation(key, params) {
   return computed(() => getI18n().t(key, params));
 }
 
-// ../../packages/runtime/tw/id-generator.ts
+// packages/runtime/tw/id-generator.ts
 function uuid() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -7422,7 +7422,7 @@ function clearRegisteredIds() {
   usedIds.clear();
 }
 
-// ../../packages/runtime/tw/image-optimizer.ts
+// packages/runtime/tw/image-optimizer.ts
 var ImageOptimizer = class {
   constructor() {
     __publicField(this, "supportedFormats", /* @__PURE__ */ new Set());
@@ -7625,7 +7625,7 @@ function preloadImage(url) {
   getImageOptimizer().preload(url);
 }
 
-// ../../packages/runtime/tw/intersection-observer.ts
+// packages/runtime/tw/intersection-observer.ts
 var VisibilityManager = class {
   constructor() {
     __publicField(this, "observers", /* @__PURE__ */ new Map());
@@ -7810,7 +7810,7 @@ function getScrollDirection() {
   return getScrollDirectionDetector().getDirection();
 }
 
-// ../../packages/runtime/tw/keep-alive.ts
+// packages/runtime/tw/keep-alive.ts
 var KeepAlive = class {
   constructor(options = {}) {
     __publicField(this, "cache", /* @__PURE__ */ new Map());
@@ -8018,7 +8018,7 @@ function createKeepAlive(options) {
   return new KeepAlive(options);
 }
 
-// ../../packages/runtime/tw/keyboard-shortcuts.ts
+// packages/runtime/tw/keyboard-shortcuts.ts
 var KeyboardShortcutManager = class {
   constructor() {
     __publicField(this, "shortcuts", /* @__PURE__ */ new Map());
@@ -8255,7 +8255,7 @@ function getShortcutHelp() {
   return getKeyboardManager().getHelp();
 }
 
-// ../../packages/runtime/tw/logger.ts
+// packages/runtime/tw/logger.ts
 var LEVELS = {
   trace: 0,
   debug: 1,
@@ -8484,7 +8484,7 @@ function createLogger(options) {
   return new Logger(options);
 }
 
-// ../../packages/runtime/tw/media-query.ts
+// packages/runtime/tw/media-query.ts
 var defaultBreakpoints = {
   xs: 0,
   sm: 640,
@@ -8616,7 +8616,7 @@ function useConnectionType() {
   return result;
 }
 
-// ../../packages/runtime/tw/memory-pool.ts
+// packages/runtime/tw/memory-pool.ts
 var ObjectPool = class {
   constructor(factory, reset, maxSize = 1e3) {
     __publicField(this, "pool", []);
@@ -8827,7 +8827,7 @@ function destroyMemoryManager() {
   }
 }
 
-// ../../packages/runtime/tw/modal-dialog.ts
+// packages/runtime/tw/modal-dialog.ts
 var ModalManager = class {
   constructor() {
     __publicField(this, "modals", /* @__PURE__ */ new Map());
@@ -9089,7 +9089,7 @@ function closeAllModals() {
   getModalManager().closeAll();
 }
 
-// ../../packages/runtime/tw/pagination.ts
+// packages/runtime/tw/pagination.ts
 var OffsetPagination = class {
   constructor(options) {
     __publicField(this, "currentPage");
@@ -9273,7 +9273,7 @@ function createCursorPagination(fetchFn, pageSize) {
   return new CursorPagination(fetchFn, pageSize);
 }
 
-// ../../packages/runtime/tw/plugin-system.ts
+// packages/runtime/tw/plugin-system.ts
 var PluginManager = class {
   constructor() {
     __publicField(this, "plugins", /* @__PURE__ */ new Map());
@@ -9446,7 +9446,7 @@ function createAnalyticsPlugin(trackFn) {
   };
 }
 
-// ../../packages/runtime/tw/portal.ts
+// packages/runtime/tw/portal.ts
 var Portal = class {
   constructor(id, options = {}) {
     __publicField(this, "id");
@@ -9580,7 +9580,7 @@ function createTeleportNode(target, children) {
   return { type: "element", tag: "teleport", props: { to: target }, children };
 }
 
-// ../../packages/runtime/tw/profiler.ts
+// packages/runtime/tw/profiler.ts
 var Profiler = class {
   constructor() {
     __publicField(this, "enabled", false);
@@ -9829,7 +9829,7 @@ function getProfilerStats() {
   return getProfiler().getStats();
 }
 
-// ../../packages/runtime/tw/provide-inject.ts
+// packages/runtime/tw/provide-inject.ts
 var ProviderNode = class _ProviderNode {
   constructor(id, parent = null) {
     __publicField(this, "id");
@@ -9966,7 +9966,7 @@ function disposeProviderTree() {
   }
 }
 
-// ../../packages/runtime/tw/reactivity.ts
+// packages/runtime/tw/reactivity.ts
 var CLIENT_RUNTIME = "tw-vdom-client-v1";
 function isReactive(v) {
   return v !== null && typeof v === "object" && v.__isReactive === true;
@@ -10004,7 +10004,7 @@ function blueprintToHydrationData(bp, state = {}) {
   };
 }
 
-// ../../packages/runtime/tw/router.ts
+// packages/runtime/tw/router.ts
 function compilePath(path, caseSensitive = false) {
   const keys = [];
   const normalised = path === "/" ? "/" : path.replace(/\/$/, "");
@@ -10460,7 +10460,7 @@ function redirectTo(path) {
   return useRouter().replace(path);
 }
 
-// ../../packages/runtime/tw/scheduler.ts
+// packages/runtime/tw/scheduler.ts
 var PRIORITY_RANK = Object.freeze({
   high: 3,
   normal: 2,
@@ -10642,7 +10642,7 @@ function flushSync() {
   flush();
 }
 
-// ../../packages/runtime/tw/service-worker.ts
+// packages/runtime/tw/service-worker.ts
 var ServiceWorkerManager = class {
   constructor(options = {}) {
     __publicField(this, "registration", null);
@@ -10896,7 +10896,7 @@ self.addEventListener("message", (event) => {
 `;
 }
 
-// ../../packages/runtime/tw/slots.ts
+// packages/runtime/tw/slots.ts
 var SlotRegistry = class {
   constructor() {
     __publicField(this, "slots", /* @__PURE__ */ new Map());
@@ -11005,7 +11005,7 @@ function createFallback(text) {
   return { type: "text", text };
 }
 
-// ../../packages/runtime/tw/store.ts
+// packages/runtime/tw/store.ts
 var ReactiveValue = class {
   constructor(initial) {
     __publicField(this, "_value");
@@ -11258,7 +11258,7 @@ function createGlobalState(initial) {
   };
 }
 
-// ../../packages/runtime/tw/theme-manager.ts
+// packages/runtime/tw/theme-manager.ts
 var lightTheme = {
   name: "light",
   mode: "light",
@@ -11519,7 +11519,7 @@ function isDarkMode() {
   return getThemeManager().isDark();
 }
 
-// ../../packages/runtime/tw/toast-notifications.ts
+// packages/runtime/tw/toast-notifications.ts
 var ToastManager = class {
   constructor() {
     __publicField(this, "clickHandlers", []);
@@ -11777,7 +11777,7 @@ function dismissAllToasts() {
   getToastManager().dismissAll();
 }
 
-// ../../packages/runtime/tw/transitions.ts
+// packages/runtime/tw/transitions.ts
 var TransitionManager = class {
   constructor(root) {
     __publicField(this, "root");
@@ -12162,7 +12162,7 @@ function initTransitionManager(root) {
   return globalTransitionManager;
 }
 
-// ../../packages/runtime/tw/virtual-list.ts
+// packages/runtime/tw/virtual-list.ts
 var VirtualList = class {
   constructor(container, options) {
     __publicField(this, "container");
@@ -12462,7 +12462,7 @@ function createVirtualList(container, options) {
   return list;
 }
 
-// ../../packages/runtime/tw/watch-deep.ts
+// packages/runtime/tw/watch-deep.ts
 function deepEqual(a, b) {
   if (a === b) return true;
   if (a === null || b === null) return false;
@@ -12602,7 +12602,7 @@ function watchOnce(source, callback, options) {
   return watch2(source, callback, { ...options, once: true });
 }
 
-// ../../packages/runtime/tw/websocket-manager.ts
+// packages/runtime/tw/websocket-manager.ts
 var TWWebSocket = class {
   constructor(name, options) {
     __publicField(this, "name");
@@ -12855,7 +12855,7 @@ function closeAllConnections() {
   connections.clear();
 }
 
-// ../../packages/runtime/tw/worker-pool.ts
+// packages/runtime/tw/worker-pool.ts
 var WorkerPool = class {
   constructor(options = {}) {
     __publicField(this, "workers", []);
@@ -13068,7 +13068,7 @@ function createInlineWorker(fn) {
   return new Worker(url);
 }
 
-// ../../packages/runtime/tw/i18n/index.ts
+// packages/runtime/tw/i18n/index.ts
 var DEFAULT_OPTIONS = {
   defaultLocale: "en",
   fallbackLocale: "en",
@@ -13947,7 +13947,7 @@ var GestureRecognizer2 = class {
   }
 };
 
-// ../../packages/runtime/tw/index.ts
+// packages/runtime/tw/index.ts
 var VERSION = "0.0.1-hardened19-upgraded";
 var VDOM = class {
   constructor() {

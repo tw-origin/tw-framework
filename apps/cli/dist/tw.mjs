@@ -32,7 +32,7 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../../packages/shared/tw/hashing/md5.ts
+// packages/shared/tw/hashing/md5.ts
 function bytesToWords(bytes) {
   const words = [];
   for (let i = 0; i < bytes.length * 8; i += 8) {
@@ -150,11 +150,11 @@ function md5(input) {
   }).join("");
 }
 var init_md5 = __esm({
-  "../../packages/shared/tw/hashing/md5.ts"() {
+  "packages/shared/tw/hashing/md5.ts"() {
   }
 });
 
-// ../../packages/shared/tw/hashing/crc32.ts
+// packages/shared/tw/hashing/crc32.ts
 function crc32(data) {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   let crc = 4294967295;
@@ -165,7 +165,7 @@ function crc32(data) {
 }
 var crc32Table;
 var init_crc32 = __esm({
-  "../../packages/shared/tw/hashing/crc32.ts"() {
+  "packages/shared/tw/hashing/crc32.ts"() {
     crc32Table = (() => {
       const table = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -180,7 +180,7 @@ var init_crc32 = __esm({
   }
 });
 
-// ../../packages/shared/tw/hashing/sha.ts
+// packages/shared/tw/hashing/sha.ts
 import { createHash } from "node:crypto";
 function bufferToHex(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -254,7 +254,7 @@ function hashSync(data, algorithm = "sha256") {
 }
 var BunHashSync, HASH_INFO;
 var init_sha = __esm({
-  "../../packages/shared/tw/hashing/sha.ts"() {
+  "packages/shared/tw/hashing/sha.ts"() {
     init_md5();
     init_crc32();
     BunHashSync = class {
@@ -282,13 +282,13 @@ var init_sha = __esm({
   }
 });
 
-// ../../packages/shared/tw/utils.ts
+// packages/shared/tw/utils.ts
 function createObjectUtils() {
   return new ObjectUtils();
 }
 var ObjectUtils;
 var init_utils = __esm({
-  "../../packages/shared/tw/utils.ts"() {
+  "packages/shared/tw/utils.ts"() {
     ObjectUtils = class {
       name = "objectutils";
       config;
@@ -919,7 +919,7 @@ var init_utils = __esm({
   }
 });
 
-// ../../packages/shared/tw/utils/array/manipulate.ts
+// packages/shared/tw/utils/array/manipulate.ts
 function unzip(array) {
   if (array.length === 0) return [];
   const maxLen = Math.max(...array.map((a) => a.length));
@@ -966,12 +966,12 @@ function range(start, end, step = 1) {
 }
 var MAX_RANGE_LENGTH;
 var init_manipulate = __esm({
-  "../../packages/shared/tw/utils/array/manipulate.ts"() {
+  "packages/shared/tw/utils/array/manipulate.ts"() {
     MAX_RANGE_LENGTH = 1e5;
   }
 });
 
-// ../../packages/shared/tw/net/ip.ts
+// packages/shared/tw/net/ip.ts
 function readHeader(bag, name) {
   if (!bag) return void 0;
   if (typeof Request !== "undefined" && bag instanceof Request) return bag.headers.get(name) ?? void 0;
@@ -1129,7 +1129,7 @@ function trustProxy(bag, hops) {
 }
 var IP_HEADERS, trustProxyEnabled;
 var init_ip = __esm({
-  "../../packages/shared/tw/net/ip.ts"() {
+  "packages/shared/tw/net/ip.ts"() {
     IP_HEADERS = [
       "cf-connecting-ip",
       // Cloudflare
@@ -1148,7 +1148,7 @@ var init_ip = __esm({
   }
 });
 
-// ../../packages/shared/tw/net/request-context.ts
+// packages/shared/tw/net/request-context.ts
 function flagFor(country) {
   if (!country || country.length !== 2) return void 0;
   const A = 127462;
@@ -1460,7 +1460,7 @@ function clearDynamicReasons() {
 }
 var clientIp2, EU, pending, waitUntilHook, EnvReader, envSource, env, DEADLINE_MS, metricSink, metricSinkFn, MAX_UA, dynamicRoutes;
 var init_request_context = __esm({
-  "../../packages/shared/tw/net/request-context.ts"() {
+  "packages/shared/tw/net/request-context.ts"() {
     init_ip();
     clientIp2 = clientIp;
     EU = /* @__PURE__ */ new Set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]);
@@ -1581,7 +1581,7 @@ var init_request_context = __esm({
   }
 });
 
-// ../../packages/shared/tw/api/response.ts
+// packages/shared/tw/api/response.ts
 function safeHeader(value) {
   return String(value).replace(/[\r\n\u0000]/g, "");
 }
@@ -1659,13 +1659,13 @@ function jsonResponse(data, status = 200, headers = {}) {
 }
 var REDIRECT_PERMANENT, REDIRECT_TEMPORARY;
 var init_response = __esm({
-  "../../packages/shared/tw/api/response.ts"() {
+  "packages/shared/tw/api/response.ts"() {
     REDIRECT_PERMANENT = 308;
     REDIRECT_TEMPORARY = 307;
   }
 });
 
-// ../../packages/shared/tw/api/cache.ts
+// packages/shared/tw/api/cache.ts
 function newStore() {
   return { map: /* @__PURE__ */ new Map(), tags: /* @__PURE__ */ new Map(), hits: 0, misses: 0, evictions: 0 };
 }
@@ -1891,7 +1891,7 @@ async function verifyDraftCookie(value, secret) {
 }
 var stores, globalStore, cachedSeq, inflight, DRAFT_COOKIE, draftSecret;
 var init_cache = __esm({
-  "../../packages/shared/tw/api/cache.ts"() {
+  "packages/shared/tw/api/cache.ts"() {
     init_request_context();
     stores = /* @__PURE__ */ new Map();
     globalStore = newStore();
@@ -1901,7 +1901,7 @@ var init_cache = __esm({
   }
 });
 
-// ../../packages/shared/tw/api/wrappers.ts
+// packages/shared/tw/api/wrappers.ts
 function parseCookieHeader(raw) {
   const out = {};
   if (!raw) return out;
@@ -1919,7 +1919,7 @@ function twRequest(input, init) {
 }
 var CookieJar, TWRequest, TWResponse;
 var init_wrappers = __esm({
-  "../../packages/shared/tw/api/wrappers.ts"() {
+  "packages/shared/tw/api/wrappers.ts"() {
     init_request_context();
     init_response();
     CookieJar = class {
@@ -2086,7 +2086,7 @@ var init_wrappers = __esm({
   }
 });
 
-// ../../packages/shared/tw/fs/runtime-compat.ts
+// packages/shared/tw/fs/runtime-compat.ts
 import * as nodeFs from "node:fs";
 function getFs() {
   return nodeFs;
@@ -2095,18 +2095,18 @@ function getFsPromises() {
   return nodeFs.promises;
 }
 var init_runtime_compat = __esm({
-  "../../packages/shared/tw/fs/runtime-compat.ts"() {
+  "packages/shared/tw/fs/runtime-compat.ts"() {
   }
 });
 
-// ../../packages/shared/tw/constants/misc.ts
+// packages/shared/tw/constants/misc.ts
 function withCharset(mime) {
   const base = (mime || "application/octet-stream").split(";")[0].trim();
   return TEXTUAL_MIME.test(base) ? base + "; charset=utf-8" : base;
 }
 var MIME_TYPES, ROUTER_KEYS, FILE_CONVENTIONS, JS_RESERVED, VLQ_BASE_SHIFT, VLQ_BASE, VLQ_BASE_MASK, VLQ_CONTINUATION_BIT, VLQ_BASE64_CHARS, PERF_MARKS, TEXTUAL_MIME;
 var init_misc = __esm({
-  "../../packages/shared/tw/constants/misc.ts"() {
+  "packages/shared/tw/constants/misc.ts"() {
     MIME_TYPES = {
       ".html": "text/html",
       ".htm": "text/html",
@@ -2251,7 +2251,7 @@ var init_misc = __esm({
   }
 });
 
-// ../../packages/runtime/tw/utils/path-utils.ts
+// packages/runtime/tw/utils/path-utils.ts
 function normalizePath(path) {
   const isAbsolute = path.startsWith("/");
   const segments = path.split(/[/\\]/);
@@ -2287,11 +2287,11 @@ function extname(path) {
   return name.slice(index);
 }
 var init_path_utils = __esm({
-  "../../packages/runtime/tw/utils/path-utils.ts"() {
+  "packages/runtime/tw/utils/path-utils.ts"() {
   }
 });
 
-// ../../packages/shared/tw/fs/glob.ts
+// packages/shared/tw/fs/glob.ts
 import { join } from "node:path";
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -2382,13 +2382,13 @@ async function walk(dir, opts) {
   return results;
 }
 var init_glob = __esm({
-  "../../packages/shared/tw/fs/glob.ts"() {
+  "packages/shared/tw/fs/glob.ts"() {
     init_runtime_compat();
     init_path_utils();
   }
 });
 
-// ../../packages/shared/tw/fs/async.ts
+// packages/shared/tw/fs/async.ts
 import { join as join2, dirname, extname as extname2 } from "node:path";
 function readFileSync(path) {
   const fs = getFs();
@@ -2546,7 +2546,7 @@ async function readOr(path, fallback) {
   }
 }
 var init_async = __esm({
-  "../../packages/shared/tw/fs/async.ts"() {
+  "packages/shared/tw/fs/async.ts"() {
     init_runtime_compat();
     init_runtime_compat();
     init_misc();
@@ -2554,7 +2554,7 @@ var init_async = __esm({
   }
 });
 
-// ../../packages/shared/tw/fs/sync.ts
+// packages/shared/tw/fs/sync.ts
 import { join as join3, dirname as dirname2, extname as extname3 } from "node:path";
 function mkdirSync(path, recursive = true) {
   const fs = getFs();
@@ -2659,7 +2659,7 @@ function readOrSync(path, fallback) {
 }
 var FileLock;
 var init_sync = __esm({
-  "../../packages/shared/tw/fs/sync.ts"() {
+  "packages/shared/tw/fs/sync.ts"() {
     init_runtime_compat();
     init_runtime_compat();
     init_async();
@@ -2721,7 +2721,7 @@ var init_sync = __esm({
   }
 });
 
-// ../../packages/shared/tw/fs/watch.ts
+// packages/shared/tw/fs/watch.ts
 import { join as join4 } from "node:path";
 function watch(path, callback, opts) {
   const fs = getFs();
@@ -2746,15 +2746,15 @@ function watch(path, callback, opts) {
   };
 }
 var init_watch = __esm({
-  "../../packages/shared/tw/fs/watch.ts"() {
+  "packages/shared/tw/fs/watch.ts"() {
     init_sync();
     init_runtime_compat();
   }
 });
 
-// ../../packages/shared/tw/fs/index.ts
+// packages/shared/tw/fs/index.ts
 var init_fs = __esm({
-  "../../packages/shared/tw/fs/index.ts"() {
+  "packages/shared/tw/fs/index.ts"() {
     init_async();
     init_glob();
     init_sync();
@@ -2762,7 +2762,7 @@ var init_fs = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/defaults.ts
+// packages/shared/tw/config/defaults.ts
 import { join as join5 } from "node:path";
 function createDefaultConfig(rootDir = process.cwd()) {
   return {
@@ -2945,7 +2945,7 @@ function findConfig(rootDir = process.cwd()) {
 }
 var CONFIG_FILES;
 var init_defaults = __esm({
-  "../../packages/shared/tw/config/defaults.ts"() {
+  "packages/shared/tw/config/defaults.ts"() {
     init_fs();
     CONFIG_FILES = [
       "tw.config.ts",
@@ -2960,10 +2960,10 @@ var init_defaults = __esm({
   }
 });
 
-// ../../packages/shared/tw/logger/levels.ts
+// packages/shared/tw/logger/levels.ts
 var LogLevel, LOG_LEVEL_NAMES;
 var init_levels = __esm({
-  "../../packages/shared/tw/logger/levels.ts"() {
+  "packages/shared/tw/logger/levels.ts"() {
     LogLevel = /* @__PURE__ */ ((LogLevel2) => {
       LogLevel2[LogLevel2["SILENT"] = 0] = "SILENT";
       LogLevel2[LogLevel2["ERROR"] = 1] = "ERROR";
@@ -2977,10 +2977,10 @@ var init_levels = __esm({
   }
 });
 
-// ../../packages/shared/tw/logger/colors.ts
+// packages/shared/tw/logger/colors.ts
 var ANSI, LEVEL_COLORS, LEVEL_ICONS;
 var init_colors = __esm({
-  "../../packages/shared/tw/logger/colors.ts"() {
+  "packages/shared/tw/logger/colors.ts"() {
     init_levels();
     ANSI = {
       reset: "\x1B[0m",
@@ -3036,7 +3036,7 @@ var init_colors = __esm({
   }
 });
 
-// ../../packages/shared/tw/logger/transports.ts
+// packages/shared/tw/logger/transports.ts
 function createConsoleTransport(opts) {
   const colorize = opts?.colorize ?? true;
   const showTimestamp = opts?.showTimestamp ?? true;
@@ -3158,12 +3158,12 @@ function formatPlain(entry) {
   return parts.join(" ");
 }
 var init_transports = __esm({
-  "../../packages/shared/tw/logger/transports.ts"() {
+  "packages/shared/tw/logger/transports.ts"() {
     init_colors();
   }
 });
 
-// ../../packages/shared/tw/logger/logger.ts
+// packages/shared/tw/logger/logger.ts
 function getLogger() {
   if (!defaultLogger) {
     const envLevel = process.env.TW_LOG_LEVEL?.toLowerCase();
@@ -3202,7 +3202,7 @@ function resetLogger() {
 }
 var Logger, defaultLogger;
 var init_logger = __esm({
-  "../../packages/shared/tw/logger/logger.ts"() {
+  "packages/shared/tw/logger/logger.ts"() {
     init_levels();
     init_transports();
     Logger = class _Logger {
@@ -3317,7 +3317,7 @@ var init_logger = __esm({
   }
 });
 
-// ../../packages/shared/tw/logger/progress.ts
+// packages/shared/tw/logger/progress.ts
 function printTable(headers, rows) {
   const widths = headers.map((h3, i) => {
     const maxRowLen = Math.max(...rows.map((r) => String(r[i] ?? "").length));
@@ -3335,7 +3335,7 @@ function printTable(headers, rows) {
 }
 var ProgressBar;
 var init_progress = __esm({
-  "../../packages/shared/tw/logger/progress.ts"() {
+  "packages/shared/tw/logger/progress.ts"() {
     init_logger();
     init_colors();
     ProgressBar = class {
@@ -3386,9 +3386,9 @@ var init_progress = __esm({
   }
 });
 
-// ../../packages/shared/tw/logger/index.ts
+// packages/shared/tw/logger/index.ts
 var init_logger2 = __esm({
-  "../../packages/shared/tw/logger/index.ts"() {
+  "packages/shared/tw/logger/index.ts"() {
     init_colors();
     init_levels();
     init_logger();
@@ -3397,7 +3397,7 @@ var init_logger2 = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/strategies.ts
+// packages/shared/tw/config/strategies.ts
 function setPath(obj2, path, value) {
   const [a, b] = path.split(".");
   obj2[a] = obj2[a] ?? {};
@@ -3511,7 +3511,7 @@ function describeStrategies(resolved) {
 }
 var STRATEGY_OPTIONS, DEFAULT_STRATEGIES, STRATEGY_NOTES;
 var init_strategies = __esm({
-  "../../packages/shared/tw/config/strategies.ts"() {
+  "packages/shared/tw/config/strategies.ts"() {
     STRATEGY_OPTIONS = {
       "signals.transport": ["sse", "ws", "long-poll"],
       "css.engine": ["tss", "tailwind", "css", "scss"],
@@ -3612,7 +3612,7 @@ var init_strategies = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/compat.ts
+// packages/shared/tw/config/compat.ts
 function checkCompatibility(s) {
   const out = [];
   for (const rule of COMPAT_RULES) {
@@ -3637,7 +3637,7 @@ function matrixEntryToConfig(entry) {
 }
 var NON_BUN_RUNTIMES, COMPAT_RULES, SUPPORTED_MATRIX;
 var init_compat = __esm({
-  "../../packages/shared/tw/config/compat.ts"() {
+  "packages/shared/tw/config/compat.ts"() {
     NON_BUN_RUNTIMES = ["node", "deno", "edge"];
     COMPAT_RULES = [
       {
@@ -3723,7 +3723,7 @@ var init_compat = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/validate.ts
+// packages/shared/tw/config/validate.ts
 function validateConfig(config) {
   const errors = [];
   const logger = getLogger().child("config:validate");
@@ -3793,14 +3793,14 @@ function toPublicConfig(config) {
   return sanitized;
 }
 var init_validate = __esm({
-  "../../packages/shared/tw/config/validate.ts"() {
+  "packages/shared/tw/config/validate.ts"() {
     init_logger2();
     init_strategies();
     init_compat();
   }
 });
 
-// ../../packages/shared/tw/config/loader.ts
+// packages/shared/tw/config/loader.ts
 import { extname as extname4 } from "node:path";
 async function loadConfig(rootDirOrConfig = process.cwd()) {
   const logger = getLogger().child("config");
@@ -4047,7 +4047,7 @@ function resolveEnvVars(config) {
 }
 var ENV_PATTERN;
 var init_loader = __esm({
-  "../../packages/shared/tw/config/loader.ts"() {
+  "packages/shared/tw/config/loader.ts"() {
     init_defaults();
     init_fs();
     init_logger2();
@@ -4056,7 +4056,7 @@ var init_loader = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/effective.ts
+// packages/shared/tw/config/effective.ts
 function resolveDevOptions(cfg) {
   const d = cfg?.dev ?? {};
   return {
@@ -4255,11 +4255,11 @@ function sourcemapVal(v) {
   return true;
 }
 var init_effective = __esm({
-  "../../packages/shared/tw/config/effective.ts"() {
+  "packages/shared/tw/config/effective.ts"() {
   }
 });
 
-// ../../packages/shared/tw/config/package-manager.ts
+// packages/shared/tw/config/package-manager.ts
 var package_manager_exports = {};
 __export(package_manager_exports, {
   commandLine: () => commandLine,
@@ -4399,7 +4399,7 @@ function runInstall(rootDir, manager, packages, opts = {}) {
 }
 var LOCKFILES;
 var init_package_manager = __esm({
-  "../../packages/shared/tw/config/package-manager.ts"() {
+  "packages/shared/tw/config/package-manager.ts"() {
     LOCKFILES = [
       ["bun.lock", "bun"],
       ["bun.lockb", "bun"],
@@ -4410,7 +4410,7 @@ var init_package_manager = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/render-engines.ts
+// packages/shared/tw/config/render-engines.ts
 import { existsSync as existsSync3 } from "node:fs";
 import { join as join7, dirname as dirname4 } from "node:path";
 function renderEnginePackages(engine) {
@@ -4480,11 +4480,11 @@ function resolveRenderEngine(cfg) {
   return e === "react" || e === "preact" || e === "none" || e === "tw-vdom" ? e : "tw-vdom";
 }
 var init_render_engines = __esm({
-  "../../packages/shared/tw/config/render-engines.ts"() {
+  "packages/shared/tw/config/render-engines.ts"() {
   }
 });
 
-// ../../packages/shared/tw/config/api-runtimes.ts
+// packages/shared/tw/config/api-runtimes.ts
 function detectApiRuntime(runtime) {
   if (runtime === "edge") return { runtime: "edge", detail: "V8 isolate -- no fs, no native modules" };
   return { runtime: "node", detail: "the server process -- every Node/Bun API" };
@@ -4613,7 +4613,7 @@ function stripCommentsAndStrings(src) {
 }
 var EDGE_UNSAFE_MODULES, EDGE_UNSAFE_GLOBALS;
 var init_api_runtimes = __esm({
-  "../../packages/shared/tw/config/api-runtimes.ts"() {
+  "packages/shared/tw/config/api-runtimes.ts"() {
     EDGE_UNSAFE_MODULES = /* @__PURE__ */ new Set([
       "fs",
       "node:fs",
@@ -4662,7 +4662,7 @@ var init_api_runtimes = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/state-models.ts
+// packages/shared/tw/config/state-models.ts
 function resolveStateModel(cfg) {
   const m = cfg?.strategies?.state?.model;
   return m === "hooks" || m === "store" ? m : "signals";
@@ -4680,7 +4680,7 @@ function describeStateModel(model, renderEngine) {
 }
 var STATE_MODELS;
 var init_state_models = __esm({
-  "../../packages/shared/tw/config/state-models.ts"() {
+  "packages/shared/tw/config/state-models.ts"() {
     STATE_MODELS = {
       // `signals` is TW's own model (public/private/serverOnly/derived) and works
       // with no client renderer at all -- e.g. render.engine=none +
@@ -4693,7 +4693,7 @@ var init_state_models = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/data-layers.ts
+// packages/shared/tw/config/data-layers.ts
 import { existsSync as existsSync4 } from "node:fs";
 import { join as join8, dirname as dirname5 } from "node:path";
 function resolveDataLayer(cfg) {
@@ -4717,7 +4717,7 @@ function describeDataLayer(layer, rootDir) {
 }
 var DATA_LAYERS;
 var init_data_layers = __esm({
-  "../../packages/shared/tw/config/data-layers.ts"() {
+  "packages/shared/tw/config/data-layers.ts"() {
     DATA_LAYERS = {
       routes: { layer: "routes", detail: "API routes (.twm) + server actions", packages: [] },
       graphql: { layer: "graphql", detail: "GraphQL endpoint + typed client", packages: ["graphql"] },
@@ -4726,7 +4726,7 @@ var init_data_layers = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/cache-modes.ts
+// packages/shared/tw/config/cache-modes.ts
 function resolveCacheMode(cfg) {
   const m = cfg?.strategies?.cache?.mode;
   return m === "swr" || m === "none" || m === "cdn" ? m : "isr";
@@ -4749,7 +4749,7 @@ function purgeManifest(routes) {
 }
 var CACHE_MODES;
 var init_cache_modes = __esm({
-  "../../packages/shared/tw/config/cache-modes.ts"() {
+  "packages/shared/tw/config/cache-modes.ts"() {
     CACHE_MODES = {
       isr: { mode: "isr", detail: "incremental static regeneration", serverCache: true },
       swr: { mode: "swr", detail: "stale-while-revalidate", serverCache: true },
@@ -4759,7 +4759,7 @@ var init_cache_modes = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/auth-models.ts
+// packages/shared/tw/config/auth-models.ts
 import { existsSync as existsSync5 } from "node:fs";
 import { join as join9, dirname as dirname6 } from "node:path";
 function resolveAuthModel(cfg) {
@@ -4783,7 +4783,7 @@ function describeAuthModel(model, rootDir) {
 }
 var AUTH_MODELS;
 var init_auth_models = __esm({
-  "../../packages/shared/tw/config/auth-models.ts"() {
+  "packages/shared/tw/config/auth-models.ts"() {
     AUTH_MODELS = {
       session: { model: "session", detail: "cookie sessions", provider: "createSessionManager", packages: [] },
       jwt: { model: "jwt", detail: "signed tokens", provider: "createJWTManager", packages: [] },
@@ -4792,9 +4792,9 @@ var init_auth_models = __esm({
   }
 });
 
-// ../../packages/shared/tw/config/index.ts
+// packages/shared/tw/config/index.ts
 var init_config = __esm({
-  "../../packages/shared/tw/config/index.ts"() {
+  "packages/shared/tw/config/index.ts"() {
     init_defaults();
     init_loader();
     init_validate();
@@ -4811,7 +4811,7 @@ var init_config = __esm({
   }
 });
 
-// ../../packages/shared/tw/source-mask.ts
+// packages/shared/tw/source-mask.ts
 function blank(s) {
   return s.replace(/[^\n]/g, " ");
 }
@@ -4898,11 +4898,11 @@ function stripCommentsStringAware(src) {
   return out;
 }
 var init_source_mask = __esm({
-  "../../packages/shared/tw/source-mask.ts"() {
+  "packages/shared/tw/source-mask.ts"() {
   }
 });
 
-// ../../packages/shared/tw/cache.ts
+// packages/shared/tw/cache.ts
 function parseCacheBody(body) {
   const meta = {};
   const pairRegex = /\b(life|tag|revalidate|stale|expire)\s*=?\s*(?:"([^"]*)"|'([^']*)'|(\d+))/g;
@@ -5060,7 +5060,7 @@ function parseCacheProfilesSource(src) {
 }
 var BUILTIN_CACHE_PROFILES;
 var init_cache2 = __esm({
-  "../../packages/shared/tw/cache.ts"() {
+  "packages/shared/tw/cache.ts"() {
     init_source_mask();
     BUILTIN_CACHE_PROFILES = {
       seconds: { stale: 1, revalidate: 1, expire: 2 },
@@ -5072,7 +5072,7 @@ var init_cache2 = __esm({
   }
 });
 
-// ../../packages/shared/tw/text/balanced-brace.ts
+// packages/shared/tw/text/balanced-brace.ts
 function findBalancedBraceEnd(src, openIndex) {
   const masked = maskSourceStringsAndComments(src);
   let depth = 0;
@@ -5087,15 +5087,15 @@ function findBalancedBraceEnd(src, openIndex) {
   return src.length;
 }
 var init_balanced_brace = __esm({
-  "../../packages/shared/tw/text/balanced-brace.ts"() {
+  "packages/shared/tw/text/balanced-brace.ts"() {
     init_source_mask();
   }
 });
 
-// ../../packages/shared/tw/constants/aria.ts
+// packages/shared/tw/constants/aria.ts
 var ARIA_ROLES, ARIA_ATTRIBUTES;
 var init_aria = __esm({
-  "../../packages/shared/tw/constants/aria.ts"() {
+  "packages/shared/tw/constants/aria.ts"() {
     ARIA_ROLES = /* @__PURE__ */ new Set([
       "application",
       "banner",
@@ -5235,10 +5235,10 @@ var init_aria = __esm({
   }
 });
 
-// ../../packages/shared/tw/constants/css.ts
+// packages/shared/tw/constants/css.ts
 var CSS_PROPERTIES, CSS_ALIASES, NUMERIC_CSS, CSS_LENGTH_UNITS, CSS_PSEUDO_CLASSES, CSS_PSEUDO_ELEMENTS, CSS_FUNCTIONS, CSS_AT_RULES, CSS_MEDIA_FEATURES;
 var init_css = __esm({
-  "../../packages/shared/tw/constants/css.ts"() {
+  "packages/shared/tw/constants/css.ts"() {
     CSS_PROPERTIES = /* @__PURE__ */ new Set([
       "display",
       "position",
@@ -5989,10 +5989,10 @@ var init_css = __esm({
   }
 });
 
-// ../../packages/shared/tw/constants/events.ts
+// packages/shared/tw/constants/events.ts
 var EVENT_TYPES, RENDER_MODES, REVALIDATE_MODES;
 var init_events = __esm({
-  "../../packages/shared/tw/constants/events.ts"() {
+  "packages/shared/tw/constants/events.ts"() {
     EVENT_TYPES = /* @__PURE__ */ new Set([
       "click",
       "dblclick",
@@ -6139,10 +6139,10 @@ var init_events = __esm({
   }
 });
 
-// ../../packages/shared/tw/constants/html.ts
+// packages/shared/tw/constants/html.ts
 var HTML_ELEMENTS, VOID_TAGS, TEMPLATE_TAGS, RAW_TEXT_TAGS, FOREIGN_ELEMENTS, GLOBAL_ATTRIBUTES, EVENT_HANDLER_ATTRS, BOOLEAN_ATTRS, HTML_ATTRIBUTES;
 var init_html = __esm({
-  "../../packages/shared/tw/constants/html.ts"() {
+  "packages/shared/tw/constants/html.ts"() {
     HTML_ELEMENTS = /* @__PURE__ */ new Set([
       "html",
       "head",
@@ -6690,10 +6690,10 @@ var init_html = __esm({
   }
 });
 
-// ../../packages/shared/tw/constants/http.ts
+// packages/shared/tw/constants/http.ts
 var HTTP_METHODS, HTTP_STATUS_CODES, CSP_DIRECTIVES;
 var init_http = __esm({
-  "../../packages/shared/tw/constants/http.ts"() {
+  "packages/shared/tw/constants/http.ts"() {
     HTTP_METHODS = /* @__PURE__ */ new Set([
       "GET",
       "POST",
@@ -6800,9 +6800,9 @@ var init_http = __esm({
   }
 });
 
-// ../../packages/shared/tw/constants/index.ts
+// packages/shared/tw/constants/index.ts
 var init_constants = __esm({
-  "../../packages/shared/tw/constants/index.ts"() {
+  "packages/shared/tw/constants/index.ts"() {
     init_aria();
     init_css();
     init_events();
@@ -6812,7 +6812,7 @@ var init_constants = __esm({
   }
 });
 
-// ../../packages/shared/tw/crypto/index.ts
+// packages/shared/tw/crypto/index.ts
 import { createHash as createHash2 } from "node:crypto";
 function hashSimple(str2) {
   let hash3 = 0;
@@ -8219,7 +8219,7 @@ function sanitizeForDetectability2(input) {
 }
 var CryptoManager;
 var init_crypto = __esm({
-  "../../packages/shared/tw/crypto/index.ts"() {
+  "packages/shared/tw/crypto/index.ts"() {
     CryptoManager = class {
       keys = /* @__PURE__ */ new Map();
       async generateAESKey(keyLength = 256) {
@@ -8297,7 +8297,7 @@ var init_crypto = __esm({
   }
 });
 
-// ../../packages/shared/tw/env/environment.ts
+// packages/shared/tw/env/environment.ts
 function detectRuntime() {
   if (typeof Bun !== "undefined") return "bun";
   if (typeof Deno !== "undefined") return "deno";
@@ -8384,18 +8384,18 @@ function getEnvironmentInfo() {
   };
 }
 var init_environment = __esm({
-  "../../packages/shared/tw/env/environment.ts"() {
+  "packages/shared/tw/env/environment.ts"() {
   }
 });
 
-// ../../packages/shared/tw/env/index.ts
+// packages/shared/tw/env/index.ts
 var init_env = __esm({
-  "../../packages/shared/tw/env/index.ts"() {
+  "packages/shared/tw/env/index.ts"() {
     init_environment();
   }
 });
 
-// ../../packages/shared/tw/hashing/etag.ts
+// packages/shared/tw/hashing/etag.ts
 function computeETag(data, weak = false) {
   const hash3 = md5(typeof data === "string" ? data : new TextDecoder().decode(data));
   const tag2 = `"${hash3}"`;
@@ -8434,19 +8434,19 @@ function shortHash(data, length = 8) {
   return sha256(data).slice(0, length);
 }
 var init_etag = __esm({
-  "../../packages/shared/tw/hashing/etag.ts"() {
+  "packages/shared/tw/hashing/etag.ts"() {
     init_md5();
     init_sha();
   }
 });
 
-// ../../packages/shared/tw/hashing/hmac.ts
+// packages/shared/tw/hashing/hmac.ts
 var init_hmac = __esm({
-  "../../packages/shared/tw/hashing/hmac.ts"() {
+  "packages/shared/tw/hashing/hmac.ts"() {
   }
 });
 
-// ../../packages/shared/tw/hashing/merkle.ts
+// packages/shared/tw/hashing/merkle.ts
 async function buildMerkleTree(leaves, hashFn = sha256Async) {
   if (leaves.length === 0) {
     const emptyHash = await hashFn("");
@@ -8489,12 +8489,12 @@ async function verifyMerkleProof(leaf, proof, rootHash, hashFn = sha256Async) {
   return currentHash === rootHash;
 }
 var init_merkle = __esm({
-  "../../packages/shared/tw/hashing/merkle.ts"() {
+  "packages/shared/tw/hashing/merkle.ts"() {
     init_sha();
   }
 });
 
-// ../../packages/shared/tw/hashing/uuid.ts
+// packages/shared/tw/hashing/uuid.ts
 function uuid() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -8535,13 +8535,13 @@ function uuidV7(timestamp = Date.now()) {
   return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10, 16).join("")}`;
 }
 var init_uuid = __esm({
-  "../../packages/shared/tw/hashing/uuid.ts"() {
+  "packages/shared/tw/hashing/uuid.ts"() {
   }
 });
 
-// ../../packages/shared/tw/hashing/index.ts
+// packages/shared/tw/hashing/index.ts
 var init_hashing = __esm({
-  "../../packages/shared/tw/hashing/index.ts"() {
+  "packages/shared/tw/hashing/index.ts"() {
     init_crc32();
     init_etag();
     init_hmac();
@@ -8552,7 +8552,7 @@ var init_hashing = __esm({
   }
 });
 
-// ../../packages/shared/tw/routing/constants.ts
+// packages/shared/tw/routing/constants.ts
 function getRouteFileType(baseName) {
   return SPECIAL_FILES[baseName] ?? null;
 }
@@ -8622,7 +8622,7 @@ function resolveRenderMode(raw) {
 }
 var TW_EXTENSION, TWM_EXTENSION, TSS_EXTENSION, ROUTE_EXTENSIONS, SPECIAL_FILES, TW_FILE_TYPES, TWM_FILE_TYPES, VALID_RENDER_MODES, VALID_RUNTIME_TARGETS, RENDER_MODE_ALIASES, RENDER_MODE_NAMES;
 var init_constants2 = __esm({
-  "../../packages/shared/tw/routing/constants.ts"() {
+  "packages/shared/tw/routing/constants.ts"() {
     TW_EXTENSION = ".tw";
     TWM_EXTENSION = ".twm";
     TSS_EXTENSION = ".tss";
@@ -8703,14 +8703,14 @@ var init_constants2 = __esm({
   }
 });
 
-// ../../packages/shared/tw/routing/index.ts
+// packages/shared/tw/routing/index.ts
 var init_routing = __esm({
-  "../../packages/shared/tw/routing/index.ts"() {
+  "packages/shared/tw/routing/index.ts"() {
     init_constants2();
   }
 });
 
-// ../../packages/shared/tw/types/common.ts
+// packages/shared/tw/types/common.ts
 function isSome(val) {
   return val !== null && val !== void 0;
 }
@@ -8731,11 +8731,11 @@ function unwrapOr(result, defaultValue) {
   return result.ok ? result.value : defaultValue;
 }
 var init_common = __esm({
-  "../../packages/shared/tw/types/common.ts"() {
+  "packages/shared/tw/types/common.ts"() {
   }
 });
 
-// ../../packages/shared/tw/types/errors.ts
+// packages/shared/tw/types/errors.ts
 function isError(value) {
   return value instanceof Error;
 }
@@ -8749,7 +8749,7 @@ function toTWError(err2) {
 }
 var TWError, CompileError, ParseError, TypeError_, ValidationError, RuntimeError, ConfigurationError;
 var init_errors = __esm({
-  "../../packages/shared/tw/types/errors.ts"() {
+  "packages/shared/tw/types/errors.ts"() {
     TWError = class extends Error {
       code;
       severity;
@@ -8822,7 +8822,7 @@ var init_errors = __esm({
   }
 });
 
-// ../../packages/shared/tw/types/results.ts
+// packages/shared/tw/types/results.ts
 function unwrapOrElse(result, fn) {
   return result.ok ? result.value : fn(result.error);
 }
@@ -8849,22 +8849,22 @@ async function asyncOk(promise) {
   }
 }
 var init_results = __esm({
-  "../../packages/shared/tw/types/results.ts"() {
+  "packages/shared/tw/types/results.ts"() {
     init_common();
     init_common();
   }
 });
 
-// ../../packages/shared/tw/types/index.ts
+// packages/shared/tw/types/index.ts
 var init_types = __esm({
-  "../../packages/shared/tw/types/index.ts"() {
+  "packages/shared/tw/types/index.ts"() {
     init_common();
     init_errors();
     init_results();
   }
 });
 
-// ../../packages/shared/tw/utils/string/transform.ts
+// packages/shared/tw/utils/string/transform.ts
 function capitalize(str2) {
   if (!str2) return str2;
   return str2.charAt(0).toUpperCase() + str2.slice(1);
@@ -8909,14 +8909,14 @@ function uuidv4() {
   });
 }
 var init_transform = __esm({
-  "../../packages/shared/tw/utils/string/transform.ts"() {
+  "packages/shared/tw/utils/string/transform.ts"() {
     init_crypto();
     init_crypto();
     init_crypto();
   }
 });
 
-// ../../packages/shared/tw/index.ts
+// packages/shared/tw/index.ts
 var tw_exports = {};
 __export(tw_exports, {
   ANSI: () => ANSI,
@@ -9649,7 +9649,7 @@ function hmacVerify(data, key2, signature) {
 }
 var HTML_TAGS;
 var init_tw = __esm({
-  "../../packages/shared/tw/index.ts"() {
+  "packages/shared/tw/index.ts"() {
     init_sha();
     init_utils();
     init_manipulate();
@@ -9790,7 +9790,7 @@ var init_tw = __esm({
   }
 });
 
-// ../../packages/adapters/tw/vercel.ts
+// packages/adapters/tw/vercel.ts
 var vercel_exports = {};
 __export(vercel_exports, {
   needsServer: () => needsServer,
@@ -9866,11 +9866,11 @@ function writeVercelFiles(appDir, serverless) {
   return written;
 }
 var init_vercel = __esm({
-  "../../packages/adapters/tw/vercel.ts"() {
+  "packages/adapters/tw/vercel.ts"() {
   }
 });
 
-// ../../packages/shared/tw/error-paths.ts
+// packages/shared/tw/error-paths.ts
 var error_paths_exports = {};
 __export(error_paths_exports, {
   extractInlineSourceMap: () => extractInlineSourceMap,
@@ -9965,13 +9965,13 @@ function rewriteError(err2) {
 }
 var BUN_TEMP, nodeMaps;
 var init_error_paths = __esm({
-  "../../packages/shared/tw/error-paths.ts"() {
+  "packages/shared/tw/error-paths.ts"() {
     BUN_TEMP = /(\/|^)\.([^/\s:()]+?)\.tw-override-[a-z0-9]+-[a-z0-9]+-[a-z0-9]+(\.[A-Za-z0-9]+)(?=[:)\s"'>]|$)/g;
     nodeMaps = /* @__PURE__ */ new Map();
   }
 });
 
-// tw/components.ts
+// apps/cli/tw/components.ts
 import { existsSync as existsSync7, readdirSync as readdirSync2, readFileSync as readFileSync4, statSync as statSync2 } from "node:fs";
 import { dirname as dirname8, join as join12, resolve } from "node:path";
 function registerComponentsFrom(dir, api, onRegistered, onError) {
@@ -10035,11 +10035,11 @@ function registerImportedComponents(pageFile, rootDir, api, source, onRegistered
   }
 }
 var init_components = __esm({
-  "tw/components.ts"() {
+  "apps/cli/tw/components.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/lexer/blocks.ts
+// packages/compiler/tw/lexer/blocks.ts
 function readScriptBlock(source, start) {
   let i = start;
   const scriptTag = source.slice(i, i + 7).toLowerCase();
@@ -10385,12 +10385,12 @@ function readNestedBlocks(source, start, end) {
   return blocks;
 }
 var init_blocks = __esm({
-  "../../packages/compiler/tw/lexer/blocks.ts"() {
+  "packages/compiler/tw/lexer/blocks.ts"() {
     init_tw();
   }
 });
 
-// ../../packages/compiler/tw/lexer/char-utils.ts
+// packages/compiler/tw/lexer/char-utils.ts
 function buildTable(fn) {
   const table = new Uint8Array(256);
   for (let i = 0; i < 256; i++) {
@@ -10602,7 +10602,7 @@ function isLineTerm(code) {
 }
 var OP_CHARS, PUNCT_CHARS, TABLE_ALPHA_UPPER, TABLE_ALPHA_LOWER, TABLE_DIGIT, TABLE_HEX_DIGIT, TABLE_OCTAL, TABLE_BINARY, TABLE_WHITESPACE, TABLE_LINE_TERM, TABLE_TAG_CHAR, TABLE_IDENT_START, TABLE_IDENT_PART, TABLE_ATTR_START, TABLE_ATTR_PART, TABLE_OP_CHAR, TABLE_PUNCT, TABLE_STRING_DELIM, TABLE_VOID_TAG, VOID_TAGS2, RAW_TEXT_TAGS2, PositionTracker;
 var init_char_utils = __esm({
-  "../../packages/compiler/tw/lexer/char-utils.ts"() {
+  "packages/compiler/tw/lexer/char-utils.ts"() {
     OP_CHARS = /* @__PURE__ */ new Set([
       43,
       45,
@@ -10735,7 +10735,7 @@ var init_char_utils = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/tokens/types.ts
+// packages/compiler/tw/lexer/tokens/types.ts
 function makeToken(type, value, pos, end, opts) {
   return {
     type,
@@ -10854,7 +10854,7 @@ function describeToken(token) {
 }
 var KEYWORDS, OPERATORS, TokenStream, VLQ_BASE_SHIFT2, VLQ_BASE2, VLQ_BASE_MASK2;
 var init_types2 = __esm({
-  "../../packages/compiler/tw/lexer/tokens/types.ts"() {
+  "packages/compiler/tw/lexer/tokens/types.ts"() {
     KEYWORDS = /* @__PURE__ */ new Set([
       "page",
       "head",
@@ -11148,7 +11148,7 @@ var init_types2 = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/strings.ts
+// packages/compiler/tw/lexer/strings.ts
 function readString(source, start, quote = '"') {
   if (source[start] !== quote) {
     return { value: "", raw: "", end: start, hasNewline: false, isTemplate: false, expressions: [], error: `Expected ${quote}` };
@@ -11517,7 +11517,7 @@ function readNumber(source, start) {
 }
 var ESCAPE_MAP, LINE_TERMINATORS;
 var init_strings = __esm({
-  "../../packages/compiler/tw/lexer/strings.ts"() {
+  "packages/compiler/tw/lexer/strings.ts"() {
     ESCAPE_MAP = {
       "n": "\n",
       "r": "\r",
@@ -11537,7 +11537,7 @@ var init_strings = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/tokenizer/index.ts
+// packages/compiler/tw/lexer/tokenizer/index.ts
 function isDigitCode(c) {
   return c >= 48 && c <= 57;
 }
@@ -12059,7 +12059,7 @@ function tokenizeArray(source, opts) {
 }
 var CH_DASH, CH_DOT, CH_COLON, CH_AT, CH_UNDERSCORE, CH_DOLLAR, OPERATORS3, OPERATORS2, OPERATORS1, OP_TYPE_MAP;
 var init_tokenizer = __esm({
-  "../../packages/compiler/tw/lexer/tokenizer/index.ts"() {
+  "packages/compiler/tw/lexer/tokenizer/index.ts"() {
     init_types2();
     init_strings();
     init_blocks();
@@ -12140,7 +12140,7 @@ var init_tokenizer = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/clustering.ts
+// packages/compiler/tw/lexer/clustering.ts
 function clusterTokens(tokens) {
   const clusters = [];
   let i = 0;
@@ -12360,7 +12360,7 @@ function clusterStyle(tokens, start) {
 }
 var TokenClusterer;
 var init_clustering = __esm({
-  "../../packages/compiler/tw/lexer/clustering.ts"() {
+  "packages/compiler/tw/lexer/clustering.ts"() {
     init_tokenizer();
     TokenClusterer = class {
       cluster(tokens) {
@@ -12391,7 +12391,7 @@ var init_clustering = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/error-recovery.ts
+// packages/compiler/tw/lexer/error-recovery.ts
 function recoverUnclosedTag(recovery, pos, tagName) {
   return recovery.insertToken("Gt", ">", pos);
 }
@@ -12414,7 +12414,7 @@ function panicRecovery(recovery, tokens, start, mode, pos) {
 }
 var ErrorRecovery, SYNC_POINTS;
 var init_error_recovery = __esm({
-  "../../packages/compiler/tw/lexer/error-recovery.ts"() {
+  "packages/compiler/tw/lexer/error-recovery.ts"() {
     init_types2();
     ErrorRecovery = class {
       errors = [];
@@ -12544,13 +12544,13 @@ var init_error_recovery = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/modes.ts
+// packages/compiler/tw/lexer/modes.ts
 function expandTSS(property) {
   return TSS_SHORTHANDS[property] ?? property;
 }
 var ModeStack, ModeRules, HTML_TOKENS, CSS_TOKENS, JS_TOKENS, TSS_TOKENS, DIRECTIVE_TOKENS, TEMPLATE_TOKENS, TSS_SHORTHANDS, LexerModeStack;
 var init_modes = __esm({
-  "../../packages/compiler/tw/lexer/modes.ts"() {
+  "packages/compiler/tw/lexer/modes.ts"() {
     ModeStack = class {
       stack = [];
       current = "html";
@@ -12956,7 +12956,7 @@ var init_modes = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/source-map.ts
+// packages/compiler/tw/lexer/source-map.ts
 function encodeVLQ(value) {
   let result = "";
   let vlq = value < 0 ? -value << 1 | 1 : value << 1;
@@ -13056,7 +13056,7 @@ function mergeSourceMaps(upstream, downstream) {
 }
 var BASE64_CHARS, BASE64_LOOKUP, SourceMapBuilder;
 var init_source_map = __esm({
-  "../../packages/compiler/tw/lexer/source-map.ts"() {
+  "packages/compiler/tw/lexer/source-map.ts"() {
     BASE64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     BASE64_LOOKUP = /* @__PURE__ */ new Map();
     for (let i = 0; i < BASE64_CHARS.length; i++) {
@@ -13189,7 +13189,7 @@ var init_source_map = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/token-types.ts
+// packages/compiler/tw/lexer/token-types.ts
 function isKeyword2(value) {
   return KEYWORDS2.has(value);
 }
@@ -13900,7 +13900,7 @@ function tokensToCSV(tokens) {
 }
 var TokenType, KeywordType, KEYWORDS2, RESERVED_WORDS, STRICT_MODE_RESERVED, CONTEXTUAL_KEYWORDS, PUNCTUATORS, MULTI_CHAR_PUNCTUATORS, SINGLE_CHAR_PUNCTUATORS;
 var init_token_types = __esm({
-  "../../packages/compiler/tw/lexer/token-types.ts"() {
+  "packages/compiler/tw/lexer/token-types.ts"() {
     TokenType = /* @__PURE__ */ ((TokenType2) => {
       TokenType2["EOF"] = "EOF";
       TokenType2["UNKNOWN"] = "UNKNOWN";
@@ -14292,16 +14292,16 @@ var init_token_types = __esm({
   }
 });
 
-// ../../packages/compiler/tw/lexer/tokens/index.ts
+// packages/compiler/tw/lexer/tokens/index.ts
 var init_tokens = __esm({
-  "../../packages/compiler/tw/lexer/tokens/index.ts"() {
+  "packages/compiler/tw/lexer/tokens/index.ts"() {
     init_types2();
   }
 });
 
-// ../../packages/compiler/tw/lexer/index.ts
+// packages/compiler/tw/lexer/index.ts
 var init_lexer = __esm({
-  "../../packages/compiler/tw/lexer/index.ts"() {
+  "packages/compiler/tw/lexer/index.ts"() {
     init_blocks();
     init_char_utils();
     init_clustering();
@@ -14315,7 +14315,7 @@ var init_lexer = __esm({
   }
 });
 
-// ../../packages/compiler/tw/ast/nodes/types.ts
+// packages/compiler/tw/ast/nodes/types.ts
 function isElement(node) {
   if (!node) return false;
   return node.type === "Element";
@@ -14592,18 +14592,18 @@ function createSlot(name, line, col) {
   };
 }
 var init_types3 = __esm({
-  "../../packages/compiler/tw/ast/nodes/types.ts"() {
+  "packages/compiler/tw/ast/nodes/types.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/ast/nodes/index.ts
+// packages/compiler/tw/ast/nodes/index.ts
 var init_nodes = __esm({
-  "../../packages/compiler/tw/ast/nodes/index.ts"() {
+  "packages/compiler/tw/ast/nodes/index.ts"() {
     init_types3();
   }
 });
 
-// ../../packages/compiler/tw/parser/recovery/index.ts
+// packages/compiler/tw/parser/recovery/index.ts
 function findSyncPoint(stream, maxLookahead = 50) {
   let looked = 0;
   while (!stream.done && looked < maxLookahead) {
@@ -14750,7 +14750,7 @@ function reportInvalidValue(collector, value, line, col, validValues) {
 }
 var CompilerError, ErrorCollector, SYNC_TOKENS, SYNC_KEYWORDS, CompilerState;
 var init_recovery = __esm({
-  "../../packages/compiler/tw/parser/recovery/index.ts"() {
+  "packages/compiler/tw/parser/recovery/index.ts"() {
     CompilerError = class extends Error {
       line;
       col;
@@ -14951,7 +14951,7 @@ var init_recovery = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/expressions/index.ts
+// packages/compiler/tw/parser/expressions/index.ts
 function getPrecedence(op) {
   const map2 = {
     "**": PRECEDENCE.EXPONENT,
@@ -15000,7 +15000,7 @@ function getPrecedence(op) {
 }
 var PRECEDENCE, RIGHT_ASSOCIATIVE, TokenCursor, ExpressionParser;
 var init_expressions = __esm({
-  "../../packages/compiler/tw/parser/expressions/index.ts"() {
+  "packages/compiler/tw/parser/expressions/index.ts"() {
     init_tokens();
     init_recovery();
     PRECEDENCE = {
@@ -15666,7 +15666,7 @@ var init_expressions = __esm({
   }
 });
 
-// ../../packages/compiler/tw/ts-loader.ts
+// packages/compiler/tw/ts-loader.ts
 import { createRequire as nodeCreateRequire } from "node:module";
 function requireBase() {
   const meta = import.meta;
@@ -15689,12 +15689,12 @@ function getTS() {
 }
 var cached2;
 var init_ts_loader = __esm({
-  "../../packages/compiler/tw/ts-loader.ts"() {
+  "packages/compiler/tw/ts-loader.ts"() {
     cached2 = null;
   }
 });
 
-// ../../packages/compiler/tw/parser/server-body.ts
+// packages/compiler/tw/parser/server-body.ts
 function analyzeServerBody(body) {
   const imports = [];
   const declaredNames = [];
@@ -15731,12 +15731,12 @@ function collectBindingNames(name, out) {
   }
 }
 var init_server_body = __esm({
-  "../../packages/compiler/tw/parser/server-body.ts"() {
+  "packages/compiler/tw/parser/server-body.ts"() {
     init_ts_loader();
   }
 });
 
-// ../../packages/compiler/tw/parser/directives/index.ts
+// packages/compiler/tw/parser/directives/index.ts
 function isDirectiveKeyword(value) {
   return DIRECTIVE_KEYWORDS.has(value);
 }
@@ -16734,7 +16734,7 @@ function parseServerDirective(cursor, keywordToken) {
 }
 var DIRECTIVE_KEYWORDS, SIGNAL_FUNCTIONS;
 var init_directives = __esm({
-  "../../packages/compiler/tw/parser/directives/index.ts"() {
+  "packages/compiler/tw/parser/directives/index.ts"() {
     init_server_body();
     init_tw();
     DIRECTIVE_KEYWORDS = /* @__PURE__ */ new Set([
@@ -16767,7 +16767,7 @@ var init_directives = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/statements/index.ts
+// packages/compiler/tw/parser/statements/index.ts
 function parseStatements(cursor, errors, opts) {
   const nodes = [];
   const state = opts?.state ?? new CompilerState(errors);
@@ -18224,7 +18224,7 @@ function parseBlockBody2(cursor, parseBody) {
 }
 var ATTR_PAIR_NAMES, CLASS_BOUNDARY_BOOLEAN_ATTRS;
 var init_statements = __esm({
-  "../../packages/compiler/tw/parser/statements/index.ts"() {
+  "packages/compiler/tw/parser/statements/index.ts"() {
     init_nodes();
     init_recovery();
     init_directives();
@@ -18376,7 +18376,7 @@ var init_statements = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/parser-recovery.ts
+// packages/compiler/tw/parser/parser-recovery.ts
 function continueAfterError(recovery, tokens, pos, context, message) {
   const syncTypes = PARSER_SYNC_POINTS[context] ?? ["Eof"];
   return recovery.panicRecovery(tokens, pos, [...syncTypes], message);
@@ -18439,7 +18439,7 @@ function detectCommonError(tokens, pos, expected) {
 }
 var ParserRecovery, PARSER_SYNC_POINTS, SpeculativeParser;
 var init_parser_recovery = __esm({
-  "../../packages/compiler/tw/parser/parser-recovery.ts"() {
+  "packages/compiler/tw/parser/parser-recovery.ts"() {
     ParserRecovery = class {
       errors = [];
       maxBacktracks = 3;
@@ -18646,7 +18646,7 @@ var init_parser_recovery = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/precedence-table.ts
+// packages/compiler/tw/parser/precedence-table.ts
 function getPrecedence2(op) {
   return OP_LEVEL.get(op) ?? -1;
 }
@@ -18708,7 +18708,7 @@ function isUnaryPrefixOp(op) {
 }
 var PRECEDENCE2, OP_LEVEL, OP_ASSOC, OP_NODE, MEMBER_OPS, ASSIGNMENT_OPS, COMPARISON_OPS, UNARY_PREFIX_OPS;
 var init_precedence_table = __esm({
-  "../../packages/compiler/tw/parser/precedence-table.ts"() {
+  "packages/compiler/tw/parser/precedence-table.ts"() {
     PRECEDENCE2 = [
       // Level 15: Member access, call, new with args
       // Handled separately in parsePrimary/parsePostfix
@@ -18794,7 +18794,7 @@ var init_precedence_table = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/props.ts
+// packages/compiler/tw/parser/props.ts
 function validateProp(value, type) {
   switch (type.kind) {
     case "primitive":
@@ -18917,7 +18917,7 @@ function typeToString(type) {
 }
 var PropParser;
 var init_props = __esm({
-  "../../packages/compiler/tw/parser/props.ts"() {
+  "packages/compiler/tw/parser/props.ts"() {
     PropParser = class {
       tokens;
       pos = 0;
@@ -19130,7 +19130,7 @@ var init_props = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/slots-layout.ts
+// packages/compiler/tw/parser/slots-layout.ts
 function extractSlots(layout) {
   const slots = [];
   function walk3(nodes) {
@@ -19280,7 +19280,7 @@ function renderLayoutWithSlots(layoutAst, filled) {
 }
 var LayoutRegistry;
 var init_slots_layout = __esm({
-  "../../packages/compiler/tw/parser/slots-layout.ts"() {
+  "packages/compiler/tw/parser/slots-layout.ts"() {
     LayoutRegistry = class {
       layouts = /* @__PURE__ */ new Map();
       register(name, layout) {
@@ -19306,7 +19306,7 @@ var init_slots_layout = __esm({
   }
 });
 
-// ../../packages/compiler/tw/ast/visitors/index.ts
+// packages/compiler/tw/ast/visitors/index.ts
 function deepClone(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -19529,7 +19529,7 @@ function getPath2(root, target) {
 }
 var DEFAULT_SKIP_PROPERTIES, NodeVisitor, TransformVisitor;
 var init_visitors = __esm({
-  "../../packages/compiler/tw/ast/visitors/index.ts"() {
+  "packages/compiler/tw/ast/visitors/index.ts"() {
     DEFAULT_SKIP_PROPERTIES = /* @__PURE__ */ new Set([
       "sourceLoc",
       "leadingComments",
@@ -19637,7 +19637,7 @@ var init_visitors = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/validator.ts
+// packages/compiler/tw/parser/validator.ts
 function validateTagNesting(ast) {
   const errors = [];
   const voidTags = /* @__PURE__ */ new Set([
@@ -19885,7 +19885,7 @@ function extractVarNames(expr) {
 }
 var VALID_DIRECTIVES, BUILTINS;
 var init_validator = __esm({
-  "../../packages/compiler/tw/parser/validator.ts"() {
+  "packages/compiler/tw/parser/validator.ts"() {
     init_tw();
     init_visitors();
     VALID_DIRECTIVES = /* @__PURE__ */ new Set([
@@ -19957,7 +19957,7 @@ var init_validator = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parser/index.ts
+// packages/compiler/tw/parser/index.ts
 var parser_exports = {};
 __export(parser_exports, {
   CompilerError: () => CompilerError,
@@ -20290,7 +20290,7 @@ function getCacheStats() {
 }
 var parseCache, maxCache;
 var init_parser = __esm({
-  "../../packages/compiler/tw/parser/index.ts"() {
+  "packages/compiler/tw/parser/index.ts"() {
     init_lexer();
     init_nodes();
     init_expressions();
@@ -20312,7 +20312,7 @@ var init_parser = __esm({
   }
 });
 
-// ../../packages/compiler/tw/transform/index.ts
+// packages/compiler/tw/transform/index.ts
 function deepClone3(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -20703,11 +20703,11 @@ function transformApplyLayout(program, layoutAST) {
   return result;
 }
 var init_transform2 = __esm({
-  "../../packages/compiler/tw/transform/index.ts"() {
+  "packages/compiler/tw/transform/index.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/ast/walkers/index.ts
+// packages/compiler/tw/ast/walkers/index.ts
 function findElements(program) {
   return findNodes(program, isElement);
 }
@@ -21004,14 +21004,14 @@ function findCircularComponentRefs(program, componentRegistry3) {
   return cycles;
 }
 var init_walkers = __esm({
-  "../../packages/compiler/tw/ast/walkers/index.ts"() {
+  "packages/compiler/tw/ast/walkers/index.ts"() {
     init_nodes();
     init_visitors();
     init_visitors();
   }
 });
 
-// ../../packages/compiler/tw/optimizer/advanced-passes.ts
+// packages/compiler/tw/optimizer/advanced-passes.ts
 function optimizeAdvanced(program) {
   let current2 = deepClone4(program);
   let totalTransforms = 0;
@@ -21502,7 +21502,7 @@ function deepClone4(obj2) {
 }
 var KNOWN_PROPERTIES, JS_KEYWORDS;
 var init_advanced_passes = __esm({
-  "../../packages/compiler/tw/optimizer/advanced-passes.ts"() {
+  "packages/compiler/tw/optimizer/advanced-passes.ts"() {
     KNOWN_PROPERTIES = /* @__PURE__ */ new Map([
       ["Math", { PI: "3.141592653589793", E: "2.718281828459045", LN2: "0.6931471805599453", LN10: "2.302585092994046", SQRT2: "1.4142135623730951" }]
     ]);
@@ -21561,7 +21561,7 @@ var init_advanced_passes = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/ast-transforms.ts
+// packages/compiler/tw/optimizer/ast-transforms.ts
 function optimizeAST(program) {
   let current2 = deepClone5(program);
   let totalTransforms = 0;
@@ -22032,7 +22032,7 @@ function deepClone5(obj2) {
 }
 var VOID_TAGS3, JS_KEYWORDS2;
 var init_ast_transforms = __esm({
-  "../../packages/compiler/tw/optimizer/ast-transforms.ts"() {
+  "packages/compiler/tw/optimizer/ast-transforms.ts"() {
     VOID_TAGS3 = /* @__PURE__ */ new Set([
       "area",
       "base",
@@ -22113,7 +22113,7 @@ var init_ast_transforms = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/dead-code-elimination.ts
+// packages/compiler/tw/optimizer/dead-code-elimination.ts
 function eliminateDeadCode(program) {
   let current2 = deepClone6(program);
   let totalRemoved = 0;
@@ -22786,7 +22786,7 @@ function deepClone6(obj2) {
 }
 var VOID_TAGS4, KEEP_DIRECTIVES, JS_KEYWORDS3;
 var init_dead_code_elimination = __esm({
-  "../../packages/compiler/tw/optimizer/dead-code-elimination.ts"() {
+  "packages/compiler/tw/optimizer/dead-code-elimination.ts"() {
     VOID_TAGS4 = /* @__PURE__ */ new Set([
       "area",
       "base",
@@ -22911,7 +22911,7 @@ var init_dead_code_elimination = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/constant-folding.ts
+// packages/compiler/tw/optimizer/constant-folding.ts
 function parseRadixLiteral(expr) {
   const negative = expr.startsWith("-");
   const magnitude = Number(negative ? expr.slice(1) : expr);
@@ -22989,7 +22989,7 @@ function foldWithConstants(expr, constants) {
 }
 var ConstantFolder;
 var init_constant_folding = __esm({
-  "../../packages/compiler/tw/optimizer/constant-folding.ts"() {
+  "packages/compiler/tw/optimizer/constant-folding.ts"() {
     ConstantFolder = class {
       /** Variables known to be constant (from @state with literal values) */
       constants = /* @__PURE__ */ new Map();
@@ -23937,7 +23937,7 @@ var init_constant_folding = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/tree-shaker.ts
+// packages/compiler/tw/optimizer/tree-shaker.ts
 function buildDependencyGraph(program) {
   const graph = new DependencyGraph();
   registerDeclarations(program, graph);
@@ -24398,7 +24398,7 @@ function walkAST5(node, visitor, parent) {
 }
 var DependencyGraph, JS_KEYWORDS4;
 var init_tree_shaker = __esm({
-  "../../packages/compiler/tw/optimizer/tree-shaker.ts"() {
+  "packages/compiler/tw/optimizer/tree-shaker.ts"() {
     DependencyGraph = class {
       nodes = /* @__PURE__ */ new Map();
       rootCounter = 0;
@@ -24642,7 +24642,7 @@ var init_tree_shaker = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/function-inliner.ts
+// packages/compiler/tw/optimizer/function-inliner.ts
 function splitArgs2(str2) {
   const result = [];
   let depth = 0;
@@ -24725,7 +24725,7 @@ function inlineFunctions(program) {
 }
 var FunctionInliner, PURE_FUNCTIONS;
 var init_function_inliner = __esm({
-  "../../packages/compiler/tw/optimizer/function-inliner.ts"() {
+  "packages/compiler/tw/optimizer/function-inliner.ts"() {
     FunctionInliner = class {
       estimateNodeCount;
       functions = /* @__PURE__ */ new Map();
@@ -25174,7 +25174,7 @@ var init_function_inliner = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/pipeline.ts
+// packages/compiler/tw/optimizer/pipeline.ts
 function optimizeDeep(program, options) {
   const pipeline = new OptimizerPipeline(options);
   return pipeline.run(program);
@@ -25270,7 +25270,7 @@ function formatBytes(bytes) {
 }
 var DEFAULT_PIPELINE_OPTIONS, OptimizerPipeline;
 var init_pipeline = __esm({
-  "../../packages/compiler/tw/optimizer/pipeline.ts"() {
+  "packages/compiler/tw/optimizer/pipeline.ts"() {
     init_dead_code_elimination();
     init_constant_folding();
     init_tree_shaker();
@@ -25443,9 +25443,9 @@ var init_pipeline = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/barrel.ts
+// packages/compiler/tw/optimizer/barrel.ts
 var init_barrel = __esm({
-  "../../packages/compiler/tw/optimizer/barrel.ts"() {
+  "packages/compiler/tw/optimizer/barrel.ts"() {
     init_optimizer();
     init_dead_code_elimination();
     init_constant_folding();
@@ -25457,7 +25457,7 @@ var init_barrel = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/function-hoister.ts
+// packages/compiler/tw/optimizer/function-hoister.ts
 function hoistFunctions(nodes, options = {}) {
   const opts = { ...DEFAULT_OPTIONS, ...options };
   const hoisted = [];
@@ -25605,7 +25605,7 @@ function getHoistStats(nodes, options = {}) {
 }
 var DEFAULT_OPTIONS, FunctionHoister, HoistPass;
 var init_function_hoister = __esm({
-  "../../packages/compiler/tw/optimizer/function-hoister.ts"() {
+  "packages/compiler/tw/optimizer/function-hoister.ts"() {
     DEFAULT_OPTIONS = {
       hoistFunctionDeclarations: true,
       hoistVariableDeclarations: false,
@@ -25694,7 +25694,7 @@ var init_function_hoister = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/loop-unroller.ts
+// packages/compiler/tw/optimizer/loop-unroller.ts
 function canUnroll(node, options = {}) {
   const opts = { ...DEFAULT_OPTIONS2, ...options };
   if (node.type !== "ForStatement" && node.type !== "WhileStatement") {
@@ -25839,7 +25839,7 @@ function createUnrollPass(options) {
 }
 var DEFAULT_OPTIONS2, LoopUnroller, UnrollPass;
 var init_loop_unroller = __esm({
-  "../../packages/compiler/tw/optimizer/loop-unroller.ts"() {
+  "packages/compiler/tw/optimizer/loop-unroller.ts"() {
     DEFAULT_OPTIONS2 = {
       maxUnrollCount: 32,
       minIterations: 2,
@@ -25930,7 +25930,7 @@ var init_loop_unroller = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer/index.ts
+// packages/compiler/tw/optimizer/index.ts
 function deepClone10(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -26114,7 +26114,7 @@ function getStats(program) {
 }
 var DEFAULT_OPTS;
 var init_optimizer = __esm({
-  "../../packages/compiler/tw/optimizer/index.ts"() {
+  "packages/compiler/tw/optimizer/index.ts"() {
     init_walkers();
     init_advanced_passes();
     init_ast_transforms();
@@ -26133,14 +26133,14 @@ var init_optimizer = __esm({
   }
 });
 
-// ../../packages/compiler/tw/optimizer.ts
+// packages/compiler/tw/optimizer.ts
 var init_optimizer2 = __esm({
-  "../../packages/compiler/tw/optimizer.ts"() {
+  "packages/compiler/tw/optimizer.ts"() {
     init_optimizer();
   }
 });
 
-// ../../packages/compiler/tw/codegen/types.ts
+// packages/compiler/tw/codegen/types.ts
 function createContext(mode = "ssr") {
   return {
     mode,
@@ -26160,20 +26160,20 @@ function createContext(mode = "ssr") {
   };
 }
 var init_types4 = __esm({
-  "../../packages/compiler/tw/codegen/types.ts"() {
+  "packages/compiler/tw/codegen/types.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/codegen/version.ts
+// packages/compiler/tw/codegen/version.ts
 var TW_VERSION, TW_GENERATOR_META;
 var init_version = __esm({
-  "../../packages/compiler/tw/codegen/version.ts"() {
-    TW_VERSION = "2.2.0";
+  "packages/compiler/tw/codegen/version.ts"() {
+    TW_VERSION = "2.3.0";
     TW_GENERATOR_META = `<meta name="generator" content="TW Framework ${TW_VERSION}">`;
   }
 });
 
-// ../../packages/image/tw/index.ts
+// packages/image/tw/index.ts
 var tw_exports2 = {};
 __export(tw_exports2, {
   DEFAULT_IMAGE_CONFIG: () => DEFAULT_IMAGE_CONFIG,
@@ -26468,7 +26468,7 @@ function createImageHandler(options) {
 }
 var DEFAULT_IMAGE_CONFIG, IMAGE_EXTENSIONS, SHARP_FORMATS;
 var init_tw2 = __esm({
-  "../../packages/image/tw/index.ts"() {
+  "packages/image/tw/index.ts"() {
     DEFAULT_IMAGE_CONFIG = {
       quality: 75,
       formats: ["avif", "webp"],
@@ -26496,7 +26496,7 @@ var init_tw2 = __esm({
   }
 });
 
-// ../../packages/link/tw/index.ts
+// packages/link/tw/index.ts
 function isDangerousHref(href) {
   return DANGEROUS_SCHEME.test(href.replace(/[\u0000-\u0020]/g, ""));
 }
@@ -26542,12 +26542,12 @@ function linkAttributesFor(opts) {
 }
 var DANGEROUS_SCHEME;
 var init_tw3 = __esm({
-  "../../packages/link/tw/index.ts"() {
+  "packages/link/tw/index.ts"() {
     DANGEROUS_SCHEME = /^(javascript|data|vbscript):/i;
   }
 });
 
-// ../../packages/head/tw/index.ts
+// packages/head/tw/index.ts
 function esc2(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -26594,11 +26594,11 @@ function renderHead(opts) {
   return headTagsFor(opts).map((t3) => t3.html).join("\n");
 }
 var init_tw4 = __esm({
-  "../../packages/head/tw/index.ts"() {
+  "packages/head/tw/index.ts"() {
   }
 });
 
-// ../../packages/script/tw/index.ts
+// packages/script/tw/index.ts
 function esc3(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -26633,11 +26633,11 @@ function renderScript(opts) {
   return `<script ${parts.join(" ")}>${body}</script>`;
 }
 var init_tw5 = __esm({
-  "../../packages/script/tw/index.ts"() {
+  "packages/script/tw/index.ts"() {
   }
 });
 
-// ../../packages/form/tw/index.ts
+// packages/form/tw/index.ts
 function formAttributesFor(opts = {}) {
   const attrs = {};
   const method = (opts.method ?? "GET").toUpperCase();
@@ -26663,11 +26663,11 @@ function renderForm(opts, children = "") {
   return `<form ${parts.join(" ")}>${children}</form>`;
 }
 var init_tw6 = __esm({
-  "../../packages/form/tw/index.ts"() {
+  "packages/form/tw/index.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/codegen/builtin-components.ts
+// packages/compiler/tw/codegen/builtin-components.ts
 function setBuiltinImageConfig(cfg) {
   if (cfg && typeof cfg === "object") {
     imageConfig = {
@@ -26868,7 +26868,7 @@ function generateFormTag(props, children = "") {
 }
 var BUILTIN_COMPONENT_SPECIFIERS, imageConfig, TW_NAMED_BUILTINS;
 var init_builtin_components = __esm({
-  "../../packages/compiler/tw/codegen/builtin-components.ts"() {
+  "packages/compiler/tw/codegen/builtin-components.ts"() {
     init_tw2();
     init_tw3();
     init_tw4();
@@ -26893,7 +26893,7 @@ var init_builtin_components = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/foreign-components.ts
+// packages/compiler/tw/codegen/foreign-components.ts
 function key(name, specifier) {
   return name + "\0" + specifier;
 }
@@ -26938,16 +26938,16 @@ function escapeAttr2(s) {
 }
 var registry, nameSpecifiers;
 var init_foreign_components = __esm({
-  "../../packages/compiler/tw/codegen/foreign-components.ts"() {
+  "packages/compiler/tw/codegen/foreign-components.ts"() {
     registry = /* @__PURE__ */ new Map();
     nameSpecifiers = /* @__PURE__ */ new Map();
   }
 });
 
-// ../../packages/compiler/tw/eval/sandbox.ts
+// packages/compiler/tw/eval/sandbox.ts
 var FORBIDDEN_GLOBALS, Sandbox;
 var init_sandbox = __esm({
-  "../../packages/compiler/tw/eval/sandbox.ts"() {
+  "packages/compiler/tw/eval/sandbox.ts"() {
     FORBIDDEN_GLOBALS = /* @__PURE__ */ new Set([
       "globalThis",
       "process",
@@ -27003,7 +27003,7 @@ var init_sandbox = __esm({
   }
 });
 
-// ../../packages/compiler/tw/eval/interpolate.ts
+// packages/compiler/tw/eval/interpolate.ts
 function interpolate(template, vars) {
   if (!template) return "";
   if (!template.includes("{")) return template;
@@ -27050,12 +27050,12 @@ function interpolate(template, vars) {
   return result;
 }
 var init_interpolate = __esm({
-  "../../packages/compiler/tw/eval/interpolate.ts"() {
+  "packages/compiler/tw/eval/interpolate.ts"() {
     init_evaluate();
   }
 });
 
-// ../../packages/compiler/tw/eval/evaluate.ts
+// packages/compiler/tw/eval/evaluate.ts
 function setEvalBindings(bindings) {
   extraBindings = bindings ?? {};
 }
@@ -27433,7 +27433,7 @@ function coerce(value, targetType) {
 }
 var defaultSandbox, extraBindings, SAFE_MEMBERS;
 var init_evaluate = __esm({
-  "../../packages/compiler/tw/eval/evaluate.ts"() {
+  "packages/compiler/tw/eval/evaluate.ts"() {
     init_sandbox();
     init_builtins();
     init_builtins();
@@ -27500,7 +27500,7 @@ var init_evaluate = __esm({
   }
 });
 
-// ../../packages/compiler/tw/eval/builtins.ts
+// packages/compiler/tw/eval/builtins.ts
 function callBuiltin(fn, arg, sandbox) {
   switch (fn) {
     case "len":
@@ -27656,7 +27656,7 @@ function isBuiltinName(fn) {
 }
 var BUILTIN_NAMES;
 var init_builtins = __esm({
-  "../../packages/compiler/tw/eval/builtins.ts"() {
+  "packages/compiler/tw/eval/builtins.ts"() {
     init_evaluate();
     BUILTIN_NAMES = /* @__PURE__ */ new Set([
       "Boolean",
@@ -27726,9 +27726,9 @@ var init_builtins = __esm({
   }
 });
 
-// ../../packages/compiler/tw/eval/index.ts
+// packages/compiler/tw/eval/index.ts
 var init_eval = __esm({
-  "../../packages/compiler/tw/eval/index.ts"() {
+  "packages/compiler/tw/eval/index.ts"() {
     init_builtins();
     init_evaluate();
     init_interpolate();
@@ -27736,10 +27736,10 @@ var init_eval = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/css-properties.ts
+// packages/compiler/tw/codegen/css-properties.ts
 var CSS_PROPERTIES2;
 var init_css_properties = __esm({
-  "../../packages/compiler/tw/codegen/css-properties.ts"() {
+  "packages/compiler/tw/codegen/css-properties.ts"() {
     CSS_PROPERTIES2 = /* @__PURE__ */ new Set([
       "accent-color",
       "align-content",
@@ -28254,7 +28254,7 @@ var init_css_properties = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/tss.ts
+// packages/compiler/tw/codegen/tss.ts
 function validatePlainCss(src, filePath) {
   const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "");
   let buf = "";
@@ -28325,6 +28325,70 @@ function collapseWhitespace(text) {
   }
   return out;
 }
+function findUnclosedParen(text, startLine) {
+  let depth = 0;
+  let openIdx = -1;
+  let inStr = null;
+  let esc5 = false;
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (inStr) {
+      if (esc5) esc5 = false;
+      else if (c === "\\") esc5 = true;
+      else if (c === inStr) inStr = null;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      inStr = c;
+      continue;
+    }
+    if (c === "(") {
+      if (depth === 0) openIdx = k;
+      depth++;
+    } else if (c === ")") depth = Math.max(0, depth - 1);
+  }
+  if (depth === 0 || openIdx < 0) return null;
+  const before = text.slice(0, openIdx).split("\n");
+  return { line: startLine + before.length - 1, column: before[before.length - 1].length + 1 };
+}
+function joinContinuations(lines) {
+  return joinEntries(lines.map((text) => ({ text, line: 0, column: 0 }))).map((e) => e.text);
+}
+function joinEntries(entries) {
+  const out = [];
+  let depth = 0;
+  let inStr = null;
+  let cont = false;
+  for (const e of entries) {
+    const line = e.text.trim();
+    if (!line) continue;
+    if (cont && out.length) out[out.length - 1] = { ...out[out.length - 1], text: out[out.length - 1].text + " " + line };
+    else out.push({ ...e, text: line });
+    let esc5 = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (inStr) {
+        if (esc5) esc5 = false;
+        else if (c === "\\") esc5 = true;
+        else if (c === inStr) inStr = null;
+        continue;
+      }
+      if (c === '"' || c === "'") {
+        inStr = c;
+        continue;
+      }
+      if (c === "(") depth++;
+      else if (c === ")") depth = Math.max(0, depth - 1);
+    }
+    const endedInStr = inStr !== null;
+    inStr = null;
+    const lastChar = line.replace(/\s+$/, "").slice(-1);
+    const bs = !endedInStr && lastChar === "\\";
+    if (bs && out.length) out[out.length - 1] = { ...out[out.length - 1], text: out[out.length - 1].text.replace(/\s*\\$/, "") };
+    cont = !inStr && (depth > 0 || lastChar === "," || bs);
+  }
+  return out;
+}
 function compileDecl(decl) {
   const trimmed = decl.trim();
   if (!trimmed) return "";
@@ -28388,8 +28452,10 @@ function stripTssComments(src) {
     }
     if (c === "/" && src[i + 1] === "*") {
       const end = src.indexOf("*/", i + 2);
-      i = end === -1 ? n : end + 2;
+      const stop = end === -1 ? n : end + 2;
+      for (let k = i; k < stop; k++) if (src[k] === "\n") out += "\n";
       out += " ";
+      i = stop;
       continue;
     }
     out += c;
@@ -28464,7 +28530,7 @@ function compileTSS(source) {
       throw new Error("TW303: " + depth + " unclosed '{' in stylesheet -- a rule block is never closed\n  last line: " + (source.split("\n").pop() ?? "").trim().slice(0, 80));
     }
   }
-  const __twOut = __twCompileTSSInner(source);
+  const __twOut = __twCompileTSSInner(source).css;
   const leftover = __twOut.match(/\$[A-Za-z_][\w-]*/g);
   if (leftover && !/\$\{/.test(__twOut)) {
     const seen = Array.from(new Set(leftover));
@@ -28473,7 +28539,9 @@ function compileTSS(source) {
   return __twOut;
 }
 function __twCompileTSSInner(source) {
-  if (!source || !source.trim()) return "";
+  const ignored = [];
+  const unclosed = [];
+  if (!source || !source.trim()) return { css: "", ignored, unclosed };
   let src = stripTssComments(source);
   const vars = {};
   src = src.replace(/\$([A-Za-z_][\w-]*)\s*:\s*([^;{}\n]+);?/g, (_m, name, val) => {
@@ -28499,7 +28567,7 @@ function __twCompileTSSInner(source) {
   const current2 = () => stack.length ? stack[stack.length - 1] : null;
   const statements = [];
   const isStatementAtRule = (t3) => /^@(import|charset|namespace|layer)\b/.test(t3);
-  const pushDecl = (text) => {
+  const pushDecl = (text, at) => {
     const raw = text.trim();
     if (!raw) return;
     if (isStatementAtRule(raw)) {
@@ -28507,12 +28575,35 @@ function __twCompileTSSInner(source) {
       return;
     }
     const d = compileDecl(raw);
-    if (!d) return;
+    if (!d) {
+      if (at) ignored.push({ line: at.line, column: at.column, text: raw });
+      return;
+    }
     const node = current2();
     if (node) node.decls.push(d);
     else root.push({ kind: "rule", selector: "*", decls: [d], children: [] });
   };
   const isDeclLine = (l) => /^(--[A-Za-z][\w-]*|-?[A-Za-z][\w-]*)(\s|:)/.test(l) && !/^[>+~]/.test(l);
+  const lineAt = new Int32Array(src.length + 1);
+  {
+    let l = 1;
+    for (let k = 0; k < src.length; k++) {
+      lineAt[k] = l;
+      if (src[k] === "\n") l++;
+    }
+    lineAt[src.length] = l;
+  }
+  let bufStart = 0;
+  const splitBuf = (b, startLine) => {
+    const parts = b.split("\n");
+    const out2 = [];
+    for (let k = 0; k < parts.length; k++) {
+      const t3 = parts[k].trim();
+      if (!t3) continue;
+      out2.push({ text: t3, line: startLine + k, column: parts[k].indexOf(t3) + 1 });
+    }
+    return out2;
+  };
   let i = 0;
   let quote = null;
   while (i < src.length) {
@@ -28537,17 +28628,20 @@ function __twCompileTSSInner(source) {
     if (ch === "{") {
       let sel = buf.trim();
       buf = "";
+      bufStart = i + 1;
       if (!sel) {
         i++;
         continue;
       }
-      const lines = sel.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      const entries = joinEntries(splitBuf(sel, lineAt[bufStart]));
+      const lines = entries.map((e) => e.text);
       if (lines.length > 1) {
         const last = lines[lines.length - 1];
-        const prior = lines.slice(0, -1);
+        const priorEntries = entries.slice(0, -1);
+        const prior = priorEntries.map((e) => e.text);
         const priorComplete = !/[(,]\s*$/.test(prior[prior.length - 1] ?? "");
         if (priorComplete && prior.every(isDeclLine)) {
-          for (const p of prior) pushDecl(p);
+          for (const e of priorEntries) pushDecl(e.text, e);
           sel = last;
         }
       }
@@ -28565,27 +28659,38 @@ function __twCompileTSSInner(source) {
       i++;
     } else if (ch === "}") {
       if (buf.trim()) {
-        const blines = buf.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+        const bentries = joinEntries(splitBuf(buf, lineAt[bufStart]));
+        const blines = bentries.map((e) => e.text);
         const valueContinues = blines.some((l) => /[(,]\s*$/.test(l));
         if (blines.length > 1 && !valueContinues) {
-          for (const l of blines) pushDecl(l);
+          for (const e of bentries) pushDecl(e.text, e);
         } else {
-          pushDecl(buf);
+          pushDecl(blines.join(" "), bentries[0]);
         }
       }
+      if (buf.trim()) {
+        const uc = findUnclosedParen(buf, lineAt[bufStart]);
+        if (uc) unclosed.push(uc);
+      }
       buf = "";
+      bufStart = i + 1;
       stack.pop();
       i++;
     } else if (ch === ";") {
-      if (buf.trim()) pushDecl(buf);
+      if (buf.trim()) pushDecl(buf, splitBuf(buf, lineAt[bufStart])[0]);
       buf = "";
+      bufStart = i + 1;
       i++;
     } else {
       buf += ch;
       i++;
     }
   }
-  if (buf.trim()) pushDecl(buf);
+  if (buf.trim()) {
+    pushDecl(buf, splitBuf(buf, lineAt[bufStart])[0]);
+    const uc = findUnclosedParen(buf, lineAt[bufStart]);
+    if (uc) unclosed.push(uc);
+  }
   const ser = (node, parentSel) => {
     if (node.kind === "rule") {
       const lines = [];
@@ -28602,7 +28707,7 @@ function __twCompileTSSInner(source) {
   };
   const out = [...statements];
   for (const node of root) out.push(...ser(node, ""));
-  return out.join("\n");
+  return { css: out.join("\n"), ignored, unclosed };
 }
 function blankCommentsAndStrings(src) {
   const out = src.split("");
@@ -28779,12 +28884,59 @@ function collectSourceDecls(source) {
   }
   return out;
 }
+function tssDiagnostics(source, filePath = "<tss>") {
+  const out = [];
+  for (const u of findUnknownProperties(source, filePath)) {
+    out.push({
+      severity: "warning",
+      message: u.message,
+      line: u.line,
+      col: u.column,
+      filePath,
+      code: "TW318",
+      suggestions: u.suggestion ? [u.suggestion] : [],
+      category: "syntax"
+    });
+  }
+  const m = compileTSSWithMap(source);
+  for (const ig of m.ignored) {
+    out.push({
+      severity: "warning",
+      message: `"${ig.text}" did not form a declaration and was ignored; join it to the previous line with a trailing \\ or ,`,
+      line: ig.line,
+      col: ig.column,
+      filePath,
+      code: "TW319",
+      suggestions: [],
+      category: "syntax"
+    });
+  }
+  for (const uc of m.unclosed) {
+    out.push({
+      severity: "warning",
+      message: `"(" is never closed; the value runs to the end of the block and swallows the declarations after it`,
+      line: uc.line,
+      col: uc.column,
+      filePath,
+      code: "TW320",
+      suggestions: [],
+      category: "syntax"
+    });
+  }
+  return out;
+}
 function compileTSSWithMap(source) {
-  return { css: compileTSS(source), declarations: collectSourceDecls(source) };
+  const inner = __twCompileTSSInner(source);
+  return {
+    css: compileTSS(source),
+    declarations: collectSourceDecls(source),
+    ignored: inner.ignored,
+    unclosed: inner.unclosed
+  };
 }
 var TSS_SHORTHANDS2, KNOWN_AT_RULES, TSS_ALIASES;
 var init_tss = __esm({
-  "../../packages/compiler/tw/codegen/tss.ts"() {
+  "packages/compiler/tw/codegen/tss.ts"() {
     init_css_properties();
     TSS_SHORTHANDS2 = {
       // background / color
@@ -28932,7 +29084,7 @@ var init_tss = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/scss.ts
+// packages/compiler/tw/codegen/scss.ts
 function stripComments(src) {
   let out = "";
   let i = 0;
@@ -29483,14 +29635,14 @@ function compileSCSS(source) {
 }
 var EXTENDS, USER_FNS, BUILTIN_FNS;
 var init_scss = __esm({
-  "../../packages/compiler/tw/codegen/scss.ts"() {
+  "packages/compiler/tw/codegen/scss.ts"() {
     EXTENDS = /* @__PURE__ */ new Map();
     USER_FNS = /* @__PURE__ */ new Map();
     BUILTIN_FNS = /* @__PURE__ */ new Set(["map-get", "map-merge", "nth", "length", "math.div", "unquote"]);
   }
 });
 
-// ../../packages/compiler/tw/codegen/html.ts
+// packages/compiler/tw/codegen/html.ts
 import { readFileSync as readFileSync6, existsSync as existsSync9 } from "node:fs";
 import { dirname as _dirname, resolve as _resolve } from "node:path";
 function escapeHTML(str2) {
@@ -29709,6 +29861,7 @@ function collectTssImports(programs, ctx) {
           try {
             const src = readFileSync6(abs, "utf-8");
             let css = /\.scss$/.test(abs) ? compileSCSS(src) : /\.tss$/.test(abs) ? compileTSS(src) : validatePlainCss(src, abs);
+            if (/\.tss$/.test(abs)) (ctx.tssWarnings ??= []).push(...tssDiagnostics(src, abs));
             if (css && /\.module\.(tss|css)$/.test(abs) && ctx.scopedStyles !== false) {
               const scopeMap = ctx.scopedClasses ??= {};
               css = css.replace(/\.(-?[A-Za-z_][\w-]*)/g, (_m, name) => {
@@ -30426,6 +30579,7 @@ function generateScriptBlock(node, ctx) {
 }
 function generateStyleBlock(node, ctx) {
   const css = compileTSS(node.content);
+  (ctx.tssWarnings ??= []).push(...tssDiagnostics(node.content, "<style>"));
   if (node.scoped && ctx.scopeId) {
     ctx.inlineStyles.push(addScope(css, ctx.scopeId));
   } else {
@@ -30457,7 +30611,7 @@ function generateSlot(node, ctx) {
 }
 var VOID_TAGS5, BOOLEAN_ATTRS2, CSS_CHUNKS, CSS_ROUTE_CHUNKS, CSS_CAPTURE, activeBuiltinImports, SUSPENSE_BOOT_RUNTIME, suspenseCounter, ctx_global_interactive, ctx_global_inhead, lastStateVars, componentRegistry;
 var init_html2 = __esm({
-  "../../packages/compiler/tw/codegen/html.ts"() {
+  "packages/compiler/tw/codegen/html.ts"() {
     init_types4();
     init_version();
     init_builtin_components();
@@ -30552,7 +30706,7 @@ var init_html2 = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/css-extract.ts
+// packages/compiler/tw/codegen/css-extract.ts
 function scopeSelector(selector, scopeId) {
   return selector.split(",").map((s) => {
     return s.trim().replace(/([.#]?[\w-]+)/, `$1[data-tw-scope="${scopeId}"]`);
@@ -30591,7 +30745,7 @@ function mergeCSS(cssStrings) {
 }
 var CSSExtractor;
 var init_css_extract = __esm({
-  "../../packages/compiler/tw/codegen/css-extract.ts"() {
+  "packages/compiler/tw/codegen/css-extract.ts"() {
     CSSExtractor = class {
       constructor(ctx) {
         this.ctx = ctx;
@@ -30958,7 +31112,7 @@ var init_css_extract = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/js-bundle.ts
+// packages/compiler/tw/codegen/js-bundle.ts
 function generateBundle(program, options, ctx) {
   const builder2 = new JSBundleBuilder(options);
   return builder2.build(program, ctx);
@@ -30973,7 +31127,7 @@ function generateBootstrapCode() {
 }
 var JSBundleBuilder;
 var init_js_bundle = __esm({
-  "../../packages/compiler/tw/codegen/js-bundle.ts"() {
+  "packages/compiler/tw/codegen/js-bundle.ts"() {
     JSBundleBuilder = class {
       components = [];
       stateVars = [];
@@ -31516,7 +31670,7 @@ var init_js_bundle = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/minify.ts
+// packages/compiler/tw/codegen/minify.ts
 function minifyHTML2(html, options) {
   const opts = { ...DEFAULT_OPTIONS3, ...options };
   let result = html;
@@ -31656,7 +31810,7 @@ function minifyHTMLWithStats(html, options) {
 }
 var DEFAULT_OPTIONS3, PRESERVE_OPEN_RE, PRESERVE_CLOSE_RE, BOOL_ATTRS, BOOL_ATTR_SAME_RE, BOOL_ATTR_EMPTY_RE;
 var init_minify = __esm({
-  "../../packages/compiler/tw/codegen/minify.ts"() {
+  "packages/compiler/tw/codegen/minify.ts"() {
     DEFAULT_OPTIONS3 = {
       collapseWhitespace: true,
       removeComments: true,
@@ -31676,7 +31830,7 @@ var init_minify = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/streaming.ts
+// packages/compiler/tw/codegen/streaming.ts
 function streamHTML(program, ctx) {
   const gen = new StreamingHTMLGenerator(ctx);
   gen.doctype();
@@ -31901,7 +32055,7 @@ function isTruthy3(val) {
 }
 var BufferPool, bufferPool, StreamingHTMLGenerator;
 var init_streaming = __esm({
-  "../../packages/compiler/tw/codegen/streaming.ts"() {
+  "packages/compiler/tw/codegen/streaming.ts"() {
     init_version();
     BufferPool = class {
       pool = [];
@@ -32095,7 +32249,7 @@ var init_streaming = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/vdom-gen.ts
+// packages/compiler/tw/codegen/vdom-gen.ts
 function sanitizeUrlAttr3(name, value) {
   const URL_ATTRS = /* @__PURE__ */ new Set(["href", "src", "action", "formaction", "xlink:href", "poster", "background"]);
   if (!URL_ATTRS.has(name.toLowerCase())) return value;
@@ -32147,7 +32301,7 @@ function parseIterable(expr, vars) {
 }
 var VDOMCodeBuilder;
 var init_vdom_gen = __esm({
-  "../../packages/compiler/tw/codegen/vdom-gen.ts"() {
+  "packages/compiler/tw/codegen/vdom-gen.ts"() {
     VDOMCodeBuilder = class {
       constructor(ctx) {
         this.ctx = ctx;
@@ -32481,7 +32635,7 @@ var init_vdom_gen = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/template-gen.ts
+// packages/compiler/tw/codegen/template-gen.ts
 function generateStaticHTML(program, ctx) {
   return generateHTML(program, ctx);
 }
@@ -32504,7 +32658,7 @@ function generatePartials(partials, ctx) {
 }
 var TemplateBuilder;
 var init_template_gen = __esm({
-  "../../packages/compiler/tw/codegen/template-gen.ts"() {
+  "packages/compiler/tw/codegen/template-gen.ts"() {
     init_html2();
     TemplateBuilder = class {
       constructor(dataVar = "data", ctx) {
@@ -32805,7 +32959,7 @@ var init_template_gen = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/sourcemap.ts
+// packages/compiler/tw/codegen/sourcemap.ts
 function generateSourceMap(generatedCode, sourceFile, sourceContent) {
   const builder2 = new SourceMapBuilder3();
   builder2.addSource(sourceFile, sourceContent);
@@ -32823,7 +32977,7 @@ function generateSourceMap(generatedCode, sourceFile, sourceContent) {
 }
 var SourceMapBuilder3;
 var init_sourcemap = __esm({
-  "../../packages/compiler/tw/codegen/sourcemap.ts"() {
+  "packages/compiler/tw/codegen/sourcemap.ts"() {
     SourceMapBuilder3 = class _SourceMapBuilder {
       mappings = [];
       sources = [];
@@ -33115,7 +33269,7 @@ var init_sourcemap = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/orchestrator.ts
+// packages/compiler/tw/codegen/orchestrator.ts
 function deepGenerate(program, options) {
   const orchestrator = new CodegenOrchestrator(options);
   return orchestrator.generate(program);
@@ -33206,7 +33360,7 @@ function countComponents(program) {
 }
 var DEFAULT_CODEGEN_OPTIONS, CodegenOrchestrator;
 var init_orchestrator = __esm({
-  "../../packages/compiler/tw/codegen/orchestrator.ts"() {
+  "packages/compiler/tw/codegen/orchestrator.ts"() {
     init_css_extract();
     init_streaming();
     init_vdom_gen();
@@ -33351,7 +33505,7 @@ var init_orchestrator = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/source-map-builder.ts
+// packages/compiler/tw/codegen/source-map-builder.ts
 function createSourceMapBuilder(options) {
   return new SourceMapBuilder4(options);
 }
@@ -33375,7 +33529,7 @@ function createTypeChecker(symbolTable) {
 }
 var SourceMapBuilder4, SourceMapMerger, ASTPrinter, TransformerPass, Pipeline, SymbolTable, TypeChecker;
 var init_source_map_builder = __esm({
-  "../../packages/compiler/tw/codegen/source-map-builder.ts"() {
+  "packages/compiler/tw/codegen/source-map-builder.ts"() {
     SourceMapBuilder4 = class {
       entries = [];
       sources = /* @__PURE__ */ new Set();
@@ -34126,7 +34280,7 @@ ${indentation})` : type;
   }
 });
 
-// ../../packages/compiler/tw/codegen/vdom.ts
+// packages/compiler/tw/codegen/vdom.ts
 function stateLiteralForRender(raw) {
   const evalNum = (v) => typeof v === "number" || typeof v === "boolean" ? String(v) : null;
   try {
@@ -34442,14 +34596,14 @@ function generate(program, stateVars, genOpts2) {
     stateSeed,
     streamedSignals,
     derivedSpecs,
-    warnings: [],
+    warnings: ctx.tssWarnings ?? [],
     chunks: ctx.chunks,
     hydrationData: JSON.stringify(ctx.hydrationMarkers),
     metadata
   };
 }
 var init_vdom = __esm({
-  "../../packages/compiler/tw/codegen/vdom.ts"() {
+  "packages/compiler/tw/codegen/vdom.ts"() {
     init_types4();
     init_html2();
     init_builtin_components();
@@ -34457,7 +34611,7 @@ var init_vdom = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/css-values.ts
+// packages/compiler/tw/codegen/css-values.ts
 async function validateCssValues(css, load = defaultLoader, sourceDecls) {
   let csstree;
   try {
@@ -34535,7 +34689,7 @@ async function validateCssValues(css, load = defaultLoader, sourceDecls) {
 }
 var defaultLoader, cached3, cachedFailed, DESCRIPTOR_AT_RULES;
 var init_css_values = __esm({
-  "../../packages/compiler/tw/codegen/css-values.ts"() {
+  "packages/compiler/tw/codegen/css-values.ts"() {
     defaultLoader = () => import("css-tree");
     cached3 = null;
     cachedFailed = false;
@@ -34551,7 +34705,7 @@ var init_css_values = __esm({
   }
 });
 
-// ../../packages/compiler/tw/codegen/css-assets.ts
+// packages/compiler/tw/codegen/css-assets.ts
 function routeToCssName(route) {
   if (route === "/" || route === "") return "app";
   return route.slice(1).replace(/\//g, ".").replace(/\[|\]/g, "");
@@ -34614,12 +34768,12 @@ function hashCssPublic(css) {
 }
 var CRITICAL_CSS_INLINE_LIMIT;
 var init_css_assets = __esm({
-  "../../packages/compiler/tw/codegen/css-assets.ts"() {
+  "packages/compiler/tw/codegen/css-assets.ts"() {
     CRITICAL_CSS_INLINE_LIMIT = 200;
   }
 });
 
-// ../../packages/compiler/tw/codegen/tailwind.ts
+// packages/compiler/tw/codegen/tailwind.ts
 import { existsSync as existsSync10, readFileSync as readFileSync7, mkdtempSync, writeFileSync as writeFileSync4, rmSync } from "node:fs";
 import { join as join14 } from "node:path";
 import { tmpdir } from "node:os";
@@ -34664,11 +34818,11 @@ function runTailwind(opts) {
   }
 }
 var init_tailwind = __esm({
-  "../../packages/compiler/tw/codegen/tailwind.ts"() {
+  "packages/compiler/tw/codegen/tailwind.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/codegen/index.ts
+// packages/compiler/tw/codegen/index.ts
 var codegen_exports = {};
 __export(codegen_exports, {
   ASTPrinter: () => ASTPrinter,
@@ -34743,6 +34897,7 @@ __export(codegen_exports, {
   hashCss: () => cssChunkId,
   isCssCaptureActive: () => isCssCaptureActive,
   islandWrapper: () => islandWrapper,
+  joinContinuations: () => joinContinuations,
   mergeCSS: () => mergeCSS,
   minifyCSS: () => minifyCSS2,
   minifyHTML: () => minifyHTML2,
@@ -34759,11 +34914,12 @@ __export(codegen_exports, {
   splitCriticalChunks: () => splitCriticalChunks,
   streamHTML: () => streamHTML,
   suggestShorthand: () => suggestShorthand,
+  tssDiagnostics: () => tssDiagnostics,
   validateCssStructure: () => validateCssStructure,
   validateCssValues: () => validateCssValues
 });
 var init_codegen = __esm({
-  "../../packages/compiler/tw/codegen/index.ts"() {
+  "packages/compiler/tw/codegen/index.ts"() {
     init_html2();
     init_css_extract();
     init_html2();
@@ -34786,10 +34942,10 @@ var init_codegen = __esm({
   }
 });
 
-// ../../packages/compiler/tw/diagnostics/codes.ts
+// packages/compiler/tw/diagnostics/codes.ts
 var ERROR_CODES;
 var init_codes = __esm({
-  "../../packages/compiler/tw/diagnostics/codes.ts"() {
+  "packages/compiler/tw/diagnostics/codes.ts"() {
     ERROR_CODES = {
       // Syntax
       TW001: { message: "Unexpected token", severity: "error", category: "syntax" },
@@ -34945,6 +35101,9 @@ var init_codes = __esm({
       TW315: { message: "A server-only package is imported by client-reachable code", severity: "warning", category: "security" },
       TW316: { message: "The @tw/client-safe marker is on a file that carries a secret-shaped value", severity: "info", category: "security" },
       TW318: { message: "A TSS token is neither a shorthand nor a CSS property, so it compiles to an ignored declaration", severity: "warning", category: "syntax" },
+      TW319: { message: "A line in a .tss block did not form a declaration and was ignored", severity: "warning", category: "syntax" },
+      TW320: { message: 'A "(" in a .tss block is never closed, so the value runs to the end of the block', severity: "warning", category: "syntax" },
+      TW321: { message: "A client JS file could not be minified by esbuild, so the unminified source is emitted", severity: "warning", category: "performance" },
       TW317: { message: "A secret environment value appears verbatim in the client bundle", severity: "warning", category: "security" },
       TW310: { message: "A declaration value does not match the property's grammar", severity: "warning", category: "semantic" },
       TW308: { message: "Unrecognized at-rule in a stylesheet", severity: "warning", category: "syntax" },
@@ -34954,7 +35113,7 @@ var init_codes = __esm({
   }
 });
 
-// ../../packages/compiler/tw/diagnostics/formatter.ts
+// packages/compiler/tw/diagnostics/formatter.ts
 function formatDiagnostic(diag) {
   const sev = diag.severity.toUpperCase().padEnd(5);
   const loc = `${diag.filePath}:${diag.line}:${diag.col}`;
@@ -35000,11 +35159,11 @@ function countBySeverity(diagnostics) {
   return { errors, warnings, info, hints };
 }
 var init_formatter = __esm({
-  "../../packages/compiler/tw/diagnostics/formatter.ts"() {
+  "packages/compiler/tw/diagnostics/formatter.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/diagnostics/rules.ts
+// packages/compiler/tw/diagnostics/rules.ts
 function checkUnknownTags(program, filePath, diags) {
   forEachNode(program, (node, ctx) => {
     if (!isElement(node)) return;
@@ -35520,7 +35679,7 @@ function checkDuplicateDefaultSlots(program, filePath, diags) {
 }
 var HTML_ELEMENTS2, HTML_ATTRIBUTES2, GLOBAL_ATTRIBUTES2, CSS_PROPERTIES3, CSS_ALIASES2, EVENT_TYPES2, ARIA_ROLES2, ARIA_ATTRIBUTES2, BUILTIN_COMPONENT_TAGS, DEPRECATED_IMPORTS;
 var init_rules = __esm({
-  "../../packages/compiler/tw/diagnostics/rules.ts"() {
+  "packages/compiler/tw/diagnostics/rules.ts"() {
     init_visitors();
     init_types3();
     init_walkers();
@@ -36480,7 +36639,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../packages/compiler/tw/diagnostics/reporter.ts
+// packages/compiler/tw/diagnostics/reporter.ts
 function createDiagnostic(code, line, col, filePath, snippet, suggestions, autofix) {
   const info = ERROR_CODES[code];
   return {
@@ -36519,7 +36678,7 @@ function diagnose(program, filePath) {
 }
 var RuleEngine;
 var init_reporter = __esm({
-  "../../packages/compiler/tw/diagnostics/reporter.ts"() {
+  "packages/compiler/tw/diagnostics/reporter.ts"() {
     init_codes();
     init_rules();
     RuleEngine = class {
@@ -36550,7 +36709,7 @@ var init_reporter = __esm({
   }
 });
 
-// ../../packages/compiler/tw/diagnostics/rules-engine.ts
+// packages/compiler/tw/diagnostics/rules-engine.ts
 function createRulesEngine() {
   return new RulesEngine();
 }
@@ -36613,7 +36772,7 @@ function getDiagnosticStats(report) {
 }
 var RulesEngine, BUILTIN_RULES;
 var init_rules_engine = __esm({
-  "../../packages/compiler/tw/diagnostics/rules-engine.ts"() {
+  "packages/compiler/tw/diagnostics/rules-engine.ts"() {
     RulesEngine = class {
       rules = /* @__PURE__ */ new Map();
       config = {};
@@ -38691,7 +38850,7 @@ var init_rules_engine = __esm({
   }
 });
 
-// ../../packages/compiler/tw/diagnostics/index.ts
+// packages/compiler/tw/diagnostics/index.ts
 var diagnostics_exports = {};
 __export(diagnostics_exports, {
   BUILTIN_RULES: () => BUILTIN_RULES,
@@ -38712,7 +38871,7 @@ __export(diagnostics_exports, {
   getDiagnosticStats: () => getDiagnosticStats
 });
 var init_diagnostics = __esm({
-  "../../packages/compiler/tw/diagnostics/index.ts"() {
+  "packages/compiler/tw/diagnostics/index.ts"() {
     init_codes();
     init_formatter();
     init_reporter();
@@ -38720,7 +38879,7 @@ var init_diagnostics = __esm({
   }
 });
 
-// ../../packages/compiler/tw/server-blocks/serialize.ts
+// packages/compiler/tw/server-blocks/serialize.ts
 function validateSerializable(value, file, variable, path = "", depth = 0, seen = /* @__PURE__ */ new Set()) {
   const bad2 = (kind) => {
     throw new ServerSerializationError(kind, file, variable, path);
@@ -38897,7 +39056,7 @@ function lintSsrf(body) {
 }
 var ServerSerializationError, MAX_DEPTH;
 var init_serialize = __esm({
-  "../../packages/compiler/tw/server-blocks/serialize.ts"() {
+  "packages/compiler/tw/server-blocks/serialize.ts"() {
     init_ts_loader();
     ServerSerializationError = class extends Error {
       file;
@@ -38917,7 +39076,7 @@ var init_serialize = __esm({
   }
 });
 
-// ../../packages/shared/tw/node-import.ts
+// packages/shared/tw/node-import.ts
 var node_import_exports = {};
 __export(node_import_exports, {
   twImportTs: () => twImportTs
@@ -38982,12 +39141,12 @@ async function twImportTs(tsPath, bust, opts) {
 }
 var overrideSeq;
 var init_node_import = __esm({
-  "../../packages/shared/tw/node-import.ts"() {
+  "packages/shared/tw/node-import.ts"() {
     overrideSeq = 0;
   }
 });
 
-// ../../packages/compiler/tw/server-blocks/index.ts
+// packages/compiler/tw/server-blocks/index.ts
 import { readFileSync as readFileSync9, existsSync as existsSync11 } from "node:fs";
 function encodeServerValue(v) {
   if (v === void 0) return "";
@@ -39530,7 +39689,7 @@ function parsePageCache(source) {
 }
 var REQUEST_IDENTIFIERS, SERVER_REDIRECT_BRAND, SERVER_NOT_FOUND_BRAND, ServerRedirect, ServerNotFound, isServerRedirect, isServerNotFound, DEFAULT_SERVER_BLOCK_TIMEOUT_MS, MARKER_IMPORT_RE, RESERVED_BLOCK_BINDINGS;
 var init_server_blocks = __esm({
-  "../../packages/compiler/tw/server-blocks/index.ts"() {
+  "packages/compiler/tw/server-blocks/index.ts"() {
     init_codes();
     init_serialize();
     init_ts_loader();
@@ -39571,7 +39730,7 @@ var init_server_blocks = __esm({
   }
 });
 
-// ../../packages/compiler/tw/parallel.ts
+// packages/compiler/tw/parallel.ts
 async function compileParallel(files, options) {
   const start = performance.now();
   const numWorkers = options?.workers ?? detectCoreCount();
@@ -39718,12 +39877,12 @@ function createHMRMessage(patch) {
   });
 }
 var init_parallel = __esm({
-  "../../packages/compiler/tw/parallel.ts"() {
+  "packages/compiler/tw/parallel.ts"() {
     init_tw7();
   }
 });
 
-// ../../packages/compiler/tw/profiler.ts
+// packages/compiler/tw/profiler.ts
 function startStage(name, files = 0) {
   timers.set(name, { start: performance.now(), files });
 }
@@ -39829,17 +39988,17 @@ function formatReport(report) {
 }
 var timers, stageResults, fileResults;
 var init_profiler = __esm({
-  "../../packages/compiler/tw/profiler.ts"() {
+  "packages/compiler/tw/profiler.ts"() {
     timers = /* @__PURE__ */ new Map();
     stageResults = [];
     fileResults = [];
   }
 });
 
-// ../../packages/compiler/tw/server-components.ts
+// packages/compiler/tw/server-components.ts
 function safeJsonParse(json2, fallback) {
   try {
-    return safeJsonParse(json2, null);
+    return JSON.parse(json2);
   } catch {
     return fallback;
   }
@@ -39950,14 +40109,14 @@ function parseClientDirective(source) {
 }
 var componentRegistry2;
 var init_server_components = __esm({
-  "../../packages/compiler/tw/server-components.ts"() {
+  "packages/compiler/tw/server-components.ts"() {
     init_tw();
     init_tw7();
     componentRegistry2 = /* @__PURE__ */ new Map();
   }
 });
 
-// ../../packages/compiler/tw/suspense.ts
+// packages/compiler/tw/suspense.ts
 function createSuspense(fallback, children, options) {
   return {
     id: options?.id ?? generateId(),
@@ -40002,7 +40161,7 @@ function generateId() {
 }
 var SUSPENSE_CLIENT_RUNTIME;
 var init_suspense = __esm({
-  "../../packages/compiler/tw/suspense.ts"() {
+  "packages/compiler/tw/suspense.ts"() {
     SUSPENSE_CLIENT_RUNTIME = `
 // TW Suspense + ErrorBoundary Client Runtime (~800 bytes)
 window.__TW_RESOLVE__ = function(id, content) {
@@ -40025,7 +40184,7 @@ window.__TW_ERROR__ = function(id, err) {
   }
 });
 
-// ../../packages/compiler/tw/ast/builders/index.ts
+// packages/compiler/tw/ast/builders/index.ts
 function builder(filePath) {
   return new ASTBuilder(filePath);
 }
@@ -40039,7 +40198,7 @@ function mergeElements(...elements) {
 }
 var ASTBuilder, ElementBuilder, ComponentBuilder, IfBuilder, ForBuilder, FragmentBuilder;
 var init_builders = __esm({
-  "../../packages/compiler/tw/ast/builders/index.ts"() {
+  "packages/compiler/tw/ast/builders/index.ts"() {
     init_nodes();
     ASTBuilder = class {
       program;
@@ -40490,7 +40649,7 @@ var init_builders = __esm({
   }
 });
 
-// ../../packages/compiler/tw/ast/printers/index.ts
+// packages/compiler/tw/ast/printers/index.ts
 function safeJsonParse2(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -40766,14 +40925,14 @@ function dumpTree(node, indent = 0) {
   return lines.join("\n");
 }
 var init_printers = __esm({
-  "../../packages/compiler/tw/ast/printers/index.ts"() {
+  "packages/compiler/tw/ast/printers/index.ts"() {
     init_nodes();
   }
 });
 
-// ../../packages/compiler/tw/ast/index.ts
+// packages/compiler/tw/ast/index.ts
 var init_ast = __esm({
-  "../../packages/compiler/tw/ast/index.ts"() {
+  "packages/compiler/tw/ast/index.ts"() {
     init_builders();
     init_nodes();
     init_printers();
@@ -40782,7 +40941,7 @@ var init_ast = __esm({
   }
 });
 
-// ../../packages/compiler/tw/server-blocks/server-fetch.ts
+// packages/compiler/tw/server-blocks/server-fetch.ts
 function hostPath(url) {
   try {
     const u = new URL(url);
@@ -40909,7 +41068,7 @@ function wrapJsonErrors(res) {
 }
 var SERVER_FETCH_BUILD_ID, ServerFetchError, CACHE, TAG_INDEX, DEDUPE_HEADER_NAMES;
 var init_server_fetch = __esm({
-  "../../packages/compiler/tw/server-blocks/server-fetch.ts"() {
+  "packages/compiler/tw/server-blocks/server-fetch.ts"() {
     init_tw();
     SERVER_FETCH_BUILD_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     ServerFetchError = class extends Error {
@@ -40926,10 +41085,10 @@ var init_server_fetch = __esm({
   }
 });
 
-// ../../packages/compiler/tw/cache/memory.ts
+// packages/compiler/tw/cache/memory.ts
 var MemoryCache;
 var init_memory = __esm({
-  "../../packages/compiler/tw/cache/memory.ts"() {
+  "packages/compiler/tw/cache/memory.ts"() {
     MemoryCache = class {
       entries = /* @__PURE__ */ new Map();
       maxSize;
@@ -41022,12 +41181,12 @@ var init_memory = __esm({
   }
 });
 
-// ../../packages/compiler/tw/cache/disk.ts
+// packages/compiler/tw/cache/disk.ts
 import { existsSync as existsSync12, readFileSync as readFileSync10, writeFileSync as writeFileSync6, mkdirSync as mkdirSync4, unlinkSync, readdirSync as readdirSync3 } from "node:fs";
 import { join as join16, dirname as dirname10 } from "node:path";
 var DiskCache;
 var init_disk = __esm({
-  "../../packages/compiler/tw/cache/disk.ts"() {
+  "packages/compiler/tw/cache/disk.ts"() {
     init_tw();
     DiskCache = class {
       constructor(cacheDir) {
@@ -41094,10 +41253,10 @@ var init_disk = __esm({
   }
 });
 
-// ../../packages/compiler/tw/cache/cache.ts
+// packages/compiler/tw/cache/cache.ts
 var UnifiedCache;
 var init_cache3 = __esm({
-  "../../packages/compiler/tw/cache/cache.ts"() {
+  "packages/compiler/tw/cache/cache.ts"() {
     init_memory();
     init_disk();
     UnifiedCache = class {
@@ -41146,7 +41305,7 @@ var init_cache3 = __esm({
   }
 });
 
-// ../../packages/compiler/tw/cache/keys.ts
+// packages/compiler/tw/cache/keys.ts
 function makeKey(filePath, source) {
   return sha256(`${filePath}:${source}`).slice(0, 16);
 }
@@ -41160,14 +41319,14 @@ function makeConfigKey(config) {
   return sha256(JSON.stringify(config)).slice(0, 16);
 }
 var init_keys = __esm({
-  "../../packages/compiler/tw/cache/keys.ts"() {
+  "packages/compiler/tw/cache/keys.ts"() {
     init_tw();
   }
 });
 
-// ../../packages/compiler/tw/cache/index.ts
+// packages/compiler/tw/cache/index.ts
 var init_cache4 = __esm({
-  "../../packages/compiler/tw/cache/index.ts"() {
+  "packages/compiler/tw/cache/index.ts"() {
     init_cache3();
     init_disk();
     init_keys();
@@ -41175,7 +41334,7 @@ var init_cache4 = __esm({
   }
 });
 
-// ../../packages/compiler/tw/grammar/grammar.ts
+// packages/compiler/tw/grammar/grammar.ts
 function getGrammarRule(name) {
   return TW_GRAMMAR.find((r) => r.name === name) ?? null;
 }
@@ -41184,7 +41343,7 @@ function getAllRules() {
 }
 var TW_GRAMMAR;
 var init_grammar = __esm({
-  "../../packages/compiler/tw/grammar/grammar.ts"() {
+  "packages/compiler/tw/grammar/grammar.ts"() {
     TW_GRAMMAR = [
       {
         name: "Program",
@@ -41222,7 +41381,7 @@ var init_grammar = __esm({
   }
 });
 
-// ../../packages/compiler/tw/grammar/precedence.ts
+// packages/compiler/tw/grammar/precedence.ts
 function getPrecedence3(op) {
   const entry = PRECEDENCE_TABLE.find((e) => e.operator === op);
   return entry?.precedence ?? -1;
@@ -41242,7 +41401,7 @@ function hasEqualPrecedence2(op1, op2) {
 }
 var PRECEDENCE_TABLE;
 var init_precedence = __esm({
-  "../../packages/compiler/tw/grammar/precedence.ts"() {
+  "packages/compiler/tw/grammar/precedence.ts"() {
     PRECEDENCE_TABLE = [
       { operator: "**", precedence: 12, associativity: "right" },
       { operator: "*", precedence: 11, associativity: "left" },
@@ -41289,7 +41448,7 @@ var init_precedence = __esm({
   }
 });
 
-// ../../packages/compiler/tw/grammar/rules.ts
+// packages/compiler/tw/grammar/rules.ts
 function validateSyntax(token, ruleName) {
   const rule = SYNTAX_RULES.find((r) => r.name === ruleName);
   if (!rule) return true;
@@ -41300,7 +41459,7 @@ function getRule(name) {
 }
 var SYNTAX_RULES;
 var init_rules2 = __esm({
-  "../../packages/compiler/tw/grammar/rules.ts"() {
+  "packages/compiler/tw/grammar/rules.ts"() {
     SYNTAX_RULES = [
       {
         name: "valid-tag-name",
@@ -41341,16 +41500,16 @@ var init_rules2 = __esm({
   }
 });
 
-// ../../packages/compiler/tw/grammar/index.ts
+// packages/compiler/tw/grammar/index.ts
 var init_grammar2 = __esm({
-  "../../packages/compiler/tw/grammar/index.ts"() {
+  "packages/compiler/tw/grammar/index.ts"() {
     init_grammar();
     init_precedence();
     init_rules2();
   }
 });
 
-// ../../packages/compiler/tw/incremental/index.ts
+// packages/compiler/tw/incremental/index.ts
 function deepClone11(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -41542,18 +41701,18 @@ function removeFile(graph, file) {
   }
 }
 var init_incremental = __esm({
-  "../../packages/compiler/tw/incremental/index.ts"() {
+  "packages/compiler/tw/incremental/index.ts"() {
     init_tw();
   }
 });
 
-// ../../packages/compiler/tw/native/child-process.ts
+// packages/compiler/tw/native/child-process.ts
 import { spawn } from "node:child_process";
 import { existsSync as existsSync13 } from "node:fs";
 import { join as join17 } from "node:path";
 function safeJsonParse3(json2, fallback) {
   try {
-    return safeJsonParse3(json2, null);
+    return JSON.parse(json2);
   } catch {
     return fallback;
   }
@@ -41668,7 +41827,7 @@ function destroyPool() {
 }
 var cachedBinaryPath, POOL_SIZE, pool, ProcessPool;
 var init_child_process = __esm({
-  "../../packages/compiler/tw/native/child-process.ts"() {
+  "packages/compiler/tw/native/child-process.ts"() {
     cachedBinaryPath = void 0;
     POOL_SIZE = 1;
     pool = null;
@@ -41761,7 +41920,7 @@ var init_child_process = __esm({
   }
 });
 
-// ../../packages/compiler/tw/native/loader.ts
+// packages/compiler/tw/native/loader.ts
 function loadNative() {
   if (cachedModule !== void 0) return cachedModule;
   try {
@@ -41810,15 +41969,15 @@ function compileHtmlNative(source) {
 }
 var cachedModule;
 var init_loader2 = __esm({
-  "../../packages/compiler/tw/native/loader.ts"() {
+  "packages/compiler/tw/native/loader.ts"() {
     cachedModule = void 0;
   }
 });
 
-// ../../packages/compiler/tw/native/hybrid.ts
+// packages/compiler/tw/native/hybrid.ts
 function safeJsonParse4(json2, fallback) {
   try {
-    return safeJsonParse4(json2, null);
+    return JSON.parse(json2);
   } catch {
     return fallback;
   }
@@ -41951,7 +42110,7 @@ function shutdown() {
 }
 var detectedBackend, detectionCache;
 var init_hybrid = __esm({
-  "../../packages/compiler/tw/native/hybrid.ts"() {
+  "packages/compiler/tw/native/hybrid.ts"() {
     init_tw7();
     init_loader2();
     init_child_process();
@@ -41960,16 +42119,16 @@ var init_hybrid = __esm({
   }
 });
 
-// ../../packages/compiler/tw/native/index.ts
+// packages/compiler/tw/native/index.ts
 var init_native = __esm({
-  "../../packages/compiler/tw/native/index.ts"() {
+  "packages/compiler/tw/native/index.ts"() {
     init_child_process();
     init_hybrid();
     init_loader2();
   }
 });
 
-// ../../packages/compiler/tw/semantic/scope-deep.ts
+// packages/compiler/tw/semantic/scope-deep.ts
 function createScope(kind, name, parent = null, node = null) {
   return {
     kind,
@@ -42610,7 +42769,7 @@ function scopeToString(scope, indent = 0) {
 }
 var KEYWORDS3;
 var init_scope_deep = __esm({
-  "../../packages/compiler/tw/semantic/scope-deep.ts"() {
+  "packages/compiler/tw/semantic/scope-deep.ts"() {
     KEYWORDS3 = /* @__PURE__ */ new Set([
       "if",
       "else",
@@ -42678,7 +42837,7 @@ var init_scope_deep = __esm({
   }
 });
 
-// ../../packages/compiler/tw/semantic/type-system-deep.ts
+// packages/compiler/tw/semantic/type-system-deep.ts
 function prim(name) {
   let t3 = _primCache.get(name);
   if (!t3) {
@@ -43387,7 +43546,7 @@ function isStringLiteralValue(s) {
 }
 var _primCache, STRING, NUMBER, BOOLEAN, NULL, UNDEFINED, VOID, NEVER, ANY, UNKNOWN, OBJECT, BIGINT, SYMBOL, BUILTIN_TYPES;
 var init_type_system_deep = __esm({
-  "../../packages/compiler/tw/semantic/type-system-deep.ts"() {
+  "packages/compiler/tw/semantic/type-system-deep.ts"() {
     _primCache = /* @__PURE__ */ new Map();
     STRING = prim("string");
     NUMBER = prim("number");
@@ -43457,7 +43616,7 @@ var init_type_system_deep = __esm({
   }
 });
 
-// ../../packages/compiler/tw/semantic/inference-deep.ts
+// packages/compiler/tw/semantic/inference-deep.ts
 function createInferenceContext(scope) {
   return {
     scope,
@@ -44396,7 +44555,7 @@ function getBuiltinProperty(objType, propName) {
 }
 var BUILTIN_FN_RETURN, GLOBAL_TYPES;
 var init_inference_deep = __esm({
-  "../../packages/compiler/tw/semantic/inference-deep.ts"() {
+  "packages/compiler/tw/semantic/inference-deep.ts"() {
     init_type_system_deep();
     init_scope_deep();
     BUILTIN_FN_RETURN = /* @__PURE__ */ new Map([
@@ -44488,7 +44647,7 @@ var init_inference_deep = __esm({
   }
 });
 
-// ../../packages/compiler/tw/semantic/checker.ts
+// packages/compiler/tw/semantic/checker.ts
 function check(program) {
   const errors = [];
   const warnings = [];
@@ -45379,7 +45538,7 @@ function parseSimpleType(typeStr) {
 }
 var KEYWORDS4;
 var init_checker = __esm({
-  "../../packages/compiler/tw/semantic/checker.ts"() {
+  "packages/compiler/tw/semantic/checker.ts"() {
     init_scope_deep();
     init_inference_deep();
     init_type_system_deep();
@@ -45497,7 +45656,7 @@ var init_checker = __esm({
   }
 });
 
-// ../../packages/compiler/tw/semantic/inference.ts
+// packages/compiler/tw/semantic/inference.ts
 function inferNodeType(node) {
   if (!node) return "any";
   switch (node.type) {
@@ -45576,11 +45735,11 @@ function inferLiteralType(value) {
   return "any";
 }
 var init_inference = __esm({
-  "../../packages/compiler/tw/semantic/inference.ts"() {
+  "packages/compiler/tw/semantic/inference.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/semantic/scope.ts
+// packages/compiler/tw/semantic/scope.ts
 function createScope2(kind, name, parent = null, node = null) {
   return { kind, name, parent, bindings: /* @__PURE__ */ new Map(), children: [], node };
 }
@@ -45727,11 +45886,11 @@ function buildScopeTree2(program) {
   return root;
 }
 var init_scope = __esm({
-  "../../packages/compiler/tw/semantic/scope.ts"() {
+  "packages/compiler/tw/semantic/scope.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/semantic/symbol-table.ts
+// packages/compiler/tw/semantic/symbol-table.ts
 function buildSymbolTable(scope) {
   const table = new SymbolTable2(scope);
   for (const b of getAllBindings2(scope)) {
@@ -45741,7 +45900,7 @@ function buildSymbolTable(scope) {
 }
 var SymbolTable2;
 var init_symbol_table = __esm({
-  "../../packages/compiler/tw/semantic/symbol-table.ts"() {
+  "packages/compiler/tw/semantic/symbol-table.ts"() {
     init_scope();
     SymbolTable2 = class {
       constructor(rootScope) {
@@ -45805,7 +45964,7 @@ var init_symbol_table = __esm({
   }
 });
 
-// ../../packages/compiler/tw/semantic/resolver.ts
+// packages/compiler/tw/semantic/resolver.ts
 function resolveReferences(program) {
   const scope = buildScopeTree2(program);
   const symbolTable = buildSymbolTable(scope);
@@ -45948,14 +46107,14 @@ function isLiteral6(name) {
   return name === "true" || name === "false" || name === "null" || name === "undefined" || name === "NaN" || name === "Infinity" || /^-?\d+(\.\d+)?$/.test(name);
 }
 var init_resolver = __esm({
-  "../../packages/compiler/tw/semantic/resolver.ts"() {
+  "packages/compiler/tw/semantic/resolver.ts"() {
     init_nodes();
     init_scope();
     init_symbol_table();
   }
 });
 
-// ../../packages/compiler/tw/semantic/type-system.ts
+// packages/compiler/tw/semantic/type-system.ts
 function isAssignable(source, target) {
   if (source === target) return true;
   if (target === "any") return true;
@@ -45980,11 +46139,11 @@ function parseType(typeStr) {
   return { type: "any" };
 }
 var init_type_system = __esm({
-  "../../packages/compiler/tw/semantic/type-system.ts"() {
+  "packages/compiler/tw/semantic/type-system.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/semantic/validator.ts
+// packages/compiler/tw/semantic/validator.ts
 function validate(program) {
   const errors = [];
   const scope = buildScopeTree2(program);
@@ -46093,7 +46252,7 @@ function isLiteral7(name) {
   return name === "true" || name === "false" || name === "null" || name === "undefined" || name === "NaN" || name === "Infinity" || /^-?\d+(\.\d+)?$/.test(name);
 }
 var init_validator2 = __esm({
-  "../../packages/compiler/tw/semantic/validator.ts"() {
+  "packages/compiler/tw/semantic/validator.ts"() {
     init_nodes();
     init_scope();
     init_symbol_table();
@@ -46101,9 +46260,9 @@ var init_validator2 = __esm({
   }
 });
 
-// ../../packages/compiler/tw/semantic/index.ts
+// packages/compiler/tw/semantic/index.ts
 var init_semantic = __esm({
-  "../../packages/compiler/tw/semantic/index.ts"() {
+  "packages/compiler/tw/semantic/index.ts"() {
     init_checker();
     init_inference_deep();
     init_inference();
@@ -46117,23 +46276,23 @@ var init_semantic = __esm({
   }
 });
 
-// ../../packages/compiler/tw/utils/string/escape.ts
+// packages/compiler/tw/utils/string/escape.ts
 function escapeHTML3(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
 var init_escape = __esm({
-  "../../packages/compiler/tw/utils/string/escape.ts"() {
+  "packages/compiler/tw/utils/string/escape.ts"() {
   }
 });
 
-// ../../packages/compiler/tw/utils/string/case.ts
+// packages/compiler/tw/utils/string/case.ts
 var init_case = __esm({
-  "../../packages/compiler/tw/utils/string/case.ts"() {
+  "packages/compiler/tw/utils/string/case.ts"() {
     init_tw();
   }
 });
 
-// ../../packages/compiler/tw/index.ts
+// packages/compiler/tw/index.ts
 var tw_exports3 = {};
 __export(tw_exports3, {
   ANY: () => ANY,
@@ -46738,6 +46897,7 @@ __export(tw_exports3, {
   isWhitespace: () => isWhitespace,
   isWhitespaceToken: () => isWhitespaceToken,
   islandWrapper: () => islandWrapper,
+  joinContinuations: () => joinContinuations,
   kebabCase: () => kebabCase,
   lintSql: () => lintSql,
   lintSsrf: () => lintSsrf,
@@ -46897,6 +47057,7 @@ __export(tw_exports3, {
   transformResponsiveStyles: () => transformResponsiveStyles,
   transformSSRAttributes: () => transformSSRAttributes,
   transformScopedStyles: () => transformScopedStyles,
+  tssDiagnostics: () => tssDiagnostics,
   tupleType: () => tupleType,
   typeEquals: () => typeEquals,
   typeToString: () => typeToString2,
@@ -47054,6 +47215,9 @@ async function compile(source, opts) {
         diagnostics.push({ severity: p.severity, message: p.message, line: p.line, col: p.col, filePath, code: p.code, suggestions: [], category: p.category });
       }
     }
+    for (const w of result.warnings ?? []) {
+      diagnostics.push(w.filePath === "<style>" ? { ...w, filePath } : w);
+    }
   }
   if (opts?.compiler?.looseDiagnostics) {
     diagnostics = diagnostics.map((d) => d.severity === "error" ? { ...d, severity: "warning" } : d);
@@ -47118,6 +47282,9 @@ function compileSync(source, opts) {
         diagnostics.push({ severity: p.severity, message: p.message, line: p.line, col: p.col, filePath, code: p.code, suggestions: [], category: p.category });
       }
     }
+    for (const w of result.warnings ?? []) {
+      diagnostics.push(w.filePath === "<style>" ? { ...w, filePath } : w);
+    }
   }
   if (opts?.compiler?.looseDiagnostics) {
     diagnostics = diagnostics.map((d) => d.severity === "error" ? { ...d, severity: "warning" } : d);
@@ -47148,7 +47315,7 @@ function compileSync(source, opts) {
   };
 }
 var init_tw7 = __esm({
-  "../../packages/compiler/tw/index.ts"() {
+  "packages/compiler/tw/index.ts"() {
     init_parser();
     init_transform2();
     init_optimizer2();
@@ -47187,7 +47354,7 @@ var init_tw7 = __esm({
   }
 });
 
-// tw/commands/client-bundle.ts
+// apps/cli/tw/commands/client-bundle.ts
 var client_bundle_exports = {};
 __export(client_bundle_exports, {
   BUILTIN_CLIENT_OK_SPECIFIERS: () => BUILTIN_CLIENT_OK_SPECIFIERS,
@@ -47332,7 +47499,7 @@ function rewriteRuntimeSpecifier(importLine) {
   if (!m) return importLine;
   return importLine.replace(m[0], `from ${JSON.stringify(vendored)}`);
 }
-function minifyJsSource(rootDir, source, target = "es2019") {
+function minifyJsSource(rootDir, source, target = "es2019", onFallback) {
   const bin = findEsbuildBin(rootDir);
   const stamp = contentHash2(source);
   const inPath = join18(rootDir, OUT_ROOT, ".min-in-" + stamp + ".js");
@@ -47341,10 +47508,18 @@ function minifyJsSource(rootDir, source, target = "es2019") {
     mkdirSync5(join18(rootDir, OUT_ROOT), { recursive: true });
     writeFileSync7(inPath, source);
     const r = spawnSync4(bin, [inPath, "--minify", "--target=" + (target || "es2019"), "--format=iife", "--outfile=" + outPath], { cwd: rootDir });
-    if (r.status !== 0) return source;
+    if (r.status !== 0) {
+      onFallback?.(r.status === null ? "esbuild could not start" : "esbuild exited with " + r.status);
+      return source;
+    }
     const out = readFileSync11(outPath, "utf-8");
-    return out || source;
-  } catch {
+    if (!out) {
+      onFallback?.("esbuild produced no output");
+      return source;
+    }
+    return out;
+  } catch (e) {
+    onFallback?.(e && e.message ? String(e.message) : "esbuild could not run");
     return source;
   } finally {
     try {
@@ -47472,7 +47647,7 @@ function buildPageScope(rootDir, ownImportLines) {
 }
 var IMPORT_RE, BUILTIN_CLIENT_OK_SPECIFIERS, RUNTIME_CLIENT_OK_SPECIFIERS, chunkCache, OUT_ROOT;
 var init_client_bundle = __esm({
-  "tw/commands/client-bundle.ts"() {
+  "apps/cli/tw/commands/client-bundle.ts"() {
     IMPORT_RE = /^[ \t]*import\s+([^\n]+?)\s+from\s+["'']([^"'']+)["''][; \t]*$/gm;
     BUILTIN_CLIENT_OK_SPECIFIERS = builtinClientOkSpecifiers();
     RUNTIME_CLIENT_OK_SPECIFIERS = ["@tw/runtime"];
@@ -47481,7 +47656,7 @@ var init_client_bundle = __esm({
   }
 });
 
-// ../../packages/plugins/tw/resolve.ts
+// packages/plugins/tw/resolve.ts
 import { existsSync as existsSync15, readFileSync as readFileSync12 } from "node:fs";
 import { join as join19 } from "node:path";
 function isExplicitPath(spec) {
@@ -47555,14 +47730,14 @@ function resolvePlugin(spec, rootDir) {
 }
 var PLUGIN_KEYWORD, COMMUNITY_PREFIX, OFFICIAL_SCOPE;
 var init_resolve = __esm({
-  "../../packages/plugins/tw/resolve.ts"() {
+  "packages/plugins/tw/resolve.ts"() {
     PLUGIN_KEYWORD = "tw-plugin";
     COMMUNITY_PREFIX = "tw-plugin-";
     OFFICIAL_SCOPE = "@tw/";
   }
 });
 
-// ../../packages/plugins/tw/hooks/index.ts
+// packages/plugins/tw/hooks/index.ts
 function createHookSystem() {
   return new HookSystem();
 }
@@ -47580,7 +47755,7 @@ function createHookMiddleware() {
 }
 var HookSystem, LifecycleHooks, EventSystem, MiddlewareSystem, HookMiddleware;
 var init_hooks = __esm({
-  "../../packages/plugins/tw/hooks/index.ts"() {
+  "packages/plugins/tw/hooks/index.ts"() {
     HookSystem = class {
       hooks = /* @__PURE__ */ new Map();
       waterfalls = /* @__PURE__ */ new Map();
@@ -48000,7 +48175,7 @@ var init_hooks = __esm({
   }
 });
 
-// ../../packages/plugins/tw/upgrade.ts
+// packages/plugins/tw/upgrade.ts
 import { existsSync as existsSync16, readFileSync as readFileSync13 } from "node:fs";
 import { join as join20 } from "node:path";
 function extractPluginsArray(source) {
@@ -48190,12 +48365,12 @@ function outdated(plans) {
   return plans.filter((p) => p.behind);
 }
 var init_upgrade = __esm({
-  "../../packages/plugins/tw/upgrade.ts"() {
+  "packages/plugins/tw/upgrade.ts"() {
     init_resolve();
   }
 });
 
-// ../../packages/plugins/tw/index.ts
+// packages/plugins/tw/index.ts
 var tw_exports4 = {};
 __export(tw_exports4, {
   COMMUNITY_PREFIX: () => COMMUNITY_PREFIX,
@@ -48280,7 +48455,7 @@ async function loadPlugins(rootDir, config, logger) {
 }
 var PluginAPI, PluginManager;
 var init_tw8 = __esm({
-  "../../packages/plugins/tw/index.ts"() {
+  "packages/plugins/tw/index.ts"() {
     init_resolve();
     init_hooks();
     init_resolve();
@@ -48548,7 +48723,7 @@ var init_tw8 = __esm({
   }
 });
 
-// tw/commands/island-bundle.ts
+// apps/cli/tw/commands/island-bundle.ts
 var island_bundle_exports = {};
 __export(island_bundle_exports, {
   buildIslandChunk: () => buildIslandChunk,
@@ -48801,7 +48976,7 @@ function pruneIslandCache(rootDir) {
 }
 var FOREIGN_RE, SKIP_DIRS, ENGINES;
 var init_island_bundle = __esm({
-  "tw/commands/island-bundle.ts"() {
+  "apps/cli/tw/commands/island-bundle.ts"() {
     init_tw();
     FOREIGN_RE = /^\s*import\s+([A-Za-z_$][\w$]*)\s+from\s+["']([^"']+\.(?:tsx|jsx))["']/;
     SKIP_DIRS = /* @__PURE__ */ new Set(["node_modules", ".git", ".tw", "dist", "coverage"]);
@@ -48847,7 +49022,7 @@ var init_island_bundle = __esm({
   }
 });
 
-// ../../packages/server/tw/routing/revalidate.ts
+// packages/server/tw/routing/revalidate.ts
 function setActivePipeline(p) {
   activePipeline = p;
 }
@@ -48872,14 +49047,14 @@ function revalidateTag(tag2) {
 }
 var activePipeline, twmTagInvalidator;
 var init_revalidate = __esm({
-  "../../packages/server/tw/routing/revalidate.ts"() {
+  "packages/server/tw/routing/revalidate.ts"() {
     init_tw7();
     activePipeline = null;
     twmTagInvalidator = null;
   }
 });
 
-// ../../packages/server/tw/routing/signal-stream.ts
+// packages/server/tw/routing/signal-stream.ts
 var signal_stream_exports = {};
 __export(signal_stream_exports, {
   SignalHub: () => SignalHub,
@@ -49055,7 +49230,7 @@ async function writeSignalFromClient(request, opts) {
 }
 var BATCH_MS, HISTORY_LIMIT, MAX_CLIENTS, MAX_VALUE_BYTES, MAX_NAME_LEN, NAME_RE, SignalHub, hub;
 var init_signal_stream = __esm({
-  "../../packages/server/tw/routing/signal-stream.ts"() {
+  "packages/server/tw/routing/signal-stream.ts"() {
     BATCH_MS = 100;
     HISTORY_LIMIT = 1e3;
     MAX_CLIENTS = 500;
@@ -49256,7 +49431,7 @@ var init_signal_stream = __esm({
   }
 });
 
-// ../../packages/server/tw/routing/twm-rules.ts
+// packages/server/tw/routing/twm-rules.ts
 var twm_rules_exports = {};
 __export(twm_rules_exports, {
   corsHeadersFor: () => corsHeadersFor,
@@ -49542,7 +49717,7 @@ function evaluateRules(rules, request) {
 }
 var Parser, rateBuckets, RATE_BUCKETS_MAX;
 var init_twm_rules = __esm({
-  "../../packages/server/tw/routing/twm-rules.ts"() {
+  "packages/server/tw/routing/twm-rules.ts"() {
     init_tw();
     Parser = class {
       constructor(toks, file) {
@@ -49744,7 +49919,7 @@ var init_twm_rules = __esm({
   }
 });
 
-// ../../packages/server/tw/i18n.ts
+// packages/server/tw/i18n.ts
 function normalizeI18nStrategy(s) {
   if (s === "prefix") return "subpath";
   if (s === "subpath" || s === "domain" || s === "cookie" || s === "header") return s;
@@ -49854,7 +50029,7 @@ function getHtmlDir(locale) {
 }
 var DEFAULT_I18N_CONFIG, activeConfig, translationCache, currentLocale, RTL_LOCALES;
 var init_i18n = __esm({
-  "../../packages/server/tw/i18n.ts"() {
+  "packages/server/tw/i18n.ts"() {
     DEFAULT_I18N_CONFIG = {
       locales: ["en"],
       defaultLocale: "en",
@@ -49869,10 +50044,10 @@ var init_i18n = __esm({
   }
 });
 
-// ../../packages/server/tw/websocket-manager.ts
+// packages/server/tw/websocket-manager.ts
 var DEFAULT_MAX_ROOMS, DEFAULT_MAX_ROOM_SIZE, WebSocketManager;
 var init_websocket_manager = __esm({
-  "../../packages/server/tw/websocket-manager.ts"() {
+  "packages/server/tw/websocket-manager.ts"() {
     DEFAULT_MAX_ROOMS = 1e3;
     DEFAULT_MAX_ROOM_SIZE = 1e4;
     WebSocketManager = class {
@@ -49999,7 +50174,7 @@ var init_websocket_manager = __esm({
   }
 });
 
-// ../../packages/server/tw/routing/layout-chain.ts
+// packages/server/tw/routing/layout-chain.ts
 function resolveLayoutChain2(matchResult) {
   const { node, chain: chain2, params } = matchResult;
   const layouts = [];
@@ -50125,12 +50300,12 @@ function extractRenderMode(page) {
 }
 var renderModeCache;
 var init_layout_chain = __esm({
-  "../../packages/server/tw/routing/layout-chain.ts"() {
+  "packages/server/tw/routing/layout-chain.ts"() {
     renderModeCache = /* @__PURE__ */ new Map();
   }
 });
 
-// ../../packages/server/tw/routing/scanner.ts
+// packages/server/tw/routing/scanner.ts
 import { existsSync as existsSync19, readdirSync as readdirSync7, statSync as statSync6 } from "node:fs";
 import { join as join23, relative, basename as basename3, extname as extname8 } from "node:path";
 function scanRouteTree(opts) {
@@ -50478,12 +50653,12 @@ function printNode(node, prefix, isLast, lines) {
   }
 }
 var init_scanner = __esm({
-  "../../packages/server/tw/routing/scanner.ts"() {
+  "packages/server/tw/routing/scanner.ts"() {
     init_tw();
   }
 });
 
-// ../../packages/sdk/tw/helpers.ts
+// packages/sdk/tw/helpers.ts
 function join24(...paths) {
   return paths.filter(Boolean).join("/");
 }
@@ -50534,14 +50709,14 @@ function loggingMiddlewareFactory(opts) {
 }
 var loggingMiddleware, corsMiddleware;
 var init_helpers = __esm({
-  "../../packages/sdk/tw/helpers.ts"() {
+  "packages/sdk/tw/helpers.ts"() {
     init_tw();
     loggingMiddleware = loggingMiddlewareFactory();
     corsMiddleware = corsMiddlewareFactory({ origin: "*" });
   }
 });
 
-// ../../packages/server/tw/routing/render-pipeline.ts
+// packages/server/tw/routing/render-pipeline.ts
 import { readFileSync as readFileSync15, existsSync as existsSync20 } from "node:fs";
 import { dirname as dirname12 } from "node:path";
 function getCacheProfiles(rootDir) {
@@ -50559,7 +50734,7 @@ function createRenderPipeline(opts) {
 }
 var __profilesCache, RenderPipeline;
 var init_render_pipeline = __esm({
-  "../../packages/server/tw/routing/render-pipeline.ts"() {
+  "packages/server/tw/routing/render-pipeline.ts"() {
     init_tw7();
     init_tw();
     init_twm_loader();
@@ -51683,7 +51858,7 @@ ${devScript}
   }
 });
 
-// ../../packages/server/tw/routing/parallel-slots.ts
+// packages/server/tw/routing/parallel-slots.ts
 function parseSlots(layout) {
   const names = [];
   const re = new RegExp(SLOT_TAG_RE.source, SLOT_TAG_RE.flags);
@@ -51733,12 +51908,12 @@ function matchFlatRoute(pathname, routes) {
 }
 var SLOT_TAG_RE;
 var init_parallel_slots = __esm({
-  "../../packages/server/tw/routing/parallel-slots.ts"() {
+  "packages/server/tw/routing/parallel-slots.ts"() {
     SLOT_TAG_RE = /<slot\s+name=["']([^"']+)["']\s*\/?>(?:<\/slot>)?/gi;
   }
 });
 
-// ../../packages/server/tw/routing/index.ts
+// packages/server/tw/routing/index.ts
 var routing_exports = {};
 __export(routing_exports, {
   RenderPipeline: () => RenderPipeline,
@@ -51770,7 +51945,7 @@ __export(routing_exports, {
   shouldMatchMiddleware: () => shouldMatchMiddleware
 });
 var init_routing2 = __esm({
-  "../../packages/server/tw/routing/index.ts"() {
+  "packages/server/tw/routing/index.ts"() {
     init_signal_stream();
     init_layout_chain();
     init_render_pipeline();
@@ -51781,7 +51956,7 @@ var init_routing2 = __esm({
   }
 });
 
-// ../../packages/server/tw/fs-compat.ts
+// packages/server/tw/fs-compat.ts
 import { readFile as readFile2 } from "node:fs/promises";
 import { gzipSync as zlibGzipSync } from "node:zlib";
 async function readTextFile(path) {
@@ -51798,17 +51973,17 @@ function gzipBytes(bytes) {
 }
 var BUN;
 var init_fs_compat = __esm({
-  "../../packages/server/tw/fs-compat.ts"() {
+  "packages/server/tw/fs-compat.ts"() {
     BUN = globalThis.Bun;
   }
 });
 
-// ../../packages/server/tw/router/index.ts
+// packages/server/tw/router/index.ts
 import { existsSync as existsSync21, readdirSync as readdirSync8, statSync as statSync7 } from "node:fs";
 import { join as join25 } from "node:path";
 var RouteRegistry;
 var init_router = __esm({
-  "../../packages/server/tw/router/index.ts"() {
+  "packages/server/tw/router/index.ts"() {
     init_fs_compat();
     RouteRegistry = class {
       routes = [];
@@ -52017,7 +52192,7 @@ var init_router = __esm({
   }
 });
 
-// ../../packages/server/tw/middleware/express.ts
+// packages/server/tw/middleware/express.ts
 function asMiddleware(expressMw) {
   return async (ctx, next) => {
     const setCookies = [];
@@ -52066,11 +52241,11 @@ function asMiddleware(expressMw) {
   };
 }
 var init_express = __esm({
-  "../../packages/server/tw/middleware/express.ts"() {
+  "packages/server/tw/middleware/express.ts"() {
   }
 });
 
-// ../../packages/server/tw/middleware/body-parser.ts
+// packages/server/tw/middleware/body-parser.ts
 function setRequestBody(req, value) {
   Object.defineProperty(req, "body", {
     value,
@@ -53052,7 +53227,7 @@ function combinedSecurityMiddleware(options = {}) {
 }
 var DEFAULT_LIMIT, BodyParser, MemoryStore;
 var init_body_parser = __esm({
-  "../../packages/server/tw/middleware/body-parser.ts"() {
+  "packages/server/tw/middleware/body-parser.ts"() {
     init_tw();
     DEFAULT_LIMIT = 1024 * 1024;
     BodyParser = class {
@@ -53123,7 +53298,7 @@ var init_body_parser = __esm({
   }
 });
 
-// ../../packages/server/tw/middleware/index.ts
+// packages/server/tw/middleware/index.ts
 function corsMiddleware2(opts) {
   const origin = opts.origin ?? "*";
   const methods = (opts.methods ?? ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]).join(", ");
@@ -53304,7 +53479,7 @@ function bodyParserMiddleware(opts) {
 }
 var MiddlewarePipeline;
 var init_middleware = __esm({
-  "../../packages/server/tw/middleware/index.ts"() {
+  "packages/server/tw/middleware/index.ts"() {
     init_express();
     init_body_parser();
     MiddlewarePipeline = class {
@@ -53359,14 +53534,14 @@ var init_middleware = __esm({
   }
 });
 
-// ../../packages/server/tw/middleware.ts
+// packages/server/tw/middleware.ts
 var init_middleware2 = __esm({
-  "../../packages/server/tw/middleware.ts"() {
+  "packages/server/tw/middleware.ts"() {
     init_middleware();
   }
 });
 
-// ../../packages/server/tw/compression.ts
+// packages/server/tw/compression.ts
 function shouldCompress(contentType, options = {}) {
   const opts = { ...DEFAULT_OPTIONS4, ...options };
   const ct = contentType.split(";")[0].trim();
@@ -53461,7 +53636,7 @@ async function compressResponse(body, contentType, acceptEncoding, options = {})
 }
 var DEFAULT_OPTIONS4, StreamingCompressor;
 var init_compression = __esm({
-  "../../packages/server/tw/compression.ts"() {
+  "packages/server/tw/compression.ts"() {
     DEFAULT_OPTIONS4 = {
       level: 6,
       threshold: 1024,
@@ -53521,7 +53696,7 @@ var init_compression = __esm({
   }
 });
 
-// ../../packages/server/tw/routing/signal-transports.ts
+// packages/server/tw/routing/signal-transports.ts
 function parseStreamQuery(request, url) {
   const names = (url.searchParams.get("s") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
   let since = Number(url.searchParams.get("since") ?? "0") || 0;
@@ -53622,17 +53797,17 @@ function json(body) {
   });
 }
 var init_signal_transports = __esm({
-  "../../packages/server/tw/routing/signal-transports.ts"() {
+  "packages/server/tw/routing/signal-transports.ts"() {
     init_signal_stream();
   }
 });
 
-// ../../packages/server/tw/static/index.ts
+// packages/server/tw/static/index.ts
 import { existsSync as existsSync22, statSync as statSync8 } from "node:fs";
 import { join as join26, extname as extname9, normalize as normalize2, resolve as resolve6, sep } from "node:path";
 var StaticHandler;
 var init_static = __esm({
-  "../../packages/server/tw/static/index.ts"() {
+  "packages/server/tw/static/index.ts"() {
     init_fs_compat();
     init_tw();
     init_tw();
@@ -53812,11 +53987,11 @@ var init_static = __esm({
   }
 });
 
-// ../../packages/security/tw/policy.ts
+// packages/security/tw/policy.ts
 import { createHash as createHash5, randomBytes as randomBytes2 } from "node:crypto";
 var CSPBuilder, XSSSanitizer, RateLimiter, CSRFProtection, InputValidator;
 var init_policy = __esm({
-  "../../packages/security/tw/policy.ts"() {
+  "packages/security/tw/policy.ts"() {
     CSPBuilder = class _CSPBuilder {
       directives = /* @__PURE__ */ new Map();
       nonces = /* @__PURE__ */ new Set();
@@ -54233,7 +54408,7 @@ var init_policy = __esm({
   }
 });
 
-// ../../packages/security/tw/xss-detector.ts
+// packages/security/tw/xss-detector.ts
 function createXSSDetector() {
   return new XSSDetector();
 }
@@ -54245,7 +54420,7 @@ function createPasswordPolicy() {
 }
 var XSSDetector, SQLInjectionDetector, PasswordPolicy;
 var init_xss_detector = __esm({
-  "../../packages/security/tw/xss-detector.ts"() {
+  "packages/security/tw/xss-detector.ts"() {
     XSSDetector = class {
       patterns;
       stats = { totalScans: 0, totalFindings: 0, criticalFindings: 0, highFindings: 0, mediumFindings: 0, lowFindings: 0 };
@@ -54918,13 +55093,13 @@ var init_xss_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/audit/logger.ts
+// packages/security/tw/audit/logger.ts
 function createAuditLogger(config) {
   return new AuditLogger(config);
 }
 var AuditLogger;
 var init_logger3 = __esm({
-  "../../packages/security/tw/audit/logger.ts"() {
+  "packages/security/tw/audit/logger.ts"() {
     AuditLogger = class {
       events = [];
       maxEvents;
@@ -55069,14 +55244,14 @@ var init_logger3 = __esm({
   }
 });
 
-// ../../packages/security/tw/audit/index.ts
+// packages/security/tw/audit/index.ts
 var init_audit = __esm({
-  "../../packages/security/tw/audit/index.ts"() {
+  "packages/security/tw/audit/index.ts"() {
     init_logger3();
   }
 });
 
-// ../../packages/security/tw/auth/jwt.ts
+// packages/security/tw/auth/jwt.ts
 function base64urlEncode(data) {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   let binary = "";
@@ -55126,7 +55301,7 @@ function createJWTManager(config) {
 }
 var JWTManager;
 var init_jwt = __esm({
-  "../../packages/security/tw/auth/jwt.ts"() {
+  "packages/security/tw/auth/jwt.ts"() {
     JWTManager = class {
       secret;
       algorithm;
@@ -55306,7 +55481,7 @@ var init_jwt = __esm({
   }
 });
 
-// ../../packages/security/tw/auth/password.ts
+// packages/security/tw/auth/password.ts
 function generateSalt(length) {
   const bytes = new Uint8Array(length);
   crypto.getRandomValues(bytes);
@@ -55348,7 +55523,7 @@ function createPasswordManager(config) {
 }
 var DEFAULTS, PasswordManager;
 var init_password = __esm({
-  "../../packages/security/tw/auth/password.ts"() {
+  "packages/security/tw/auth/password.ts"() {
     DEFAULTS = {
       minEntropy: 50,
       minLength: 8,
@@ -55452,7 +55627,7 @@ var init_password = __esm({
   }
 });
 
-// ../../packages/security/tw/auth/session.ts
+// packages/security/tw/auth/session.ts
 async function hashString2(str2) {
   const data = new TextEncoder().encode(str2);
   const hash3 = await crypto.subtle.digest("SHA-256", data);
@@ -55468,7 +55643,7 @@ function createSessionManager(config) {
 }
 var MemorySessionStore, SessionManager;
 var init_session = __esm({
-  "../../packages/security/tw/auth/session.ts"() {
+  "packages/security/tw/auth/session.ts"() {
     MemorySessionStore = class {
       sessions = /* @__PURE__ */ new Map();
       maxSessions;
@@ -55675,22 +55850,22 @@ var init_session = __esm({
   }
 });
 
-// ../../packages/security/tw/auth/index.ts
+// packages/security/tw/auth/index.ts
 var init_auth = __esm({
-  "../../packages/security/tw/auth/index.ts"() {
+  "packages/security/tw/auth/index.ts"() {
     init_jwt();
     init_password();
     init_session();
   }
 });
 
-// ../../packages/security/tw/bot-detection/detector.ts
+// packages/security/tw/bot-detection/detector.ts
 function createBotDetector(config) {
   return new BotDetector(config);
 }
 var BOT_PATTERNS, SUSPICIOUS_PATTERNS, BotDetector;
 var init_detector = __esm({
-  "../../packages/security/tw/bot-detection/detector.ts"() {
+  "packages/security/tw/bot-detection/detector.ts"() {
     BOT_PATTERNS = [
       { pattern: /googlebot/i, name: "Googlebot", type: "search-engine" },
       { pattern: /bingbot/i, name: "Bingbot", type: "search-engine" },
@@ -55913,14 +56088,14 @@ var init_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/bot-detection/index.ts
+// packages/security/tw/bot-detection/index.ts
 var init_bot_detection = __esm({
-  "../../packages/security/tw/bot-detection/index.ts"() {
+  "packages/security/tw/bot-detection/index.ts"() {
     init_detector();
   }
 });
 
-// ../../packages/security/tw/content-security/protector.ts
+// packages/security/tw/content-security/protector.ts
 function sanitizeFilename(filename) {
   const basename4 = filename.replace(/^.*[\\/]/, "");
   let clean = basename4.replace(/\x00/g, "");
@@ -55961,7 +56136,7 @@ function createContentProtector(options) {
 }
 var FILE_SIGNATURES, DANGEROUS_EXTENSIONS, DANGEROUS_MIME_TYPES, ContentSecurityProtector;
 var init_protector = __esm({
-  "../../packages/security/tw/content-security/protector.ts"() {
+  "packages/security/tw/content-security/protector.ts"() {
     FILE_SIGNATURES = [
       // Executables and HTML: without these, content renamed to an image extension
       // had no detected type, the signature check was skipped, and the upload was
@@ -56229,14 +56404,14 @@ var init_protector = __esm({
   }
 });
 
-// ../../packages/security/tw/content-security/index.ts
+// packages/security/tw/content-security/index.ts
 var init_content_security = __esm({
-  "../../packages/security/tw/content-security/index.ts"() {
+  "packages/security/tw/content-security/index.ts"() {
     init_protector();
   }
 });
 
-// ../../packages/security/tw/encryption/hashing.ts
+// packages/security/tw/encryption/hashing.ts
 function bytesToHex(bytes) {
   return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -56257,7 +56432,7 @@ function randomToken2(length) {
 }
 var Hashing;
 var init_hashing2 = __esm({
-  "../../packages/security/tw/encryption/hashing.ts"() {
+  "packages/security/tw/encryption/hashing.ts"() {
     Hashing = class {
       /** Computes a hash of the input string. */
       static async hash(input, algorithm = "SHA-256") {
@@ -56370,13 +56545,13 @@ var init_hashing2 = __esm({
   }
 });
 
-// ../../packages/security/tw/cookies/secure-cookie.ts
+// packages/security/tw/cookies/secure-cookie.ts
 function createCookieManager(config) {
   return new SecureCookieManager(config);
 }
 var SecureCookieManager;
 var init_secure_cookie = __esm({
-  "../../packages/security/tw/cookies/secure-cookie.ts"() {
+  "packages/security/tw/cookies/secure-cookie.ts"() {
     init_hashing2();
     SecureCookieManager = class {
       secret;
@@ -56492,14 +56667,14 @@ var init_secure_cookie = __esm({
   }
 });
 
-// ../../packages/security/tw/cookies/index.ts
+// packages/security/tw/cookies/index.ts
 var init_cookies = __esm({
-  "../../packages/security/tw/cookies/index.ts"() {
+  "packages/security/tw/cookies/index.ts"() {
     init_secure_cookie();
   }
 });
 
-// ../../packages/security/tw/cors/handler.ts
+// packages/security/tw/cors/handler.ts
 function createCORSHandler(config) {
   return new CORSHandler(config);
 }
@@ -56522,7 +56697,7 @@ function strictCORS(allowedOrigins) {
 }
 var DEFAULT_METHODS, DEFAULT_HEADERS, DEFAULT_MAX_AGE, CORSHandler;
 var init_handler = __esm({
-  "../../packages/security/tw/cors/handler.ts"() {
+  "packages/security/tw/cors/handler.ts"() {
     DEFAULT_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
     DEFAULT_HEADERS = [
       "Content-Type",
@@ -56675,14 +56850,14 @@ var init_handler = __esm({
   }
 });
 
-// ../../packages/security/tw/cors/index.ts
+// packages/security/tw/cors/index.ts
 var init_cors = __esm({
-  "../../packages/security/tw/cors/index.ts"() {
+  "packages/security/tw/cors/index.ts"() {
     init_handler();
   }
 });
 
-// ../../packages/security/tw/csp/content-security-policy.ts
+// packages/security/tw/csp/content-security-policy.ts
 function createCSPManager(options) {
   return new CSPManager(options);
 }
@@ -56694,7 +56869,7 @@ function createRateLimiter(options) {
 }
 var DEFAULT_DIRECTIVES, CSPManager, CSRFProtection2, RateLimiter2;
 var init_content_security_policy = __esm({
-  "../../packages/security/tw/csp/content-security-policy.ts"() {
+  "packages/security/tw/csp/content-security-policy.ts"() {
     DEFAULT_DIRECTIVES = {
       "default-src": ["'self'"],
       "script-src": ["'self'"],
@@ -57188,7 +57363,7 @@ var init_content_security_policy = __esm({
   }
 });
 
-// ../../packages/security/tw/csp/nonce-manager.ts
+// packages/security/tw/csp/nonce-manager.ts
 function createNonceManager(options) {
   return new NonceManager(options);
 }
@@ -57205,7 +57380,7 @@ function nonceMiddleware(manager) {
 }
 var NonceManager;
 var init_nonce_manager = __esm({
-  "../../packages/security/tw/csp/nonce-manager.ts"() {
+  "packages/security/tw/csp/nonce-manager.ts"() {
     NonceManager = class {
       nonces = /* @__PURE__ */ new Map();
       nonceLength;
@@ -57368,7 +57543,7 @@ var init_nonce_manager = __esm({
   }
 });
 
-// ../../packages/security/tw/csp/policy-builder.ts
+// packages/security/tw/csp/policy-builder.ts
 function escapeSource(src) {
   const trimmed = src.trim();
   if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
@@ -57460,7 +57635,7 @@ function devCSP() {
 }
 var CSPPolicyBuilder;
 var init_policy_builder = __esm({
-  "../../packages/security/tw/csp/policy-builder.ts"() {
+  "packages/security/tw/csp/policy-builder.ts"() {
     CSPPolicyBuilder = class _CSPPolicyBuilder {
       directives;
       reportOnly;
@@ -57643,13 +57818,13 @@ var init_policy_builder = __esm({
   }
 });
 
-// ../../packages/security/tw/csp/violation-reporter.ts
+// packages/security/tw/csp/violation-reporter.ts
 function createViolationReporter(options) {
   return new CSPViolationReporter(options);
 }
 var CSPViolationReporter;
 var init_violation_reporter = __esm({
-  "../../packages/security/tw/csp/violation-reporter.ts"() {
+  "packages/security/tw/csp/violation-reporter.ts"() {
     CSPViolationReporter = class {
       violations = [];
       maxReports;
@@ -57814,9 +57989,9 @@ var init_violation_reporter = __esm({
   }
 });
 
-// ../../packages/security/tw/csp/index.ts
+// packages/security/tw/csp/index.ts
 var init_csp = __esm({
-  "../../packages/security/tw/csp/index.ts"() {
+  "packages/security/tw/csp/index.ts"() {
     init_content_security_policy();
     init_nonce_manager();
     init_policy_builder();
@@ -57824,13 +57999,13 @@ var init_csp = __esm({
   }
 });
 
-// ../../packages/security/tw/csrf/middleware.ts
+// packages/security/tw/csrf/middleware.ts
 function createCSRFMiddleware(options) {
   return new CSRFMiddleware(options);
 }
 var MUTATING_METHODS, CSRFMiddleware;
 var init_middleware3 = __esm({
-  "../../packages/security/tw/csrf/middleware.ts"() {
+  "packages/security/tw/csrf/middleware.ts"() {
     MUTATING_METHODS = /* @__PURE__ */ new Set(["POST", "PUT", "PATCH", "DELETE"]);
     CSRFMiddleware = class {
       manager;
@@ -58018,7 +58193,7 @@ var init_middleware3 = __esm({
   }
 });
 
-// ../../packages/security/tw/csrf/token-manager.ts
+// packages/security/tw/csrf/token-manager.ts
 async function hmacSign3(secret, data) {
   const encoder2 = new TextEncoder();
   const key2 = await crypto.subtle.importKey(
@@ -58050,7 +58225,7 @@ function createCSRFManager(options) {
 }
 var CSRFTokenManager;
 var init_token_manager = __esm({
-  "../../packages/security/tw/csrf/token-manager.ts"() {
+  "packages/security/tw/csrf/token-manager.ts"() {
     CSRFTokenManager = class {
       secret;
       tokenLength;
@@ -58294,15 +58469,15 @@ var init_token_manager = __esm({
   }
 });
 
-// ../../packages/security/tw/csrf/index.ts
+// packages/security/tw/csrf/index.ts
 var init_csrf = __esm({
-  "../../packages/security/tw/csrf/index.ts"() {
+  "packages/security/tw/csrf/index.ts"() {
     init_middleware3();
     init_token_manager();
   }
 });
 
-// ../../packages/security/tw/encryption/aes.ts
+// packages/security/tw/encryption/aes.ts
 function strToBytes2(str2) {
   return new TextEncoder().encode(str2);
 }
@@ -58322,7 +58497,7 @@ function createAESEncryption(config) {
 }
 var AESEncryption;
 var init_aes = __esm({
-  "../../packages/security/tw/encryption/aes.ts"() {
+  "packages/security/tw/encryption/aes.ts"() {
     AESEncryption = class {
       keyLength;
       ivLength;
@@ -58446,21 +58621,21 @@ var init_aes = __esm({
   }
 });
 
-// ../../packages/security/tw/encryption/index.ts
+// packages/security/tw/encryption/index.ts
 var init_encryption = __esm({
-  "../../packages/security/tw/encryption/index.ts"() {
+  "packages/security/tw/encryption/index.ts"() {
     init_aes();
     init_hashing2();
   }
 });
 
-// ../../packages/security/tw/headers/hsts.ts
+// packages/security/tw/headers/hsts.ts
 function createHSTSManager(config) {
   return new HSTSManager(config);
 }
 var DEFAULT_HSTS, HSTSManager;
 var init_hsts = __esm({
-  "../../packages/security/tw/headers/hsts.ts"() {
+  "packages/security/tw/headers/hsts.ts"() {
     DEFAULT_HSTS = {
       maxAge: 31536e3,
       // 1 year
@@ -58545,7 +58720,7 @@ var init_hsts = __esm({
   }
 });
 
-// ../../packages/security/tw/headers/security-headers.ts
+// packages/security/tw/headers/security-headers.ts
 function buildHSTS(config) {
   const parts = [`max-age=${config.hstsMaxAge}`];
   if (config.hstsIncludeSubdomains) parts.push("includeSubDomains");
@@ -58597,7 +58772,7 @@ function devSecurityHeaders() {
 }
 var BASELINE_CSP, DEFAULTS2, SecurityHeaders2;
 var init_security_headers = __esm({
-  "../../packages/security/tw/headers/security-headers.ts"() {
+  "packages/security/tw/headers/security-headers.ts"() {
     BASELINE_CSP = // 'unsafe-eval' is needed: the client runtime evaluates state expressions and event handlers with new Function (packages/runtime/tw/client/hydration-runtime.js). Apps that precompile can drop it via the csp option.
     "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
     DEFAULTS2 = {
@@ -58716,15 +58891,15 @@ var init_security_headers = __esm({
   }
 });
 
-// ../../packages/security/tw/headers/index.ts
+// packages/security/tw/headers/index.ts
 var init_headers = __esm({
-  "../../packages/security/tw/headers/index.ts"() {
+  "packages/security/tw/headers/index.ts"() {
     init_hsts();
     init_security_headers();
   }
 });
 
-// ../../packages/security/tw/injection/command-detector.ts
+// packages/security/tw/injection/command-detector.ts
 function escapeShellArg(input) {
   return "'" + input.replace(/'/g, "'\\''") + "'";
 }
@@ -58740,7 +58915,7 @@ function createCommandDetector(options) {
 }
 var SHELL_METACHARACTERS, DANGEROUS_COMMANDS, ENV_PATTERNS, CommandInjectionDetector;
 var init_command_detector = __esm({
-  "../../packages/security/tw/injection/command-detector.ts"() {
+  "packages/security/tw/injection/command-detector.ts"() {
     SHELL_METACHARACTERS = [
       { char: ";", name: "Command separator", severity: 9 },
       { char: "|", name: "Pipe", severity: 8 },
@@ -58905,7 +59080,7 @@ var init_command_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/injection/ldap-detector.ts
+// packages/security/tw/injection/ldap-detector.ts
 function escapeLDAP(input) {
   let result = "";
   for (const char of input) {
@@ -58930,7 +59105,7 @@ function createLDAPDetector() {
 }
 var LDAP_PATTERNS, LDAP_SPECIAL_CHARS, LDAPInjectionDetector;
 var init_ldap_detector = __esm({
-  "../../packages/security/tw/injection/ldap-detector.ts"() {
+  "packages/security/tw/injection/ldap-detector.ts"() {
     LDAP_PATTERNS = [
       // LDAP filter manipulation
       { pattern: /\)\(/, name: "Filter closing + opening", severity: 9 },
@@ -59020,7 +59195,7 @@ var init_ldap_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/injection/nosql-detector.ts
+// packages/security/tw/injection/nosql-detector.ts
 function sanitizeValue(value) {
   if (value === null || value === void 0) return value;
   if (typeof value === "string") return value;
@@ -59051,7 +59226,7 @@ function createNoSQLDetector() {
 }
 var MONGO_OPERATORS, NOSQL_PATTERNS, NoSQLInjectionDetector;
 var init_nosql_detector = __esm({
-  "../../packages/security/tw/injection/nosql-detector.ts"() {
+  "packages/security/tw/injection/nosql-detector.ts"() {
     MONGO_OPERATORS = [
       { name: "$gt", severity: 8 },
       { name: "$gte", severity: 8 },
@@ -59206,7 +59381,7 @@ var init_nosql_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/injection/sql-detector.ts
+// packages/security/tw/injection/sql-detector.ts
 function escapeForSQL(input) {
   return input.replace(/'/g, "''").replace(/\\/g, "\\\\").replace(/\x00/g, "\\0").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\x1a/g, "\\Z");
 }
@@ -59222,7 +59397,7 @@ function createSQLDetector(options) {
 }
 var SQL_KEYWORDS, SQL_COMMENTS, INJECTION_PATTERNS, SQLInjectionDetector2;
 var init_sql_detector = __esm({
-  "../../packages/security/tw/injection/sql-detector.ts"() {
+  "packages/security/tw/injection/sql-detector.ts"() {
     SQL_KEYWORDS = [
       "SELECT",
       "INSERT",
@@ -59449,7 +59624,7 @@ var init_sql_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/injection/xpath-detector.ts
+// packages/security/tw/injection/xpath-detector.ts
 function escapeXPathString(input) {
   if (!input.includes("'")) {
     return `'${input}'`;
@@ -59472,7 +59647,7 @@ function createXPathDetector() {
 }
 var XPATH_PATTERNS, XPathInjectionDetector;
 var init_xpath_detector = __esm({
-  "../../packages/security/tw/injection/xpath-detector.ts"() {
+  "packages/security/tw/injection/xpath-detector.ts"() {
     XPATH_PATTERNS = [
       // XPath query manipulation
       { pattern: /'\s*\]/, name: "Quote + bracket", severity: 8 },
@@ -59560,9 +59735,9 @@ var init_xpath_detector = __esm({
   }
 });
 
-// ../../packages/security/tw/injection/index.ts
+// packages/security/tw/injection/index.ts
 var init_injection = __esm({
-  "../../packages/security/tw/injection/index.ts"() {
+  "packages/security/tw/injection/index.ts"() {
     init_command_detector();
     init_ldap_detector();
     init_nosql_detector();
@@ -59571,7 +59746,7 @@ var init_injection = __esm({
   }
 });
 
-// ../../packages/security/tw/path-traversal/preventer.ts
+// packages/security/tw/path-traversal/preventer.ts
 function normalizePath2(path) {
   let normalized = path.replace(/\\/g, "/");
   try {
@@ -59633,7 +59808,7 @@ function createPathPreventer(options) {
 }
 var TRAVERSAL_PATTERNS, DANGEROUS_EXTENSIONS2, SENSITIVE_PATHS, PathTraversalPreventer;
 var init_preventer = __esm({
-  "../../packages/security/tw/path-traversal/preventer.ts"() {
+  "packages/security/tw/path-traversal/preventer.ts"() {
     TRAVERSAL_PATTERNS = [
       // Basic traversal
       { pattern: /\.\.\//, name: "../ traversal", severity: 9 },
@@ -59812,20 +59987,20 @@ var init_preventer = __esm({
   }
 });
 
-// ../../packages/security/tw/path-traversal/index.ts
+// packages/security/tw/path-traversal/index.ts
 var init_path_traversal = __esm({
-  "../../packages/security/tw/path-traversal/index.ts"() {
+  "packages/security/tw/path-traversal/index.ts"() {
     init_preventer();
   }
 });
 
-// ../../packages/security/tw/permissions/acl.ts
+// packages/security/tw/permissions/acl.ts
 function createACL() {
   return new ACLManager();
 }
 var ACLManager;
 var init_acl = __esm({
-  "../../packages/security/tw/permissions/acl.ts"() {
+  "packages/security/tw/permissions/acl.ts"() {
     ACLManager = class {
       entries = [];
       indexByResource = /* @__PURE__ */ new Map();
@@ -59955,7 +60130,7 @@ var init_acl = __esm({
   }
 });
 
-// ../../packages/security/tw/permissions/rbac.ts
+// packages/security/tw/permissions/rbac.ts
 function createRBAC() {
   return new RBACManager();
 }
@@ -59964,7 +60139,7 @@ function perm(resource, action) {
 }
 var RBACManager;
 var init_rbac = __esm({
-  "../../packages/security/tw/permissions/rbac.ts"() {
+  "packages/security/tw/permissions/rbac.ts"() {
     RBACManager = class {
       roles = /* @__PURE__ */ new Map();
       userAssignments = /* @__PURE__ */ new Map();
@@ -60134,21 +60309,21 @@ var init_rbac = __esm({
   }
 });
 
-// ../../packages/security/tw/permissions/index.ts
+// packages/security/tw/permissions/index.ts
 var init_permissions = __esm({
-  "../../packages/security/tw/permissions/index.ts"() {
+  "packages/security/tw/permissions/index.ts"() {
     init_acl();
     init_rbac();
   }
 });
 
-// ../../packages/security/tw/rate-limit/fixed-window.ts
+// packages/security/tw/rate-limit/fixed-window.ts
 function createFixedWindow(options) {
   return new FixedWindowLimiter(options);
 }
 var FixedWindowLimiter;
 var init_fixed_window = __esm({
-  "../../packages/security/tw/rate-limit/fixed-window.ts"() {
+  "packages/security/tw/rate-limit/fixed-window.ts"() {
     FixedWindowLimiter = class {
       counters = /* @__PURE__ */ new Map();
       maxRequests;
@@ -60258,7 +60433,7 @@ var init_fixed_window = __esm({
   }
 });
 
-// ../../packages/security/tw/rate-limit/middleware.ts
+// packages/security/tw/rate-limit/middleware.ts
 function apiKeyKeyExtractor(headerName = "x-api-key") {
   return (req) => req.headers.get(headerName) ?? "anonymous";
 }
@@ -60277,7 +60452,7 @@ function createRateLimitMiddleware(options) {
 }
 var RATE_LIMIT_HEADERS, RateLimitMiddleware, defaultKeyExtractor;
 var init_middleware4 = __esm({
-  "../../packages/security/tw/rate-limit/middleware.ts"() {
+  "packages/security/tw/rate-limit/middleware.ts"() {
     init_tw();
     RATE_LIMIT_HEADERS = {
       limit: "X-RateLimit-Limit",
@@ -60380,13 +60555,13 @@ var init_middleware4 = __esm({
   }
 });
 
-// ../../packages/security/tw/rate-limit/sliding-window.ts
+// packages/security/tw/rate-limit/sliding-window.ts
 function createSlidingWindow(options) {
   return new SlidingWindowLimiter(options);
 }
 var WindowEntry, SlidingWindowLimiter;
 var init_sliding_window = __esm({
-  "../../packages/security/tw/rate-limit/sliding-window.ts"() {
+  "packages/security/tw/rate-limit/sliding-window.ts"() {
     WindowEntry = class {
       timestamps = [];
       maxRequests;
@@ -60549,13 +60724,13 @@ var init_sliding_window = __esm({
   }
 });
 
-// ../../packages/security/tw/rate-limit/token-bucket.ts
+// packages/security/tw/rate-limit/token-bucket.ts
 function createTokenBucket(options) {
   return new TokenBucketLimiter(options);
 }
 var Bucket, TokenBucketLimiter;
 var init_token_bucket = __esm({
-  "../../packages/security/tw/rate-limit/token-bucket.ts"() {
+  "packages/security/tw/rate-limit/token-bucket.ts"() {
     Bucket = class {
       capacity;
       refillRate;
@@ -60704,9 +60879,9 @@ var init_token_bucket = __esm({
   }
 });
 
-// ../../packages/security/tw/rate-limit/index.ts
+// packages/security/tw/rate-limit/index.ts
 var init_rate_limit = __esm({
-  "../../packages/security/tw/rate-limit/index.ts"() {
+  "packages/security/tw/rate-limit/index.ts"() {
     init_fixed_window();
     init_middleware4();
     init_sliding_window();
@@ -60714,13 +60889,13 @@ var init_rate_limit = __esm({
   }
 });
 
-// ../../packages/security/tw/redirect/preventer.ts
+// packages/security/tw/redirect/preventer.ts
 function createRedirectPreventer(config) {
   return new RedirectPreventer(config);
 }
 var DANGEROUS_PATTERNS, RedirectPreventer;
 var init_preventer2 = __esm({
-  "../../packages/security/tw/redirect/preventer.ts"() {
+  "packages/security/tw/redirect/preventer.ts"() {
     DANGEROUS_PATTERNS = [
       { pattern: /javascript:/i, name: "javascript: protocol" },
       { pattern: /data:/i, name: "data: protocol" },
@@ -60891,14 +61066,14 @@ var init_preventer2 = __esm({
   }
 });
 
-// ../../packages/security/tw/redirect/index.ts
+// packages/security/tw/redirect/index.ts
 var init_redirect = __esm({
-  "../../packages/security/tw/redirect/index.ts"() {
+  "packages/security/tw/redirect/index.ts"() {
     init_preventer2();
   }
 });
 
-// ../../packages/security/tw/sanitize/escape.ts
+// packages/security/tw/sanitize/escape.ts
 function escapeHtml(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/\//g, "&#x2F;");
 }
@@ -60932,11 +61107,11 @@ function escapeUrl2(url) {
   return escapeAttribute(url);
 }
 var init_escape2 = __esm({
-  "../../packages/security/tw/sanitize/escape.ts"() {
+  "packages/security/tw/sanitize/escape.ts"() {
   }
 });
 
-// ../../packages/security/tw/sanitize/html-sanitizer.ts
+// packages/security/tw/sanitize/html-sanitizer.ts
 function escapeHtml2(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
@@ -60993,7 +61168,7 @@ function createSanitizer(config) {
 }
 var ALLOWED_TAGS, GLOBAL_ATTRIBUTES3, TAG_ATTRIBUTES, ALLOWED_PROTOCOLS, DANGEROUS_TAGS, URL_ATTRIBUTES, ALLOWED_CSS_PROPS, HTMLSanitizer;
 var init_html_sanitizer = __esm({
-  "../../packages/security/tw/sanitize/html-sanitizer.ts"() {
+  "packages/security/tw/sanitize/html-sanitizer.ts"() {
     ALLOWED_TAGS = /* @__PURE__ */ new Set([
       "a",
       "abbr",
@@ -61376,13 +61551,13 @@ var init_html_sanitizer = __esm({
   }
 });
 
-// ../../packages/security/tw/sanitize/url-sanitizer.ts
+// packages/security/tw/sanitize/url-sanitizer.ts
 function createURLSanitizer(options) {
   return new URLSanitizer(options);
 }
 var SAFE_PROTOCOLS, IMAGE_SAFE_PROTOCOLS, URLSanitizer;
 var init_url_sanitizer = __esm({
-  "../../packages/security/tw/sanitize/url-sanitizer.ts"() {
+  "packages/security/tw/sanitize/url-sanitizer.ts"() {
     SAFE_PROTOCOLS = /* @__PURE__ */ new Set([
       "http:",
       "https:",
@@ -61496,22 +61671,22 @@ var init_url_sanitizer = __esm({
   }
 });
 
-// ../../packages/security/tw/sanitize/index.ts
+// packages/security/tw/sanitize/index.ts
 var init_sanitize = __esm({
-  "../../packages/security/tw/sanitize/index.ts"() {
+  "packages/security/tw/sanitize/index.ts"() {
     init_escape2();
     init_html_sanitizer();
     init_url_sanitizer();
   }
 });
 
-// ../../packages/security/tw/smuggling/preventer.ts
+// packages/security/tw/smuggling/preventer.ts
 function createSmugglingPreventer(config) {
   return new SmugglingPreventer(config);
 }
 var SmugglingPreventer;
 var init_preventer3 = __esm({
-  "../../packages/security/tw/smuggling/preventer.ts"() {
+  "packages/security/tw/smuggling/preventer.ts"() {
     SmugglingPreventer = class {
       rejectAmbiguousCL;
       rejectMultipleCL;
@@ -61654,14 +61829,14 @@ var init_preventer3 = __esm({
   }
 });
 
-// ../../packages/security/tw/smuggling/index.ts
+// packages/security/tw/smuggling/index.ts
 var init_smuggling = __esm({
-  "../../packages/security/tw/smuggling/index.ts"() {
+  "packages/security/tw/smuggling/index.ts"() {
     init_preventer3();
   }
 });
 
-// ../../packages/security/tw/ssrf/protector.ts
+// packages/security/tw/ssrf/protector.ts
 function isAlwaysLocalHostname(hostname) {
   if (ALWAYS_LOCAL_HOSTNAMES.has(hostname)) return true;
   if (hostname.endsWith(".localhost")) return true;
@@ -61703,7 +61878,7 @@ function createSSRFProtector(config) {
 }
 var PRIVATE_RANGES, LOOPBACK_RANGES, LINK_LOCAL_RANGES, CLOUD_METADATA_HOSTS, ALWAYS_LOCAL_HOSTNAMES, SSRFProtector;
 var init_protector2 = __esm({
-  "../../packages/security/tw/ssrf/protector.ts"() {
+  "packages/security/tw/ssrf/protector.ts"() {
     PRIVATE_RANGES = [
       "10.0.0.0/8",
       "172.16.0.0/12",
@@ -61952,14 +62127,14 @@ var init_protector2 = __esm({
   }
 });
 
-// ../../packages/security/tw/ssrf/index.ts
+// packages/security/tw/ssrf/index.ts
 var init_ssrf = __esm({
-  "../../packages/security/tw/ssrf/index.ts"() {
+  "packages/security/tw/ssrf/index.ts"() {
     init_protector2();
   }
 });
 
-// ../../packages/security/tw/timing/protector.ts
+// packages/security/tw/timing/protector.ts
 function constantTimeCompare2(a, b) {
   if (a.length !== b.length) {
     const maxLen = Math.max(a.length, b.length);
@@ -61998,7 +62173,7 @@ function createTimingProtector(config) {
 }
 var TimingProtector;
 var init_protector3 = __esm({
-  "../../packages/security/tw/timing/protector.ts"() {
+  "packages/security/tw/timing/protector.ts"() {
     TimingProtector = class {
       normalizeResponseTime;
       minResponseTime;
@@ -62073,20 +62248,20 @@ var init_protector3 = __esm({
   }
 });
 
-// ../../packages/security/tw/timing/index.ts
+// packages/security/tw/timing/index.ts
 var init_timing = __esm({
-  "../../packages/security/tw/timing/index.ts"() {
+  "packages/security/tw/timing/index.ts"() {
     init_protector3();
   }
 });
 
-// ../../packages/security/tw/validation/schema.ts
+// packages/security/tw/validation/schema.ts
 function createValidator(schema, sanitize) {
   return new SchemaValidator(schema, sanitize);
 }
 var SchemaValidator, patterns, validators;
 var init_schema = __esm({
-  "../../packages/security/tw/validation/schema.ts"() {
+  "packages/security/tw/validation/schema.ts"() {
     SchemaValidator = class {
       schema;
       sanitize;
@@ -62320,20 +62495,20 @@ var init_schema = __esm({
   }
 });
 
-// ../../packages/security/tw/validation/index.ts
+// packages/security/tw/validation/index.ts
 var init_validation = __esm({
-  "../../packages/security/tw/validation/index.ts"() {
+  "packages/security/tw/validation/index.ts"() {
     init_schema();
   }
 });
 
-// ../../packages/security/tw/xss/detector.ts
+// packages/security/tw/xss/detector.ts
 var init_detector2 = __esm({
-  "../../packages/security/tw/xss/detector.ts"() {
+  "packages/security/tw/xss/detector.ts"() {
   }
 });
 
-// ../../packages/security/tw/xss/prevention.ts
+// packages/security/tw/xss/prevention.ts
 function validateUrl(url) {
   const trimmed = url.trim();
   if (!trimmed) return "";
@@ -62355,7 +62530,7 @@ function createXSSPrevention(options) {
 }
 var URL_ATTRIBUTES2, SAFE_PROTOCOLS2, XSSPrevention;
 var init_prevention = __esm({
-  "../../packages/security/tw/xss/prevention.ts"() {
+  "packages/security/tw/xss/prevention.ts"() {
     init_escape2();
     URL_ATTRIBUTES2 = /* @__PURE__ */ new Set(["href", "src", "action", "formaction", "data", "poster"]);
     SAFE_PROTOCOLS2 = /* @__PURE__ */ new Set(["http:", "https:", "mailto:", "tel:", "blob:"]);
@@ -62510,15 +62685,15 @@ var init_prevention = __esm({
   }
 });
 
-// ../../packages/security/tw/xss/index.ts
+// packages/security/tw/xss/index.ts
 var init_xss = __esm({
-  "../../packages/security/tw/xss/index.ts"() {
+  "packages/security/tw/xss/index.ts"() {
     init_detector2();
     init_prevention();
   }
 });
 
-// ../../packages/security/tw/index.ts
+// packages/security/tw/index.ts
 var tw_exports5 = {};
 __export(tw_exports5, {
   ACLManager: () => ACLManager,
@@ -62636,7 +62811,7 @@ __export(tw_exports5, {
   validators: () => validators
 });
 var init_tw9 = __esm({
-  "../../packages/security/tw/index.ts"() {
+  "packages/security/tw/index.ts"() {
     init_policy();
     init_xss_detector();
     init_audit();
@@ -62663,7 +62838,7 @@ var init_tw9 = __esm({
   }
 });
 
-// ../../packages/server/tw/ssr/index.ts
+// packages/server/tw/ssr/index.ts
 import { readFileSync as readFileSync16, writeFileSync as writeFileSync9, existsSync as existsSync23, mkdirSync as mkdirSync7 } from "node:fs";
 import { createHash as createHash6 } from "node:crypto";
 import { join as join27 } from "node:path";
@@ -62720,7 +62895,7 @@ function generatePreloadHints(assets) {
 }
 var SSRRenderer, _ssrCache, _diskCacheDir;
 var init_ssr = __esm({
-  "../../packages/server/tw/ssr/index.ts"() {
+  "packages/server/tw/ssr/index.ts"() {
     init_fs_compat();
     init_tw();
     SSRRenderer = class {
@@ -62875,7 +63050,7 @@ var init_ssr = __esm({
   }
 });
 
-// ../../packages/server/tw/edge.ts
+// packages/server/tw/edge.ts
 function createEdgeHandler(config) {
   const cache2 = /* @__PURE__ */ new Map();
   return async function handle(request) {
@@ -62973,11 +63148,11 @@ function createDenoHandler(config) {
   };
 }
 var init_edge = __esm({
-  "../../packages/server/tw/edge.ts"() {
+  "packages/server/tw/edge.ts"() {
   }
 });
 
-// ../../packages/server/tw/font.ts
+// packages/server/tw/font.ts
 function optimizeFont(config) {
   const display = config.display ?? "swap";
   const fallback = config.fallback ?? ["system-ui", "sans-serif"];
@@ -63064,11 +63239,11 @@ function getFallbackMetrics(family) {
   return metrics[family.toLowerCase()] ?? { ascent: 1854, descent: -434, lineGap: 0, unitsPerEm: 2048, capHeight: 1491, xHeight: 1092 };
 }
 var init_font = __esm({
-  "../../packages/server/tw/font.ts"() {
+  "packages/server/tw/font.ts"() {
   }
 });
 
-// ../../packages/server/tw/image.ts
+// packages/server/tw/image.ts
 function optimizeImage(src, options, config = DEFAULT_IMAGE_CONFIG2) {
   const width = options.width ?? 0;
   const height = options.height ?? 0;
@@ -63124,7 +63299,7 @@ function imgTag(opt, alt = "") {
 }
 var DEFAULT_IMAGE_CONFIG2;
 var init_image = __esm({
-  "../../packages/server/tw/image.ts"() {
+  "packages/server/tw/image.ts"() {
     DEFAULT_IMAGE_CONFIG2 = {
       sourceDir: "./public",
       outputDir: "./.tw/img",
@@ -63138,7 +63313,7 @@ var init_image = __esm({
   }
 });
 
-// ../../packages/server/tw/security-headers.ts
+// packages/server/tw/security-headers.ts
 import { createHash as createHash7 } from "node:crypto";
 function generateNonce2(length = 32) {
   const bytes = new Uint8Array(length);
@@ -63265,7 +63440,7 @@ function createProdCSP() {
 }
 var DEFAULT_CSP, DEFAULT_OPTIONS5, nonceCounter;
 var init_security_headers2 = __esm({
-  "../../packages/server/tw/security-headers.ts"() {
+  "packages/server/tw/security-headers.ts"() {
     DEFAULT_CSP = {
       "default-src": ["'self'"],
       "script-src": ["'self'"],
@@ -63302,7 +63477,7 @@ var init_security_headers2 = __esm({
   }
 });
 
-// ../../packages/server/tw/i18n-runtime.ts
+// packages/server/tw/i18n-runtime.ts
 function interpolate6(value, vars) {
   if (!vars) return value;
   let out = value;
@@ -63394,11 +63569,11 @@ function createI18n(config) {
   return instance;
 }
 var init_i18n_runtime = __esm({
-  "../../packages/server/tw/i18n-runtime.ts"() {
+  "packages/server/tw/i18n-runtime.ts"() {
   }
 });
 
-// ../../packages/server/tw/plugin-host.ts
+// packages/server/tw/plugin-host.ts
 function createPluginHost(opts = {}) {
   const dev = opts.dev ?? false;
   const log = opts.log ?? ((m) => console.log(m));
@@ -63468,11 +63643,11 @@ function createPluginHost(opts = {}) {
   return host;
 }
 var init_plugin_host = __esm({
-  "../../packages/server/tw/plugin-host.ts"() {
+  "packages/server/tw/plugin-host.ts"() {
   }
 });
 
-// ../../packages/server/tw/db-runtime.ts
+// packages/server/tw/db-runtime.ts
 async function createSqlAdapter(opts = {}) {
   let db = null;
   try {
@@ -63649,11 +63824,11 @@ async function createDb(config = {}) {
   return { adapter, sql, store: sql, close: () => sql.close() };
 }
 var init_db_runtime = __esm({
-  "../../packages/server/tw/db-runtime.ts"() {
+  "packages/server/tw/db-runtime.ts"() {
   }
 });
 
-// ../../packages/server/tw/image-loader.ts
+// packages/server/tw/image-loader.ts
 function isAllowedSource(src, allowHosts = []) {
   if (!/^https?:\/\//i.test(src)) return true;
   let host;
@@ -63736,11 +63911,11 @@ function createImageLoader(config = {}) {
   };
 }
 var init_image_loader = __esm({
-  "../../packages/server/tw/image-loader.ts"() {
+  "packages/server/tw/image-loader.ts"() {
   }
 });
 
-// ../../packages/server/tw/edge-runtime.ts
+// packages/server/tw/edge-runtime.ts
 var edge_runtime_exports = {};
 __export(edge_runtime_exports, {
   EDGE_BLOCKED_GLOBALS: () => EDGE_BLOCKED_GLOBALS,
@@ -63848,7 +64023,7 @@ function createEdgeAdapter(handler, limits = {}) {
 }
 var EDGE_BLOCKED_GLOBALS, chain;
 var init_edge_runtime = __esm({
-  "../../packages/server/tw/edge-runtime.ts"() {
+  "packages/server/tw/edge-runtime.ts"() {
     EDGE_BLOCKED_GLOBALS = [
       "process",
       "require",
@@ -63864,7 +64039,7 @@ var init_edge_runtime = __esm({
   }
 });
 
-// ../../packages/server/tw/data-runtime.ts
+// packages/server/tw/data-runtime.ts
 function tokenize3(src) {
   const out = [];
   const re = /([A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|"[^"]*"|\$[A-Za-z_][A-Za-z0-9_]*|[{}\[\]():,!])/g;
@@ -64032,11 +64207,11 @@ function createTrpcRouter(procedures) {
   };
 }
 var init_data_runtime = __esm({
-  "../../packages/server/tw/data-runtime.ts"() {
+  "packages/server/tw/data-runtime.ts"() {
   }
 });
 
-// ../../packages/server/tw/auth-runtime.ts
+// packages/server/tw/auth-runtime.ts
 function readCookie2(request, name) {
   const header = request?.headers?.get?.("cookie") ?? request?.headers?.cookie ?? "";
   for (const part of String(header).split(";")) {
@@ -64154,11 +64329,11 @@ function createAuth(config = {}) {
   };
 }
 var init_auth_runtime = __esm({
-  "../../packages/server/tw/auth-runtime.ts"() {
+  "packages/server/tw/auth-runtime.ts"() {
   }
 });
 
-// ../../packages/server/tw/index.ts
+// packages/server/tw/index.ts
 var tw_exports6 = {};
 __export(tw_exports6, {
   BodyParser: () => BodyParser,
@@ -64416,7 +64591,7 @@ function applyRewrites(rewrites, pathname) {
 }
 var TWServer;
 var init_tw10 = __esm({
-  "../../packages/server/tw/index.ts"() {
+  "packages/server/tw/index.ts"() {
     init_tw();
     init_tw2();
     init_i18n();
@@ -65557,7 +65732,7 @@ ${err2.stack ?? ""}`));
   }
 });
 
-// ../../packages/runtime/tw/dependency-graph.ts
+// packages/runtime/tw/dependency-graph.ts
 function flushPendingSubs() {
   if (isFlushing || !pendingSubs) return;
   isFlushing = true;
@@ -65777,7 +65952,7 @@ function createScope3() {
 }
 var currentEffect, batchDepth, batchedEffects, pendingSubs, isFlushing, SignalImpl, ComputedImpl, watchEffect, currentCleanup, ReactiveScope;
 var init_dependency_graph = __esm({
-  "../../packages/runtime/tw/dependency-graph.ts"() {
+  "packages/runtime/tw/dependency-graph.ts"() {
     currentEffect = null;
     batchDepth = 0;
     batchedEffects = /* @__PURE__ */ new Set();
@@ -65925,7 +66100,7 @@ var init_dependency_graph = __esm({
   }
 });
 
-// ../../packages/runtime/tw/animation-frame.ts
+// packages/runtime/tw/animation-frame.ts
 function getAnimationLoop() {
   if (!globalAnimLoop) globalAnimLoop = new AnimationLoop();
   return globalAnimLoop;
@@ -66001,7 +66176,7 @@ function animateProperty(obj2, property, from, to, duration, options) {
 }
 var easings, AnimationLoop, globalAnimLoop;
 var init_animation_frame = __esm({
-  "../../packages/runtime/tw/animation-frame.ts"() {
+  "packages/runtime/tw/animation-frame.ts"() {
     easings = {
       linear: (t3) => t3,
       easeInQuad: (t3) => t3 * t3,
@@ -66230,7 +66405,7 @@ var init_animation_frame = __esm({
   }
 });
 
-// ../../packages/runtime/tw/async-components.ts
+// packages/runtime/tw/async-components.ts
 function defineAsyncComponent(options) {
   const loader = new AsyncComponentLoader(options);
   const factory = () => {
@@ -66265,7 +66440,7 @@ async function withSuspense(fallback, fn) {
 }
 var AsyncComponentLoader, asyncLoaders, SuspenseManager, globalSuspenseManager;
 var init_async_components = __esm({
-  "../../packages/runtime/tw/async-components.ts"() {
+  "packages/runtime/tw/async-components.ts"() {
     AsyncComponentLoader = class {
       _timeoutTimer = null;
       options;
@@ -66441,7 +66616,7 @@ var init_async_components = __esm({
   }
 });
 
-// ../../packages/runtime/tw/cache-manager.ts
+// packages/runtime/tw/cache-manager.ts
 function getCacheManager() {
   if (!globalCacheManager) globalCacheManager = new CacheManager();
   return globalCacheManager;
@@ -66466,7 +66641,7 @@ function cacheStats() {
 }
 var MemoryCache2, PersistentCache, CacheManager, globalCacheManager;
 var init_cache_manager = __esm({
-  "../../packages/runtime/tw/cache-manager.ts"() {
+  "packages/runtime/tw/cache-manager.ts"() {
     MemoryCache2 = class {
       cache = /* @__PURE__ */ new Map();
       maxSize;
@@ -66739,7 +66914,7 @@ var init_cache_manager = __esm({
   }
 });
 
-// ../../packages/runtime/tw/clipboard-utils.ts
+// packages/runtime/tw/clipboard-utils.ts
 function getClipboardManager() {
   if (!globalClipboard) globalClipboard = new ClipboardManager();
   return globalClipboard;
@@ -66761,7 +66936,7 @@ async function pasteFromClipboard() {
 }
 var ClipboardManager, globalClipboard;
 var init_clipboard_utils = __esm({
-  "../../packages/runtime/tw/clipboard-utils.ts"() {
+  "packages/runtime/tw/clipboard-utils.ts"() {
     ClipboardManager = class {
       isSupported = false;
       constructor() {
@@ -66920,7 +67095,7 @@ var init_clipboard_utils = __esm({
   }
 });
 
-// ../../packages/runtime/tw/performance/metrics.ts
+// packages/runtime/tw/performance/metrics.ts
 function getRating(value, thresholds) {
   if (value <= thresholds.good) return "good";
   if (value <= thresholds.poor) return "needs-improvement";
@@ -67068,7 +67243,7 @@ function observeAllVitals(callback) {
 }
 var LCP_THRESHOLDS, FID_THRESHOLDS, CLS_THRESHOLDS, INP_THRESHOLDS, TTFB_THRESHOLDS, FCP_THRESHOLDS, clsValue, sessionValue, sessionEntries;
 var init_metrics = __esm({
-  "../../packages/runtime/tw/performance/metrics.ts"() {
+  "packages/runtime/tw/performance/metrics.ts"() {
     LCP_THRESHOLDS = { good: 2500, poor: 4e3 };
     FID_THRESHOLDS = { good: 100, poor: 300 };
     CLS_THRESHOLDS = { good: 0.1, poor: 0.25 };
@@ -67081,7 +67256,7 @@ var init_metrics = __esm({
   }
 });
 
-// ../../packages/runtime/tw/hooks.ts
+// packages/runtime/tw/hooks.ts
 function stateFor(instance) {
   let st = states.get(instance);
   if (!st) {
@@ -67201,13 +67376,13 @@ function sameDeps(a, b) {
 }
 var states, current;
 var init_hooks2 = __esm({
-  "../../packages/runtime/tw/hooks.ts"() {
+  "packages/runtime/tw/hooks.ts"() {
     states = /* @__PURE__ */ new WeakMap();
     current = null;
   }
 });
 
-// ../../packages/runtime/tw/ssr-streaming.ts
+// packages/runtime/tw/ssr-streaming.ts
 function toUint8(chunk) {
   return encoder.encode(chunk);
 }
@@ -67384,14 +67559,14 @@ async function renderStreamToString(node, options = {}) {
 }
 var encoder;
 var init_ssr_streaming = __esm({
-  "../../packages/runtime/tw/ssr-streaming.ts"() {
+  "packages/runtime/tw/ssr-streaming.ts"() {
     init_render();
     init_render();
     encoder = new TextEncoder();
   }
 });
 
-// ../../packages/runtime/tw/vdom.ts
+// packages/runtime/tw/vdom.ts
 function nextId() {
   return ++_vnodeId;
 }
@@ -67578,13 +67753,13 @@ function markVNode(vnode) {
 }
 var _vnodeId, VNODE_SYMBOL;
 var init_vdom2 = __esm({
-  "../../packages/runtime/tw/vdom.ts"() {
+  "packages/runtime/tw/vdom.ts"() {
     _vnodeId = 0;
     VNODE_SYMBOL = Symbol("vnode");
   }
 });
 
-// ../../packages/runtime/tw/render.ts
+// packages/runtime/tw/render.ts
 function escapeHtml4(value) {
   const str2 = value == null ? "" : String(value);
   return str2.replace(/[&<>"'`]/g, (ch) => ATTR_ESCAPE_MAP[ch] ?? ch);
@@ -67727,7 +67902,7 @@ function renderToStreamAsync(node) {
 }
 var VOID_ELEMENTS, TEXT_ESCAPE_MAP, ATTR_ESCAPE_MAP, UNITLESS, INTERNAL_PROP_RE;
 var init_render = __esm({
-  "../../packages/runtime/tw/render.ts"() {
+  "packages/runtime/tw/render.ts"() {
     init_ssr_streaming();
     init_vdom2();
     init_ssr_streaming();
@@ -67780,7 +67955,7 @@ var init_render = __esm({
   }
 });
 
-// ../../packages/runtime/tw/component.ts
+// packages/runtime/tw/component.ts
 function defineComponent(options) {
   const factory = (props) => {
     class OptionsComponent extends TWComponent {
@@ -67985,7 +68160,7 @@ function h2(tag2, props, ...children) {
 }
 var TWComponent, scopeStack, ErrorBoundary, Suspense, Fragment;
 var init_component = __esm({
-  "../../packages/runtime/tw/component.ts"() {
+  "packages/runtime/tw/component.ts"() {
     init_hooks2();
     init_render();
     TWComponent = class {
@@ -68090,7 +68265,7 @@ var init_component = __esm({
   }
 });
 
-// ../../packages/runtime/tw/context.ts
+// packages/runtime/tw/context.ts
 function useContext(context) {
   for (let i = contextStack.length - 1; i >= 0; i--) {
     const layer = contextStack[i];
@@ -68160,14 +68335,14 @@ function clearAllContexts() {
 }
 var contextRegistry, contextStack;
 var init_context = __esm({
-  "../../packages/runtime/tw/context.ts"() {
+  "packages/runtime/tw/context.ts"() {
     init_dependency_graph();
     contextRegistry = /* @__PURE__ */ new Map();
     contextStack = [];
   }
 });
 
-// ../../packages/runtime/tw/debug-utils.ts
+// packages/runtime/tw/debug-utils.ts
 function getDebugger() {
   if (!globalDebugger) globalDebugger = new Debugger();
   return globalDebugger;
@@ -68204,7 +68379,7 @@ function inspectObject(obj2, depth) {
 }
 var LEVEL_PRIORITY, COLORS, RESET, Debugger, TaggedLogger, globalDebugger;
 var init_debug_utils = __esm({
-  "../../packages/runtime/tw/debug-utils.ts"() {
+  "packages/runtime/tw/debug-utils.ts"() {
     LEVEL_PRIORITY = {
       trace: 0,
       debug: 1,
@@ -68592,7 +68767,7 @@ var init_debug_utils = __esm({
   }
 });
 
-// ../../packages/runtime/tw/devtools.ts
+// packages/runtime/tw/devtools.ts
 function getDevTools() {
   if (!globalDevTools) globalDevTools = new TWDevTools();
   return globalDevTools;
@@ -68608,7 +68783,7 @@ function isDevToolsEnabled() {
 }
 var TWDevTools, globalDevTools;
 var init_devtools = __esm({
-  "../../packages/runtime/tw/devtools.ts"() {
+  "packages/runtime/tw/devtools.ts"() {
     TWDevTools = class {
       enabled = false;
       componentTree = /* @__PURE__ */ new Map();
@@ -68738,7 +68913,7 @@ var init_devtools = __esm({
   }
 });
 
-// ../../packages/runtime/tw/diff.ts
+// packages/runtime/tw/diff.ts
 function diffTextNode(oldNode, newText) {
   if (oldNode.text === newText) return null;
   return { kind: "text", text: newText };
@@ -69055,7 +69230,7 @@ function removeAllEventListeners(vnode) {
 }
 var HTML_ESCAPE_MAP, HTML_ESCAPE_REGEX, EVENT_HANDLERS_KEY, _detachedDiffEl;
 var init_diff = __esm({
-  "../../packages/runtime/tw/diff.ts"() {
+  "packages/runtime/tw/diff.ts"() {
     init_vdom2();
     HTML_ESCAPE_MAP = {
       // These four mapped to THEMSELVES, so a <script> tag passed through
@@ -69072,7 +69247,7 @@ var init_diff = __esm({
   }
 });
 
-// ../../packages/runtime/tw/diff-optimized.ts
+// packages/runtime/tw/diff-optimized.ts
 function diffKeyed(oldChildren, newChildren, _options) {
   const oldLen = oldChildren.length;
   const newLen = newChildren.length;
@@ -69233,7 +69408,7 @@ function generateKeyedPatches(oldChildren, newChildren) {
 }
 var KEYED_OP_KIND, DEFAULT_POOL_CONFIG, VNodePool, globalPool;
 var init_diff_optimized = __esm({
-  "../../packages/runtime/tw/diff-optimized.ts"() {
+  "packages/runtime/tw/diff-optimized.ts"() {
     init_vdom2();
     init_diff();
     KEYED_OP_KIND = {
@@ -69313,13 +69488,13 @@ var init_diff_optimized = __esm({
   }
 });
 
-// ../../packages/runtime/tw/diff-engine.ts
+// packages/runtime/tw/diff-engine.ts
 function createDiffEngine(domOps) {
   return new DiffEngine(domOps);
 }
 var defaultDOMOps, DiffEngine;
 var init_diff_engine = __esm({
-  "../../packages/runtime/tw/diff-engine.ts"() {
+  "packages/runtime/tw/diff-engine.ts"() {
     init_vdom2();
     init_diff();
     init_diff_optimized();
@@ -69907,7 +70082,7 @@ var init_diff_engine = __esm({
   }
 });
 
-// ../../packages/runtime/tw/directives.ts
+// packages/runtime/tw/directives.ts
 function getDirectiveRegistry() {
   return globalRegistry;
 }
@@ -69930,7 +70105,7 @@ function registerBuiltinDirectives() {
 }
 var DirectiveRegistry, globalRegistry, focusDirective, intersectionDirective, clickOutsideDirective, resizeDirective, mutationDirective, clipboardDirective, debounceDirective, longpressDirective, lazyDirective;
 var init_directives2 = __esm({
-  "../../packages/runtime/tw/directives.ts"() {
+  "packages/runtime/tw/directives.ts"() {
     DirectiveRegistry = class {
       directives = /* @__PURE__ */ new Map();
       instances = /* @__PURE__ */ new Map();
@@ -70189,7 +70364,7 @@ var init_directives2 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/dom-utils.ts
+// packages/runtime/tw/dom-utils.ts
 function addClass(el, ...classes) {
   el.classList.add(...classes);
 }
@@ -70365,14 +70540,14 @@ function getScrollParent(el) {
 }
 var readQueue, writeQueue, isScheduled;
 var init_dom_utils = __esm({
-  "../../packages/runtime/tw/dom-utils.ts"() {
+  "packages/runtime/tw/dom-utils.ts"() {
     readQueue = [];
     writeQueue = [];
     isScheduled = false;
   }
 });
 
-// ../../packages/runtime/tw/drag-drop.ts
+// packages/runtime/tw/drag-drop.ts
 function makeDraggable(element, options) {
   return new DraggableManager(element, options);
 }
@@ -70381,7 +70556,7 @@ function makeSortable(container, options) {
 }
 var DraggableManager, SortableManager;
 var init_drag_drop = __esm({
-  "../../packages/runtime/tw/drag-drop.ts"() {
+  "packages/runtime/tw/drag-drop.ts"() {
     DraggableManager = class {
       element;
       options;
@@ -70686,7 +70861,7 @@ var init_drag_drop = __esm({
   }
 });
 
-// ../../packages/runtime/tw/error-recovery.ts
+// packages/runtime/tw/error-recovery.ts
 function getErrorRecovery() {
   if (!globalErrorRecovery) globalErrorRecovery = new ErrorRecoveryManager();
   return globalErrorRecovery;
@@ -70729,7 +70904,7 @@ function createErrorBoundary(fallback, onError) {
 }
 var ErrorRecoveryManager, globalErrorRecovery;
 var init_error_recovery2 = __esm({
-  "../../packages/runtime/tw/error-recovery.ts"() {
+  "packages/runtime/tw/error-recovery.ts"() {
     ErrorRecoveryManager = class {
       instances = /* @__PURE__ */ new Map();
       errorLog = [];
@@ -70879,7 +71054,7 @@ var init_error_recovery2 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/event-bus.ts
+// packages/runtime/tw/event-bus.ts
 function patternToRegex(pattern) {
   const escaped = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
   return new RegExp(`^${escaped}$`);
@@ -70905,7 +71080,7 @@ function createEventBus() {
 }
 var EventBus, globalEventBus;
 var init_event_bus = __esm({
-  "../../packages/runtime/tw/event-bus.ts"() {
+  "packages/runtime/tw/event-bus.ts"() {
     EventBus = class {
       listeners = /* @__PURE__ */ new Map();
       wildcardListeners = [];
@@ -71080,7 +71255,7 @@ var init_event_bus = __esm({
   }
 });
 
-// ../../packages/runtime/tw/event-delegation.ts
+// packages/runtime/tw/event-delegation.ts
 function initEventDelegation(root) {
   if (globalDelegator) {
     globalDelegator.destroy();
@@ -71154,7 +71329,7 @@ function buildSelector(event, handlerId) {
 }
 var EventDelegator, globalDelegator;
 var init_event_delegation = __esm({
-  "../../packages/runtime/tw/event-delegation.ts"() {
+  "packages/runtime/tw/event-delegation.ts"() {
     EventDelegator = class {
       root;
       handlers = /* @__PURE__ */ new Map();
@@ -71333,7 +71508,7 @@ var init_event_delegation = __esm({
   }
 });
 
-// ../../packages/runtime/tw/fetch-utils.ts
+// packages/runtime/tw/fetch-utils.ts
 function getHttpClient() {
   if (!globalHttpClient) globalHttpClient = new HttpClient();
   return globalHttpClient;
@@ -71394,7 +71569,7 @@ async function uploadFile(url, file, options = {}) {
 }
 var HttpClient, globalHttpClient;
 var init_fetch_utils = __esm({
-  "../../packages/runtime/tw/fetch-utils.ts"() {
+  "packages/runtime/tw/fetch-utils.ts"() {
     init_cache_manager();
     HttpClient = class {
       baseURL;
@@ -71617,7 +71792,7 @@ var init_fetch_utils = __esm({
   }
 });
 
-// ../../packages/runtime/tw/focus-trap.ts
+// packages/runtime/tw/focus-trap.ts
 function createFocusTrap(container, options) {
   return new FocusTrap(container, options);
 }
@@ -71644,7 +71819,7 @@ function autoFocus(container, selector) {
 }
 var FocusTrap, FocusStack, globalFocusStack;
 var init_focus_trap = __esm({
-  "../../packages/runtime/tw/focus-trap.ts"() {
+  "packages/runtime/tw/focus-trap.ts"() {
     FocusTrap = class {
       container;
       options;
@@ -71830,7 +72005,7 @@ var init_focus_trap = __esm({
   }
 });
 
-// ../../packages/runtime/tw/form-validation.ts
+// packages/runtime/tw/form-validation.ts
 function createForm(config) {
   return new TWForm(config);
 }
@@ -71839,7 +72014,7 @@ function createFormFromSchema(schema) {
 }
 var validators2, TWForm;
 var init_form_validation = __esm({
-  "../../packages/runtime/tw/form-validation.ts"() {
+  "packages/runtime/tw/form-validation.ts"() {
     init_dependency_graph();
     validators2 = {
       required: (message = "This field is required") => (value) => {
@@ -72178,7 +72353,7 @@ var init_form_validation = __esm({
   }
 });
 
-// ../../packages/runtime/tw/gesture-recognition.ts
+// packages/runtime/tw/gesture-recognition.ts
 function createGestureRecognizer(element, options) {
   return new GestureRecognizer(element, options);
 }
@@ -72207,7 +72382,7 @@ function onPinch(element, handler, options) {
 }
 var GestureRecognizer;
 var init_gesture_recognition = __esm({
-  "../../packages/runtime/tw/gesture-recognition.ts"() {
+  "packages/runtime/tw/gesture-recognition.ts"() {
     GestureRecognizer = class {
       element;
       options;
@@ -72439,7 +72614,7 @@ var init_gesture_recognition = __esm({
   }
 });
 
-// ../../packages/runtime/tw/hydration.ts
+// packages/runtime/tw/hydration.ts
 function findHydrationTargets(root, selector) {
   const list2 = root.querySelectorAll(selector);
   const seen = /* @__PURE__ */ new Set();
@@ -72614,14 +72789,14 @@ function unmarkForHydration(element) {
 }
 var DEFAULT_SELECTOR, HYDRATE_ATTR, mountVNode;
 var init_hydration = __esm({
-  "../../packages/runtime/tw/hydration.ts"() {
+  "packages/runtime/tw/hydration.ts"() {
     DEFAULT_SELECTOR = "[data-tw-hydrate]";
     HYDRATE_ATTR = "data-tw-hydrate";
     mountVNode = null;
   }
 });
 
-// ../../packages/runtime/tw/i18n-runtime.ts
+// packages/runtime/tw/i18n-runtime.ts
 function initI18n(options) {
   globalI18n = new I18n(options);
   return globalI18n;
@@ -72671,7 +72846,7 @@ function useTranslation(key2, params) {
 }
 var I18n, globalI18n;
 var init_i18n_runtime2 = __esm({
-  "../../packages/runtime/tw/i18n-runtime.ts"() {
+  "packages/runtime/tw/i18n-runtime.ts"() {
     init_dependency_graph();
     I18n = class {
       locale;
@@ -72881,7 +73056,7 @@ var init_i18n_runtime2 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/id-generator.ts
+// packages/runtime/tw/id-generator.ts
 function uuid2() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -73039,7 +73214,7 @@ function clearRegisteredIds() {
 }
 var NANO_ALPHABET, NANO_DEFAULT_SIZE, ULID_ALPHABET, ULID_TIME_LEN, ULID_RANDOM_LEN, sequentialCounter, EPOCH, WORKER_ID_BITS, SEQUENCE_BITS, MAX_SEQUENCE, snowflakeWorkerId, snowflakeSequence, snowflakeLastTimestamp, HASH_ALPHABET, usedIds;
 var init_id_generator = __esm({
-  "../../packages/runtime/tw/id-generator.ts"() {
+  "packages/runtime/tw/id-generator.ts"() {
     NANO_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-";
     NANO_DEFAULT_SIZE = 21;
     ULID_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -73058,7 +73233,7 @@ var init_id_generator = __esm({
   }
 });
 
-// ../../packages/runtime/tw/image-optimizer.ts
+// packages/runtime/tw/image-optimizer.ts
 function getImageOptimizer() {
   if (!globalImageOptimizer) globalImageOptimizer = new ImageOptimizer();
   return globalImageOptimizer;
@@ -73074,7 +73249,7 @@ function preloadImage(url) {
 }
 var ImageOptimizer, globalImageOptimizer;
 var init_image_optimizer = __esm({
-  "../../packages/runtime/tw/image-optimizer.ts"() {
+  "packages/runtime/tw/image-optimizer.ts"() {
     ImageOptimizer = class {
       supportedFormats = /* @__PURE__ */ new Set();
       preloadedUrls = /* @__PURE__ */ new Set();
@@ -73265,7 +73440,7 @@ var init_image_optimizer = __esm({
   }
 });
 
-// ../../packages/runtime/tw/intersection-observer.ts
+// packages/runtime/tw/intersection-observer.ts
 function getVisibilityManager() {
   if (!globalVisibilityManager) globalVisibilityManager = new VisibilityManager();
   return globalVisibilityManager;
@@ -73290,7 +73465,7 @@ function getScrollDirection() {
 }
 var VisibilityManager, globalVisibilityManager, ScrollDirectionDetector, globalScrollDetector;
 var init_intersection_observer = __esm({
-  "../../packages/runtime/tw/intersection-observer.ts"() {
+  "packages/runtime/tw/intersection-observer.ts"() {
     init_dependency_graph();
     VisibilityManager = class {
       observers = /* @__PURE__ */ new Map();
@@ -73452,13 +73627,13 @@ var init_intersection_observer = __esm({
   }
 });
 
-// ../../packages/runtime/tw/keep-alive.ts
+// packages/runtime/tw/keep-alive.ts
 function createKeepAlive(options) {
   return new KeepAlive(options);
 }
 var KeepAlive;
 var init_keep_alive = __esm({
-  "../../packages/runtime/tw/keep-alive.ts"() {
+  "packages/runtime/tw/keep-alive.ts"() {
     KeepAlive = class {
       cache = /* @__PURE__ */ new Map();
       options;
@@ -73665,7 +73840,7 @@ var init_keep_alive = __esm({
   }
 });
 
-// ../../packages/runtime/tw/keyboard-shortcuts.ts
+// packages/runtime/tw/keyboard-shortcuts.ts
 function getKeyboardManager() {
   if (!globalKeyboardManager) globalKeyboardManager = new KeyboardShortcutManager();
   return globalKeyboardManager;
@@ -73681,7 +73856,7 @@ function getShortcutHelp() {
 }
 var KeyboardShortcutManager, globalKeyboardManager;
 var init_keyboard_shortcuts = __esm({
-  "../../packages/runtime/tw/keyboard-shortcuts.ts"() {
+  "packages/runtime/tw/keyboard-shortcuts.ts"() {
     KeyboardShortcutManager = class {
       shortcuts = /* @__PURE__ */ new Map();
       sequences = /* @__PURE__ */ new Map();
@@ -73906,7 +74081,7 @@ var init_keyboard_shortcuts = __esm({
   }
 });
 
-// ../../packages/runtime/tw/logger.ts
+// packages/runtime/tw/logger.ts
 function consoleTransport() {
   return (record) => {
     const parts = [];
@@ -73991,7 +74166,7 @@ function createLogger(options) {
 }
 var LEVELS, Logger2, globalLogger;
 var init_logger4 = __esm({
-  "../../packages/runtime/tw/logger.ts"() {
+  "packages/runtime/tw/logger.ts"() {
     LEVELS = {
       trace: 0,
       debug: 1,
@@ -74139,7 +74314,7 @@ var init_logger4 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/media-query.ts
+// packages/runtime/tw/media-query.ts
 function useMediaQuery(query2) {
   const result = signal(false);
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -74263,7 +74438,7 @@ function useConnectionType() {
 }
 var defaultBreakpoints;
 var init_media_query = __esm({
-  "../../packages/runtime/tw/media-query.ts"() {
+  "packages/runtime/tw/media-query.ts"() {
     init_dependency_graph();
     defaultBreakpoints = {
       xs: 0,
@@ -74276,7 +74451,7 @@ var init_media_query = __esm({
   }
 });
 
-// ../../packages/runtime/tw/memory-pool.ts
+// packages/runtime/tw/memory-pool.ts
 function createVNode2() {
   return {
     type: "element",
@@ -74333,7 +74508,7 @@ function destroyMemoryManager() {
 }
 var ObjectPool, vnodePool, DOMElementPool, globalDOMPool, MemoryManager, globalMemoryManager;
 var init_memory_pool = __esm({
-  "../../packages/runtime/tw/memory-pool.ts"() {
+  "packages/runtime/tw/memory-pool.ts"() {
     ObjectPool = class {
       pool = [];
       factory;
@@ -74490,7 +74665,7 @@ var init_memory_pool = __esm({
   }
 });
 
-// ../../packages/runtime/tw/modal-dialog.ts
+// packages/runtime/tw/modal-dialog.ts
 function getModalManager() {
   if (!globalModalManager) globalModalManager = new ModalManager();
   return globalModalManager;
@@ -74515,7 +74690,7 @@ function closeAllModals() {
 }
 var ModalManager, globalModalManager;
 var init_modal_dialog = __esm({
-  "../../packages/runtime/tw/modal-dialog.ts"() {
+  "packages/runtime/tw/modal-dialog.ts"() {
     init_focus_trap();
     ModalManager = class {
       modals = /* @__PURE__ */ new Map();
@@ -74753,7 +74928,7 @@ var init_modal_dialog = __esm({
   }
 });
 
-// ../../packages/runtime/tw/pagination.ts
+// packages/runtime/tw/pagination.ts
 function createPagination(options) {
   return new OffsetPagination(options);
 }
@@ -74762,7 +74937,7 @@ function createCursorPagination(fetchFn, pageSize) {
 }
 var OffsetPagination, CursorPagination;
 var init_pagination = __esm({
-  "../../packages/runtime/tw/pagination.ts"() {
+  "packages/runtime/tw/pagination.ts"() {
     init_dependency_graph();
     OffsetPagination = class {
       currentPage;
@@ -74942,7 +75117,7 @@ var init_pagination = __esm({
   }
 });
 
-// ../../packages/runtime/tw/plugin-system.ts
+// packages/runtime/tw/plugin-system.ts
 function getPluginManager() {
   if (!globalPluginManager) globalPluginManager = new PluginManager2();
   return globalPluginManager;
@@ -74975,7 +75150,7 @@ function createAnalyticsPlugin(trackFn) {
 }
 var PluginManager2, globalPluginManager, devtoolsPlugin;
 var init_plugin_system = __esm({
-  "../../packages/runtime/tw/plugin-system.ts"() {
+  "packages/runtime/tw/plugin-system.ts"() {
     PluginManager2 = class {
       plugins = /* @__PURE__ */ new Map();
       components = /* @__PURE__ */ new Map();
@@ -75118,7 +75293,7 @@ var init_plugin_system = __esm({
   }
 });
 
-// ../../packages/runtime/tw/portal.ts
+// packages/runtime/tw/portal.ts
 function createPortal(id, options) {
   if (portalRegistry.has(id)) {
     const portal2 = portalRegistry.get(id);
@@ -75148,7 +75323,7 @@ function createTeleportNode(target, children) {
 }
 var Portal, portalRegistry, teleport, Teleport;
 var init_portal = __esm({
-  "../../packages/runtime/tw/portal.ts"() {
+  "packages/runtime/tw/portal.ts"() {
     Portal = class {
       id;
       target;
@@ -75257,7 +75432,7 @@ var init_portal = __esm({
   }
 });
 
-// ../../packages/runtime/tw/profiler.ts
+// packages/runtime/tw/profiler.ts
 function getProfiler() {
   if (!globalProfiler) globalProfiler = new Profiler();
   return globalProfiler;
@@ -75276,7 +75451,7 @@ function getProfilerStats() {
 }
 var Profiler, globalProfiler;
 var init_profiler2 = __esm({
-  "../../packages/runtime/tw/profiler.ts"() {
+  "packages/runtime/tw/profiler.ts"() {
     Profiler = class {
       enabled = false;
       sessions = [];
@@ -75509,7 +75684,7 @@ var init_profiler2 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/provide-inject.ts
+// packages/runtime/tw/provide-inject.ts
 function initProviderTree() {
   rootNode = new ProviderNode("root");
   currentNode = rootNode;
@@ -75566,7 +75741,7 @@ function disposeProviderTree() {
 }
 var ProviderNode, rootNode, currentNode, nodeStack;
 var init_provide_inject = __esm({
-  "../../packages/runtime/tw/provide-inject.ts"() {
+  "packages/runtime/tw/provide-inject.ts"() {
     init_dependency_graph();
     ProviderNode = class _ProviderNode {
       id;
@@ -75652,7 +75827,7 @@ var init_provide_inject = __esm({
   }
 });
 
-// ../../packages/runtime/tw/reactivity.ts
+// packages/runtime/tw/reactivity.ts
 function isReactive(v) {
   return v !== null && typeof v === "object" && v.__isReactive === true;
 }
@@ -75689,13 +75864,13 @@ function blueprintToHydrationData(bp, state = {}) {
 }
 var CLIENT_RUNTIME;
 var init_reactivity = __esm({
-  "../../packages/runtime/tw/reactivity.ts"() {
+  "packages/runtime/tw/reactivity.ts"() {
     init_hydration();
     CLIENT_RUNTIME = "tw-vdom-client-v1";
   }
 });
 
-// ../../packages/runtime/tw/router.ts
+// packages/runtime/tw/router.ts
 function compilePath(path, caseSensitive = false) {
   const keys = [];
   const normalised = path === "/" ? "/" : path.replace(/\/$/, "");
@@ -76135,13 +76310,13 @@ function redirectTo(path) {
 }
 var activeRouter;
 var init_router2 = __esm({
-  "../../packages/runtime/tw/router.ts"() {
+  "packages/runtime/tw/router.ts"() {
     init_render();
     activeRouter = null;
   }
 });
 
-// ../../packages/runtime/tw/scheduler.ts
+// packages/runtime/tw/scheduler.ts
 function nextTick(cb) {
   return new Promise((resolve12) => {
     queueJob(() => {
@@ -76303,7 +76478,7 @@ function flushSync() {
 }
 var PRIORITY_RANK, lastStats, queues, seqCounter, flushScheduled, dedupedSinceFlush, autoIdCounter;
 var init_scheduler = __esm({
-  "../../packages/runtime/tw/scheduler.ts"() {
+  "packages/runtime/tw/scheduler.ts"() {
     PRIORITY_RANK = Object.freeze({
       high: 3,
       normal: 2,
@@ -76328,7 +76503,7 @@ var init_scheduler = __esm({
   }
 });
 
-// ../../packages/runtime/tw/service-worker.ts
+// packages/runtime/tw/service-worker.ts
 function getServiceWorkerManager() {
   if (!globalSWManager) globalSWManager = new ServiceWorkerManager();
   return globalSWManager;
@@ -76417,7 +76592,7 @@ self.addEventListener("message", (event) => {
 }
 var ServiceWorkerManager, globalSWManager;
 var init_service_worker = __esm({
-  "../../packages/runtime/tw/service-worker.ts"() {
+  "packages/runtime/tw/service-worker.ts"() {
     ServiceWorkerManager = class {
       registration = null;
       options;
@@ -76586,7 +76761,7 @@ var init_service_worker = __esm({
   }
 });
 
-// ../../packages/runtime/tw/slots.ts
+// packages/runtime/tw/slots.ts
 function getSlotRegistry() {
   return globalRegistry2;
 }
@@ -76629,7 +76804,7 @@ function createFallback(text) {
 }
 var SlotRegistry, globalRegistry2;
 var init_slots = __esm({
-  "../../packages/runtime/tw/slots.ts"() {
+  "packages/runtime/tw/slots.ts"() {
     SlotRegistry = class {
       slots = /* @__PURE__ */ new Map();
       currentComponent = "";
@@ -76696,7 +76871,7 @@ var init_slots = __esm({
   }
 });
 
-// ../../packages/runtime/tw/store.ts
+// packages/runtime/tw/store.ts
 function computed4(deps, fn) {
   const rv = new ReactiveValue(fn());
   for (const dep of deps) {
@@ -76900,7 +77075,7 @@ function createGlobalState(initial) {
 }
 var ReactiveValue, storeRegistry, currentRenderingComponent;
 var init_store = __esm({
-  "../../packages/runtime/tw/store.ts"() {
+  "packages/runtime/tw/store.ts"() {
     ReactiveValue = class {
       _value;
       _listeners = /* @__PURE__ */ new Set();
@@ -76947,7 +77122,7 @@ var init_store = __esm({
   }
 });
 
-// ../../packages/runtime/tw/theme-manager.ts
+// packages/runtime/tw/theme-manager.ts
 function getThemeManager() {
   if (!globalThemeManager) globalThemeManager = new ThemeManager();
   return globalThemeManager;
@@ -76974,7 +77149,7 @@ function isDarkMode() {
 }
 var lightTheme, darkTheme, ThemeManager, globalThemeManager;
 var init_theme_manager = __esm({
-  "../../packages/runtime/tw/theme-manager.ts"() {
+  "packages/runtime/tw/theme-manager.ts"() {
     init_dependency_graph();
     lightTheme = {
       name: "light",
@@ -77214,7 +77389,7 @@ var init_theme_manager = __esm({
   }
 });
 
-// ../../packages/runtime/tw/toast-notifications.ts
+// packages/runtime/tw/toast-notifications.ts
 function getToastManager() {
   if (!globalToastManager) globalToastManager = new ToastManager();
   return globalToastManager;
@@ -77242,7 +77417,7 @@ function dismissAllToasts() {
 }
 var ToastManager, globalToastManager;
 var init_toast_notifications = __esm({
-  "../../packages/runtime/tw/toast-notifications.ts"() {
+  "packages/runtime/tw/toast-notifications.ts"() {
     ToastManager = class {
       clickHandlers = [];
       toasts = [];
@@ -77474,7 +77649,7 @@ var init_toast_notifications = __esm({
   }
 });
 
-// ../../packages/runtime/tw/transitions.ts
+// packages/runtime/tw/transitions.ts
 function createBuiltinTransitions() {
   return {
     fade: {
@@ -77585,7 +77760,7 @@ function initTransitionManager(root) {
 }
 var TransitionManager, globalTransitionManager;
 var init_transitions = __esm({
-  "../../packages/runtime/tw/transitions.ts"() {
+  "packages/runtime/tw/transitions.ts"() {
     TransitionManager = class {
       root;
       definitions = /* @__PURE__ */ new Map();
@@ -77864,7 +78039,7 @@ var init_transitions = __esm({
   }
 });
 
-// ../../packages/runtime/tw/virtual-list.ts
+// packages/runtime/tw/virtual-list.ts
 function createVirtualList(container, options) {
   const list2 = new VirtualList(container, options);
   list2.attachScrollListener();
@@ -77872,7 +78047,7 @@ function createVirtualList(container, options) {
 }
 var VirtualList;
 var init_virtual_list = __esm({
-  "../../packages/runtime/tw/virtual-list.ts"() {
+  "packages/runtime/tw/virtual-list.ts"() {
     VirtualList = class {
       container;
       options;
@@ -78168,7 +78343,7 @@ var init_virtual_list = __esm({
   }
 });
 
-// ../../packages/runtime/tw/watch-deep.ts
+// packages/runtime/tw/watch-deep.ts
 function deepEqual(a, b) {
   if (a === b) return true;
   if (a === null || b === null) return false;
@@ -78308,13 +78483,13 @@ function watchOnce(source, callback, options) {
   return watch3(source, callback, { ...options, once: true });
 }
 var init_watch_deep = __esm({
-  "../../packages/runtime/tw/watch-deep.ts"() {
+  "packages/runtime/tw/watch-deep.ts"() {
     init_dependency_graph();
     init_scheduler();
   }
 });
 
-// ../../packages/runtime/tw/websocket-manager.ts
+// packages/runtime/tw/websocket-manager.ts
 function createConnection(name, options) {
   if (connections.has(name)) {
     const conn2 = connections.get(name);
@@ -78342,7 +78517,7 @@ function closeAllConnections() {
 }
 var TWWebSocket, connections;
 var init_websocket_manager2 = __esm({
-  "../../packages/runtime/tw/websocket-manager.ts"() {
+  "packages/runtime/tw/websocket-manager.ts"() {
     init_dependency_graph();
     TWWebSocket = class {
       name;
@@ -78572,7 +78747,7 @@ var init_websocket_manager2 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/worker-pool.ts
+// packages/runtime/tw/worker-pool.ts
 function createWorkerPool(name, options) {
   const pool2 = new WorkerPool(options);
   pools.set(name, pool2);
@@ -78604,7 +78779,7 @@ function createInlineWorker(fn) {
 }
 var WorkerPool, pools;
 var init_worker_pool = __esm({
-  "../../packages/runtime/tw/worker-pool.ts"() {
+  "packages/runtime/tw/worker-pool.ts"() {
     WorkerPool = class {
       workers = [];
       availableWorkers = [];
@@ -78790,7 +78965,7 @@ var init_worker_pool = __esm({
   }
 });
 
-// ../../packages/runtime/tw/i18n/index.ts
+// packages/runtime/tw/i18n/index.ts
 function createI18n2(options) {
   return new I18nManager(options);
 }
@@ -78805,7 +78980,7 @@ function createDragDropManager() {
 }
 var DEFAULT_OPTIONS6, I18nManager, ThemeManager2, FormValidator, DragDropManager, GestureRecognizer2;
 var init_i18n2 = __esm({
-  "../../packages/runtime/tw/i18n/index.ts"() {
+  "packages/runtime/tw/i18n/index.ts"() {
     DEFAULT_OPTIONS6 = {
       defaultLocale: "en",
       fallbackLocale: "en",
@@ -79655,7 +79830,7 @@ var init_i18n2 = __esm({
   }
 });
 
-// ../../packages/runtime/tw/index.ts
+// packages/runtime/tw/index.ts
 var tw_exports7 = {};
 __export(tw_exports7, {
   CLIENT_RUNTIME: () => CLIENT_RUNTIME,
@@ -80115,7 +80290,7 @@ function createReactive(value) {
 }
 var VERSION, VDOM;
 var init_tw11 = __esm({
-  "../../packages/runtime/tw/index.ts"() {
+  "packages/runtime/tw/index.ts"() {
     init_dependency_graph();
     init_animation_frame();
     init_async_components();
@@ -80194,7 +80369,7 @@ var init_tw11 = __esm({
   }
 });
 
-// ../../packages/server/tw/routing/twm-loader.ts
+// packages/server/tw/routing/twm-loader.ts
 var twm_loader_exports = {};
 __export(twm_loader_exports, {
   clearRouteCache: () => clearRouteCache,
@@ -80910,7 +81085,7 @@ async function isUnenumeratedParam(pageFile, params, rootDir) {
 }
 var moduleCache, libCache, apiRuntime, routeCache, IMPURE_PATTERNS, NONDET_PATTERN, __twmProfiles, handlerCache, pendingHandlerRefresh;
 var init_twm_loader = __esm({
-  "../../packages/server/tw/routing/twm-loader.ts"() {
+  "packages/server/tw/routing/twm-loader.ts"() {
     init_revalidate();
     init_signal_stream();
     init_twm_rules();
@@ -80942,7 +81117,7 @@ var init_twm_loader = __esm({
   }
 });
 
-// tw/commands/server-boundary.ts
+// apps/cli/tw/commands/server-boundary.ts
 var server_boundary_exports = {};
 __export(server_boundary_exports, {
   CLIENT_SAFE_MARKER: () => CLIENT_SAFE_MARKER,
@@ -81107,7 +81282,7 @@ async function resolveBlockImports(resolveImports, opts) {
 }
 var SERVER_ONLY_MARKER, CLIENT_SAFE_MARKER, DENY_NODE_BUILTINS, DEFAULT_DENY_PACKAGES, LOCAL_EXT;
 var init_server_boundary = __esm({
-  "tw/commands/server-boundary.ts"() {
+  "apps/cli/tw/commands/server-boundary.ts"() {
     init_ts_loader();
     SERVER_ONLY_MARKER = "@tw/server-only";
     CLIENT_SAFE_MARKER = "@tw/client-safe";
@@ -81163,7 +81338,7 @@ var init_server_boundary = __esm({
   }
 });
 
-// tw/commands/secret-scan.ts
+// apps/cli/tw/commands/secret-scan.ts
 var secret_scan_exports = {};
 __export(secret_scan_exports, {
   AWS_PAIR_MAX_DISTANCE: () => AWS_PAIR_MAX_DISTANCE,
@@ -81293,7 +81468,7 @@ function overlapsDenylist(denylist, hints = SERVER_ONLY_HINTS) {
 }
 var SERVER_ONLY_HINTS, SECRET_NAME, PUBLIC_PREFIX, PRIVATE_KEY, AWS_ID, AWS_SECRET, LIVE_KEYS, SECRET_EXPORT, CLIENT_SAFE_MARKER2, PLACEHOLDER, AWS_PAIR_MAX_DISTANCE, REVEAL;
 var init_secret_scan = __esm({
-  "tw/commands/secret-scan.ts"() {
+  "apps/cli/tw/commands/secret-scan.ts"() {
     SERVER_ONLY_HINTS = [
       "stripe",
       "twilio",
@@ -81323,7 +81498,7 @@ var init_secret_scan = __esm({
   }
 });
 
-// tw/commands/build.ts
+// apps/cli/tw/commands/build.ts
 var build_exports = {};
 __export(build_exports, {
   buildCommand: () => buildCommand,
@@ -81572,6 +81747,29 @@ function stripServerRegionsForScan(source) {
 }
 async function buildCommand() {
   const rootDir = process.cwd();
+  const ignoredWarnings = /* @__PURE__ */ new Set();
+  const buildArgs = process.argv.slice(2);
+  for (let ai = 0; ai < buildArgs.length; ai++) {
+    if (buildArgs[ai] === "--ignore" && buildArgs[ai + 1]) {
+      for (const c of String(buildArgs[ai + 1]).split(/[,\s]+/)) if (c) ignoredWarnings.add(c.trim().toUpperCase());
+      ai++;
+    } else if (buildArgs[ai].startsWith("--ignore=")) {
+      for (const c of buildArgs[ai].slice("--ignore=".length).split(/[,\s]+/)) if (c) ignoredWarnings.add(c.trim().toUpperCase());
+    }
+  }
+  const seenWarnings = /* @__PURE__ */ new Set();
+  const keepWarnings = (all) => {
+    const out = [];
+    for (const d of all) {
+      if (d.severity === "error") continue;
+      if (ignoredWarnings.has(String(d.code).toUpperCase())) continue;
+      const key2 = d.code + "|" + d.filePath + "|" + d.line + ":" + d.col;
+      if (seenWarnings.has(key2)) continue;
+      seenWarnings.add(key2);
+      out.push(d);
+    }
+    return out;
+  };
   const envPath = join30(rootDir, ".env");
   if (existsSync27(envPath)) {
     try {
@@ -82177,7 +82375,7 @@ async function buildCommand() {
           for (const d of errs.slice(0, 5)) console.log("      " + d.line + ":" + d.col + "  " + d.message);
           errorCount++;
         }
-        const warns = (r.diagnostics || []).filter((d) => d.severity !== "error");
+        const warns = keepWarnings(r.diagnostics || []);
         if (warns.length > 0) {
           console.log("      \x1B[33m" + warns.length + " warning" + (warns.length === 1 ? "" : "s") + "\x1B[0m");
           for (const d of warns.slice(0, 3)) {
@@ -82478,7 +82676,7 @@ async function buildCommand() {
         } else {
           console.log("  \x1B[32mOK\x1B[0m " + displayPath + " -> " + (outRoute === "" ? ".tw/index.html" : ".tw/" + outRoute + "/index.html"));
         }
-        const warnings = result.diagnostics.filter((d) => d.severity !== "error");
+        const warnings = keepWarnings(result.diagnostics);
         if (warnings.length > 0) {
           console.log("      \x1B[33m" + warnings.length + " warning" + (warnings.length === 1 ? "" : "s") + "\x1B[0m");
           for (const d of warnings.slice(0, 3)) {
@@ -82744,10 +82942,17 @@ async function buildCommand() {
     if (existsSync27(runtimeSrc)) {
       const raw = readFileSync20(runtimeSrc, "utf-8");
       let code = raw;
+      const warnNotMinified = (reason) => {
+        if (ignoredWarnings.has("TW321")) return;
+        console.warn(
+          "  \x1B[33m~ TW321\x1B[0m .tw/__tw_runtime.js could not be minified by esbuild (" + reason + "); emitting the unminified source"
+        );
+      };
       try {
         const cb = await Promise.resolve().then(() => (init_client_bundle(), client_bundle_exports));
-        code = cb.minifyJsSource?.(rootDir, raw, esbuildTargetFor(buildOpts?.target)) ?? raw;
-      } catch {
+        code = cb.minifyJsSource?.(rootDir, raw, esbuildTargetFor(buildOpts?.target), warnNotMinified) ?? raw;
+      } catch (e) {
+        warnNotMinified(e && e.message ? String(e.message) : "client-bundle could not be loaded");
       }
       writeFileSync10(join30(outDir, "__tw_runtime.js"), code);
       const saved = raw.length - code.length;
@@ -82923,7 +83128,7 @@ function rmDirRecursive(dir) {
 }
 var _compilerMod, _compileSync, _registerComponentTemplate, _clearComponentRegistry, _generateWithLayout, _generateWithLayoutChain, _compileTSS, registeredComponentNames;
 var init_build = __esm({
-  async "tw/commands/build.ts"() {
+  async "apps/cli/tw/commands/build.ts"() {
     init_error_paths();
     init_tw();
     init_components();
@@ -82944,7 +83149,7 @@ var init_build = __esm({
   }
 });
 
-// ../../packages/adapters/tw/index.ts
+// packages/adapters/tw/index.ts
 var tw_exports8 = {};
 __export(tw_exports8, {
   ADAPTERS: () => ADAPTERS,
@@ -82992,7 +83197,7 @@ function listAdapters() {
 }
 var PKG_DIR, ADAPTERS;
 var init_tw12 = __esm({
-  "../../packages/adapters/tw/index.ts"() {
+  "packages/adapters/tw/index.ts"() {
     init_vercel();
     init_vercel();
     PKG_DIR = resolvePkgDir();
@@ -83169,7 +83374,7 @@ var init_tw12 = __esm({
   }
 });
 
-// tw/commands/node-test-runner.ts
+// apps/cli/tw/commands/node-test-runner.ts
 var node_test_runner_exports = {};
 __export(node_test_runner_exports, {
   runNodeTests: () => runNodeTests
@@ -83226,36 +83431,6 @@ async function runNodeTests(files, rootDir) {
     });
     compiled.push(outPath);
   }
-  let compilerEntry = "";
-  try {
-    const srcCandidates = [
-      join36(new URL(".", import.meta.url).pathname, "..", "..", "..", "..", "packages", "compiler", "tw", "index.ts")
-    ];
-    const bd = globalThis.__TW_BUNDLE_DIR;
-    if (bd) srcCandidates.push(join36(bd, "..", "..", "..", "packages", "compiler", "tw", "index.ts"));
-    const fs2 = await import("node:fs");
-    const src = srcCandidates.find((c) => {
-      try {
-        return fs2.existsSync(c);
-      } catch {
-        return false;
-      }
-    });
-    if (src) {
-      compilerEntry = join36(cacheDir, "tw-compiler.cjs");
-      await esbuild.build({
-        entryPoints: [src],
-        bundle: true,
-        format: "cjs",
-        platform: "node",
-        target: "node18",
-        outfile: compilerEntry,
-        external: ["esbuild"],
-        logLevel: "silent"
-      });
-    }
-  } catch {
-  }
   const childEnv = { ...process.env };
   try {
     const envFile = readFileSync25(join36(rootDir, ".env"), "utf-8");
@@ -83265,7 +83440,6 @@ async function runNodeTests(files, rootDir) {
     }
   } catch {
   }
-  if (compilerEntry) childEnv.TW_COMPILER_PATH = compilerEntry;
   const proc = spawnSync6("node", [join36(cacheDir, "runner.cjs"), ...compiled], {
     cwd: rootDir,
     stdio: "inherit",
@@ -83282,7 +83456,7 @@ async function runNodeTests(files, rootDir) {
 }
 var MINI_BUN_TEST, RUNNER;
 var init_node_test_runner = __esm({
-  "tw/commands/node-test-runner.ts"() {
+  "apps/cli/tw/commands/node-test-runner.ts"() {
     MINI_BUN_TEST = `
 const queue = [];
 let pass = 0, fail = 0, only = null;
@@ -83359,7 +83533,7 @@ const mini = require("./mini-bun-test.cjs");
   }
 });
 
-// ../../packages/lsp/tw/server/json-rpc.ts
+// packages/lsp/tw/server/json-rpc.ts
 function createError(code, message, data) {
   return { code, message, data };
 }
@@ -83380,7 +83554,7 @@ function serializeMessage(msg) {
 }
 var RPCErrorCodes, MessageHandler, StdioTransport;
 var init_json_rpc = __esm({
-  "../../packages/lsp/tw/server/json-rpc.ts"() {
+  "packages/lsp/tw/server/json-rpc.ts"() {
     RPCErrorCodes = {
       ParseError: -32700,
       InvalidRequest: -32600,
@@ -83506,16 +83680,16 @@ ${message}`);
   }
 });
 
-// ../../packages/lsp/tw/types.ts
+// packages/lsp/tw/types.ts
 var init_types5 = __esm({
-  "../../packages/lsp/tw/types.ts"() {
+  "packages/lsp/tw/types.ts"() {
   }
 });
 
-// ../../packages/lsp/tw/server/lifecycle.ts
+// packages/lsp/tw/server/lifecycle.ts
 var DEFAULT_CONFIG, ServerLifecycle;
 var init_lifecycle = __esm({
-  "../../packages/lsp/tw/server/lifecycle.ts"() {
+  "packages/lsp/tw/server/lifecycle.ts"() {
     init_types5();
     DEFAULT_CONFIG = {
       name: "tw-language-server",
@@ -83617,10 +83791,10 @@ var init_lifecycle = __esm({
   }
 });
 
-// ../../packages/lsp/tw/document-sync/manager.ts
+// packages/lsp/tw/document-sync/manager.ts
 var DocumentSyncManager;
 var init_manager = __esm({
-  "../../packages/lsp/tw/document-sync/manager.ts"() {
+  "packages/lsp/tw/document-sync/manager.ts"() {
     DocumentSyncManager = class {
       documents = /* @__PURE__ */ new Map();
       listeners = /* @__PURE__ */ new Set();
@@ -83716,13 +83890,13 @@ var init_manager = __esm({
   }
 });
 
-// ../../packages/lsp/tw/diagnostics/provider.ts
+// packages/lsp/tw/diagnostics/provider.ts
 function makeRange(sl, sc, el, ec) {
   return { start: { line: sl, character: sc }, end: { line: el, character: ec } };
 }
 var BUILTIN_RULES2, VOID_ELEMENTS2, DEPRECATED_DIRECTIVES, DiagnosticsProvider;
 var init_provider = __esm({
-  "../../packages/lsp/tw/diagnostics/provider.ts"() {
+  "packages/lsp/tw/diagnostics/provider.ts"() {
     init_types5();
     BUILTIN_RULES2 = [
       { id: "TW001", name: "unclosed-tag", severity: 1 /* Error */, enabled: true, description: "Unclosed HTML tag" },
@@ -83987,10 +84161,10 @@ var init_provider = __esm({
   }
 });
 
-// ../../packages/lsp/tw/completion/provider.ts
+// packages/lsp/tw/completion/provider.ts
 var HTML_TAGS2, TW_DIRECTIVES, HTML_ATTRS, CompletionProvider;
 var init_provider2 = __esm({
-  "../../packages/lsp/tw/completion/provider.ts"() {
+  "packages/lsp/tw/completion/provider.ts"() {
     init_types5();
     HTML_TAGS2 = ["div", "span", "p", "a", "img", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td", "form", "input", "button", "label", "select", "option", "textarea", "section", "article", "header", "footer", "nav", "aside", "main", "h1", "h2", "h3", "h4", "h5", "h6", "br", "hr", "strong", "em", "code", "pre", "blockquote", "figure", "figcaption", "details", "summary", "dialog", "canvas", "svg", "video", "audio", "source", "track", "picture", "iframe", "script", "style", "link", "meta", "title"].map((t3) => ({ label: t3, kind: 14 /* Keyword */, detail: `HTML <${t3}> element`, insertText: t3 }));
     TW_DIRECTIVES = [
@@ -84087,10 +84261,10 @@ var init_provider2 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/hover/provider.ts
+// packages/lsp/tw/hover/provider.ts
 var TAG_INFO, DIRECTIVE_INFO, HoverProvider;
 var init_provider3 = __esm({
-  "../../packages/lsp/tw/hover/provider.ts"() {
+  "packages/lsp/tw/hover/provider.ts"() {
     TAG_INFO = {
       div: { name: "div", kind: "HTML Element", detail: "Block-level container", documentation: "The <div> tag defines a division or section in an HTML document." },
       span: { name: "span", kind: "HTML Element", detail: "Inline container", documentation: "The <span> tag is an inline container used to mark up text." },
@@ -84162,10 +84336,10 @@ var init_provider3 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/definition/provider.ts
+// packages/lsp/tw/definition/provider.ts
 var DefinitionProvider;
 var init_provider4 = __esm({
-  "../../packages/lsp/tw/definition/provider.ts"() {
+  "packages/lsp/tw/definition/provider.ts"() {
     DefinitionProvider = class {
       docManager;
       constructor(docManager) {
@@ -84218,10 +84392,10 @@ var init_provider4 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/format/formatter.ts
+// packages/lsp/tw/format/formatter.ts
 var DEFAULT_CONFIG2, VOID_ELEMENTS3, CodeFormatter;
 var init_formatter2 = __esm({
-  "../../packages/lsp/tw/format/formatter.ts"() {
+  "packages/lsp/tw/format/formatter.ts"() {
     DEFAULT_CONFIG2 = { tabSize: 2, insertSpaces: true, maxLineLength: 120, sortAttributes: false, trimTrailingWhitespace: true, ensureFinalNewline: true };
     VOID_ELEMENTS3 = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
     CodeFormatter = class {
@@ -84279,10 +84453,10 @@ var init_formatter2 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/semantic-tokens/provider.ts
+// packages/lsp/tw/semantic-tokens/provider.ts
 var KEYWORDS5, SemanticTokensProvider;
 var init_provider5 = __esm({
-  "../../packages/lsp/tw/semantic-tokens/provider.ts"() {
+  "packages/lsp/tw/semantic-tokens/provider.ts"() {
     init_types5();
     KEYWORDS5 = /* @__PURE__ */ new Set(["if", "else", "elif", "for", "each", "in", "while", "true", "false", "null", "undefined", "this", "component", "template", "slot", "ref", "key", "import", "export", "default", "from", "as", "const", "let", "var", "function", "return", "class", "extends", "implements", "new", "delete", "typeof", "instanceof", "void", "of", "async", "await", "yield", "try", "catch", "finally", "throw", "break", "continue", "switch", "case"]);
     SemanticTokensProvider = class {
@@ -84355,10 +84529,10 @@ var init_provider5 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/code-action/provider.ts
+// packages/lsp/tw/code-action/provider.ts
 var CodeActionProvider;
 var init_provider6 = __esm({
-  "../../packages/lsp/tw/code-action/provider.ts"() {
+  "packages/lsp/tw/code-action/provider.ts"() {
     init_types5();
     CodeActionProvider = class {
       getCodeActions(doc, range2, diagnostics) {
@@ -84432,10 +84606,10 @@ var init_provider6 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/signature-help/provider.ts
+// packages/lsp/tw/signature-help/provider.ts
 var BUILTIN_SIGS, SignatureHelpProvider;
 var init_provider7 = __esm({
-  "../../packages/lsp/tw/signature-help/provider.ts"() {
+  "packages/lsp/tw/signature-help/provider.ts"() {
     BUILTIN_SIGS = {
       filter: { label: "filter(callback: (item, index) => boolean)", params: [{ label: "callback", doc: "Function that returns true to keep the item" }], doc: "Filters array elements based on a predicate." },
       map: { label: "map(callback: (item, index) => unknown)", params: [{ label: "callback", doc: "Transform function applied to each item" }], doc: "Transforms each element of an array." },
@@ -84497,10 +84671,10 @@ var init_provider7 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/rename/provider.ts
+// packages/lsp/tw/rename/provider.ts
 var RenameProvider;
 var init_provider8 = __esm({
-  "../../packages/lsp/tw/rename/provider.ts"() {
+  "packages/lsp/tw/rename/provider.ts"() {
     RenameProvider = class {
       docManager;
       constructor(docManager) {
@@ -84540,10 +84714,10 @@ var init_provider8 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/folding/provider.ts
+// packages/lsp/tw/folding/provider.ts
 var VOID_ELEMENTS4, FoldingProvider;
 var init_provider9 = __esm({
-  "../../packages/lsp/tw/folding/provider.ts"() {
+  "packages/lsp/tw/folding/provider.ts"() {
     init_types5();
     VOID_ELEMENTS4 = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
     FoldingProvider = class {
@@ -84622,10 +84796,10 @@ var init_provider9 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/workspace/symbols.ts
+// packages/lsp/tw/workspace/symbols.ts
 var WorkspaceSymbolProvider;
 var init_symbols = __esm({
-  "../../packages/lsp/tw/workspace/symbols.ts"() {
+  "packages/lsp/tw/workspace/symbols.ts"() {
     init_types5();
     WorkspaceSymbolProvider = class {
       docManager;
@@ -84687,10 +84861,10 @@ var init_symbols = __esm({
   }
 });
 
-// ../../packages/lsp/tw/document-link/provider.ts
+// packages/lsp/tw/document-link/provider.ts
 var DocumentLinkProvider;
 var init_provider10 = __esm({
-  "../../packages/lsp/tw/document-link/provider.ts"() {
+  "packages/lsp/tw/document-link/provider.ts"() {
     DocumentLinkProvider = class {
       docManager;
       constructor(docManager) {
@@ -84737,7 +84911,7 @@ var init_provider10 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/color/provider.ts
+// packages/lsp/tw/color/provider.ts
 function parseHex(hex) {
   const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})([\da-f]{2})?$/i.exec(hex);
   if (m) return { red: parseInt(m[1], 16) / 255, green: parseInt(m[2], 16) / 255, blue: parseInt(m[3], 16) / 255, alpha: m[4] ? parseInt(m[4], 16) / 255 : 1 };
@@ -84770,7 +84944,7 @@ function parseColor2(str2) {
 }
 var NAMED_COLORS, ColorProvider;
 var init_provider11 = __esm({
-  "../../packages/lsp/tw/color/provider.ts"() {
+  "packages/lsp/tw/color/provider.ts"() {
     NAMED_COLORS = {
       black: { red: 0, green: 0, blue: 0, alpha: 1 },
       white: { red: 1, green: 1, blue: 1, alpha: 1 },
@@ -84809,10 +84983,10 @@ var init_provider11 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/selection-range/provider.ts
+// packages/lsp/tw/selection-range/provider.ts
 var SelectionRangeProvider;
 var init_provider12 = __esm({
-  "../../packages/lsp/tw/selection-range/provider.ts"() {
+  "packages/lsp/tw/selection-range/provider.ts"() {
     SelectionRangeProvider = class {
       docManager;
       constructor(docManager) {
@@ -84870,10 +85044,10 @@ var init_provider12 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/highlight/provider.ts
+// packages/lsp/tw/highlight/provider.ts
 var HighlightProvider;
 var init_provider13 = __esm({
-  "../../packages/lsp/tw/highlight/provider.ts"() {
+  "packages/lsp/tw/highlight/provider.ts"() {
     HighlightProvider = class {
       docManager;
       constructor(docManager) {
@@ -84904,10 +85078,10 @@ var init_provider13 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/inlay-hints/provider.ts
+// packages/lsp/tw/inlay-hints/provider.ts
 var TYPE_INFERENCE, InlayHintsProvider;
 var init_provider14 = __esm({
-  "../../packages/lsp/tw/inlay-hints/provider.ts"() {
+  "packages/lsp/tw/inlay-hints/provider.ts"() {
     TYPE_INFERENCE = [
       { pattern: /=\s*["'`]/, type: "string" },
       { pattern: /=\s*\d+/, type: "number" },
@@ -84951,7 +85125,7 @@ var init_provider14 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/code-lens/provider.ts
+// packages/lsp/tw/code-lens/provider.ts
 function stripLineComments(src) {
   return src.split("\n").map(function(l) {
     return l.replace(/(^|\s)\/\/.*$/, "");
@@ -84959,7 +85133,7 @@ function stripLineComments(src) {
 }
 var CodeLensProvider;
 var init_provider15 = __esm({
-  "../../packages/lsp/tw/code-lens/provider.ts"() {
+  "packages/lsp/tw/code-lens/provider.ts"() {
     CodeLensProvider = class {
       docManager;
       constructor(docManager) {
@@ -85008,10 +85182,10 @@ var init_provider15 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/declaration/provider.ts
+// packages/lsp/tw/declaration/provider.ts
 var DeclarationProvider;
 var init_provider16 = __esm({
-  "../../packages/lsp/tw/declaration/provider.ts"() {
+  "packages/lsp/tw/declaration/provider.ts"() {
     init_provider4();
     DeclarationProvider = class {
       defProvider;
@@ -85025,10 +85199,10 @@ var init_provider16 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/implementation/provider.ts
+// packages/lsp/tw/implementation/provider.ts
 var ImplementationProvider;
 var init_provider17 = __esm({
-  "../../packages/lsp/tw/implementation/provider.ts"() {
+  "packages/lsp/tw/implementation/provider.ts"() {
     ImplementationProvider = class {
       docManager;
       constructor(docManager) {
@@ -85057,10 +85231,10 @@ var init_provider17 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/type-definition/provider.ts
+// packages/lsp/tw/type-definition/provider.ts
 var TypeDefinitionProvider;
 var init_provider18 = __esm({
-  "../../packages/lsp/tw/type-definition/provider.ts"() {
+  "packages/lsp/tw/type-definition/provider.ts"() {
     init_provider4();
     TypeDefinitionProvider = class {
       defProvider;
@@ -85074,10 +85248,10 @@ var init_provider18 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/call-hierarchy/provider.ts
+// packages/lsp/tw/call-hierarchy/provider.ts
 var CallHierarchyProvider;
 var init_provider19 = __esm({
-  "../../packages/lsp/tw/call-hierarchy/provider.ts"() {
+  "packages/lsp/tw/call-hierarchy/provider.ts"() {
     init_types5();
     CallHierarchyProvider = class {
       docManager;
@@ -85142,10 +85316,10 @@ var init_provider19 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/linked-edit/provider.ts
+// packages/lsp/tw/linked-edit/provider.ts
 var LinkedEditingProvider;
 var init_provider20 = __esm({
-  "../../packages/lsp/tw/linked-edit/provider.ts"() {
+  "packages/lsp/tw/linked-edit/provider.ts"() {
     LinkedEditingProvider = class {
       docManager;
       constructor(docManager) {
@@ -85185,10 +85359,10 @@ var init_provider20 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/config/settings.ts
+// packages/lsp/tw/config/settings.ts
 var DEFAULT_CONFIG3, ConfigurationManager;
 var init_settings = __esm({
-  "../../packages/lsp/tw/config/settings.ts"() {
+  "packages/lsp/tw/config/settings.ts"() {
     DEFAULT_CONFIG3 = {
       formatting: { tabSize: 2, insertSpaces: true, maxLineLength: 120 },
       diagnostics: { enabled: true, rules: {} },
@@ -85231,10 +85405,10 @@ var init_settings = __esm({
   }
 });
 
-// ../../packages/lsp/tw/file-operations/provider.ts
+// packages/lsp/tw/file-operations/provider.ts
 var FileOperationsProvider;
 var init_provider21 = __esm({
-  "../../packages/lsp/tw/file-operations/provider.ts"() {
+  "packages/lsp/tw/file-operations/provider.ts"() {
     FileOperationsProvider = class {
       docManager;
       constructor(docManager) {
@@ -85291,10 +85465,10 @@ var init_provider21 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/progress/reporter.ts
+// packages/lsp/tw/progress/reporter.ts
 var ProgressReporter;
 var init_reporter2 = __esm({
-  "../../packages/lsp/tw/progress/reporter.ts"() {
+  "packages/lsp/tw/progress/reporter.ts"() {
     ProgressReporter = class {
       sendNotification;
       active = /* @__PURE__ */ new Map();
@@ -85335,10 +85509,10 @@ var init_reporter2 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/pull-diagnostics/provider.ts
+// packages/lsp/tw/pull-diagnostics/provider.ts
 var PullDiagnosticsProvider;
 var init_provider22 = __esm({
-  "../../packages/lsp/tw/pull-diagnostics/provider.ts"() {
+  "packages/lsp/tw/pull-diagnostics/provider.ts"() {
     init_provider();
     PullDiagnosticsProvider = class {
       docManager;
@@ -85387,7 +85561,7 @@ var init_provider22 = __esm({
   }
 });
 
-// ../../packages/lsp/tw/server/main.ts
+// packages/lsp/tw/server/main.ts
 var main_exports = {};
 __export(main_exports, {
   TWLanguageServer: () => TWLanguageServer,
@@ -85404,7 +85578,7 @@ function startLanguageServer() {
 }
 var TWLanguageServer;
 var init_main = __esm({
-  "../../packages/lsp/tw/server/main.ts"() {
+  "packages/lsp/tw/server/main.ts"() {
     init_json_rpc();
     init_lifecycle();
     init_manager();
@@ -85651,7 +85825,7 @@ ${msg}`);
   }
 });
 
-// tw/node-adapter.ts
+// apps/cli/tw/node-adapter.ts
 import http from "node:http";
 import fsSync from "node:fs";
 import zlib from "node:zlib";
@@ -85952,7 +86126,7 @@ if (typeof globalThis.Bun === "undefined") {
   };
 }
 
-// tw/commands/create.ts
+// apps/cli/tw/commands/create.ts
 import { mkdir, writeFile } from "node:fs/promises";
 import { join as join11 } from "node:path";
 async function createCommand() {
@@ -86067,7 +86241,7 @@ async function createPackageJson(dir, name) {
       ship: "tw ship"
     },
     dependencies: {
-      "tw-framework": "^2.2.0"
+      "tw-framework": "^2.3.0"
     },
     devDependencies: {
       typescript: "^5.4.0",
@@ -86154,7 +86328,7 @@ dist/
 async function createReadme(dir, name) {
   const content = `# ${name}
 
-Built with TW Framework 2.2.0.
+Built with TW Framework 2.3.0.
 
 ## Getting Started
 
@@ -86537,7 +86711,7 @@ a:hover { td underline }
   console.log("  \u2713 style/site.tss (shell)");
   const homeTss = T(`// Home page (home/page.tw).
 .hero { mb 34px }
-.eyebrow { fs 12px; uppercase; ls 2px; c #99a; mb 8px }
+.eyebrow { fs 12px; tt uppercase; ls 2px; c #99a; mb 8px }
 .hero h1 { fs 34px; mb 10px }
 .lede { c #445; maxw 620px; fs 16px; mb 18px }
 .cta { d flex; gap 12px; mb 8px }
@@ -86743,7 +86917,15 @@ html {
     title "{page.title}"
   }
   body {
-    slot { }
+    header.top {
+      span.brand "${name}"
+    }
+    main {
+      slot { }
+    }
+    footer.foot {
+      p "Built with TW Framework"
+    }
   }
 }
 `;
@@ -86756,27 +86938,109 @@ page {
   render static
 }
 
-div {
+section.hero {
   h1 "${name}"
-  p "Hello from TW Framework"
+  p "A small starter. Edit home/page.tw and the page rebuilds."
+  a.cta href "/about" "Read more"
 }
 `;
   await writeFile(join11(dir, "home", "page.tw"), pageTw);
   console.log("  \u2713 home/page.tw");
+  const aboutTw = `import "@./style/home.tss"
+
+page {
+  title "About -- ${name}"
+  render static
+}
+
+section.hero {
+  h1 "About"
+  p "This is the second page. Add routes by adding a folder with a page.tw."
+  a.cta href "/" "Back home"
+}
+`;
+  await writeFile(join11(dir, "home", "about", "page.tw"), aboutTw);
+  console.log("  \u2713 home/about/page.tw");
   const globalTss = `* { margin 0; padding 0; box-sizing border-box }
-body { font-family system-ui, sans-serif; d flex; align-items center; justify-content center; min-height 100vh }
+
+body {
+  font-family system-ui, sans-serif
+  color #111827
+  background #ffffff
+  d flex
+  flex-direction column
+  min-height 100vh
+  line-height 1.6
+}
+
+main { flex 1; width 100% }
 `;
   await writeFile(join11(dir, "style", "global.tss"), globalTss);
   console.log("  \u2713 style/global.tss");
-  const homeTss = `div { text-align center }
-h1 { fs 2.25rem; mb 0.5rem }
+  const homeTss = `.top {
+  maxw 960px
+  m 0 auto
+  p 20px
+  d flex
+  align-items center
+}
+
+.brand {
+  fs 1.05rem
+  fw 600
+  letter-spacing -0.01em
+}
+
+.foot {
+  maxw 960px
+  m 0 auto
+  p 20px
+  c #6b7280
+  fs 0.875rem
+}
+
+.hero {
+  maxw 960px
+  m 0 auto
+  p 72px 20px
+  d flex
+  flex-direction column
+  gap 16px
+  align-items flex-start
+}
+
+.hero h1 {
+  fs 2.5rem
+  lh 1.15
+  letter-spacing -0.02em
+}
+
+.hero p {
+  c #4b5563
+  fs 1.0625rem
+  maxw 52ch
+}
+
+.cta {
+  c #ffffff
+  bg #111827
+  br 8px
+  p 10px 18px
+  fs 0.9375rem
+  text-decoration none
+}
+
+.cta:hover { bg #374151 }
 `;
   await writeFile(join11(dir, "style", "home.tss"), homeTss);
   console.log("  \u2713 style/home.tss");
 }
 async function createBlogProject(dir, name) {
+  for (const d of [["home"], ["home", "about"], ["home", "blog", "[slug]"], ["home", "api", "posts"], ["home", "api", "posts", "[slug]"], ["components"], ["lib"], ["style"]]) {
+    await mkdir(join11(dir, ...d), { recursive: true });
+  }
   const layoutTw = `import "@./style/global.tss"
-import Header from "@./components/Header.tw"
+import "@./style/site.tss"
 
 html {
   head {
@@ -86785,227 +87049,426 @@ html {
     title "{page.title}"
   }
   body {
-    Header { }
-    main { slot { } }
+    header.site-header {
+      a.brand "${name}" { href "/" }
+      nav.site-nav {
+        a.nav-link "Posts" { href "/" }
+        a.nav-link "About" { href "/about" }
+      }
+    }
+    main.site-main {
+      slot { }
+    }
+    footer.site-footer {
+      p "Built with TW Framework"
+    }
   }
 }
 `;
   await writeFile(join11(dir, "home", "layout.tw"), layoutTw);
   console.log("  \u2713 home/layout.tw");
-  const pageTw = `import "@./style/blog.tss"
+  const pageTw = `import "@./style/home.tss"
+import PostCard from "@./components/PostCard.tw"
+import { posts } from "@./lib/posts"
 
 page {
-  title "${name}"
+  title "${name} -- Posts"
   render static
 }
 
-state {
-  posts = [
-    { title: "First Post", slug: "first-post" },
-    { title: "Second Post", slug: "second-post" }
-  ]
+section.hero {
+  h1 "Latest posts"
+  p "Short notes on routing, caching and the compiler."
 }
 
-div.blog {
-
-  h1 "${name}"
-
-  for post in {posts} {
-    article.post-card {
-      h2 "{post.title}"
-      a.nav-link "Read more \u2192" {
-        href "/blog/{post.slug}"
-      }
-    }
-  }
-
+section.post-list {
+  {posts.map(post =>
+    PostCard { slug "{post.slug}" title "{post.title}" excerpt "{post.excerpt}" date "{post.date}" }
+  )}
 }
 `;
   await writeFile(join11(dir, "home", "page.tw"), pageTw);
   console.log("  \u2713 home/page.tw");
-  await mkdir(join11(dir, "home", "blog", "[slug]"), { recursive: true });
-  const postTw = `import "@./style/post.tss"
+  const aboutTw = `import "@./style/home.tss"
 
 page {
-  title "Blog Post"
+  title "About -- ${name}"
+  render static
+}
+
+section.hero {
+  h1 "About"
+  p "A blog built with TW Framework. Posts live in lib/posts.ts; each one is a route under /blog."
+}
+`;
+  await writeFile(join11(dir, "home", "about", "page.tw"), aboutTw);
+  console.log("  \u2713 home/about/page.tw");
+  const postTw = `import "@./style/post.tss"
+import { getPost } from "@./lib/posts"
+
+page {
+  title "Post"
   render ssr
 }
 
 article.post {
-  h1 "Blog Post"
-  p "This is a blog post page."
-  a.nav-link "\u2190 Back home" {
-    href "/"
-  }
+  h1 "{getPost(params.slug).title}"
+  p.meta "{getPost(params.slug).date}"
+  p "{getPost(params.slug).body}"
+  a.nav-link "\u2190 All posts" { href "/" }
 }
 `;
   await writeFile(join11(dir, "home", "blog", "[slug]", "page.tw"), postTw);
   console.log("  \u2713 home/blog/[slug]/page.tw");
-  await mkdir(join11(dir, "home", "api", "posts"), { recursive: true });
-  const apiTw = `fn get(request) {
-  return {
-    status: 200,
-    json: {
-      data: [
-        { id: 1, title: "First Post", slug: "first-post" },
-        { id: 2, title: "Second Post", slug: "second-post" }
-      ]
-    }
-  }
+  const notFoundTw = `import "@./style/home.tss"
+
+page {
+  title "Not found"
+  render static
+}
+
+section.hero {
+  h1 "404"
+  p "That post is not here."
+  a.nav-link "\u2190 Back to posts" { href "/" }
 }
 `;
-  await writeFile(join11(dir, "home", "api", "posts", "route.twm"), apiTw);
-  console.log("  \u2713 home/api/posts/route.twm");
-  const headerTw = `import "@./style/header.tss"
-
-header.site-header {
-  nav.nav {
-    a.nav-link "Home" { href "/" }
-    a.nav-link "Posts" { href "/api/posts" }
-  }
+  await writeFile(join11(dir, "home", "not-found.tw"), notFoundTw);
+  console.log("  \u2713 home/not-found.tw");
+  const headerTw = `// Site header. The layout owns the markup; this component is the reusable
+// version for pages that want it inline.
+export default function Header() {
 }
 `;
   await writeFile(join11(dir, "components", "Header.tw"), headerTw);
   console.log("  \u2713 components/Header.tw");
+  const postCardTw = `import "@./style/card.tss"
+
+export default function PostCard() {
+  article.card {
+    h2 "{title}"
+    p.card-excerpt "{excerpt}"
+    p.card-meta "{date}"
+    a.card-link "Read" { href "/blog/{slug}" }
+  }
+}
+`;
+  await writeFile(join11(dir, "components", "PostCard.tw"), postCardTw);
+  console.log("  \u2713 components/PostCard.tw");
+  const postsTs = `export interface Post {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  body: string;
+}
+
+export const posts: Post[] = [
+  {
+    slug: "hello",
+    title: "Hello, TW Framework",
+    excerpt: "A page is a page.tw file. The folder decides the route.",
+    date: "2026-01-01",
+    body: "Every page.tw under home/ is a route. home/page.tw is /, home/about/page.tw is /about, and home/blog/[slug]/page.tw is /blog/:slug.",
+  },
+  {
+    slug: "caching",
+    title: "Cache windows",
+    excerpt: "revalidate tells the render cache how long an entry stays fresh.",
+    date: "2026-01-08",
+    body: "Add a cache block to a page or a fn cached handler and the render cache keeps the output until revalidate passes.",
+  },
+  {
+    slug: "tss",
+    title: "TSS in one paragraph",
+    excerpt: "Shorthands compile to real CSS. Unknown tokens are a warning, not silence.",
+    date: "2026-01-15",
+    body: "p 16px becomes padding: 16px. A token that is neither a shorthand nor a CSS property is reported as TW318 so it never disappears quietly.",
+  },
+];
+
+export function getPost(slug: string): Post {
+  return posts.find((p) => p.slug === slug) ?? posts[0];
+}
+`;
+  await writeFile(join11(dir, "lib", "posts.ts"), postsTs);
+  console.log("  \u2713 lib/posts.ts");
+  const apiTw = `// GET /api/posts -- the same list the home page renders.
+import { posts } from "../../../../lib/posts"
+
+export async function GET() {
+  return Response.json({ count: posts.length, posts: posts.map((p) => ({ slug: p.slug, title: p.title })) })
+}
+`;
+  await writeFile(join11(dir, "home", "api", "posts", "route.twm"), apiTw);
+  console.log("  \u2713 home/api/posts/route.twm");
+  const apiOneTw = `// GET /api/posts/:slug -- one post.
+import { getPost } from "../../../../../lib/posts"
+
+export async function GET(request) {
+  const slug = new URL(request.url).pathname.split("/").pop()
+  return Response.json(getPost(slug))
+}
+`;
+  await writeFile(join11(dir, "home", "api", "posts", "[slug]", "route.twm"), apiOneTw);
+  console.log("  \u2713 home/api/posts/[slug]/route.twm");
   const globalTss = `* { margin 0; padding 0; box-sizing border-box }
-body { font-family system-ui, sans-serif; bg #0d1117; color #c9d1d9; line-height 1.6 }
-a { color #58a6ff; text-decoration none }
+
+body {
+  font-family system-ui, sans-serif
+  color #111827
+  background #ffffff
+  line-height 1.6
+}
 `;
   await writeFile(join11(dir, "style", "global.tss"), globalTss);
   console.log("  \u2713 style/global.tss");
-  const headerTss = `// Site header styles (imported by components/Header.tw).
+  const siteTss = `.site-header {
+  maxw 720px
+  m 0 auto
+  p 20px
+  d flex
+  align-items center
+  justify-content space-between
+  border-bottom 1px solid #e5e7eb
+}
 
-.site-header {
-  bd-b 1px solid #30363d
-  p 1rem 1.5rem
+.brand {
+  fs 1.05rem
+  fw 600
+  c #111827
+  text-decoration none
+}
 
-  .nav {
-    d flex
-    g 1.25rem
+.site-nav {
+  d flex
+  gap 16px
+}
 
-    .nav-link {
-      c #c9d1d9
-      fw 500
+.nav-link {
+  c #4b5563
+  fs 0.9375rem
+  text-decoration none
+}
 
-      &:hover {
-        c #58a6ff
+.nav-link:hover { c #111827 }
+
+.site-main {
+  maxw 720px
+  m 0 auto
+  p 32px 20px
+}
+
+.site-footer {
+  maxw 720px
+  m 0 auto
+  p 20px
+  c #6b7280
+  fs 0.875rem
+  border-top 1px solid #e5e7eb
+}
+`;
+  await writeFile(join11(dir, "style", "site.tss"), siteTss);
+  console.log("  \u2713 style/site.tss");
+  const homeTss = `.hero {
+  mb 32px
+}
+
+.hero h1 {
+  fs 2rem
+  lh 1.2
+  letter-spacing -0.02em
+  mb 8px
+}
+
+.hero p {
+  c #4b5563
+  maxw 52ch
+}
+
+.post-list {
+  d flex
+  flex-direction column
+  gap 16px
+}
+`;
+  await writeFile(join11(dir, "style", "home.tss"), homeTss);
+  console.log("  \u2713 style/home.tss");
+  const postTss = `.post h1 {
+  fs 1.75rem
+  lh 1.25
+  mb 8px
+}
+
+.post .meta {
+  c #6b7280
+  fs 0.875rem
+  mb 24px
+}
+
+.post p {
+  maxw 68ch
+  mb 16px
+}
+`;
+  await writeFile(join11(dir, "style", "post.tss"), postTss);
+  console.log("  \u2713 style/post.tss");
+  const cardTss = `.card {
+  border 1px solid #e5e7eb
+  br 10px
+  p 18px
+}
+
+.card h2 {
+  fs 1.125rem
+  mb 6px
+}
+
+.card-excerpt {
+  c #4b5563
+  fs 0.9375rem
+  mb 8px
+}
+
+.card-meta {
+  c #9ca3af
+  fs 0.8125rem
+  mb 10px
+}
+
+.card-link {
+  c #111827
+  fs 0.9375rem
+  fw 500
+  text-decoration none
+}
+`;
+  await writeFile(join11(dir, "style", "card.tss"), cardTss);
+  console.log("  \u2713 style/card.tss");
+  const readme = `# ${name}
+
+A blog built with TW Framework.
+
+## Run
+
+\`\`\`bash
+npm run dev
+\`\`\`
+
+## Routes
+
+| Path | File |
+|------|------|
+| \`/\` | \`home/page.tw\` |
+| \`/about\` | \`home/about/page.tw\` |
+| \`/blog/:slug\` | \`home/blog/[slug]/page.tw\` |
+| \`/api/posts\` | \`home/api/posts/route.twm\` |
+| \`/api/posts/:slug\` | \`home/api/posts/[slug]/route.twm\` |
+
+Posts live in \`lib/posts.ts\`.
+`;
+  await writeFile(join11(dir, "README.md"), readme);
+  console.log("  \u2713 README.md");
+}
+async function createDashboardProject(dir, name) {
+  for (const d of [["home"], ["home", "settings"], ["home", "reports"], ["home", "api", "stats"], ["components"], ["style"]]) {
+    await mkdir(join11(dir, ...d), { recursive: true });
+  }
+  const layoutTw = `import "@./style/global.tss"
+import "@./style/dashboard.tss"
+
+html {
+  head {
+    meta charset "utf-8"
+    meta name "viewport" content "width=device-width, initial-scale=1"
+    title "{page.title}"
+  }
+  body {
+    div.dashboard {
+      aside.sidebar {
+        h3.sidebar-title "${name}"
+        nav.sidebar-nav {
+          a.nav-link "Overview" { href "/" }
+          a.nav-link "Reports" { href "/reports" }
+          a.nav-link "Settings" { href "/settings" }
+        }
+      }
+      div.shell {
+        header.shell-header {
+          h2.page-title "{page.title}"
+          span.user "Signed in as demo"
+        }
+        main.main-content {
+          slot { }
+        }
       }
     }
   }
 }
 `;
-  await writeFile(join11(dir, "style", "header.tss"), headerTss);
-  console.log("  \u2713 style/header.tss");
-  const blogTss = `// Blog listing page styles (imported by home/page.tw).
-
-.blog {
-  maxw 640px
-  m 0 auto
-  p 2rem 1rem
-
-  h1 {
-    fs 2rem
-    mb 1.5rem
-  }
-}
-
-.post-card {
-  bd 1px solid #30363d
-  br 8px
-  p 1rem 1.25rem
-  mb 1rem
-
-  h2 {
-    fs 1.25rem
-    mb 0.5rem
-  }
-
-  .nav-link {
-    c #58a6ff
-    td none
-  }
-}
-`;
-  await writeFile(join11(dir, "style", "blog.tss"), blogTss);
-  console.log("  \u2713 style/blog.tss");
-  const postTss = `// Single post page styles (imported by home/blog/[slug]/page.tw).
-
-.post {
-  maxw 640px
-  m 0 auto
-  p 2rem 1rem
-
-  h1 {
-    fs 1.75rem
-    mb 1rem
-  }
-
-  .post-body {
-    lh 1.6
-
-    p {
-      mb 1rem
-    }
-  }
-
-  .nav-link {
-    c #58a6ff
-    td none
-  }
-}
-`;
-  await writeFile(join11(dir, "style", "post.tss"), postTss);
-  console.log("  \u2713 style/post.tss");
-}
-async function createDashboardProject(dir, name) {
-  const layoutTw = `import "@./style/dashboard.tss"
-
-div.dashboard {
-
-  aside.sidebar {
-    h3 "${name}"
-    nav {
-      a.nav-link "Dashboard" { href "/" }
-      a.nav-link "Settings" { href "/settings" }
-    }
-  }
-
-  main.main-content {
-    slot { }
-  }
-
-}
-`;
   await writeFile(join11(dir, "home", "layout.tw"), layoutTw);
   console.log("  \u2713 home/layout.tw");
-  const pageTw = `page {
-  title "${name}"
+  const pageTw = `import "@./style/cards.tss"
+import StatCard from "@./components/StatCard.tw"
+
+page {
+  title "Overview"
   render static
 }
 
-state {
-  sidebarOpen = true
+section.stat-grid {
+  StatCard { label "Revenue" value "$48,210" delta "+12.4%" }
+  StatCard { label "Orders" value "1,284" delta "+3.1%" }
+  StatCard { label "Visitors" value "92,450" delta "-1.8%" }
+  StatCard { label "Refund rate" value "0.9%" delta "+0.1%" }
 }
 
-div.dashboard-home {
-  h1 "Dashboard"
-  p "Welcome to your dashboard."
+section.panel {
+  h2 "Recent activity"
+  p "Orders and signups from the last 24 hours land here."
 }
 `;
   await writeFile(join11(dir, "home", "page.tw"), pageTw);
   console.log("  \u2713 home/page.tw");
-  await mkdir(join11(dir, "home", "settings"), { recursive: true });
-  const settingsTw = `page {
+  const reportsTw = `import "@./style/cards.tss"
+
+page {
+  title "Reports"
+  render static
+}
+
+section.panel {
+  h2 "Reports"
+  p "Weekly and monthly summaries. Wire a route under home/api/ for the numbers."
+}
+
+section.stat-grid {
+  div.stat {
+    p.stat-label "This week"
+    p.stat-value "12,480"
+  }
+  div.stat {
+    p.stat-label "This month"
+    p.stat-value "48,910"
+  }
+}
+`;
+  await writeFile(join11(dir, "home", "reports", "page.tw"), reportsTw);
+  console.log("  \u2713 home/reports/page.tw");
+  const settingsTw = `import "@./style/cards.tss"
+
+page {
   title "Settings"
   render static
 }
 
 state {
-  name = "Mlkraj"
-  email = "mlkraj@example.com"
+  name = "Demo Account"
+  email = "demo@example.com"
 }
 
-div.settings-form {
+section.panel {
+  h2 "Profile"
   div.field {
     label "Name"
     input.text type "text" value "{name}"
@@ -87014,32 +87477,251 @@ div.settings-form {
     label "Email"
     input.text type "email" value "{email}"
   }
-  button.btn on:click "save()" {
-    "Save Changes"
-  }
+  button.btn "Save changes"
 }
 `;
   await writeFile(join11(dir, "home", "settings", "page.tw"), settingsTw);
   console.log("  \u2713 home/settings/page.tw");
-  const dashboardTss = `* { margin 0; padding 0; box-sizing border-box }
-body { font-family system-ui, sans-serif; bg #0d1117; color #c9d1d9 }
-.dashboard { d flex; min-height 100vh }
-.sidebar { w 240px; bg #161b22; p 1rem }
-.sidebar nav a { d block; color #c9d1d9; p 0.5rem; text-decoration none }
-.sidebar nav a:hover { color #58a6ff }
-.main-content { flex 1; p 2rem }
-.btn { bg #2563eb; color white; p 0.5rem 1rem; border none; br 4px; cursor pointer }
+  const notFoundTw = `import "@./style/cards.tss"
+
+page {
+  title "Not found"
+  render static
+}
+
+section.panel {
+  h2 "404"
+  p "That page is not part of the dashboard."
+  a.nav-link "Back to overview" { href "/" }
+}
+`;
+  await writeFile(join11(dir, "home", "not-found.tw"), notFoundTw);
+  console.log("  \u2713 home/not-found.tw");
+  const statCardTw = `import "@./style/cards.tss"
+
+export default function StatCard() {
+  div.stat {
+    p.stat-label "{label}"
+    p.stat-value "{value}"
+    p.stat-delta "{delta}"
+  }
+}
+`;
+  await writeFile(join11(dir, "components", "StatCard.tw"), statCardTw);
+  console.log("  \u2713 components/StatCard.tw");
+  const sidebarTw = `// Sidebar. The layout owns the markup; this component is the reusable version
+// for pages that want the nav inline.
+export default function Sidebar() {
+}
+`;
+  await writeFile(join11(dir, "components", "Sidebar.tw"), sidebarTw);
+  console.log("  \u2713 components/Sidebar.tw");
+  const apiTw = `// GET /api/stats -- the numbers behind the stat cards.
+export async function GET() {
+  return Response.json({
+    revenue: 48210,
+    orders: 1284,
+    visitors: 92450,
+    refundRate: 0.009,
+  })
+}
+`;
+  await writeFile(join11(dir, "home", "api", "stats", "route.twm"), apiTw);
+  console.log("  \u2713 home/api/stats/route.twm");
+  const globalTss = `* { margin 0; padding 0; box-sizing border-box }
+
+body {
+  font-family system-ui, sans-serif
+  color #111827
+  background #f9fafb
+  line-height 1.6
+}
+`;
+  await writeFile(join11(dir, "style", "global.tss"), globalTss);
+  console.log("  \u2713 style/global.tss");
+  const dashboardTss = `.dashboard {
+  d flex
+  min-height 100vh
+}
+
+.sidebar {
+  w 240px
+  bg #111827
+  c #e5e7eb
+  p 20px
+  d flex
+  flex-direction column
+  gap 20px
+}
+
+.sidebar-title {
+  fs 1rem
+  fw 600
+  c #ffffff
+}
+
+.sidebar-nav {
+  d flex
+  flex-direction column
+  gap 4px
+}
+
+.sidebar-nav .nav-link {
+  c #9ca3af
+  fs 0.9375rem
+  text-decoration none
+  p 8px 10px
+  br 6px
+}
+
+.sidebar-nav .nav-link:hover {
+  bg #1f2937
+  c #ffffff
+}
+
+.shell {
+  flex 1
+  d flex
+  flex-direction column
+}
+
+.shell-header {
+  d flex
+  align-items center
+  justify-content space-between
+  p 18px 28px
+  bg #ffffff
+  border-bottom 1px solid #e5e7eb
+}
+
+.page-title {
+  fs 1.125rem
+  fw 600
+}
+
+.user {
+  c #6b7280
+  fs 0.875rem
+}
+
+.main-content {
+  p 28px
+}
 `;
   await writeFile(join11(dir, "style", "dashboard.tss"), dashboardTss);
   console.log("  \u2713 style/dashboard.tss");
+  const cardsTss = `.stat-grid {
+  d grid
+  grid-template-columns repeat(4, 1fr)
+  gap 16px
+  mb 24px
 }
 
-// tw/commands/dev.ts
+.stat {
+  bg #ffffff
+  border 1px solid #e5e7eb
+  br 10px
+  p 18px
+}
+
+.stat-label {
+  c #6b7280
+  fs 0.8125rem
+  mb 6px
+}
+
+.stat-value {
+  fs 1.5rem
+  fw 600
+  letter-spacing -0.01em
+}
+
+.stat-delta {
+  c #059669
+  fs 0.8125rem
+  mt 6px
+}
+
+.panel {
+  bg #ffffff
+  border 1px solid #e5e7eb
+  br 10px
+  p 20px
+  mb 20px
+}
+
+.panel h2 {
+  fs 1rem
+  fw 600
+  mb 8px
+}
+
+.panel p {
+  c #4b5563
+  fs 0.9375rem
+}
+
+.field {
+  d flex
+  flex-direction column
+  gap 6px
+  mb 14px
+}
+
+.field label {
+  fs 0.875rem
+  c #374151
+}
+
+.text {
+  p 8px 10px
+  border 1px solid #d1d5db
+  br 6px
+  fs 0.9375rem
+}
+
+.btn {
+  bg #111827
+  c #ffffff
+  p 9px 16px
+  br 6px
+  fs 0.9375rem
+  border none
+}
+`;
+  await writeFile(join11(dir, "style", "cards.tss"), cardsTss);
+  console.log("  \u2713 style/cards.tss");
+  const readme = `# ${name}
+
+A dashboard built with TW Framework.
+
+## Run
+
+\`\`\`bash
+npm run dev
+\`\`\`
+
+## Routes
+
+| Path | File |
+|------|------|
+| \`/\` | \`home/page.tw\` |
+| \`/reports\` | \`home/reports/page.tw\` |
+| \`/settings\` | \`home/settings/page.tw\` |
+| \`/api/stats\` | \`home/api/stats/route.twm\` |
+
+The sidebar and header come from \`home/layout.tw\`.
+`;
+  await writeFile(join11(dir, "README.md"), readme);
+  console.log("  \u2713 README.md");
+}
+
+// apps/cli/tw/commands/dev.ts
 init_tw();
 init_error_paths();
 import { join as join31, resolve as resolve9, dirname as dirname16 } from "node:path";
 
-// tw/dev-overlay.ts
+// apps/cli/tw/dev-overlay.ts
 var OVERLAY_CSS = [
   "*{box-sizing:border-box}",
   "body.tw-err{margin:0;background:#1a1a1a;color:#e8e8e8;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}",
@@ -87061,7 +87743,7 @@ function devErrorPage(info) {
 }
 var CLIENT_OVERLAY_SCRIPT = '<script id="__tw_error_overlay">(function(){if(window.__twOverlay)return;window.__twOverlay=1;var CSS=' + JSON.stringify(OVERLAY_CSS) + `;function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}function show(title,msg,stack){try{var old=document.getElementById('__tw_error_overlay_ui');if(old)old.remove();var d=document.createElement('div');d.id='__tw_error_overlay_ui';d.setAttribute('style','position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#1a1a1a');var st=document.createElement('style');st.textContent=CSS;d.appendChild(st);var w=document.createElement('div');w.className='tw-err-wrap';w.innerHTML='<span class="tw-err-badge">'+esc(title)+'</span>'+'<h1 class="tw-err-title">Unhandled error in the browser</h1>'+'<div class="tw-err-msg">'+esc(msg)+'</div>'+(stack?'<div class="tw-err-stack"><pre>'+esc(stack)+'</pre></div>':'')+'<p class="tw-err-hint">Fix it and save -- <code>tw dev</code> reloads automatically.</p>';d.appendChild(w);document.body.appendChild(d);}catch(e){}}window.addEventListener('error',function(ev){if(ev&&ev.target&&ev.target!==window&&ev.target.tagName){return}show('Unhandled Runtime Error',(ev&&ev.message)||'Script error',ev&&ev.error&&ev.error.stack);});window.addEventListener('unhandledrejection',function(ev){var r=ev&&ev.reason;show('Unhandled Rejection',(r&&r.message)||String(r),r&&r.stack);});})();</script>`;
 
-// tw/commands/dev.ts
+// apps/cli/tw/commands/dev.ts
 init_components();
 await init_build();
 import { existsSync as existsSync28, readFileSync as readFileSync21, readdirSync as readdirSync10, statSync as statSync10 } from "node:fs";
@@ -87078,6 +87760,7 @@ function findCompilerPath2() {
   }
   return resolve9(process.cwd(), "packages/compiler/tw/index.ts");
 }
+var _tssDiagnostics;
 var { compileSync: compileSync3, registerComponentTemplate: registerComponentTemplate2, clearComponentRegistry: clearComponentRegistry2, generateWithLayout: generateWithLayout2, generateWithLayoutChain: generateWithLayoutChain2, compileTSS: _compileTSS2, beginCssRouteCapture: beginCssRouteCapture2, endCssRouteCapture: endCssRouteCapture2, getCapturedCssRoutes: getCapturedCssRoutes2, getCssChunks: getCssChunks2, hashCss, routeToCssName: routeToCssName2 } = { compileSync: null, registerComponentTemplate: null, clearComponentRegistry: null, generateWithLayout: null, generateWithLayoutChain: null, compileTSS: null, beginCssRouteCapture: null, endCssRouteCapture: null, getCapturedCssRoutes: null, getCssChunks: null, hashCss: null, routeToCssName: null };
 try {
   const _m = await Promise.resolve().then(() => (init_tw7(), tw_exports3));
@@ -87087,6 +87770,7 @@ try {
   generateWithLayout2 = _m.generateWithLayout;
   generateWithLayoutChain2 = _m.generateWithLayoutChain;
   _compileTSS2 = _m.compileTSS;
+  _tssDiagnostics = _m.tssDiagnostics;
   beginCssRouteCapture2 = _m.beginCssRouteCapture;
   endCssRouteCapture2 = _m.endCssRouteCapture;
   getCapturedCssRoutes2 = _m.getCapturedCssRoutes;
@@ -87101,6 +87785,7 @@ try {
   generateWithLayout2 = _m.generateWithLayout;
   generateWithLayoutChain2 = _m.generateWithLayoutChain;
   _compileTSS2 = _m.compileTSS;
+  _tssDiagnostics = _m.tssDiagnostics;
   beginCssRouteCapture2 = _m.beginCssRouteCapture;
   endCssRouteCapture2 = _m.endCssRouteCapture;
   getCapturedCssRoutes2 = _m.getCapturedCssRoutes;
@@ -87459,6 +88144,23 @@ async function devCommand() {
   let homeDir = join31(rootDir, "home");
   const publicDir = join31(rootDir, "public");
   const stylePath = join31(rootDir, "style.css");
+  const tssWarned = /* @__PURE__ */ new Map();
+  const reportTssWarnings = (file, src) => {
+    if (typeof _tssDiagnostics !== "function") return;
+    let diags = [];
+    try {
+      diags = _tssDiagnostics(src, file) || [];
+    } catch {
+      return;
+    }
+    const sig = diags.map((d) => d.code + ":" + d.line + ":" + d.col).join(",");
+    if ((tssWarned.get(file) ?? "") === sig) return;
+    tssWarned.set(file, sig);
+    for (const d of diags) {
+      console.log("    \x1B[33m!\x1B[0m " + d.code + " line " + d.line + ", col " + d.col + ": " + d.message);
+      console.log("      " + file);
+    }
+  };
   let css = DEFAULT_CSS;
   {
     const styleDir = join31(rootDir, "style");
@@ -87466,7 +88168,9 @@ async function devCommand() {
     if (existsSync28(styleDir)) {
       for (const f of readdirSync10(styleDir).filter((f2) => f2.endsWith(".tss")).sort()) {
         try {
-          parts.push(_compileTSS2(readFileSync21(join31(styleDir, f), "utf-8")));
+          const src = readFileSync21(join31(styleDir, f), "utf-8");
+          parts.push(_compileTSS2(src));
+          reportTssWarnings(join31(styleDir, f), src);
         } catch (e) {
           console.log("    Warning: failed to compile " + f + ": " + e.message);
         }
@@ -88261,10 +88965,10 @@ async function devCommand() {
   }
 }
 
-// tw/commands/index.ts
+// apps/cli/tw/commands/index.ts
 await init_build();
 
-// tw/commands/serve.ts
+// apps/cli/tw/commands/serve.ts
 init_error_paths();
 import { join as join32 } from "node:path";
 import { existsSync as existsSync29 } from "node:fs";
@@ -88457,7 +89161,7 @@ function startStaticServer(outDir, port, host) {
   console.debug("  Press Ctrl+C to stop\n");
 }
 
-// tw/commands/ship.ts
+// apps/cli/tw/commands/ship.ts
 import { join as join34, resolve as resolve10 } from "node:path";
 import { existsSync as existsSync31, readFileSync as readFileSync23, writeFileSync as writeFileSync12 } from "node:fs";
 async function loadAdapters(rootDir) {
@@ -88661,7 +89365,7 @@ CMD ["bunx", "tw", "serve"]`;
   }
 }
 
-// tw/commands/adapter.ts
+// apps/cli/tw/commands/adapter.ts
 import { join as join35, resolve as resolve11 } from "node:path";
 import { existsSync as existsSync32, readdirSync as readdirSync11, readFileSync as readFileSync24 } from "node:fs";
 async function adapterCommand() {
@@ -88772,7 +89476,7 @@ async function adapterCommand() {
   console.log("");
 }
 
-// tw/commands/test.ts
+// apps/cli/tw/commands/test.ts
 import { join as join37 } from "node:path";
 import { createRequire as _cr } from "node:module";
 import { existsSync as existsSync33, readdirSync as readdirSync12, statSync as statSync11, readFileSync as readFileSync26 } from "node:fs";
@@ -88792,7 +89496,7 @@ function ensureTestingShim(rootDir) {
     if (existsSync33(marker)) return;
     const { mkdirSync: mkdirSync12, writeFileSync: writeFileSync15 } = _require("node:fs");
     mkdirSync12(join37(shimPkgDir, "tw"), { recursive: true });
-    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.2.0", private: true }, null, 2));
+    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.3.0", private: true }, null, 2));
     let testingBundle = null;
     try {
       const here = new URL(".", import.meta.url).pathname;
@@ -88872,7 +89576,7 @@ async function testCommand() {
   console.log("\n  \x1B[32m\u2713 Tests passed\x1B[0m\n");
 }
 
-// tw/commands/check.ts
+// apps/cli/tw/commands/check.ts
 init_tw();
 init_error_paths();
 init_components();
@@ -88922,9 +89626,10 @@ async function checkCommand() {
           const src = readFileSync27(f, "utf-8");
           const rel = f.replace(rootDir + "/", "");
           const found = validate2(src, f);
+          let compiled = null;
           try {
             const isTss = /\.tss$/i.test(f);
-            const compiled = isTss ? mod.compileTSSWithMap(src) : null;
+            compiled = isTss ? mod.compileTSSWithMap(src) : null;
             const values = await mod.validateCssValues(
               compiled ? compiled.css : src,
               await projectCssTreeLoader(rootDir),
@@ -88951,6 +89656,22 @@ async function checkCommand() {
           for (const u of unknowns) {
             if (ignored.has("TW318")) continue;
             console.debug(`    ! TW318 line ${u.line}, col ${u.column}: ${u.message}`);
+            console.debug(`      ${rel}`);
+            totalWarnings++;
+          }
+          for (const ig of compiled?.ignored ?? []) {
+            if (ignored.has("TW319")) continue;
+            console.debug(
+              `    ! TW319 line ${ig.line}, col ${ig.column}: "${ig.text}" did not form a declaration and was ignored; join it to the previous line with a trailing \\ or ,`
+            );
+            console.debug(`      ${rel}`);
+            totalWarnings++;
+          }
+          for (const uc of compiled?.unclosed ?? []) {
+            if (ignored.has("TW320")) continue;
+            console.debug(
+              `    ! TW320 line ${uc.line}, col ${uc.column}: "(" is never closed; the value runs to the end of the block and swallows the declarations after it`
+            );
             console.debug(`      ${rel}`);
             totalWarnings++;
           }
@@ -89159,7 +89880,7 @@ function collectFiles2(dir, ext, results) {
   }
 }
 
-// tw/commands/plugin.ts
+// apps/cli/tw/commands/plugin.ts
 init_tw();
 init_tw8();
 import { join as join39 } from "node:path";
@@ -89529,7 +90250,7 @@ export default ${camel};
   }
 }
 
-// tw/args.ts
+// apps/cli/tw/args.ts
 function parseArgs(argv) {
   const args = argv.slice(2);
   const result = {
@@ -89603,7 +90324,7 @@ var colors = {
   dim: (s) => paint(ANSI2.dim, s)
 };
 
-// tw/commands/lsp.ts
+// apps/cli/tw/commands/lsp.ts
 import { join as join40 } from "node:path";
 import { existsSync as existsSync36 } from "node:fs";
 async function lspCommand() {
@@ -89621,7 +90342,7 @@ async function lspCommand() {
   startLanguageServer2();
 }
 
-// tw/commands/doctor.ts
+// apps/cli/tw/commands/doctor.ts
 init_tw();
 init_tw();
 import { existsSync as existsSync37 } from "node:fs";
@@ -89806,7 +90527,7 @@ async function doctorCommand() {
   process.exit(exitCode);
 }
 
-// tw/help.ts
+// apps/cli/tw/help.ts
 import { readFileSync as readFileSync29 } from "node:fs";
 import { join as join42 } from "node:path";
 function cliVersion() {
@@ -89885,7 +90606,7 @@ var helpText = `
   More info: https://github.com/tw-origin/tw-framework
 `;
 
-// tw/commands/index.ts
+// apps/cli/tw/commands/index.ts
 await init_build();
 import { readFileSync as readFileSync30 } from "node:fs";
 import { join as join43 } from "node:path";
@@ -89953,5 +90674,5 @@ async function run() {
   }
 }
 
-// tw/node-entry.ts
+// apps/cli/tw/node-entry.ts
 run();
