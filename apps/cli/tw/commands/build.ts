@@ -1161,6 +1161,29 @@ export async function buildCommand(): Promise<void> {
         console.log("  \x1b[33m! " + routePath + ": " + (rewriteError(e)?.message ?? String(e)) + "\x1b[0m");
         errorCount++;
       }
+
+      // TW1007: a server-only import in a request-time page is a build error,
+      // the same as on a static page. This branch used to skip the walk.
+      try {
+        const ssrSource = readFileSync(pageFile, "utf-8");
+        const ssrChain = findLayoutChain(dirname(pageFile), homeDir);
+        if (serverBlocksOn) {
+          const { walkClientGraph, formatChain } = await import("./server-boundary");
+          const viols = walkClientGraph([pageFile, ...ssrChain], {
+            onlyPackages: serverOnlyPackages,
+            stripServerRegions: stripServerRegionsForScan,
+            rootDir,
+          });
+          for (const v of viols) tw1007.push({ file: pageFile, spec: `${v.layer}:${v.specifier}  [${formatChain(v)}]` });
+        } else {
+          const { findServerOnlyViolations } = await import("./client-bundle");
+          for (const v of findServerOnlyViolations(ssrSource)) tw1007.push({ file: pageFile, spec: v });
+          for (const lf of ssrChain) {
+            const ls = readFileSync(lf, "utf-8");
+            for (const v of findServerOnlyViolations(ls)) tw1007.push({ file: lf, spec: v });
+          }
+        }
+      } catch { /* the walk must not break the build */ }
       continue;
     }
 
@@ -1575,7 +1598,7 @@ export async function buildCommand(): Promise<void> {
 
   // -- 5b. TW1007: server-only imports never enter the client graph -----------
   if (tw1007.length > 0) {
-    console.log("\n  \x1b[31m\u2717 Build failed \x2014 server-only module in client module\x1b[0m");
+    console.log("\n  \x1b[31m\u2717 Build failed \u2014 server-only module in client module\x1b[0m");
     for (const v of tw1007) {
       const rel = v.file.startsWith(rootDir) ? v.file.slice(rootDir.length + 1) : v.file;
       console.log("    TW1007: " + rel + " \u2192 " + v.spec);
