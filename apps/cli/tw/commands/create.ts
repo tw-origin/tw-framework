@@ -880,7 +880,15 @@ html {
     title "{page.title}"
   }
   body {
-    slot { }
+    header.top {
+      span.brand "${name}"
+    }
+    main {
+      slot { }
+    }
+    footer.foot {
+      p "Built with TW Framework"
+    }
   }
 }
 `;
@@ -895,26 +903,107 @@ page {
   render static
 }
 
-div {
+section.hero {
   h1 "${name}"
-  p "Hello from TW Framework"
+  p "A small starter. Edit home/page.tw and the page rebuilds."
+  a.cta href "/about" "Read more"
 }
 `;
 
   await writeFile(join(dir, "home", "page.tw"), pageTw);
   console.log("  \u2713 home/page.tw");
 
+  const aboutTw = `import "@./style/home.tss"
+
+page {
+  title "About -- ${name}"
+  render static
+}
+
+section.hero {
+  h1 "About"
+  p "This is the second page. Add routes by adding a folder with a page.tw."
+  a.cta href "/" "Back home"
+}
+`;
+
+  await writeFile(join(dir, "home", "about", "page.tw"), aboutTw);
+  console.log("  \u2713 home/about/page.tw");
+
   const globalTss = `* { margin 0; padding 0; box-sizing border-box }
-body { font-family system-ui, sans-serif; d flex; align-items center; justify-content center; min-height 100vh }
+
+body {
+  font-family system-ui, sans-serif
+  color #111827
+  background #ffffff
+  d flex
+  flex-direction column
+  min-height 100vh
+  line-height 1.6
+}
+
+main { flex 1; width 100% }
 `;
 
   await writeFile(join(dir, "style", "global.tss"), globalTss);
   console.log("  \u2713 style/global.tss");
 
-  // style/home.tss -- imported by home/page.tw above; a minimal starter
-  // stylesheet so the import never dangles.
-  const homeTss = `div { text-align center }
-h1 { fs 2.25rem; mb 0.5rem }
+  // style/home.tss -- imported by the two pages above, so the import never
+  // dangles and the page does not fall back to unstyled text.
+  const homeTss = `.top {
+  maxw 960px
+  m 0 auto
+  p 20px
+  d flex
+  align-items center
+}
+
+.brand {
+  fs 1.05rem
+  fw 600
+  letter-spacing -0.01em
+}
+
+.foot {
+  maxw 960px
+  m 0 auto
+  p 20px
+  c #6b7280
+  fs 0.875rem
+}
+
+.hero {
+  maxw 960px
+  m 0 auto
+  p 72px 20px
+  d flex
+  flex-direction column
+  gap 16px
+  align-items flex-start
+}
+
+.hero h1 {
+  fs 2.5rem
+  lh 1.15
+  letter-spacing -0.02em
+}
+
+.hero p {
+  c #4b5563
+  fs 1.0625rem
+  maxw 52ch
+}
+
+.cta {
+  c #ffffff
+  bg #111827
+  br 8px
+  p 10px 18px
+  fs 0.9375rem
+  text-decoration none
+}
+
+.cta:hover { bg #374151 }
 `;
   await writeFile(join(dir, "style", "home.tss"), homeTss);
   console.log("  \u2713 style/home.tss");
