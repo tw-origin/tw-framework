@@ -193,7 +193,12 @@ function rewriteRuntimeSpecifier(importLine: string): string {
  * Returns the input unchanged when esbuild is unavailable or fails -- a build
  * must never break because an optional optimiser is missing.
  */
-export function minifyJsSource(rootDir: string, source: string, target: string = "es2019"): string {
+export function minifyJsSource(
+  rootDir: string,
+  source: string,
+  target: string = "es2019",
+  onFallback?: (reason: string) => void,
+): string {
   const bin = findEsbuildBin(rootDir);
   const stamp = contentHash(source);
   const inPath = join(rootDir, OUT_ROOT, ".min-in-" + stamp + ".js");
@@ -202,10 +207,12 @@ export function minifyJsSource(rootDir: string, source: string, target: string =
     mkdirSync(join(rootDir, OUT_ROOT), { recursive: true });
     writeFileSync(inPath, source);
     const r = spawnSync(bin, [inPath, "--minify", "--target=" + (target || "es2019"), "--format=iife", "--outfile=" + outPath], { cwd: rootDir });
-    if (r.status !== 0) return source;
+    if (r.status !== 0) { onFallback?.("esbuild exited with " + r.status); return source; }
     const out = readFileSync(outPath, "utf-8");
-    return out || source;
-  } catch {
+    if (!out) { onFallback?.("esbuild produced no output"); return source; }
+    return out;
+  } catch (e: any) {
+    onFallback?.((e && e.message) ? String(e.message) : "esbuild could not run");
     return source;
   } finally {
     try { unlinkSync(inPath); } catch { /* keep */ }

@@ -1798,10 +1798,19 @@ const runtimeSrc = _bundleDir
       // minified; fall back to the source verbatim if esbuild is unavailable.
       const raw = readFileSync(runtimeSrc, "utf-8");
       let code = raw;
+      const warnNotMinified = (reason: string): void => {
+        console.warn(
+          "  \x1b[33m~ TW321\x1b[0m .tw/__tw_runtime.js could not be minified by esbuild (" +
+            reason +
+            "); emitting the unminified source",
+        );
+      };
       try {
         const cb: any = await import("./client-bundle.ts");
-        code = cb.minifyJsSource?.(rootDir, raw, esbuildTargetFor(buildOpts?.target)) ?? raw;
-      } catch { /* keep the unminified source */ }
+        code = cb.minifyJsSource?.(rootDir, raw, esbuildTargetFor(buildOpts?.target), warnNotMinified) ?? raw;
+      } catch (e: any) {
+        warnNotMinified((e && e.message) ? String(e.message) : "client-bundle could not be loaded");
+      }
       writeFileSync(join(outDir, "__tw_runtime.js"), code);
       const saved = raw.length - code.length;
       console.log("  \x1b[36m\u26A1\x1b[0m hydration runtime: .tw/__tw_runtime.js"

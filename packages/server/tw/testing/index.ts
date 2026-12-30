@@ -155,15 +155,9 @@ export async function testPage(
   return { status: 200, html };
 }
 
-// The compiler used to be located at run time -- by trying paths inside the
-// consumer's project, then TW_COMPILER_PATH, then a path relative to this
-// module. In a published tarball all three missed and the relative one resolved
-// to <project>/compiler/tw/index.ts, so testPage threw MODULE_NOT_FOUND for
-// every user from 1.0.0 onwards. The repo's own tests never saw it because
-// `tw test` sets TW_COMPILER_PATH before spawning its child.
-//
-// The compiler is already bundled into testing.cjs (1.1 MB of its 2.5 MB), so
-// importing it statically costs nothing and removes the search entirely.
+// The compiler is bundled into testing.cjs (1.1 MB of its 2.5 MB), so it is
+// imported statically. Resolving it at run time missed in a published tarball
+// and made testPage throw MODULE_NOT_FOUND.
 function getCompiler(): typeof import("@tw/compiler") {
   return compilerModule;
 }

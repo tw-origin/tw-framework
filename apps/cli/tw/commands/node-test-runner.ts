@@ -141,33 +141,6 @@ export async function runNodeTests(files: string[], rootDir: string): Promise<nu
     compiled.push(outPath);
   }
 
-  // Build a plain-JS compiler bundle for the spawned child: testPage's
-  // findCompiler() needs a .js entry it can import under Node (the .ts
-  // source only imports natively on Bun).
-  let compilerEntry = "";
-  try {
-    const srcCandidates = [
-      join(new URL(".", import.meta.url).pathname, "..", "..", "..", "..", "packages", "compiler", "tw", "index.ts"),
-    ];
-    const bd = (globalThis as any).__TW_BUNDLE_DIR as string | undefined;
-    if (bd) srcCandidates.push(join(bd, "..", "..", "..", "packages", "compiler", "tw", "index.ts"));
-    const fs2 = await import("node:fs");
-    const src = srcCandidates.find(c => { try { return fs2.existsSync(c); } catch { return false; } });
-    if (src) {
-      compilerEntry = join(cacheDir, "tw-compiler.cjs");
-      await esbuild.build({
-        entryPoints: [src],
-        bundle: true,
-        format: "cjs",
-        platform: "node",
-        target: "node18",
-        outfile: compilerEntry,
-        external: ["esbuild"],
-        logLevel: "silent",
-      });
-    }
-  } catch { /* child falls back to the standard search path */ }
-
   // .env support: the test environment must mirror `tw dev` / `tw serve`.
   // Bun loads .env automatically; Node does not, so read it here and pass it
   // to the child (without overwriting already-set variables).
@@ -179,7 +152,6 @@ export async function runNodeTests(files: string[], rootDir: string): Promise<nu
       if (m && !(m[1] in childEnv)) childEnv[m[1]] = m[2].replace(/^["']|["']$/g, "");
     }
   } catch { /* no .env -- fine */ }
-  if (compilerEntry) childEnv.TW_COMPILER_PATH = compilerEntry;
 
   const proc = spawnSync("node", [join(cacheDir, "runner.cjs"), ...compiled], {
     cwd: rootDir,
