@@ -45,11 +45,28 @@ export interface TwConfig {
    * this section never breaks an existing project.
    */
   strategies?: Partial<StrategiesConfig>;
+  /** Signal Streaming (`render signalStream` pages) — optional, defaults below. */
+  signalStream?: SignalStreamConfig;
   redirects: RedirectRule[];
   rewrites: RewriteRule[];
   headers: HeaderRule[];
   middleware: string[];
   hooks: Record<string, string[]>;
+}
+
+export interface SignalStreamConfig {
+  /** Concurrent streams before a new one gets 503 (default 500). */
+  maxClients?: number;
+  /** Frames a reconnecting client can replay (default 1000). */
+  maxHistory?: number;
+  /** Allow POST /_tw/signal from the browser (default false). */
+  clientWrites?: boolean;
+  /**
+   * Per-signal access check. Runs once per connection for every signal name
+   * the client could receive; returning false (or throwing) withholds that
+   * signal only. Without it every signal is public.
+   */
+  guard?: (name: string, request: Request) => boolean | Promise<boolean>;
 }
 
 export interface ImagesConfig {
