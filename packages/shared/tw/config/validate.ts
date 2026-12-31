@@ -67,6 +67,36 @@ export function validateConfig(config: TwConfig): ValidationError[] {
     logger.warn("CSP allows 'unsafe-inline' for scripts -- consider using nonces instead");
   }
 
+  // signalStream: the hub reads this section loosely, so a typo (maxClient)
+  // would be ignored without a word. Name the allowed keys here instead.
+  const ss: any = (config as any).signalStream;
+  if (ss !== undefined && (typeof ss !== "object" || ss === null)) {
+    errors.push({ path: "signalStream", message: "must be an object", value: ss as any });
+  } else if (ss) {
+    const allowed = new Set(["maxClients", "maxHistory", "clientWrites", "guard"]);
+    for (const key of Object.keys(ss)) {
+      if (!allowed.has(key)) {
+        errors.push({
+          path: "signalStream." + key,
+          message: "unknown option -- allowed: maxClients | maxHistory | clientWrites | guard",
+          value: ss[key],
+        });
+      }
+    }
+    for (const k of ["maxClients", "maxHistory"]) {
+      const v = ss[k];
+      if (v !== undefined && (typeof v !== "number" || !Number.isFinite(v) || v <= 0)) {
+        errors.push({ path: "signalStream." + k, message: "must be a positive number", value: v });
+      }
+    }
+    if (ss.clientWrites !== undefined && typeof ss.clientWrites !== "boolean") {
+      errors.push({ path: "signalStream.clientWrites", message: "must be a boolean", value: ss.clientWrites });
+    }
+    if (ss.guard !== undefined && typeof ss.guard !== "function") {
+      errors.push({ path: "signalStream.guard", message: "must be a function (name, request) => boolean", value: ss.guard });
+    }
+  }
+
   for (const err of errors) {
     logger.error(`Config validation error: ${err.path} -- ${err.message}`);
   }
