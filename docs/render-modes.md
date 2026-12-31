@@ -123,7 +123,7 @@ div.editor {
 }
 ```
 
-The served body contains `<div id="tw-root"></div>`, the script tags, and nothing else — no page markup at all, so view-source shows an empty root. The compiled markup lives in a separate JS file (`__tw_csr_<hash>.js`) that the page loads; a bootstrap script fills the root from it during parsing, then hydration attaches to the built DOM. A bootstrap script instantiates the template during parsing, then hydration attaches. View-source shows an empty root — the tradeoff is the classic CSR one: no content without JavaScript, so keep it off SEO-facing pages.
+The served body contains `<div id="tw-root"></div>`, the script tags, and nothing else — no page markup at all. The compiled markup lives in a separate JS file (`__tw_csr_<hash>.js`) that the page loads; a bootstrap script fills the root from it during parsing, then hydration attaches to the built DOM. View-source shows an empty root — the tradeoff is the classic CSR one: no content without JavaScript, so keep it off SEO-facing pages.
 
 ## render stream — Streaming SSR
 
