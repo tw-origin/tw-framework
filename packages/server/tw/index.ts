@@ -608,6 +608,11 @@ export class TWServer {
       console.error(`  ${lastErr?.message ?? lastErr}\n`);
       throw lastErr ?? new Error("could not start server");
     }
+    // On Node the bind completes after serve() returns; wait for it so the
+    // banner never announces a server that failed to bind.
+    if ((bound as any)?.ready) {
+      try { await (bound as any).ready; } catch { process.exit(1); }
+    }
     this.server = bound;
     this.options.port = port;
     this.isRunning = true;
@@ -625,7 +630,7 @@ export class TWServer {
         console.warn("    On Node, use --signals=sse or --signals=long-poll.");
       }
     } catch { /* no config */ }
-    console.log(`\n  TW Server running at ${tlsOpt ? "https" : "http"}://${host}:${port}\n`);
+    console.log(`\n  TW Server running at ${(tlsOpt as any).tls ? "https" : "http"}://${host}:${port}\n`);
     // Lifecycle hook: the server is accepting traffic.
     try { await (this.pluginManager as any)?.runHook?.("server:start", { host, port, rootDir: this.options.rootDir }); } catch { /* isolated */ }
     console.log(`  Routes: ${this.router.size()}`);
