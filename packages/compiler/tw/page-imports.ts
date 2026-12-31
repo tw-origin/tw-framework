@@ -1,4 +1,5 @@
 import { dirname, resolve as resolvePath } from "node:path";
+import { readFileSync } from "node:fs";
 import { parseWithDetails } from "./parser";
 
 /**
@@ -39,4 +40,24 @@ export async function resolvePageImports(
     if (process.env.TW_DEBUG === "1") console.error("[tw] page imports failed:", e?.message ?? e);
   }
   return out;
+}
+
+// Import resolution is async (esbuild on Node), but the render pipeline compiles
+// synchronously. The map is filled by preloadPageImports in an async context and
+// read synchronously at compile time.
+const importCache = new Map<string, Record<string, unknown>>();
+
+/** The imports already resolved for this page file, or {}. */
+export function pageImportsSync(filePath: string): Record<string, unknown> {
+  return importCache.get(filePath) ?? {};
+}
+
+/** Resolve (and cache) the imports of each page file. Safe to call repeatedly. */
+export async function preloadPageImports(files: string[], rootDir: string): Promise<void> {
+  for (const f of files) {
+    if (!f || importCache.has(f)) continue;
+    let src = "";
+    try { src = readFileSync(f, "utf-8"); } catch { importCache.set(f, {}); continue; }
+    importCache.set(f, await resolvePageImports(src, f, rootDir));
+  }
 }

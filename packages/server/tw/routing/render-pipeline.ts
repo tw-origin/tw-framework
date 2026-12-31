@@ -25,7 +25,7 @@
 
 import { readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
-import { compileSync, registerComponentTemplate, collectServerBlocks, encodeServerValues, executeServerBlocks, resolveServerImports, isServerRedirect, isServerNotFound, createServerFetch, wrapJsonErrors, SERVER_FETCH_BUILD_ID, extractVary, varyQuery, canonicalVaryQuery, parsePageCache, collectReferencedNames, secretEnvValues, type CompileResult } from "@tw/compiler";
+import { compileSync, registerComponentTemplate, collectServerBlocks, encodeServerValues, executeServerBlocks, resolveServerImports, isServerRedirect, isServerNotFound, createServerFetch, wrapJsonErrors, SERVER_FETCH_BUILD_ID, extractVary, varyQuery, canonicalVaryQuery, parsePageCache, collectReferencedNames, secretEnvValues, type CompileResult, pageImportsSync, preloadPageImports } from "@tw/compiler";
 import { maskSourceStringsAndComments, sha256, extractCacheDirective, resolveCache, readCacheProfilesSync, type ResolvedCache } from "@tw/shared";
 import { executeRouteHandler } from "./twm-loader";
 import type {
@@ -196,12 +196,31 @@ export class RenderPipeline {
    * @returns RouteRenderResult with complete HTML
    */
   async renderWithServerBlocks(pathname: string, request: Request): Promise<RouteRenderResult> {
-    if (!this.serverBlocksFlag) return this.render(pathname);
+    if (!this.serverBlocksFlag) {
+      // Server blocks are off, but a page's imports still have to be resolved
+      // before the synchronous compile.
+      const t0 = this.getRouteTree();
+      const m0 = t0 ? matchRoute(t0, pathname) : null;
+      const c0: any = m0 ? resolveLayoutChain(m0) : null;
+      const pf0: string | undefined = c0?.page?.absolutePath;
+      if (pf0) {
+        await preloadPageImports(
+          [pf0, ...(c0?.layouts ?? []).map((l: any) => l?.absolutePath)].filter(Boolean),
+          this.rootDir,
+        );
+      }
+      return this.render(pathname);
+    }
     const tree = this.getRouteTree();
     const match = tree ? matchRoute(tree, pathname) : null;
     const ctx: any = match ? resolveLayoutChain(match) : null;
     const pageFile: string | undefined = ctx?.page?.absolutePath;
     if (!pageFile) return this.render(pathname);
+    // Import resolution is async; compileFile is not. Preload for this chain.
+    await preloadPageImports(
+      [pageFile, ...(ctx?.layouts ?? []).map((l: any) => l?.absolutePath)].filter(Boolean),
+      this.rootDir,
+    );
 
     // Enumerated dynamic route: a slug that `params.twm` never generated is a
     // 404, not a 200 rendering the page's fallback branch.
@@ -927,6 +946,7 @@ export class RenderPipeline {
       diagnostics: false,
       transforms: true,
       stateVars,
+      imports: pageImportsSync(file.absolutePath),
       serverBlocks: true,
     });
 

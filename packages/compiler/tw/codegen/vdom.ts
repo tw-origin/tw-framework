@@ -383,7 +383,15 @@ export function generate(program: Program, stateVars?: Record<string, string>, g
   if (stateVars) ctx.stateVars = stateVars;
   // The page's imported helpers: an interpolation may call one
   // (`{greet('Suraj')}`). They reach the evaluator through setEvalBindings.
-  if (genOpts?.imports) { ctx.imports = genOpts.imports; setEvalBindings(genOpts.imports); }
+  if (genOpts?.imports) {
+    ctx.imports = genOpts.imports;
+    setEvalBindings(genOpts.imports);
+    // An imported constant is usable in an interpolation (`{SAFE_VAL}`).
+    // Interpolation reads state vars as strings, so a scalar import joins them.
+    for (const [k, v] of Object.entries(genOpts.imports)) {
+      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") ctx.stateVars[k] = String(v);
+    }
+  }
   else setEvalBindings({});
   // compiler.scopedStyles: false keeps `.module.tss` classes global.
   if (genOpts && genOpts.scopedStyles === false) ctx.scopedStyles = false;
