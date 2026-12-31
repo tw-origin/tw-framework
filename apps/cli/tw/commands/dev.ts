@@ -988,7 +988,8 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
           // `experimental.serverBlocks` is what makes the parser emit ServerBlock
           // directives at all -- without it collectServerBlocks() below always
           // came back empty and the block never ran in dev.
-          let result = compileSync(source, { filePath: twFile, stateVars: resolved.params, experimental: { serverBlocks: true } } as any);
+          const devImports = await (await import("@tw/compiler")).resolvePageImports(source, twFile, rootDir);
+          let result = compileSync(source, { filePath: twFile, stateVars: resolved.params, imports: devImports, experimental: { serverBlocks: true } } as any);
           // Dev parity: `tw serve` runs the page's `server { }` blocks before
           // rendering. Dev skipped them, so a throwing block was invisible here
           // and the page rendered without its server data. Run them, and on
@@ -1025,7 +1026,7 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
                   params: resolved.params ?? {},
                   ..._c.encodeServerValues(values),
                 };
-                result = compileSync(source, { filePath: twFile, stateVars: merged, experimental: { serverBlocks: true } } as any);
+                result = compileSync(source, { filePath: twFile, stateVars: merged, imports: devImports, experimental: { serverBlocks: true } } as any);
               }
             }
           } catch (e: any) {
