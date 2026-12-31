@@ -618,7 +618,12 @@ export function checkLoopIterables(program: Program, filePath: string, diags: Di
  *  interpolation references a name that is neither state, a loop variable,
  *  nor a common builtin. (Route params cannot be known statically, so this
  *  stays a WARNING, never an error.) */
-export function checkUnknownStateVars(program: Program, filePath: string, diags: Diagnostic[]): void {
+export function checkUnknownStateVars(
+  program: Program,
+  filePath: string,
+  diags: Diagnostic[],
+  resolvedImports?: Set<string>,
+): void {
   const known = new Set<string>();
   for (const decl of collectStateDecls(program)) known.add(decl.name);
   // Names a server block declares become template state at render time, so an
@@ -631,11 +636,15 @@ export function checkUnknownStateVars(program: Program, filePath: string, diags:
     // An imported helper is resolved at build time and its call renders, so
     // flagging it as "cannot be evaluated" was a false positive.
     if (d && d.type === "ImportDirective" && !d.isTypeOnly) {
-      if (d.defaultImport) known.add(String(d.defaultImport));
-      if (d.namespaceImport) known.add(String(d.namespaceImport));
+      // When the caller resolved the page's imports, only a name that actually
+      // arrived counts as known -- otherwise a missing export or a module that
+      // could not be read rendered its source text with no diagnostic.
+      const add = (nm: string) => { if (!resolvedImports || resolvedImports.has(nm)) known.add(nm); };
+      if (d.defaultImport) add(String(d.defaultImport));
+      if (d.namespaceImport) add(String(d.namespaceImport));
       for (const it of (d.items ?? [])) {
         const nm = String(it).split(/\s+as\s+/).pop()?.trim();
-        if (nm) known.add(nm);
+        if (nm) add(nm);
       }
     }
   }

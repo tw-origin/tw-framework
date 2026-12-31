@@ -289,7 +289,7 @@ export async function compile(source: string, opts?: CompileOptions): Promise<Co
   let diagnostics: Diagnostic[] = [];
   if (opts?.diagnostics !== false) {
     const { diagnose } = await import("./diagnostics");
-    diagnostics = diagnose(ast, filePath);
+    diagnostics = diagnose(ast, filePath, opts?.imports ? new Set(Object.keys(opts.imports)) : undefined);
     // Merge parser errors (syntax + validation, e.g. invalid render mode).
     const parseErrors = (parseResult as any).errors ?? [];
     for (const err of parseErrors) {
@@ -377,7 +377,7 @@ export function compileSync(source: string, opts?: CompileOptions): CompileResul
 
   let diagnostics: Diagnostic[] = [];
   if (opts?.diagnostics !== false) {
-    diagnostics = diagnose(ast, filePath);
+    diagnostics = diagnose(ast, filePath, opts?.imports ? new Set(Object.keys(opts.imports)) : undefined);
     // Merge parser errors (syntax + validation, e.g. invalid render mode)
     // -- previously these never surfaced in compileSync diagnostics.
     const parseErrors = (parseResult as any).errors ?? [];

@@ -78,3 +78,23 @@ describe("tw build", () => {
     expect((r.stdout ?? "") + (r.stderr ?? "")).not.toContain("TW1007");
   }, 90000);
 });
+
+describe("an import that did not resolve warns", () => {
+  const src = 'import { shout } from "../utils/helpers"\n\npage { title "t" render static }\n\np "v: {shout(\'hi\')}"\n';
+  const constSrc = 'import { SAFE_VAL } from "../utils/helpers"\n\npage { title "t" render static }\n\np "v: {SAFE_VAL}"\n';
+
+  test("a call whose binding never arrived warns TW098", () => {
+    const r = compileSync(src, { filePath: "page.tw", imports: {} } as any);
+    expect((r.diagnostics ?? []).map((d: any) => d.code)).toContain("TW098");
+  });
+
+  test("a constant whose binding never arrived warns TW096", () => {
+    const r = compileSync(constSrc, { filePath: "page.tw", imports: {} } as any);
+    expect((r.diagnostics ?? []).map((d: any) => d.code)).toContain("TW096");
+  });
+
+  test("a resolved import does not warn", () => {
+    const r = compileSync(src, { filePath: "page.tw", imports: { shout: (s: string) => s } } as any);
+    expect((r.diagnostics ?? []).map((d: any) => d.code)).not.toContain("TW098");
+  });
+});
