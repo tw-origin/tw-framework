@@ -163,7 +163,7 @@ tw plugin install tw-plugin-analytics
 ```
 
 That installs the package with your project's package manager and adds it to
-`plugins` in `tw.config.ts`. Start the server with Bun:
+`plugins` in `tw.config.ts`. Start the server:
 
 ```bash
 tw serve

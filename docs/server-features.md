@@ -13,7 +13,7 @@ tw serve --port 8080
 tw serve --host 127.0.0.1
 ```
 
-The production server (Bun) serves the built output: pages, `.twm` API routes, middleware, and static assets — one process for the whole app.
+The production server (`tw serve`) serves the built output: pages, `.twm` API routes, middleware, and static assets — one process for the whole app. It runs on Bun and on Node 18+.
 
 ---
 
@@ -138,7 +138,7 @@ curl -s -o /dev/null -w "%{http_code}" "localhost:8123/../etc/passwd"  # rejecte
 
 ## Node Adapter — Static Serving Without Bun
 
-`tw adapter node` generates a zero-dependency Node 18+ server with the same feature set for static output — clean URLs, ETag/304, gzip, Range, SPA fallback, immutable caching and the security blocklist. When the full server (APIs, middleware) is needed, run `tw serve` on Bun or use the Bun adapter. See [Deployment Adapters](./deployment-adapters.md).
+`tw adapter node` generates a zero-dependency Node 18+ server with the same feature set for static output — clean URLs, ETag/304, gzip, Range, SPA fallback, immutable caching and the security blocklist. When the full server (APIs, middleware) is needed, run `tw serve` (Bun or Node) or use the Bun adapter. See [Deployment Adapters](./deployment-adapters.md).
 
 ---
 

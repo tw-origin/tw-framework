@@ -1,6 +1,6 @@
 # TW Framework — Guide: Self-Hosting on a VPS
 
-This guide covers one thing completely: running a TW app on your own server — the full server with Bun, the zero-dependency Node static server, and nginx/Caddy in front.
+This guide covers one thing completely: running a TW app on your own server — the full server with Bun or Node, the zero-dependency Node static server, and nginx/Caddy in front.
 
 ---
 
@@ -8,7 +8,7 @@ This guide covers one thing completely: running a TW app on your own server — 
 
 | Shape | Serves | Files |
 |-------|--------|-------|
-| Full server | pages + `.twm` APIs + middleware | `tw serve` or `tw adapter bun` |
+| Full server | pages + `.twm` APIs + middleware | `tw serve` (Bun or Node) or `tw adapter bun` |
 | Static, zero-dependency | `.tw/` output | `tw adapter node` → `server.mjs` |
 | Static, plain web server | `.tw/` output | `tw adapter nginx` or `tw adapter caddy` |
 

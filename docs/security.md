@@ -286,10 +286,9 @@ What it cannot see, and never will:
 | TW316 | info | the `@tw/client-safe` marker on a file that carries a secret-shaped value |
 | TW317 | warning | a secret environment value found verbatim in the client bundle |
 
-**All of these are warnings or info, none is an error.** `tw build` has no
-`--ignore` escape hatch yet, so a build-breaking check would be a behaviour
-change. TW311 covers the only two shapes that are unambiguous, and it is still a
-warning until build can be told to skip a code.
+**All of these are warnings or info, none is an error.** `tw build --ignore TW311`
+can silence a code, but TW311 covers the only two shapes that are unambiguous
+and stays a warning for now.
 
 ### TW317 is dormant today
 

@@ -50,7 +50,7 @@ Generates `server.mjs` — a single-file Node 18+ server with no npm dependencie
 
 Use it for static and pre-rendered output on any host with Node — a VPS, a container platform, shared hosting with Node support.
 
-For the **full** server (`.twm` API routes, middleware, SSR per request), use the Bun adapter or run `tw serve`.
+For the **full** server (`.twm` API routes, middleware, SSR per request), use the Bun adapter or run `tw serve` (Bun or Node).
 
 ---
 

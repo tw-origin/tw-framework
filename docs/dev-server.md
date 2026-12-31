@@ -10,7 +10,7 @@ This document covers one thing completely: `tw dev` — the development server, 
 tw dev
 ```
 
-Serves at `http://localhost:3000` by default. Runs with Bun.
+Serves at `http://localhost:3000` by default. Runs on Bun, or on Node when Bun is not installed.
 
 | Flag | Effect |
 |------|--------|
