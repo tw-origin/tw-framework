@@ -137,7 +137,10 @@ export class SignalHub {
     if (!NAME_RE.test(name)) return "signal name has invalid characters";
     if (value === undefined) return "signal value is undefined";
     try {
-      const size = typeof value === "string" ? value.length : JSON.stringify(value)?.length ?? 0;
+      // Real UTF-8 bytes, not string length: a 64 KB string of multi-byte
+      // characters is far more than 64k code units.
+      const raw = typeof value === "string" ? value : JSON.stringify(value) ?? "";
+      const size = new TextEncoder().encode(raw).length;
       if (size > MAX_VALUE_BYTES) return "signal value exceeds " + MAX_VALUE_BYTES + " bytes";
     } catch { return "signal value is not serializable" }
     return null;
