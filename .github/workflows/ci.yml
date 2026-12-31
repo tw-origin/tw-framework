@@ -186,6 +186,12 @@ jobs:
       - name: Examples and scaffold emit only real CSS properties
         run: bun scripts/check-tss-tokens.ts
 
+      # A doc line that was true once and is not any more (a release-era
+      # promise, a stale document count, an old size claim) is documentation
+      # that lies, so it fails here.
+      - name: Docs have not drifted
+        run: bun scripts/check-docs-drift.ts
+
       - name: Every example builds
         run: |
           for dir in examples/*/; do
