@@ -6,7 +6,7 @@ This guide covers one thing completely: putting a TW app on Vercel — setup, co
 
 ## What Vercel Serves
 
-The Vercel adapter serves the **static build output** (`.tw/`) on Vercel's CDN: static pages, pre-rendered island shells, assets and chunks. SSR-per-request pages, `.twm` API routes and middleware need a running server — for those, run the [Docker](./guide-railway.md)-style container platforms or the [Bun](./guide-self-hosted.md) server.
+With static pages only, the Vercel adapter serves the **static build output** (`.tw/`) on Vercel's CDN: static pages, pre-rendered island shells, assets and chunks. When the build has SSR-per-request pages, `.twm` API routes or middleware, `tw adapter vercel` writes a serverless config instead and the full TW server runs as a Vercel function.
 
 ---
 

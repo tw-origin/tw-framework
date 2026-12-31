@@ -11,7 +11,7 @@ Ask one question: **does the app serve `.twm` API routes or middleware-protected
 | Answer | You need | Platforms |
 |--------|----------|-----------|
 | No — pages are static or pre-rendered (`render static`, `render island`) | Static hosting of the `.tw/` output | Netlify, Cloudflare Pages, GitHub Pages, Firebase, S3+CloudFront, any web server |
-| Yes — `render ssr` pages, `.twm` APIs, middleware auth | A running TW server | Vercel (with config), Railway, Render, Fly, DigitalOcean, Docker anywhere, VPS with Bun |
+| Yes — `render ssr` pages, `.twm` APIs, middleware auth | A running TW server | Vercel (with config), Railway, Render, Fly, DigitalOcean, Docker anywhere, VPS (Bun or Node) |
 | Mixed — static pages + a few APIs | Full server (simplest), or static + separate API host | Full server recommended |
 
 `tw serve` runs the complete app — pages, APIs, middleware — in one process. The static adapters serve the pre-built `.tw/` directory.

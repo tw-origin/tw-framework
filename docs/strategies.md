@@ -25,8 +25,7 @@ project.
 "Live" means the option is wired end to end and tested. "Landing" means the
 field is defined, validated, reported by `tw doctor` and covered by the
 compatibility rules — the engine behind it is still being built, so
-selecting it does not change behaviour yet. Every row reaches **live** before
-2.0.0 ships; this column is the honest status until then.
+selecting it does not change behaviour yet. Every row reaches **live** before it is documented as stable; this column is the honest status until then.
 
 ## Setting them
 

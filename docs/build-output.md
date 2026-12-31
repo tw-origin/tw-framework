@@ -91,7 +91,7 @@ Never edit files inside `.tw/` — the next build overwrites them. `.tw/` belong
 ## Serving the Output
 
 ```bash
-tw serve                  # production server (Bun) — pages + APIs + middleware
+tw serve                  # production server (Bun or Node) — pages + APIs + middleware
 tw adapter node           # generate a zero-dependency Node server for static output
 tw adapter docker         # generate Dockerfiles
 ```

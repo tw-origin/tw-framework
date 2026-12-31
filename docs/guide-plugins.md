@@ -143,7 +143,7 @@ The `plugins: [...]` list in `tw.config.ts` **is** the source of truth — open 
 
 ### One rule for no-terminal deploys
 
-`tw serve` needs the Bun runtime — platforms running the static output do not execute plugins at all. If your plugin must run, deploy with the full-server path: the Docker adapter on Railway/Render/Fly, or a VPS with `tw serve`. See [Choosing a Platform](./guide-deployment-choose.md).
+Plugins load at serve time on Bun and on Node — platforms that serve the static output only do not execute them at all. If your plugin must run, deploy with the full-server path: the Docker adapter on Railway/Render/Fly, or a VPS with `tw serve`. See [Choosing a Platform](./guide-deployment-choose.md).
 
 ---
 
@@ -326,7 +326,7 @@ Checklist before shipping a site with plugins:
 | `Plugin not found, skipped` | file missing or named differently | the list entry must match `plugins/<name>.ts` |
 | `Plugin skipped (no name export)` | file has no default export with a `name` | end with `export default { name: ..., setup(api) {...} }` |
 | `Plugin disabled after error` | it threw — by design | read the error message; fix or remove the plugin |
-| Works locally, nothing on the platform | platform serves static output only | plugins need `tw serve` (Bun) — Docker/VPS platform, see [Choosing a Platform](./guide-deployment-choose.md) |
+| Works locally, nothing on the platform | platform serves static output only | plugins need a running TW server (`tw serve`, Bun or Node) — Docker/VPS platform, see [Choosing a Platform](./guide-deployment-choose.md) |
 | `Plugin already registered` | two files with the same `name` | rename one |
 
 ---

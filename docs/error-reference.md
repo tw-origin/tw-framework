@@ -702,7 +702,7 @@ Error TW701: No TW project found in current directory
 ```
 Error TW702: Bun runtime is not installed
 
-  TW Framework requires Bun 1.0+.
+  TW Framework needs Bun 1.0+ or Node 18+.
 
   Install:
     curl -fsSL https://bun.sh/install | bash
