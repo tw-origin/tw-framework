@@ -571,7 +571,10 @@ export class TWServer {
             open: (ws: any) => {
               try {
                 const u = new URL(ws.data?.url ?? "http://localhost/_tw/ws");
-                ws.data.signalClient = attachSignalSocket(ws, u, this.options.staticDir ?? join(this.options.rootDir, ".tw"));
+                const wsCfg = (this.options as any).config?.signalStream;
+                ws.data.signalClient = attachSignalSocket(ws, u,
+                  this.options.staticDir ?? join(this.options.rootDir, ".tw"),
+                  typeof wsCfg?.guard === "function" ? wsCfg.guard : undefined);
               } catch { /* leave the socket unregistered */ }
             },
             message: (ws: any, raw: any) => {
@@ -1000,6 +1003,7 @@ export class TWServer {
     return createSignalStream(request, url, {
       ...(cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : {}),
       staticDir: this.options.staticDir ?? join(this.options.rootDir, ".tw"),
+      ...(typeof cfg?.guard === "function" ? { guard: cfg.guard } : {}),
     });
   }
 
@@ -1202,7 +1206,11 @@ export class TWServer {
     // "long-poll"). Answers with {"v":1,"frames":[...]} straight away when
     // frames are pending, otherwise holds the request open briefly.
     if (pathname === "/_tw/poll") {
-      return createSignalLongPoll(request, url, { staticDir: this.options.staticDir ?? join(this.options.rootDir, ".tw") });
+      const lpCfg = (this.options as any).config?.signalStream;
+      return createSignalLongPoll(request, url, {
+        staticDir: this.options.staticDir ?? join(this.options.rootDir, ".tw"),
+        ...(typeof lpCfg?.guard === "function" ? { guard: lpCfg.guard } : {}),
+      });
     }
 
     // /_tw/signal — v2 client->server push (config-gated, public-only)
