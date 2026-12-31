@@ -158,6 +158,19 @@ export function parseStatements(
             } as unknown as ASTNode;
           }
         }
+        // `n = n + 1` / `n += 1` -- an assignment statement inside a loop body.
+        const assignNext = cursor.peek(1);
+        if (assignNext && ASSIGN_OPERATORS[assignNext.type]) {
+          const assign = parseAssignmentStatement(cursor, errors);
+          if (assign) return assign as unknown as ASTNode;
+        }
+        if (assignNext && assignNext.type === "EQUALS") {
+          errors.add(new CompilerError(
+            "a comparison is not a statement -- use it in a condition, or assign with `=`",
+            token.pos.line, token.pos.col, "TW097", "error",
+          ));
+          return parseText(cursor);
+        }
         // Check if this is a CSS selector (followed by . # or {) or just text content
         const nextTok = cursor.peek(1);
         // `meta charset "utf-8"` / `link rel "stylesheet" href "..."` --
@@ -284,6 +297,12 @@ export function parseStatements(
       case "SELF_CLOSE":     cursor.advance(); return null;
       case "EOF":            return null;
       default:
+        if (ASSIGN_OPERATORS[token.type]) {
+          errors.add(new CompilerError(
+            "assignment needs a name on the left -- write `n = 1`, not `= 1`",
+            token.pos.line, token.pos.col, "TW097", "error",
+          ));
+        }
         cursor.advance();
         return null;
     }
@@ -1643,6 +1662,62 @@ function parseForStatement(
   node.indexName = indexName;
   node.body = forBody;
   return node;
+}
+
+
+// --- Assignment Statement ------------------------------------------------------
+
+const ASSIGN_OPERATORS: Record<string, "=" | "+=" | "-=" | "*=" | "/=" | "%="> = {
+  ASSIGN: "=",
+  PLUS_ASSIGN: "+=",
+  MINUS_ASSIGN: "-=",
+  MULTIPLY_ASSIGN: "*=",
+  DIVIDE_ASSIGN: "/=",
+  MODULO_ASSIGN: "%=",
+};
+
+/**
+ * `n = n + 1` inside a loop body. The value runs to the end of the statement --
+ * a newline, the closing brace, or EOF.
+ */
+function parseAssignmentStatement(
+  cursor: TokenCursor,
+  errors: ErrorCollector,
+): ASTNode | null {
+  const nameTok = cursor.advance();
+  const opTok = cursor.advance();
+  const operator = ASSIGN_OPERATORS[opTok.type];
+  let value = "";
+  let prevWS = false;
+  let lastLine = opTok.pos.line;
+  while (!cursor.done) {
+    const t = cursor.peek();
+    if (!t || t.type === "EOF" || t.type === "RBRACE" || t.type === "NEWLINE") break;
+    // The lexer drops newlines, so a line change is the end of the statement.
+    if (t.pos.line > lastLine) break;
+    const raw = (t as any).raw ?? t.value;
+    if (value && prevWS) value += " ";
+    value += raw;
+    prevWS = !!(t as any).followedByWhitespace;
+    lastLine = t.pos.line;
+    cursor.advance();
+  }
+  value = value.trim();
+  if (!value) {
+    errors.add(new CompilerError(
+      `assignment to "${String(nameTok.value)}" has no value on the right`,
+      nameTok.pos.line, nameTok.pos.col, "TW097", "error",
+    ));
+    return null;
+  }
+  return {
+    type: "Assignment",
+    name: String(nameTok.value),
+    operator,
+    value,
+    line: nameTok.pos.line,
+    col: nameTok.pos.col,
+  } as unknown as ASTNode;
 }
 
 // --- While Statement -----------------------------------------------------------

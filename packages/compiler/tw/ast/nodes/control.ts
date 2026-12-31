@@ -35,6 +35,17 @@ export interface WhileNode extends BaseNode {
   body: ASTNode[];
 }
 
+/**
+ * `n = n + 1` inside a loop body. Runs at build time and renders nothing --
+ * the loop reads the updated value on its next pass.
+ */
+export interface AssignmentNode extends BaseNode {
+  type: "Assignment";
+  name: string;
+  operator: "=" | "+=" | "-=" | "*=" | "/=" | "%=";
+  value: string;
+}
+
 export interface SwitchNode extends BaseNode {
   type: "Switch";
   expression: string;
