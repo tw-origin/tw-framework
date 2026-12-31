@@ -31,7 +31,7 @@ export function createDiagnostic(
 
 
 
-export function diagnose(program: Program, filePath: string): Diagnostic[] {
+export function diagnose(program: Program, filePath: string, resolvedImports?: Set<string>): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
 
   // Rule: check HTML tags
@@ -61,7 +61,7 @@ export function diagnose(program: Program, filePath: string): Diagnostic[] {
   // silent-garbage guards
   checkStateLiterals(program, filePath, diagnostics);
   checkLoopIterables(program, filePath, diagnostics);
-  checkUnknownStateVars(program, filePath, diagnostics);
+  checkUnknownStateVars(program, filePath, diagnostics, resolvedImports);
   checkWhileComparisons(program, filePath, diagnostics);
   checkDuplicateDefaultSlots(program, filePath, diagnostics);
 
