@@ -1255,7 +1255,12 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
       const u = new URL(req.url);
       if (u.pathname === "/_tw/stream") {
         const { createSignalStream } = await import("../../../../packages/server/tw/routing/signal-stream.ts");
-        return createSignalStream(req, u, devSigCfg ? { maxClients: devSigCfg.maxClients, maxHistory: devSigCfg.maxHistory } : undefined);
+        return createSignalStream(req, u, {
+          ...(devSigCfg ? { maxClients: devSigCfg.maxClients, maxHistory: devSigCfg.maxHistory } : {}),
+          ...(typeof (devSigCfg as any)?.guard === "function" ? { guard: (devSigCfg as any).guard } : {}),
+          // dev only: say why a signal was withheld so a broken guard is visible
+          onDeny: (name: string) => console.log("  [tw] signal guard denied: " + name),
+        });
       }
       if (u.pathname === "/_tw/signal" && req.method === "POST") {
         const { writeSignalFromClient } = await import("../../../../packages/server/tw/routing/signal-stream.ts");

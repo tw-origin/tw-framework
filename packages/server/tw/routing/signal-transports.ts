@@ -12,7 +12,8 @@
  * The hub itself is transport-agnostic: every transport just registers a
  * client, overrides `send`, and unregisters on close.
  */
-import { getSignalHub, sseFrameWithId, loadPageSignals } from "./signal-stream";
+import { getSignalHub, sseFrameWithId, loadPageSignals, resolveAllowedSignals } from "./signal-stream";
+import type { SignalGuard } from "./signal-stream";
 
 export type SignalTransportName = "sse" | "ws" | "long-poll";
 
@@ -49,7 +50,7 @@ export function parseStreamQuery(request: Request, url: URL) {
 export async function createSignalLongPoll(
   request: Request,
   url: URL,
-  opts?: { maxWaitMs?: number; staticDir?: string },
+  opts?: { maxWaitMs?: number; staticDir?: string; guard?: SignalGuard; onDeny?: (name: string) => void },
 ): Promise<Response> {
   const hub = getSignalHub();
 
@@ -67,11 +68,20 @@ export async function createSignalLongPoll(
   const page = loadPageSignals(opts?.staticDir, route);
   const frames: string[] = [];
 
+  // The guard runs once per connection, for every name this client could see.
+  const allowed = await resolveAllowedSignals(
+    opts?.guard,
+    request,
+    [...declared.keys(), ...hub.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+    opts?.onDeny,
+  );
+
   // Resume frames (replay or snapshot) are returned straight away.
-  for (const p of hub.connectPayloads(since, declared, session, page)) frames.push(p);
+  for (const p of hub.connectPayloads(since, declared, session, page, allowed)) frames.push(p);
 
   const maxWaitMs = opts?.maxWaitMs ?? 25_000;
   const client = hub.register(declared, session);
+  client.allowed = allowed;
   try {
     if (frames.length === 0) {
       await new Promise<void>((resolve) => {
@@ -93,12 +103,17 @@ export async function createSignalLongPoll(
  * path calls `attachSignalSocket(ws, url)` once per connection.
  * Returns the hub client so the caller can unregister it on close.
  */
-export function attachSignalSocket(ws: { send(data: string): void; close(): void }, url: URL, staticDir?: string) {
+export function attachSignalSocket(
+  ws: { send(data: string): void; close(): void },
+  url: URL,
+  staticDir?: string,
+  guard?: SignalGuard,
+  onDeny?: (name: string) => void,
+) {
   const hub = getSignalHub();
-  const { since, declared, session, route } = parseStreamQuery(
-    { headers: { get: () => null } } as unknown as Request,
-    url,
-  );
+  const request = { headers: { get: () => null } } as unknown as Request;
+  const { since, declared, session, route } = parseStreamQuery(request, url);
+  const page = loadPageSignals(staticDir, route);
 
   const client = hub.register(declared, session);
   client.send = (payload: string) => {
@@ -107,8 +122,21 @@ export function attachSignalSocket(ws: { send(data: string): void; close(): void
   client.close = () => { try { ws.close(); } catch { /* already closed */ } };
 
   // Resume: replay missed frames, else one snapshot.
-  for (const p of hub.connectPayloads(since, declared, session, loadPageSignals(staticDir, route))) client.send(p);
-
+  if (!guard) {
+    for (const p of hub.connectPayloads(since, declared, session, page)) client.send(p);
+    return client;
+  }
+  // A guard is async, so the snapshot waits for its answer.
+  void (async () => {
+    const allowed = await resolveAllowedSignals(
+      guard,
+      request,
+      [...declared.keys(), ...hub.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+      onDeny,
+    );
+    client.allowed = allowed;
+    for (const p of hub.connectPayloads(since, declared, session, page, allowed)) client.send(p);
+  })();
   return client;
 }
 

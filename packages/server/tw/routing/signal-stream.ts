@@ -40,9 +40,19 @@ export interface SignalStreamClient {
   declared: Map<string, string>;
   /** session key (tw_session cookie) for per-user private delivery */
   session?: string;
+  /** names the config guard allowed for this connection (undefined = no guard) */
+  allowed?: Set<string>;
   send: (payload: string) => void;
   close: () => void;
 }
+
+/**
+ * Per-signal access check from tw.config.ts:
+ *   signalStream: { async guard(name, request) { return ... } }
+ * Deny is silent: that one signal is filtered out, the rest of the stream
+ * carries on.
+ */
+export type SignalGuard = (name: string, request: Request) => boolean | Promise<boolean>;
 
 interface HistoryEntry {
   seq: number;
@@ -199,6 +209,7 @@ export class SignalHub {
     declared: Map<string, string>,
     session?: string,
     page?: { defaults?: Record<string, any>; kinds?: Record<string, string> },
+    allowed?: Set<string>,
   ): string[] {
     const out: string[] = [];
     // v2: a FRESH client (no sequence yet) gets ONE snapshot frame instead
@@ -213,10 +224,11 @@ export class SignalHub {
       const snap: Record<string, any> = {};
       for (const [name, value] of this.values) {
         if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) })
-            && this.deliversTo(declared, [name])) snap[name] = value;
+            && this.deliversTo(declared, [name], allowed)) snap[name] = value;
       }
       for (const [name, value] of Object.entries(page?.defaults ?? {})) {
         if (name in snap) continue;
+        if (allowed && !allowed.has(name)) continue;
         const kind = page?.kinds?.[name] ?? this.kinds.get(name) ?? "public";
         // A private signal's default goes only to a client that declares it.
         if (kind !== "public" && !declared.has(name)) continue;
@@ -229,7 +241,7 @@ export class SignalHub {
       since <= this.seq && this.history.length > 0 && since >= this.history[0].seq - 1;
     if (hasCoverage) {
       for (const entry of this.history) {
-        if (entry.seq > since && this.sessionMatches(session, entry) && this.deliversTo(declared, entry.names)) {
+        if (entry.seq > since && this.sessionMatches(session, entry) && this.deliversTo(declared, entry.names, allowed)) {
           out.push(entry.payload);
         }
       }
@@ -238,7 +250,7 @@ export class SignalHub {
       const snap: Record<string, any> = {};
       for (const [name, value] of this.values) {
         if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) })
-            && this.deliversTo(declared, [name])) snap[name] = value;
+            && this.deliversTo(declared, [name], allowed)) snap[name] = value;
       }
       if (Object.keys(snap).length > 0) {
         out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
@@ -258,11 +270,19 @@ export class SignalHub {
     return entry.session === clientSession;
   }
 
-  private deliversTo(declared: Map<string, string>, names: string[]): boolean {
+  private deliversTo(declared: Map<string, string>, names: string[], allowed?: Set<string>): boolean {
     return names.some((n) => {
+      // The config guard, when set, decides for every name -- it can deny a
+      // public signal that the kind rule would have sent.
+      if (allowed && !allowed.has(n)) return false;
       const kind = this.kinds.get(n) ?? "public";
       return kind === "public" || declared.has(n);
     });
+  }
+
+  /** Every signal name the hub knows about (values and kinds). */
+  knownSignalNames(): string[] {
+    return [...new Set([...this.values.keys(), ...this.kinds.keys()])];
   }
 
   private flush(): void {
@@ -282,7 +302,7 @@ export class SignalHub {
     if (this.history.length > this.historyLimit) this.history.shift();
     for (const client of this.clients.values()) {
       if (this.sessionMatches(client.session, { names, session })
-          && this.deliversTo(client.declared, names)) client.send(payload);
+          && this.deliversTo(client.declared, names, client.allowed)) client.send(payload);
     }
   }
 
@@ -372,10 +392,37 @@ export function loadPageSignals(
   return res;
 }
 
+
+/**
+ * Ask the config guard about every signal name this connection could receive.
+ * Returns undefined when no guard is configured (every signal stays public).
+ */
+export async function resolveAllowedSignals(
+  guard: SignalGuard | undefined,
+  request: Request,
+  names: Iterable<string>,
+  onDeny?: (name: string) => void,
+): Promise<Set<string> | undefined> {
+  if (!guard) return undefined;
+  const allowed = new Set<string>();
+  for (const name of new Set(names)) {
+    let ok = false;
+    try {
+      // `=== true` matters: an async guard returns a Promise, which is truthy.
+      ok = (await guard(name, request)) === true;
+    } catch {
+      ok = false; // a throwing guard denies
+    }
+    if (ok) allowed.add(name);
+    else onDeny?.(name);
+  }
+  return allowed;
+}
+
 export function createSignalStream(
   request: Request,
   url: URL,
-  opts?: { maxClients?: number; maxHistory?: number; staticDir?: string },
+  opts?: { maxClients?: number; maxHistory?: number; staticDir?: string; guard?: SignalGuard; onDeny?: (name: string) => void },
 ): Response {
   const hub = getSignalHub();
   if (opts && (!(hub as any).__cfg)) {
@@ -427,8 +474,18 @@ export function createSignalStream(
   let registered: any = null;
   let keepAlive: ReturnType<typeof setInterval> | null = null;
   const stream = new ReadableStream({
-    start(controller) {
+    async start(controller) {
+      // The guard runs once per connection, for every name this client could
+      // receive (declared names, hub values and the page's own defaults).
+      const page = loadPageSignals(opts?.staticDir, url.searchParams.get("route") ?? undefined);
+      const allowed = await resolveAllowedSignals(
+        opts?.guard,
+        request,
+        [...declared.keys(), ...hub.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+        opts?.onDeny,
+      );
       const client = hub.register(declared, session);
+      client.allowed = allowed;
       registered = client;
       const cleanup = () => {
         if (keepAlive) clearInterval(keepAlive);
@@ -440,8 +497,7 @@ export function createSignalStream(
       };
       client.close = cleanup;
       // Resume: replay missed updates or send a fresh snapshot
-      const page = loadPageSignals(opts?.staticDir, url.searchParams.get("route") ?? undefined);
-      for (const payload of hub.connectPayloads(since, declared, session, page)) {
+      for (const payload of hub.connectPayloads(since, declared, session, page, allowed)) {
         try { controller.enqueue(sse(payload)); } catch { break; }
       }
       // Keep-alive comment every 25s so proxies do not idle the connection
