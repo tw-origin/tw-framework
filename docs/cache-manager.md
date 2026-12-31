@@ -4,6 +4,8 @@ This document covers one thing completely: the key/value cache exported by `@tw/
 
 ---
 
+The store is an in-process `Map` — see [cache-internals.md](./cache-internals.md) for its limits and eviction.
+
 ## Basic Operations
 
 ```twm

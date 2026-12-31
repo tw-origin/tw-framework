@@ -83,3 +83,7 @@ which is the gap in the usual implementation.
 ```ts
 await verifyDraftCookie(value, secret);   // true / false
 ```
+
+---
+
+Where the server cache lives, how big it is and what happens on eviction: [cache-internals.md](./cache-internals.md).
