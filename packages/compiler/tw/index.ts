@@ -3,6 +3,7 @@ import { transformHoistDirectives, transformMarkVDOM, transformSSRAttributes, tr
 import { optimize, DEFAULT_OPTS, minifyJS as minifyJSOut } from "./optimizer";
 import { generate, resetSuspenseCounter, minifyHTML as minifyHTMLOut, minifyCSS as minifyCSSOut, getComponentRegistry, generateSourceMap } from "./codegen";
 import { diagnose } from "./diagnostics";
+export { resolvePageImports } from "./page-imports";
 import type { Diagnostic } from "./diagnostics/types";
 import { checkServerBlocks } from "./server-blocks";
 /**
