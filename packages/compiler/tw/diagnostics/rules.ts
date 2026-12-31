@@ -690,12 +690,25 @@ export function checkUnknownStateVars(program: Program, filePath: string, diags:
 }
 
 
+
+function hasAssignmentNode(nodes: any): boolean {
+  if (!Array.isArray(nodes)) return false;
+  for (const n of nodes) {
+    if (!n) continue;
+    if (n.type === "Assignment") return true;
+    if (hasAssignmentNode(n.body)) return true;
+  }
+  return false;
+}
+
 /** `while n < 3` renders the body exactly once under static SSR
  *  semantics (state cannot mutate during codegen). Warn so nobody expects
  *  a loop. */
 export function checkWhileComparisons(program: Program, filePath: string, diags: Diagnostic[]): void {
   forEachNode(program, (node: any) => {
     if (!node || node.type !== "While") return;
+    // A body that assigns can turn the condition false -- the loop really runs.
+    if (hasAssignmentNode(node.body)) return;
     const cond = String(node.condition ?? "");
     if (/[<>=!]/.test(cond)) {
       diags.push(createDiagnostic("TW097", node.line, node.col, filePath,

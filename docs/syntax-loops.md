@@ -123,6 +123,29 @@ while loading {
 
 `while` renders its body while the condition is truthy. The condition is a bare expression like `if`. In the browser, the block re-evaluates when `loading` changes.
 
+### Assigning Inside a Loop
+
+A loop body can change state at build time:
+
+```tw
+state { n = 0 }
+
+while n < 3 {
+  p "n is {n}"
+  n = n + 1
+}
+```
+
+The assignment runs, the condition is checked again, and the body renders once
+per pass — `<p>n is 0</p><p>n is 1</p><p>n is 2</p>`. The same works in a
+`for` body (`n = n + 1` after each item). Supported forms are `=`, `+=`, `-=`,
+`*=`, `/=` and `%=`; the name has to be a state variable on the page.
+
+A `while` whose body never assigns still renders once and reports TW097, and a
+loop that runs 10000 times without the condition turning false stops with an
+error instead of hanging the build.
+
+
 ---
 
 ## Nesting

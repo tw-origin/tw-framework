@@ -631,6 +631,7 @@ export function generateNode(node: ASTNode, ctx: CodegenContext): string {
     case "Try":          return generateTry(node, ctx);
     case "For":          return generateFor(node as ForNode, ctx);
     case "While":        return generateWhile(node as WhileNode, ctx);
+    case "Assignment":   return ""; // runs inside the loop driver, renders nothing
     case "ScriptBlock":  return generateScriptBlock(node as ScriptBlock, ctx);
     case "StyleBlock":   return generateStyleBlock(node as StyleBlock, ctx);
     case "TwmBlock":     return generateTwmBlock(node as TwmBlock, ctx);
@@ -1316,7 +1317,15 @@ function generateFor(node: ForNode, ctx: CodegenContext): string {
     const raw = items[i];
     childCtx.stateVars[node.varName] = (typeof raw === "object" && raw !== null) ? JSON.stringify(raw) : String(raw);
     if (node.indexName) childCtx.stateVars[node.indexName] = String(i);
-    const itemHtml = node.body.map(c => generateNode(c, childCtx)).join("");
+    const before = { ...ctx.stateVars };
+    const itemOut: string[] = [];
+    renderLoopBody(node.body, childCtx, itemOut);
+    const itemHtml = itemOut.join("");
+    // An assignment inside the body updates the page state, not just this pass.
+    for (const k of Object.keys(childCtx.stateVars)) {
+      if (k === node.varName || k === node.indexName) continue;
+      if (childCtx.stateVars[k] !== before[k]) ctx.stateVars[k] = childCtx.stateVars[k];
+    }
     if (i === 0) firstItemHtml = itemHtml;
     html += itemHtml;
   }
@@ -1351,13 +1360,84 @@ function generateFor(node: ForNode, ctx: CodegenContext): string {
   return html;
 }
 
+const LOOP_ITERATION_CAP = 10000;
+
+/** True when a loop body carries an assignment -- the condition can change. */
+function bodyHasAssignment(body: ASTNode[]): boolean {
+  for (const c of body) {
+    if ((c as any)?.type === "Assignment") return true;
+    const inner = (c as any)?.body;
+    if (Array.isArray(inner) && bodyHasAssignment(inner)) return true;
+  }
+  return false;
+}
+
+/** Apply `n = n + 1` to the build-time state. Renders nothing. */
+function applyAssignment(node: any, ctx: CodegenContext): void {
+  const name = String(node.name);
+  const current = ctx.stateVars[name];
+  if (current === undefined) {
+    // One message per name -- a loop would otherwise repeat it every pass.
+    const seen: Set<string> = ((ctx as any).__assignReported ??= new Set<string>());
+    if (seen.has(name)) return;
+    seen.add(name);
+    (ctx.tssWarnings ??= []).push({
+      code: "TW097",
+      severity: "error",
+      message: `assignment to "${name}" -- it is not a state variable on this page`,
+      filePath: "",
+      line: node.line ?? 0,
+      col: node.col ?? 0,
+    } as any);
+    return;
+  }
+  const rhs = evaluate(String(node.value), ctx.stateVars);
+  const a = Number(current);
+  const b = Number(rhs);
+  let out: string;
+  switch (node.operator) {
+    case "+=": out = String(a + b); break;
+    case "-=": out = String(a - b); break;
+    case "*=": out = String(a * b); break;
+    case "/=": out = String(a / b); break;
+    case "%=": out = String(a % b); break;
+    default: out = String(rhs);
+  }
+  ctx.stateVars[name] = out;
+}
+
+/** Render a loop body, applying assignments as it goes. */
+function renderLoopBody(body: ASTNode[], ctx: CodegenContext, out: string[]): void {
+  for (const c of body) {
+    if ((c as any)?.type === "Assignment") applyAssignment(c, ctx);
+    else out.push(generateNode(c, ctx));
+  }
+}
+
 function generateWhile(node: WhileNode, ctx: CodegenContext): string {
-  const condVal = evaluate(node.condition, ctx.stateVars);
-  // Static SSR semantics: state cannot mutate during codegen, so a truthy
-  // `while` would either render nothing (false) or loop forever (true).
-  // Render the body exactly once when the condition is truthy.
-  if (!isTruthy(condVal)) return "";
-  return node.body.map(c => generateNode(c, ctx)).join("");
+  const mutable = bodyHasAssignment(node.body);
+  const out: string[] = [];
+  let passes = 0;
+  for (;;) {
+    if (!isTruthy(evaluate(node.condition, ctx.stateVars))) break;
+    if (passes >= LOOP_ITERATION_CAP) {
+      (ctx.tssWarnings ??= []).push({
+        code: "TW097",
+        severity: "error",
+        message: `while loop ran ${LOOP_ITERATION_CAP} times without the condition turning false`,
+        filePath: "",
+        line: (node as any).line ?? 0,
+        col: (node as any).col ?? 0,
+      } as any);
+      break;
+    }
+    passes++;
+    renderLoopBody(node.body, ctx, out);
+    // A body with no assignment cannot change the condition -- render it once,
+    // which is what a static page has always done.
+    if (!mutable) break;
+  }
+  return out.join("");
 }
 
 function generateScriptBlock(node: ScriptBlock, ctx: CodegenContext): string {

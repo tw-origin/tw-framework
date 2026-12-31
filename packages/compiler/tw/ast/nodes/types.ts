@@ -9,6 +9,7 @@ import type { ElementNode } from "./elements";
 import type { IfNode } from "./control";
 import type { ForNode } from "./control";
 import type { WhileNode } from "./control";
+import type { AssignmentNode } from "./control";
 import type { SwitchNode } from "./control";
 import type { TryNode } from "./control";
 import type { ExpressionNode } from "./expressions";
@@ -126,6 +127,7 @@ export type ASTNode =
   | IfNode
   | ForNode
   | WhileNode
+  | AssignmentNode
   | SwitchNode
   | TryNode
   | ScriptBlock

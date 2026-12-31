@@ -797,13 +797,15 @@ spelling.
 ### TW097 — `while` With a Comparison Renders Once (warning)
 
 ```
-Warning TW097: while with a comparison renders its body ONCE at build time (state cannot mutate during SSR) -- use for loops for repetition
+Warning TW097: while with a comparison renders its body ONCE at build time unless the body assigns to state -- use for loops for repetition
 ```
 
 Server-side rendering evaluates state once; a `while` condition that reads
-state can never change during that pass, so the body is emitted a single
-time. **Fix:** use a `for` loop for repetition, or move the logic into a
-client-side handler where state can actually mutate.
+state cannot change during that pass unless the body assigns to it, so the
+body is emitted a single time. An assignment in the body (`n = n + 1`,
+`n += 1`) runs at build time, the condition is re-checked, and the loop really
+iterates -- no warning then. **Fix:** use a `for` loop for repetition, or move
+the logic into a client-side handler where state can actually mutate.
 
 ---
 
