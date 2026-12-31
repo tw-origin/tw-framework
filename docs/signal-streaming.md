@@ -49,10 +49,43 @@ Every connected browser watching `price` receives the update and the `<h2>` re-r
 | Declaration | Seeded into the page | Streamed | Notes |
 |-------------|---------------------|----------|-------|
 | `publicSignal(v)` | yes | to every client | broadcast; arrays and objects work as initial values |
-| `privateSignal(v)` | yes | to the declaring session | `setSignal(name, v, { request })` scopes delivery to the caller's `tw_session`; without a request, declaring pages receive it |
+| `privateSignal(v)` | yes | to clients that declare it | `setSignal(name, v, { request })` scopes delivery to the caller's `tw_session`; **without `{ request }` any client that sends `?s=<name>` receives it** |
 | `serverOnlySignal(v)` | never | never | no markup, no seed, no manifest entry |
 | `derivedSignal("expr")` | evaluated at build time | never (computed) | recomputed on the client whenever its inputs change |
 | `signal(v)` / plain state | yes | no | ordinary client-side state |
+
+## Guard — Per-Signal Access
+
+`signalStream.guard` in `tw.config.ts` decides, per signal name, whether a
+client may receive it:
+
+```ts
+export default {
+  signalStream: {
+    async guard(name: string, request: Request) {
+      const cookie = request.headers.get("cookie") ?? "";
+      return cookie.includes("tw_session=");
+    },
+  },
+};
+```
+
+- The guard runs once per connection, for every name the client could receive
+  (the names it declared, the hub's values, the page's own defaults). Its
+  answer is kept for that connection.
+- A denied signal is filtered out of the initial snapshot and out of later
+  updates; the rest of the stream carries on. Nothing is sent to say why.
+- A guard that throws denies. The answer is awaited, so an async guard that
+  returns `false` really denies — a `Promise` is never read as a yes.
+- With no `guard`, every signal is public — the behaviour without one.
+- The decision is taken at connect time: a client that logs out keeps the
+  access it had until it reconnects. Close and reopen the stream if access
+  changes mid-session.
+- The guard sees only the name and the request. Per-user data still needs a
+  check inside it that the signal belongs to that user.
+- Middleware is the other door: a `middleware.twm` rule with
+  `match "/_tw/**"` runs for the stream request too and can answer 401. Use
+  the guard for per-signal rules and middleware for the whole endpoint.
 
 ## What the Compiler Emits
 
@@ -86,7 +119,7 @@ data: {"v":1,"seq":1843,"updates":[["price",151.2],["trend","bullish"]]}
 - **Sequence numbers**: every frame carries `seq`; the client tracks the last applied value.
 - **First frame**: a connect (`since=0`) always answers with one snapshot frame, even when the hub holds no value yet — the page's own defaults (`__tw_state`) fill the names the hub has not seen. The client sends `&route=` so the server can find that page.
 - **Resume**: on disconnect the client reconnects with `&since=<lastSeq>`. If the server's history window (1000 frames) still covers the gap, the missed frames replay; otherwise the client receives one snapshot frame (`{"snapshot":{"price":151.2}}`) and continues live.
-- **Permissions**: public updates broadcast to all connected clients; private updates go only to clients whose page declared that signal, and when the push carries `{ request }` (session-scoped), only to clients authenticated as that same session.
+- **Permissions**: a `publicSignal` update goes to every connected client — anyone who can request `/_tw/stream?s=<name>` reads it, with no login and no cookie. A `privateSignal` update is scoped to a session only when the push carries `{ request }`; then the client's `tw_session` cookie must match the caller's. Without `{ request }` it behaves like a public one — the `?s=` list a client sends is not an authorisation check. For secrets or per-user data use `serverOnlySignal`, or `privateSignal` with `{ request }`. A `signalStream.guard` in `tw.config.ts` adds a per-signal check on top of this (see Guard below).
 - **Keep-alive**: a comment frame every 25 seconds keeps proxies from idling the connection.
 
 ## Runtime API
