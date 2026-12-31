@@ -71,7 +71,7 @@ Imports functions and values from `.ts` utility files.
 import { formatDate, slugify } from "@./lib/utils.ts"
 ```
 
-The imported functions are usable inside interpolated expressions and event handler expressions on that page.
+The imported functions are usable inside interpolated expressions and event handler expressions on that page — on a `render static` page, a `render ssr` page and in `tw dev`. An imported constant works the same way: `p "{SAFE_VAL}"` prints its value.
 
 ---
 

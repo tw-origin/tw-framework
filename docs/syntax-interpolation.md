@@ -215,6 +215,7 @@ Style files use their own variable system (`$primary`), not `{state}`. See [TSS 
 "{items.length}"             // property
 "{price * quantity}"         // expression
 "{fn(value)}"                // function call
+"{SAFE_VAL}"                 // imported constant
 href "/blog/{post.slug}"     // in attributes
 title "Page — {name}"        // in page config
 for x in {list} { }           // bare expression (no quotes)
