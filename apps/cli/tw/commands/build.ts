@@ -53,24 +53,37 @@ export function extractRenderMode(src: string): string {
 }
 
 /**
- * CSR shell: the compiled markup ships inert inside a <template>; the
- * browser builds the visible DOM from it (no server HTML in the body).
+ * CSR shell: the served HTML carries an empty root and the script tags only.
+ * The page's markup travels in its own JS file, so view-source shows no page
+ * content -- the browser builds the DOM from that file at boot.
  */
-export function csrifyHtml(html: string): string {
+/** A short, stable name for one shell's markup file. */
+export function csrScriptKey(html: string): string {
+  return createHash("sha1").update(html).digest("hex").slice(0, 10);
+}
+
+export function csrifyHtml(html: string, scriptSrc = "/__tw_csr.js"): { html: string; script: string } {
   const m = /<body[^>]*>([\s\S]*)<\/body>/.exec(html);
-  const markup = m ? m[1].trim() : "";
-  return html.replace(
-    /<body[^>]*>[\s\S]*<\/body>/,
-    [
-      "<body>",
-      '<div id="tw-root"></div>',
-      '<template id="tw-csr-template">' + markup + "</template>",
-      "<script>(function(){var t=document.getElementById('tw-csr-template');",
-      "var r=document.getElementById('tw-root');",
-      "if(t&&r){r.appendChild(t.content.cloneNode(true));t.remove();}})();</script>",
-      "</body>",
-    ].join("\n"),
-  );
+  const body = m ? m[1] : "";
+  // Script tags are not page content -- they stay in the document.
+  const scripts = body.match(/<script[\s\S]*?<\/script>/g) ?? [];
+  const markup = body.replace(/<script[\s\S]*?<\/script>/g, "").trim();
+  const script = "window.__TW_CSR__=" + JSON.stringify(markup) + ";";
+  return {
+    script,
+    html: html.replace(
+      /<body[^>]*>[\s\S]*<\/body>/,
+      [
+        "<body>",
+        '<div id="tw-root"></div>',
+        ...scripts.map((t) => t.trim()),
+        '<script src="' + scriptSrc + '"></script>',
+        "<script>(function(){var r=document.getElementById('tw-root');",
+        "if(r)r.innerHTML=window.__TW_CSR__||'';})();</script>",
+        "</body>",
+      ].join("\n"),
+    ),
+  };
 }
 /**
  * Does this directory entry name a page file?
@@ -429,6 +442,8 @@ export async function buildCommand(): Promise<void> {
   //  - server-only imports in client modules -> TW1007 build failure
   const pageClientLines = new Map<string, { deps: string[]; own: string[] }>();
   const tw1007: { file: string; spec: string }[] = [];
+  // csr shells: markup file name -> the JS that carries the markup
+  const csrScripts = new Map<string, string>();
   const clientChunkUrls = new Set<string>();
 
   // Compiler loaded at module level (see findCompilerPath above)
@@ -1450,7 +1465,12 @@ export async function buildCommand(): Promise<void> {
       }
 
       if (renderMode === "csr") {
-        html = csrifyHtml(html);
+        // One markup file per shell: the name comes from the markup itself, so
+        // two csr routes never share a file and a rebuild reuses the same one.
+        const key = csrScriptKey(html);
+        const shell = csrifyHtml(html, "/__tw_csr_" + key + ".js");
+        html = shell.html;
+        csrScripts.set(key, shell.script);
       } else if (renderMode === "ppr") {
         html = html.replace(/<div data-tw-suspense=/g, '<div data-tw-ppr data-tw-suspense=');
       } else if (renderMode === "signalStream") {
@@ -1845,6 +1865,9 @@ const runtimeSrc = _bundleDir
         warnNotMinified((e && e.message) ? String(e.message) : "client-bundle could not be loaded");
       }
       writeFileSync(join(outDir, "__tw_runtime.js"), code);
+      for (const [key, script] of csrScripts) {
+        writeFileSync(join(outDir, "__tw_csr_" + key + ".js"), script);
+      }
       const saved = raw.length - code.length;
       console.log("  \x1b[36m\u26A1\x1b[0m hydration runtime: .tw/__tw_runtime.js"
         + (saved > 0 ? " (" + (saved / 1024).toFixed(1) + " KB smaller)" : ""));
