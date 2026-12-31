@@ -278,7 +278,7 @@ and security APIs — [password hashing](./docs/password-hashing.md),
 [path traversal](./docs/path-traversal-api.md), [SSRF](./docs/ssrf-protector-api.md),
 and [CSRF](./docs/csrf-api.md).
 
-The complete index of all 194 documents lives in the
+The complete index of all 199 documents lives in the
 [framework overview](./docs/framework-overview.md).
 
 Release history is in **[CHANGELOG.md](CHANGELOG.md)**, and the step-by-step
