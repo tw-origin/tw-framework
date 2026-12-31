@@ -107,8 +107,8 @@ Same build output as `static`; the mode marks pages intended for edge CDN servin
 ## render csr — Client-Side Rendering
 
 ```
-Build time: an empty shell + the page markup inside a <template>
-Runtime:    the browser builds the visible DOM from the template
+Build time: an empty shell + the page markup in the shell's own JS file
+Runtime:    the browser builds the visible DOM from that file
 ```
 
 ```tw
@@ -123,7 +123,7 @@ div.editor {
 }
 ```
 
-The served body contains `<div id="tw-root"></div>` and a `<template id="tw-csr-template">` holding the compiled markup. A bootstrap script instantiates the template during parsing, then hydration attaches. View-source shows an empty root — the tradeoff is the classic CSR one: no content without JavaScript, so keep it off SEO-facing pages.
+The served body contains `<div id="tw-root"></div>`, the script tags, and nothing else — no page markup at all, so view-source shows an empty root. The compiled markup lives in a separate JS file (`__tw_csr_<hash>.js`) that the page loads; a bootstrap script fills the root from it during parsing, then hydration attaches to the built DOM. A bootstrap script instantiates the template during parsing, then hydration attaches. View-source shows an empty root — the tradeoff is the classic CSR one: no content without JavaScript, so keep it off SEO-facing pages.
 
 ## render stream — Streaming SSR
 

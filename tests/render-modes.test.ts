@@ -57,22 +57,25 @@ describe("Suspense codegen (docs/90)", () => {
 });
 
 describe("csr shell emission", () => {
-  test("csrifyHtml moves markup into a client-rendered template", async () => {
+  test("csrifyHtml leaves an empty root and moves the markup to a script", async () => {
     const build = await import("../apps/cli/tw/commands/build.ts") as any;
     const html = [
       "<!DOCTYPE html>",
       '<html lang="en"><head><title>CSR</title></head>',
-      '<body><div class="app"><h1>Client</h1></div></body></html>',
+      '<body><div class="app"><h1>Client</h1></div><script defer src="/__tw_runtime.js"></script></body></html>',
     ].join("\n");
-    const out = build.csrifyHtml(html);
-    // The visible DOM is empty until the client builds it
-    expect(out).toContain('<div id="tw-root"></div>');
-    expect(out).toContain('<template id="tw-csr-template">');
-    expect(out).toContain("<h1>Client</h1>");
-    // Bootstrap instantiates the template content
-    expect(out).toContain("cloneNode(true)");
-    // No server-rendered body markup outside the template
-    expect(out).not.toMatch(/<body><div class="app">/);
+    const out = build.csrifyHtml(html, "/__tw_csr_abc.js");
+    // The served HTML carries an empty root and no page markup at all
+    expect(out.html).toContain('<div id="tw-root"></div>');
+    expect(out.html).not.toContain("Client");
+    expect(out.html).not.toContain("tw-csr-template");
+    // The markup travels in the shell's own JS file
+    expect(out.script).toContain("__TW_CSR__");
+    expect(out.script).toContain("Client");
+    // Script tags stay in the document, and the root is filled at boot
+    expect(out.html).toContain('<script defer src="/__tw_runtime.js"></script>');
+    expect(out.html).toContain('/__tw_csr_abc.js');
+    expect(out.html).toContain("innerHTML");
   });
 
   test("extractRenderMode reads the frontmatter mode", async () => {
