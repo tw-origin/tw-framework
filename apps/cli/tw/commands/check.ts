@@ -206,11 +206,17 @@ export async function checkCommand(): Promise<void> {
         // Register components this page imports by path, so a component outside
         // components/ resolves from the import just like the build's does.
         registerImportedComponents(filePath, rootDir, { compileSync, registerComponentTemplate, clearComponentRegistry }, source);
+        // The page's own imports, exactly as the build resolves them. Without
+        // this the compiler cannot tell a name that resolved from one that
+        // never arrived, so TW096/TW098 stayed silent in `tw check`.
+        const pageImports: Record<string, unknown> =
+          await (compilerMod as any).resolvePageImports?.(source, filePath, rootDir) ?? {};
         const result = await compile(source, {
           filePath,
           optimize: false,
           diagnostics: true,
           transforms: false,
+          imports: pageImports,
         });
 
         const diagnostics = result.diagnostics || [];
