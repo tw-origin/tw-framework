@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { serveScheme } from "@tw/server";
 
 // The serve banner said https:// even with no SSL: the tls option object is
 // always truthy, so the check has to look at its `tls` key.
@@ -29,4 +30,15 @@ describe("serve banner", () => {
     expect(out).toContain("http://");
     expect(out).not.toContain("https://");
   }, 90000);
+});
+
+describe("serve banner scheme", () => {
+  test("https only when a cert and a key are both set", () => {
+    expect(serveScheme({ cert: "CERT", key: "KEY" })).toBe("https");
+    expect(serveScheme({ cert: "CERT" })).toBe("http");
+    expect(serveScheme({ key: "KEY" })).toBe("http");
+    expect(serveScheme({})).toBe("http");
+    expect(serveScheme(undefined)).toBe("http");
+    expect(serveScheme(null)).toBe("http");
+  });
 });

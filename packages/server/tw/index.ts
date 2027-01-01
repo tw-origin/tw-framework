@@ -124,6 +124,14 @@ export interface TWServerOptions {
   images?: any;
 }
 
+/**
+ * The scheme the serve banner prints. https only when both a certificate and
+ * a key are configured -- the tls option object itself is always truthy.
+ */
+export function serveScheme(ssl?: { cert?: string; key?: string } | null): "http" | "https" {
+  return ssl?.cert && ssl?.key ? "https" : "http";
+}
+
 export class TWServer {
   private options: TWServerOptions;
   private router: RouteRegistry;
@@ -633,7 +641,7 @@ export class TWServer {
         console.warn("    On Node, use --signals=sse or --signals=long-poll.");
       }
     } catch { /* no config */ }
-    console.log(`\n  TW Server running at ${(tlsOpt as any).tls ? "https" : "http"}://${host}:${port}\n`);
+    console.log(`\n  TW Server running at ${serveScheme(this.options.ssl)}://${host}:${port}\n`);
     // Lifecycle hook: the server is accepting traffic.
     try { await (this.pluginManager as any)?.runHook?.("server:start", { host, port, rootDir: this.options.rootDir }); } catch { /* isolated */ }
     console.log(`  Routes: ${this.router.size()}`);
