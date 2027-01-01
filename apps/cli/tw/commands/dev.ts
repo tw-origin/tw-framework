@@ -12,7 +12,7 @@ import { devErrorPage, CLIENT_OVERLAY_SCRIPT } from "../dev-overlay";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { scanComponents as scanComponentsShared, collectPrivateComponentDirs } from "../components";
 // Same render-mode extraction `tw build` uses, so dev emits the same manifests.
-import { extractRenderMode } from "./build";
+import { extractRenderMode, csrifyHtml, csrScriptKey } from "./build";
 
 // --- Compiler loader ---------------------------------------------------------
 
@@ -46,6 +46,8 @@ try {
 
 // Route stylesheets captured per request: <name> -> css, served at /assets/.
 const DEV_CSS_FILES = new Map<string, string>();
+/** CSR markup files served at /__tw_csr_<key>.js (key = hash of the html). */
+const DEV_CSR_FILES = new Map<string, string>();
 
 /** Build this route's stylesheet (content-hashed) and return it linked into <head>. */
 function injectDevCss(html: string, route: string): string {
@@ -751,6 +753,19 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
         return new Response("// runtime not found", { status: 404 });
       }
 
+      // -- 1b2. CSR markup bundle (render csr) --------------------------------
+      // Same door as /__tw_runtime.js: no auth change, no bypass.
+      if (path.startsWith("/__tw_csr_")) {
+        const csrKey = path.slice("/__tw_csr_".length).replace(/\.js$/, "");
+        const csrScript = DEV_CSR_FILES.get(csrKey);
+        if (csrScript) {
+          return new Response(csrScript, {
+            headers: { "Content-Type": "application/javascript; charset=utf-8" },
+          });
+        }
+        return new Response("// csr bundle not found", { status: 404 });
+      }
+
       // -- 1c. Client-side npm modules bundle ----------------------------------
       // e-* are build.entryPoints chunks; c-*/p-* are client module chunks.
       if (/^\/js\/(c|p|e|tw-client)-[a-z0-9]+\.js$/.test(path)) {
@@ -1157,6 +1172,16 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
                 '  <script id="__TW_SIGNALS__" type="application/json">' + manifest + "</script>\n</body>",
               );
             }
+          }
+
+          // render csr: `tw build` ships an empty shell and keeps the markup in
+          // __tw_csr_<key>.js. Dev rendered the full page instead, so what you
+          // saw here was not what shipped.
+          if (extractRenderMode(source) === "csr") {
+            const csrKey = csrScriptKey(html);
+            const shell = csrifyHtml(html, "/__tw_csr_" + csrKey + ".js");
+            DEV_CSR_FILES.set(csrKey, shell.script);
+            html = shell.html;
           }
 
           const errors = result.diagnostics.filter((d: any) => d.severity === "error");
