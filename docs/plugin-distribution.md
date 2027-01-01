@@ -82,6 +82,24 @@ Plugin package "tw-plugin-quiet" has no "tw-plugin" keyword in package.json —
 it loads, but it will not appear in plugin search. Add the keyword to publish it.
 ```
 
+### Declare what the plugin needs
+
+A shared plugin is read by strangers, so say what it touches:
+
+```ts
+export default {
+  name: "analytics",
+  version: "1.0.0",
+  needs: ["env:DATABASE_URL", "net:api.example.com", "route:/__analytics"],
+};
+```
+
+`env:NAME`, `net:host`, `fs:read` / `fs:write` and `route:/path` — the same
+list `tw plugin audit` checks against the source (a use the declaration misses
+is a MEDIUM finding, a declared need nobody uses is a LOW one). A declared
+`env:NAME` that is not set warns when the plugin loads. It is a declaration,
+not a sandbox — see [plugins.md](./plugins.md), "What a Plugin Needs".
+
 ---
 
 ## The CLI

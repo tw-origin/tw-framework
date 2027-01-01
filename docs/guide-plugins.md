@@ -301,11 +301,12 @@ What this means in practice:
 
 A plugin runs as **full server code** — filesystem, network, and every environment secret (`process.env.JWT_SECRET` and friends). Treat it exactly like server code:
 
-1. **Read a plugin before you add it.** The file is small — a two-minute read. Never run a plugin whose code you have not seen, whoever shared it.
-2. **`tw plugin audit` reads the enabled plugins' source for you.** It lists `eval`, `child_process`, `process.env`, network calls, filesystem writes, base64 and public `registerRoute` paths with `file:line`, and `--strict` exits 1 on a HIGH finding. Check periodically that only plugins you know about are listed.
-3. **Plugin routes are public.** Anything `registerRoute` serves is on the internet. Use the `/__` prefix for internal endpoints and guard them in `middleware.twm`.
-4. **A bad plugin can bypass guards.** `onRequest` can intercept or skip any path — including `/admin`. Crash-isolation protects you from bugs, not from malice; only trust decides what runs.
-5. **Plugin source is never served.** `.ts` files answer 404 from the static layer — your plugin's code (and any secrets in it) does not leak through the server.
+1. **A plugin can declare what it needs** (`needs: ["env:DATABASE_URL", "net:api.example.com"]`) — `tw plugin audit` prints the list and flags a use the declaration misses. It is a declaration, not a sandbox: the plugin still runs as full server code.
+2. **Read a plugin before you add it.** The file is small — a two-minute read. Never run a plugin whose code you have not seen, whoever shared it.
+3. **`tw plugin audit` reads the enabled plugins' source for you.** It lists `eval`, `child_process`, `process.env`, network calls, filesystem writes, base64 and public `registerRoute` paths with `file:line`, and `--strict` exits 1 on a HIGH finding. Check periodically that only plugins you know about are listed.
+4. **Plugin routes are public.** Anything `registerRoute` serves is on the internet. Use the `/__` prefix for internal endpoints and guard them in `middleware.twm`.
+5. **A bad plugin can bypass guards.** `onRequest` can intercept or skip any path — including `/admin`. Crash-isolation protects you from bugs, not from malice; only trust decides what runs.
+6. **Plugin source is never served.** `.ts` files answer 404 from the static layer — your plugin's code (and any secrets in it) does not leak through the server.
 
 Checklist before shipping a site with plugins:
 
