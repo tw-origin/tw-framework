@@ -324,7 +324,7 @@ export function auditPluginSource(source: string, file: string): AuditFinding[] 
     // The plugin object's own `routes: [{ method, path, handler }]` array is
     // served too, and follows the same rule.
     const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
-    if (rp && !rp[1].startsWith("/__")) {
+    if (rp && /\b(method|handler)\s*:/.test(line) && !rp[1].startsWith("/__")) {
       add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
     }
 
@@ -371,11 +371,19 @@ export function collectPluginUsage(source: string): PluginUsage {
 
     const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
     if (rr) u.routes.push({ path: rr[1], line: n });
+    // A route entry carries a method or a handler on the same line; a bare
+    // `path: "/x"` is more likely an http.request option and is not a route.
     const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
-    if (rp) u.routes.push({ path: rp[1], line: n });
+    if (rp && /\b(method|handler)\s*:/.test(line)) u.routes.push({ path: rp[1], line: n });
 
+    // A host comes from a literal URL -- fetch(...), new URL(...) -- or from a
+    // hostname option (http.request({ hostname: "..." })).
     const fl = /fetch\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+    const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+    const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
     if (fl) u.hosts.push({ host: fl[2], line: n });
+    else if (nu) u.hosts.push({ host: nu[2], line: n });
+    else if (hn) u.hosts.push({ host: hn[1], line: n });
     else if (/\bfetch\s*\(/.test(line)) u.hostUnknown.push(n);
 
     if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(line))
