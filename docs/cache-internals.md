@@ -73,7 +73,15 @@ See [cache-manager.md](./cache-manager.md) for the API.
 
 Every cache above is a module-level singleton, so **each worker has its own**.
 
-- `server.workers > 1` (or `server.cluster`, reusePort) means N independent
+**The framework does not spawn worker processes.** `server.workers: 4` (or
+`server.cluster`) only turns on `Bun.serve`'s `reusePort`, so several
+processes you started yourself — PM2, systemd, Docker replicas, k8s replicas —
+can share the port. Start N processes yourself.
+
+`reusePort` is **Bun-only**: the Node shim (`apps/cli/tw/node-adapter.ts`)
+ignores it, so a second `tw serve` on Node gets `EADDRINUSE`.
+
+- With several workers you get N independent
   caches: a page cached in worker A is a miss in worker B, and a
   `revalidatePath()` call only clears the worker that handled it.
 - Shared caching is **not supported** in-process. To get it: run a single
