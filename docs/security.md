@@ -301,7 +301,11 @@ is there so the check is in place before the feature that makes it matter.
 
 Unchanged, and still **a promise the build cannot verify**. Putting the marker on
 a module says "I checked this by hand"; the build trusts it and does not scan the
-module differently. TW316 points out the combination that deserves a second look —
+module differently.
+
+The marker is for `lib/*.ts`. A file named `*.server.*` is server-only by its
+name and **cannot opt out** — rename it (`foo.server.ts` → `foo.ts`) to use the
+marker. The TW1007 message says this too. TW316 points out the combination that deserves a second look —
 the marker on a file that also carries a secret-shaped value — and says so in
 those words. It does not enforce anything.
 
