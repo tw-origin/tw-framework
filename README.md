@@ -24,7 +24,7 @@
 
 ## What is TW?
 
-TW Framework is a complete web platform built from the ground up in TypeScript. It runs on **Bun** (recommended, fastest) and **Node.js 18+** — the same commands, the same projects, both runtimes. It ships its own
+TW Framework is a complete web platform built from the ground up in TypeScript. It runs on **Bun** (recommended) and **Node.js 18+** — the same commands, the same projects, both runtimes. It ships its own
 template language (`.tw`), its own styling language (`.tss`), its own compiler (TW Compiler), its own VDOM engine (TW VDOM 1)
 and its own production server — so every layer of the stack is designed to work together instead
 of being glued together.
@@ -278,7 +278,7 @@ and security APIs — [password hashing](./docs/password-hashing.md),
 [path traversal](./docs/path-traversal-api.md), [SSRF](./docs/ssrf-protector-api.md),
 and [CSRF](./docs/csrf-api.md).
 
-The complete index of all 199 documents lives in the
+The complete index of all 200 documents lives in the
 [framework overview](./docs/framework-overview.md).
 
 Release history is in **[CHANGELOG.md](CHANGELOG.md)**, and the step-by-step

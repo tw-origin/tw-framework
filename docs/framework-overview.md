@@ -303,6 +303,7 @@ tw dev
 | client-bundles.md | What reaches the browser — minified vs plain |
 | cache.md | Cache — scoped cache(), cached(), draftMode |
 | cache-internals.md | Where the server cache lives — in-process maps, caps, eviction, workers |
+| benchmarks.md | Measured numbers for both runtimes, the client runtime size, zero-JS static pages |
 | wrappers.md | Request/response wrappers — TWRequest, TWResponse |
 | response-helpers.md | Response helpers — redirect, forbidden, unauthorized |
 | builtin-components.md | Builtin components — @tw/Head, @tw/Script |

@@ -14,6 +14,7 @@ bun bench/run.ts --check     # FAIL (exit 1) if any metric drops >25% below base
 bun bench/compile.bench.ts   # one bench, custom iterations:
 bun bench/render.bench.ts 5000
 bun run bench:check           # package script form
+node bench/run-node.mjs       # the same benches under Node (esbuild-bundled) -> bench/results/results-node.json
 ```
 
 ## The six metrics
