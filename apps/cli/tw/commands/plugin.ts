@@ -551,13 +551,18 @@ export async function pluginCommand(): Promise<void> {
         const on = enabled.includes(name);
         const state = on ? "enabled" : "disabled (not in tw.config.ts plugins)";
         console.log(`    ${name.padEnd(24)} ${state}`);
+        // What the plugin declares it needs, when it declares anything.
+        try {
+          const needs = extractNeeds(readFileSync(join(rootDir, "plugins", f), "utf-8"));
+          if (needs.length > 0) console.log(`    ${"".padEnd(24)} needs: ${needs.join(", ")}`);
+        } catch { /* unreadable source: the state line above is enough */ }
       }
       if (files.length === 0) {
         console.log("    (create one with: tw plugin create <name>)");
       }
       console.log(`\n  tw.config.ts plugins: [${enabled.map((e) => `"${e}"`).join(", ")}]`);
       console.log("  Config is the authority: a listed plugin runs, an unlisted one does not.");
-      console.log("  Shared plugins: tw plugin search | install <pkg> | init <name>\n");
+      console.log("  Shared plugins: tw plugin search | install <pkg> | init <name> | audit\n");
       break;
     }
 

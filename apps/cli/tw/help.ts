@@ -57,6 +57,12 @@ export const helpText = `
       add <name>           Add a new plugin
       remove <name>        Remove a plugin
       create <name>        Create a plugin package
+      audit                Review the enabled plugins' source
+      audit --strict       Same, exit 1 on a HIGH finding
+      search [term]        Find plugins on npm (tw-plugin keyword)
+      install <pkg>        Install a plugin package and enable it
+      init <name>          Scaffold a publishable plugin package
+      upgrade [--all]      Upgrade installed plugin packages
 
     help                   Show this help message
 
