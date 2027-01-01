@@ -414,6 +414,63 @@ export type { HookContext } from "./hooks";
  * Every plugin is loaded in isolation: a file that fails to import or
  * export a valid plugin object is skipped with a warning, never thrown.
  */
+/**
+ * A plugin's `dependencies` could not be met (missing, or a cycle). Callers
+ * rethrow this one -- every other plugin problem is a warning and the build
+ * carries on.
+ */
+export class PluginDependencyError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PluginDependencyError";
+  }
+}
+
+/**
+ * Order loaded plugins so a dependency is registered (and its setup() runs)
+ * before the plugin that needs it. Throws when a dependency is missing or the
+ * graph has a cycle.
+ */
+function orderByDependency(
+  loaded: { spec: string; plugin: TWPlugin }[],
+): { spec: string; plugin: TWPlugin }[] {
+  const byName = new Map<string, { spec: string; plugin: TWPlugin }>();
+  for (const e of loaded) byName.set(e.plugin.name, e);
+
+  for (const e of loaded) {
+    for (const dep of e.plugin.dependencies ?? []) {
+      if (!byName.has(dep)) {
+        throw new PluginDependencyError(
+          `Plugin ${e.plugin.name} needs ${dep} -- add ${dep} to plugins in tw.config.ts`,
+        );
+      }
+    }
+  }
+
+  const out: { spec: string; plugin: TWPlugin }[] = [];
+  const state = new Map<string, "visiting" | "done">();
+  const stack: string[] = [];
+  const visit = (name: string): void => {
+    const st = state.get(name);
+    if (st === "done") return;
+    if (st === "visiting") {
+      const i = stack.indexOf(name);
+      throw new PluginDependencyError(
+        "Plugin dependency cycle: " + [...stack.slice(i), name].join(" -> "),
+      );
+    }
+    state.set(name, "visiting");
+    stack.push(name);
+    const entry = byName.get(name)!;
+    for (const dep of entry.plugin.dependencies ?? []) visit(dep);
+    stack.pop();
+    state.set(name, "done");
+    out.push(entry);
+  };
+  for (const e of loaded) visit(e.plugin.name);
+  return out;
+}
+
 export async function loadPlugins(rootDir: string, config?: any, logger?: any): Promise<PluginManager> {
   const manager = new PluginManager(config, logger);
   const pluginsDir = join(rootDir, "plugins");
@@ -431,6 +488,9 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
     }
   }
 
+  // Phase 1: import every plugin object. The dependency graph is built from
+  // the plugin names, so nothing may register before all of them are known.
+  const loaded: { spec: string; plugin: TWPlugin }[] = [];
   for (const spec of specs) {
     // A spec is a local file (plugins/<spec>.ts), an explicit path, or an npm
     // package (tw-plugin-*, @scope/tw-plugin-*, @tw/plugin-*). The resolver
@@ -460,8 +520,19 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
       }
       const cfgEntry = cfgList?.find((e: any) => e && typeof e === "object" && e.name === plugin.name);
       if (cfgEntry?.options) plugin.options = cfgEntry.options;
+      loaded.push({ spec, plugin });
+    } catch (err: any) {
+      (logger ?? console).warn?.(`  Plugin failed to load (${spec}): ${err?.message ?? err}`);
+    }
+  }
+
+  // Phase 2: dependency-first order, then register (which runs setup()).
+  for (const { spec, plugin } of orderByDependency(loaded)) {
+    try {
       manager.register(plugin);
     } catch (err: any) {
+      // A plugin whose setup() throws is skipped, not fatal -- the same
+      // warning it produced when register ran inside the import loop.
       (logger ?? console).warn?.(`  Plugin failed to load (${spec}): ${err?.message ?? err}`);
     }
   }
