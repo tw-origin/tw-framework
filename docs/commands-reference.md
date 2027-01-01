@@ -465,6 +465,8 @@ tw plugin remove <name>  # disable a plugin in tw.config.ts
 tw plugin init <name>    # scaffold a publishable tw-plugin-<name> package
 tw plugin search [term]  # find plugins on npm by the tw-plugin keyword
 tw plugin install <pkg>  # install a plugin package and enable it
+tw plugin audit          # static review of the enabled plugins' source
+tw plugin audit --strict # exit 1 on a HIGH finding (eval, child_process, secret)
 tw plugin upgrade        # upgrade official plugins (--all, --dry-run)
 ```
 

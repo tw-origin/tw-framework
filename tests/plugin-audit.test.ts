@@ -1,0 +1,109 @@
+import { describe, test, expect } from "bun:test";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { auditPluginSource } from "../apps/cli/tw/commands/plugin.ts";
+
+// tw plugin audit: a static review of the enabled plugins' source.
+
+const CLI = join(import.meta.dir, "..", "apps", "cli", "tw", "bin.ts");
+
+const RISKY = `export default {
+  name: "risky",
+  version: "1.0.0",
+  setup(api) {
+    const key = process.env.API_TOKEN;
+    eval("1 + 1");
+    fetch("https://example.com");
+    api.registerRoute("/open", () => "hi");
+  },
+};
+`;
+
+function project(plugins: Record<string, string>, listed: string[]) {
+  const dir = mkdtempSync(join(tmpdir(), "tw-audit-"));
+  mkdirSync(join(dir, "home"), { recursive: true });
+  mkdirSync(join(dir, "plugins"), { recursive: true });
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "t", private: true, type: "module" }));
+  writeFileSync(join(dir, "home", "page.tw"), 'page { title "t" render static }\n\nh1 "hi"\n');
+  for (const [name, body] of Object.entries(plugins)) writeFileSync(join(dir, "plugins", name), body);
+  writeFileSync(join(dir, "tw.config.ts"), `export default { plugins: [${listed.map((l) => JSON.stringify(l)).join(", ")}] };\n`);
+  return dir;
+}
+
+const run = (dir: string, args: string[]) =>
+  spawnSync("bun", [CLI, "plugin", ...args], { cwd: dir, encoding: "utf-8" });
+
+describe("auditPluginSource", () => {
+  const findings = auditPluginSource(RISKY, "plugins/risky.js");
+
+  test("eval is HIGH, env/fetch/route are MEDIUM, each with a line", () => {
+    const byCat = (c: string) => findings.find((f) => f.category === c);
+    expect(byCat("eval")?.severity).toBe("HIGH");
+    expect(byCat("eval")?.line).toBe(6);
+    expect(byCat("env")?.severity).toBe("MEDIUM");
+    expect(byCat("network")?.severity).toBe("MEDIUM");
+    expect(byCat("route")?.severity).toBe("MEDIUM");
+    expect(byCat("route")?.message).toContain("/open");
+  });
+
+  test("a private route is not flagged", () => {
+    const out = auditPluginSource('api.registerRoute("/__private", () => 1);\n', "p.js");
+    expect(out.some((f) => f.category === "route")).toBe(false);
+  });
+
+  test("a comment line is not a finding", () => {
+    const out = auditPluginSource("// eval( is mentioned here\n", "p.js");
+    expect(out.length).toBe(0);
+  });
+});
+
+describe("tw plugin audit", () => {
+  test("reports findings and exits 0 by default", () => {
+    const dir = project({ "risky.js": RISKY }, ["risky"]);
+    const r = run(dir, ["audit"]);
+    rmSync(dir, { recursive: true, force: true });
+    const out = (r.stdout ?? "") + (r.stderr ?? "");
+    expect(r.status).toBe(0);
+    expect(out).toContain("HIGH");
+    expect(out).toContain("eval");
+    expect(out).toContain("audited:");
+  }, 60000);
+
+  test("--strict exits 1 when a HIGH finding is present", () => {
+    const dir = project({ "risky.js": RISKY }, ["risky"]);
+    const r = run(dir, ["audit", "--strict"]);
+    rmSync(dir, { recursive: true, force: true });
+    expect(r.status).toBe(1);
+  }, 60000);
+
+  test("an unlisted file is a warning only, even with --strict", () => {
+    const clean = 'export default { name: "clean", version: "1.0.0", setup() {} };\n';
+    const dir = project({ "clean.js": clean, "unlisted.js": clean }, ["clean"]);
+    const r = run(dir, ["audit", "--strict"]);
+    rmSync(dir, { recursive: true, force: true });
+    const out = (r.stdout ?? "") + (r.stderr ?? "");
+    expect(r.status).toBe(0);
+    expect(out).toContain("not listed in tw.config.ts");
+    expect(out).toContain("unlisted");
+  }, 60000);
+
+  test("no enabled plugins says so and exits 0", () => {
+    const dir = project({}, []);
+    const r = run(dir, ["audit", "--strict"]);
+    rmSync(dir, { recursive: true, force: true });
+    expect(r.status).toBe(0);
+    expect((r.stdout ?? "") + (r.stderr ?? "")).toContain("no plugins enabled");
+  }, 60000);
+
+  test("tw plugin list shows a .js plugin", () => {
+    const clean = 'export default { name: "clean", version: "1.0.0", setup() {} };\n';
+    const dir = project({ "clean.js": clean }, ["clean"]);
+    const r = run(dir, ["list"]);
+    rmSync(dir, { recursive: true, force: true });
+    const out = (r.stdout ?? "") + (r.stderr ?? "");
+    expect(out).toContain("clean");
+    expect(out).not.toContain("clean.js");
+  }, 60000);
+});
