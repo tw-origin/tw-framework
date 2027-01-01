@@ -74,7 +74,17 @@ tw plugin create hit-counter   # scaffold plugins/hit-counter.ts + enable it
 tw plugin list                 # every file, its enabled state
 tw plugin add hit-counter      # enable (add to tw.config.ts)
 tw plugin remove hit-counter   # disable (remove from tw.config.ts)
+tw plugin audit                # static review of the enabled plugins' source
+tw plugin audit --strict       # same, exit 1 on any HIGH finding
 ```
+
+`tw plugin audit` reads the source of every enabled plugin and lists what it
+finds, with `file:line` and a severity: HIGH (`eval`, `new Function`,
+`child_process`, a confirmed hardcoded secret), MEDIUM (`process.env`, a
+network call, a filesystem write, base64 decoding, a public `registerRoute`),
+LOW (a file read). It is a review aid, not a sandbox: the default exit code is
+0, `--strict` exits 1 when a HIGH finding is present. A file in `plugins/` that
+`tw.config.ts` does not list is a warning only.
 
 ---
 

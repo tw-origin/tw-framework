@@ -62,7 +62,8 @@ function removeConfigPlugin(cfgPath: string, name: string): boolean {
 function listPluginFiles(rootDir: string): string[] {
   const dir = join(rootDir, "plugins");
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f: string) => f.endsWith(".ts") && !f.endsWith(".d.ts"));
+  // The loader accepts .ts, .js and .mjs -- the list has to show all three.
+  return readdirSync(dir).filter((f: string) => /\.(ts|js|mjs)$/.test(f) && !f.endsWith(".d.ts"));
 }
 
 /** Search the npm registry for packages carrying the `tw-plugin` keyword. */
@@ -253,6 +254,149 @@ async function upgradePlugins(rootDir: string, opts: { all: boolean; dryRun: boo
   if (!ok) process.exit(1);
 }
 
+
+// --- tw plugin audit ---------------------------------------------------------
+
+export type AuditSeverity = "HIGH" | "MEDIUM" | "LOW";
+
+export interface AuditFinding {
+  file: string;
+  line: number;
+  severity: AuditSeverity;
+  category: string;
+  message: string;
+}
+
+/** Lines that are only a comment -- skipped so a rule name in prose is not a hit. */
+function isCommentLine(line: string): boolean {
+  const t = line.trim();
+  return t.startsWith("//") || t.startsWith("*") || t.startsWith("/*");
+}
+
+/**
+ * Static review of one plugin source. Not a sandbox: it flags the shapes that
+ * are worth a human look, with the line they sit on.
+ */
+export function auditPluginSource(source: string, file: string): AuditFinding[] {
+  const out: AuditFinding[] = [];
+  const add = (line: number, severity: AuditSeverity, category: string, message: string) =>
+    out.push({ file, line, severity, category, message });
+
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (isCommentLine(line)) continue;
+    const n = i + 1;
+
+    // HIGH: code execution
+    if (/\beval\s*\(/.test(line)) add(n, "HIGH", "eval", "eval() runs arbitrary code");
+    if (/\bnew\s+Function\s*\(/.test(line)) add(n, "HIGH", "eval", "new Function() builds a function from a string");
+    if (/\bchild_process\b/.test(line) || /\b(exec|execSync|execFile|spawn|spawnSync)\s*\(/.test(line))
+      add(n, "HIGH", "process", "starts a child process");
+
+    // MEDIUM: environment, network, filesystem, encoding, routes
+    if (/\bprocess\.env\b/.test(line)) {
+      const m = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/.exec(line);
+      add(n, "MEDIUM", "env", "reads process.env" + (m ? "." + (m[1] ?? m[2]) : ""));
+    }
+    if (/\bfetch\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (fetch)");
+    if (/\bhttps?\s*\.\s*(request|get)\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (http)");
+    if (/\bnet\s*\.\s*(connect|createConnection)\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a socket (net)");
+    if (/\bnew\s+WebSocket\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a WebSocket");
+    if (/\bdns\s*\.\s*(lookup|resolve)/.test(line)) add(n, "MEDIUM", "network", "does a DNS lookup");
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\s*\(/.test(line))
+      add(n, "MEDIUM", "fs-write", "writes to the filesystem");
+    if (/\b(rmSync|rm|unlinkSync|unlink|renameSync|rename|mkdirSync|mkdir)\s*\(/.test(line))
+      add(n, "MEDIUM", "fs-write", "changes the filesystem");
+    if (/\batob\s*\(/.test(line) || /Buffer\s*\.\s*from\s*\([^)]*["']base64["']/.test(line))
+      add(n, "MEDIUM", "base64", "decodes base64 (hidden text)");
+
+    // registerRoute with a path that is not under /__
+    const rr = /registerRoute\s*\(\s*["'`]([^"'`]+)["'`]/.exec(line);
+    if (rr && !rr[1].startsWith("/__")) {
+      add(n, "MEDIUM", "route", `registers a public route: ${rr[1]}`);
+    }
+
+    // LOW: read-only filesystem access, worth knowing about
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line))
+      add(n, "LOW", "fs-read", "reads a file");
+  }
+  return out;
+}
+
+
+async function auditPlugins(rootDir: string, strict: boolean): Promise<void> {
+  const cfgPath = join(rootDir, "tw.config.ts");
+  const enabled = readConfigPlugins(cfgPath);
+  const files = listPluginFiles(rootDir);
+
+  console.log("\n  tw plugin audit -- enabled plugins\n");
+  if (enabled.length === 0) {
+    console.log("  no plugins enabled -- add names to plugins: [...] in tw.config.ts\n");
+    return;
+  }
+
+  const { resolvePlugin } = await import("@tw/plugins");
+  const { scanSourceForSecrets } = await import("./secret-scan");
+
+  const findings: AuditFinding[] = [];
+  let audited = 0;
+  for (const spec of enabled) {
+    const resolved: any = resolvePlugin(spec, rootDir);
+    if (resolved?.error || !resolved?.file) {
+      console.warn(`  ! plugin not found, skipped: ${spec}`);
+      continue;
+    }
+    let src = "";
+    try { src = readFileSync(resolved.file, "utf-8"); } catch {
+      console.warn(`  ! could not read plugin source: ${spec}`);
+      continue;
+    }
+    audited++;
+    const rel = resolved.file.startsWith(rootDir) ? resolved.file.slice(rootDir.length + 1) : resolved.file;
+    const own = auditPluginSource(src, rel);
+    // Hardcoded secrets reuse the existing scanner: TW311 is the confirmed
+    // shape (private key block, AWS pair), the rest are pattern matches.
+    for (const f of scanSourceForSecrets(src, rel)) {
+      own.push({
+        file: rel,
+        line: f.line,
+        severity: f.code === "TW311" ? "HIGH" : "MEDIUM",
+        category: "secret",
+        message: f.message,
+      });
+    }
+    own.sort((a, b) => a.line - b.line);
+    console.log(`  ${rel}`);
+    for (const f of own) {
+      console.log(`    ${f.severity.padEnd(6)} line ${String(f.line).padEnd(4)} ${f.category.padEnd(9)} ${f.message}`);
+    }
+    if (own.length === 0) console.log("    no findings");
+    findings.push(...own);
+  }
+
+  // Files in plugins/ that the registry does not name: a warning only.
+  const listed = new Set(enabled);
+  const notListed = files.map((f) => f.replace(/\.(ts|js|mjs)$/, "")).filter((n) => !listed.has(n));
+  if (notListed.length > 0) {
+    console.warn(
+      `  plugins/ has ${notListed.length} file${notListed.length === 1 ? "" : "s"} not listed in tw.config.ts` +
+        ` -- not loaded: ${notListed.join(", ")}. Add them to plugins in tw.config.ts.`,
+    );
+  }
+
+  const count = (sev: AuditSeverity) => findings.filter((f) => f.severity === sev).length;
+  console.log(
+    `\n  ${audited} plugin${audited === 1 ? "" : "s"} audited: ${count("HIGH")} HIGH, ${count("MEDIUM")} MEDIUM, ${count("LOW")} LOW`,
+  );
+  console.log("  A plugin runs with your server's privileges -- review every finding.\n");
+
+  if (strict && count("HIGH") > 0) {
+    console.error("  --strict: HIGH findings present\n");
+    process.exit(1);
+  }
+}
+
 export async function pluginCommand(): Promise<void> {
   const action = process.argv[3] || "list";
   const rootDir = process.cwd();
@@ -268,7 +412,7 @@ export async function pluginCommand(): Promise<void> {
       }
       console.log(`  plugins/ directory: ${files.length === 0 ? "(no plugin files)" : ""}`);
       for (const f of files) {
-        const name = f.replace(/\.ts$/, "");
+        const name = f.replace(/\.(ts|js|mjs)$/, "");
         const on = enabled.includes(name);
         const state = on ? "enabled" : "disabled (not in tw.config.ts plugins)";
         console.log(`    ${name.padEnd(24)} ${state}`);
@@ -279,6 +423,11 @@ export async function pluginCommand(): Promise<void> {
       console.log(`\n  tw.config.ts plugins: [${enabled.map((e) => `"${e}"`).join(", ")}]`);
       console.log("  Config is the authority: a listed plugin runs, an unlisted one does not.");
       console.log("  Shared plugins: tw plugin search | install <pkg> | init <name>\n");
+      break;
+    }
+
+    case "audit": {
+      await auditPlugins(rootDir, process.argv.includes("--strict"));
       break;
     }
 
