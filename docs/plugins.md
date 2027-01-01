@@ -233,6 +233,46 @@ const plugin: TWPlugin = {
 
 ---
 
+## Dependencies Between Plugins
+
+A plugin names the plugins it needs by their `name`:
+
+```ts
+export default {
+  name: "analytics-dashboard",
+  version: "1.0.0",
+  dependencies: ["analytics"],       // TWPlugin.name values
+  setup(api) { /* analytics is already set up */ },
+};
+```
+
+- **Load order** is dependency-first, whatever order `tw.config.ts` lists them
+  in: every plugin object is imported, the graph is sorted, then each plugin is
+  registered (which runs its `setup()`). A plugin always sees its dependencies
+  already registered.
+- **A missing dependency is a hard error.** If `analytics` is not enabled —
+  not in `plugins` in `tw.config.ts` and no `plugins/analytics.*` file — the
+  build, `tw serve` and `tw dev` stop with:
+
+  ```
+  ✗ Plugin analytics-dashboard needs analytics -- add analytics to plugins in tw.config.ts
+  ```
+
+  This is the one plugin problem that is not a warning; every other plugin
+  failure still warns and the site carries on (see Failure Guarantees).
+- **A cycle is an error too**, and the message shows the chain:
+
+  ```
+  ✗ Plugin dependency cycle: a -> b -> a
+  ```
+
+  A plugin that depends on itself (`dependencies: ["a"]` in plugin `a`) is a
+  cycle as well.
+- **No `dependencies` field** means no ordering requirement — the plugins load
+  in the order they always did.
+
+---
+
 ## Failure Guarantees
 
 1. **A broken plugin never breaks the site.** A plugin whose hook throws is disabled with a logged warning — the request continues, the rest of the plugins keep running:

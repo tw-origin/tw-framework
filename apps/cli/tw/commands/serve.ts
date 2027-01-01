@@ -127,7 +127,12 @@ export async function serveCommand(): Promise<void> {
     try {
       const { loadPlugins } = await import("@tw/plugins");
       pluginManager = await loadPlugins(rootDir, config);
-    } catch { /* plugins are optional */ }
+    } catch (e: any) {
+      if (e?.name === "PluginDependencyError") {
+        console.error("\n  \x1b[31m\u2717 " + e.message + "\x1b[0m\n");
+        process.exit(1);
+      }
+    }
 
     const server = new TWServer({
       rootDir, port, host, staticDir: srv?.staticServing === false ? undefined : outDir, config,

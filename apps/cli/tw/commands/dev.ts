@@ -1340,7 +1340,12 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
       cfg = cfgMod.default ?? cfgMod;
     }
     devPlugins = await loadPlugins(rootDir, cfg);
-  } catch { /* plugins are optional */ }
+  } catch (e: any) {
+    if (e?.name === "PluginDependencyError") {
+      console.error("\n  \x1b[31m\u2717 " + e.message + "\x1b[0m\n");
+      process.exit(1);
+    }
+  }
 
   if (typeof Bun !== "undefined" && typeof (Bun as any).serve === "function") {
     // dev.https: serve over TLS when enabled and both files resolve.

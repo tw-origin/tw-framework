@@ -627,7 +627,15 @@ export async function buildCommand(): Promise<void> {
         const { loadPlugins } = await import("@tw/plugins");
         pluginManager = await loadPlugins(rootDir, cfg);
         await runBuildHook("config:resolve", { config: cfg, rootDir });
-      } catch { /* plugins are optional */ }
+      } catch (e: any) {
+        // A missing or cyclic plugin dependency is not optional -- the plugin
+        // cannot work without it, so the build stops. Every other plugin
+        // problem was already warned about inside loadPlugins.
+        if (e?.name === "PluginDependencyError") {
+          console.error("\n  \x1b[31m\u2717 " + e.message + "\x1b[0m\n");
+          process.exit(1);
+        }
+      }
       (_compilerMod as any).setBuiltinImageConfig?.((cfg as any)?.images);
       // cacheLife profiles (docs/cache-tags.md): user profiles resolve at
       // BUILD time into absolute seconds in routes.json.
