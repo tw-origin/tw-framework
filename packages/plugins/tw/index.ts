@@ -476,27 +476,36 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
   const pluginsDir = join(rootDir, "plugins");
   const cfgList: any[] | null = Array.isArray(config?.plugins) ? config.plugins : null;
 
+  // The `plugins` array in tw.config.ts is the only switch: a file sitting in
+  // plugins/ loads only when it is named there. Nothing is scanned.
   const specs: string[] = [];
-  if (cfgList) {
-    for (const entry of cfgList) {
-      if (typeof entry === "string") specs.push(entry);
-      else if (entry && typeof entry === "object" && typeof entry.name === "string") specs.push(entry.name);
-    }
-  } else if (existsSync(pluginsDir)) {
+  for (const entry of cfgList ?? []) {
+    if (typeof entry === "string") specs.push(entry);
+    else if (entry && typeof entry === "object" && typeof entry.name === "string") specs.push(entry.name);
+  }
+
+  // Files in plugins/ that the registry does not name -- reported, not loaded.
+  const listed = new Set(specs);
+  const notListed: string[] = [];
+  if (existsSync(pluginsDir)) {
     for (const file of readdirSync(pluginsDir)) {
-      if (/\.(ts|js|mjs)$/.test(file) && !file.endsWith(".d.ts")) specs.push(file.replace(/\.(ts|js|mjs)$/, ""));
+      if (!/\.(ts|js|mjs)$/.test(file) || file.endsWith(".d.ts")) continue;
+      const name = file.replace(/\.(ts|js|mjs)$/, "");
+      if (!listed.has(name)) notListed.push(name);
     }
   }
 
   // Phase 1: import every plugin object. The dependency graph is built from
   // the plugin names, so nothing may register before all of them are known.
   const loaded: { spec: string; plugin: TWPlugin }[] = [];
+  const notFound: string[] = [];
   for (const spec of specs) {
     // A spec is a local file (plugins/<spec>.ts), an explicit path, or an npm
     // package (tw-plugin-*, @scope/tw-plugin-*, @tw/plugin-*). The resolver
     // tries them in that order so every existing project keeps working.
     const resolved = resolvePlugin(spec, rootDir);
     if (resolved.error || !resolved.file) {
+      notFound.push(spec);
       (logger ?? console).warn?.(`  Plugin not found, skipped: ${spec}`);
       continue;
     }
@@ -535,6 +544,26 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
       // warning it produced when register ran inside the import loop.
       (logger ?? console).warn?.(`  Plugin failed to load (${spec}): ${err?.message ?? err}`);
     }
+  }
+
+  // One short summary per load: who came up, and who did not and why.
+  const loadedNames = loaded.map((e) => e.plugin.name);
+  const out = logger ?? console;
+  if (notListed.length > 0) {
+    out.warn?.(
+      `  plugins/ has ${notListed.length} file${notListed.length === 1 ? "" : "s"} not listed in tw.config.ts` +
+        ` -- not loaded: ${notListed.join(", ")}. Add them to plugins in tw.config.ts.`,
+    );
+  }
+  if (loadedNames.length > 0 || notListed.length > 0 || notFound.length > 0) {
+    const missing = [
+      ...notListed.map((n) => `${n} (not in tw.config.ts)`),
+      ...notFound.map((n) => `${n} (not found)`),
+    ];
+    out.log?.(
+      "  Plugins: loaded " + (loadedNames.length ? loadedNames.join(", ") : "none") +
+        (missing.length ? " | not loaded: " + missing.join(", ") : ""),
+    );
   }
 
   return manager;

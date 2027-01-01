@@ -55,7 +55,7 @@ describe("plugins resolve without a TypeScript extension", () => {
     expect(r.file?.endsWith("hit-counter.ts")).toBe(true);
   });
 
-  test("the zero-config scan picks up a .js plugin", async () => {
+  test("a .js plugin listed in tw.config.ts loads", async () => {
     const dir = mkdtempSync(join(tmpdir(), "tw-plugin-node-"));
     mkdirSync(join(dir, "plugins"), { recursive: true });
     writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "t", private: true, type: "module" }));
@@ -65,7 +65,7 @@ describe("plugins resolve without a TypeScript extension", () => {
         `export default {\n  name: "hit-counter",\n  version: "1.0.0",\n` +
         `  setup() { writeFileSync(${JSON.stringify(join(dir, "loaded.txt"))}, "yes"); },\n};\n`,
     );
-    await loadPlugins(dir);
+    await loadPlugins(dir, { plugins: ["hit-counter"] });
     const loaded = existsSync(join(dir, "loaded.txt"));
     rmSync(dir, { recursive: true, force: true });
     expect(loaded).toBe(true);

@@ -686,6 +686,13 @@ export async function buildCommand(): Promise<void> {
       if (am === "session" || am === "jwt" || am === "oauth") authModel = am;
       const re = (cfg as any)?.strategies?.render?.engine;
       if (re === "tw-vdom" || re === "react" || re === "preact" || re === "none") renderEngine = re;
+    } else {
+      // No tw.config.ts at all: the registry is empty, so nothing loads -- but
+      // files sitting in plugins/ are still named, so they are not a mystery.
+      try {
+        const { loadPlugins } = await import("@tw/plugins");
+        pluginManager = await loadPlugins(rootDir, undefined);
+      } catch { /* plugins are optional */ }
     }
   } catch { /* defaults */ }
 
