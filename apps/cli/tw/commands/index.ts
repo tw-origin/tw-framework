@@ -11,7 +11,7 @@ import { lspCommand } from "./lsp";
 import { doctorCommand } from "./doctor";
 import { helpText } from "../help";
 import { parseArgs, colors } from "../args";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 // Read the version from package.json at runtime so it never drifts from
@@ -60,7 +60,19 @@ export async function run(): Promise<void> {
     // CLI never consulted it, so a registered command only printed the help.
     try {
       const { loadPlugins } = await import("@tw/plugins");
-      const pm: any = await loadPlugins(process.cwd());
+      // The plugins array in tw.config.ts is the only switch, so the config
+      // has to be read before the plugin commands can be collected. A missing
+      // or unreadable config just means no plugins -- never a failed command.
+      let pluginCfg: any = undefined;
+      const cfgPath = join(process.cwd(), "tw.config.ts");
+      if (existsSync(cfgPath)) {
+        try {
+          const { twImportTs } = await import("@tw/shared/tw/node-import");
+          const cfgMod: any = await twImportTs(cfgPath);
+          pluginCfg = cfgMod?.default ?? cfgMod;
+        } catch { /* a broken config is not this path's problem */ }
+      }
+      const pm: any = await loadPlugins(process.cwd(), pluginCfg);
       const cmd = pm?.getCommands?.()[parsed.command];
       if (typeof cmd === "function") {
         handler = async () => { await cmd(process.argv.slice(3)); };

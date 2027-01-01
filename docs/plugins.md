@@ -49,7 +49,23 @@ export default {
 };
 ```
 
-If `tw.config.ts` has **no** `plugins` field at all and a `plugins/` directory exists, every `.ts` file in it loads (zero-config mode). The moment you add a `plugins` field, it becomes the authority.
+The `plugins` array is the only switch — there is no folder scan. A file
+sitting in `plugins/` that the array does not name is **not loaded**, and the
+load says so:
+
+```
+plugins/ has 2 files not listed in tw.config.ts -- not loaded: alpha, beta. Add them to plugins in tw.config.ts.
+```
+
+It is a warning, never a failure. When any plugin is involved the load also
+prints one summary line naming who came up and who did not, with the reason:
+
+```
+Plugins: loaded alpha | not loaded: beta (not in tw.config.ts), ghost (not found)
+```
+
+`not found` means the name is in the array but no `plugins/<name>.*` file and no
+such package exists. With no `plugins` field at all, nothing is loaded.
 
 ## The CLI
 

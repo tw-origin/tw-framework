@@ -263,13 +263,14 @@ export async function pluginCommand(): Promise<void> {
       const enabled = readConfigPlugins(cfgPath);
       const files = listPluginFiles(rootDir);
       console.log("\n  tw plugin -- project plugins\n");
+      if (enabled.length === 0) {
+        console.log("  no plugins field in tw.config.ts -- nothing is loaded; add names to plugins: [...]");
+      }
       console.log(`  plugins/ directory: ${files.length === 0 ? "(no plugin files)" : ""}`);
       for (const f of files) {
         const name = f.replace(/\.ts$/, "");
         const on = enabled.includes(name);
-        const state = enabled.length > 0
-          ? (on ? "enabled" : "disabled (not in tw.config.ts plugins)")
-          : "auto-loaded (no plugins field in tw.config.ts)";
+        const state = on ? "enabled" : "disabled (not in tw.config.ts plugins)";
         console.log(`    ${name.padEnd(24)} ${state}`);
       }
       if (files.length === 0) {

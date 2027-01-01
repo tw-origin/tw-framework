@@ -69,7 +69,7 @@ describe("loadPlugins", () => {
     expect(pm.list()[0].name).toBe("alpha");
   });
 
-  test("no plugins field + plugins/ dir -> auto-load everything", async () => {
+  test("no plugins field + plugins/ dir -> nothing loads, and the files are named", async () => {
     const app = mkApp();
     const pluginsDir = join(app, "plugins");
     mkdirSync(pluginsDir);
@@ -82,8 +82,15 @@ describe("loadPlugins", () => {
        const p: TWPlugin = { name: "two", version: "2.0.0", setup() {} };
        export default p;`);
 
-    const pm = await loadPlugins(app, {});
-    expect(pm.size()).toBe(2);
+    const warned: string[] = [];
+    const logger = { warn: (m: string) => warned.push(m), log: () => {}, error: () => {} };
+    const pm = await loadPlugins(app, {}, logger);
+    // the plugins array in tw.config.ts is the only switch
+    expect(pm.size()).toBe(0);
+    const text = warned.join("\n");
+    expect(text).toContain("one");
+    expect(text).toContain("two");
+    expect(text).toContain("not listed in tw.config.ts");
   });
 
   test("invalid plugin files are skipped with a warning, not thrown", async () => {
@@ -92,7 +99,7 @@ describe("loadPlugins", () => {
     mkdirSync(pluginsDir);
     writeFileSync(join(pluginsDir, "broken.ts"), `export const notAPugin = 42;`);
 
-    const pm = await loadPlugins(app, {});
+    const pm = await loadPlugins(app, { plugins: ["broken"] });
     expect(pm.size()).toBe(0);
   });
 
