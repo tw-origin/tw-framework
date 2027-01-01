@@ -1330,22 +1330,28 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
     if (!devPlugins) return;
     try { await devPlugins.runHook?.(name, ctx); } catch { /* isolated */ }
   };
-  try {
-    const { loadPlugins } = await import("@tw/plugins");
-    const cfgPath = join(rootDir, "tw.config.ts");
-    let cfg: any = undefined;
-    if (existsSync(cfgPath)) {
-      const { twImportTs } = await import("@tw/shared/tw/node-import");
-      const cfgMod: any = await twImportTs(cfgPath);
-      cfg = cfgMod.default ?? cfgMod;
+  const cfgPath = join(rootDir, "tw.config.ts");
+  // The module cache keeps the first copy of a plugin, so an edit only shows
+  // up when the import is busted -- one counter per reload.
+  let pluginBust = 0;
+  const loadDevPlugins = async (bust: number): Promise<void> => {
+    try {
+      const { loadPlugins } = await import("@tw/plugins");
+      let cfg: any = undefined;
+      if (existsSync(cfgPath)) {
+        const { twImportTs } = await import("@tw/shared/tw/node-import");
+        const cfgMod: any = await twImportTs(cfgPath, bust);
+        cfg = cfgMod.default ?? cfgMod;
+      }
+      devPlugins = await loadPlugins(rootDir, cfg, undefined, { bust });
+    } catch (e: any) {
+      if (e?.name === "PluginDependencyError") {
+        console.error("\n  \x1b[31m\u2717 " + e.message + "\x1b[0m\n");
+        process.exit(1);
+      }
     }
-    devPlugins = await loadPlugins(rootDir, cfg);
-  } catch (e: any) {
-    if (e?.name === "PluginDependencyError") {
-      console.error("\n  \x1b[31m\u2717 " + e.message + "\x1b[0m\n");
-      process.exit(1);
-    }
-  }
+  };
+  await loadDevPlugins(pluginBust);
 
   if (typeof Bun !== "undefined" && typeof (Bun as any).serve === "function") {
     // dev.https: serve over TLS when enabled and both files resolve.
@@ -1390,7 +1396,20 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
         nres.end("Internal dev server error: " + (e?.message ?? e));
       }
     });
-    await new Promise<void>((r) => srv.listen(port, host, () => r()));
+    // A busy port used to surface as an unhandled `error` event and a raw
+    // stack trace. Bind first, then say what to do about it.
+    await new Promise<void>((resolve, reject) => {
+      const onError = (e: any) => reject(e);
+      srv.once("error", onError);
+      srv.listen(port, host, () => { srv.removeListener("error", onError); resolve(); });
+    }).catch((e: any) => {
+      const msg = String(e?.message ?? e);
+      if (/EADDRINUSE|address already in use/i.test(msg)) {
+        console.error(`\n  Port ${port} is busy -- try another: tw dev --port ${port + 1}\n`);
+        process.exit(1);
+      }
+      throw e;
+    });
     console.log("  [tw] runtime: node (Bun not found — using node:http)");
   }
 
@@ -1416,6 +1435,11 @@ async function ensureDevClientBundle(rootDir: string, pageSource: string, layout
       seen.add(name);
       const t: any = setTimeout(() => seen.delete(name), 400);
       if (typeof t?.unref === "function") t.unref();
+      // A plugin or config edit: re-import it so the next request sees it.
+      if (name.startsWith("plugins/") || name === "tw.config.ts") {
+        pluginBust++;
+        void loadDevPlugins(pluginBust);
+      }
       if (devOpts?.hmr) {
         broadcastReload(name);
         console.log(`  [tw] ${name} changed -- reloading`);
