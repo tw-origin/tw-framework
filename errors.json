@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T14:20:10.724Z",
+  "generatedAt": "2027-01-01T14:43:26.906Z",
   "count": 140,
   "codes": {
     "TW001": {
@@ -139,23 +139,23 @@
       "category": "best-practice"
     },
     "TW027": {
-      "message": "State variable redeclared",
-      "severity": "error",
+      "message": "Variable declared but never used",
+      "severity": "warning",
       "category": "semantic"
     },
     "TW028": {
-      "message": "Invalid directive value",
-      "severity": "error",
+      "message": "Variable shadows an outer declaration",
+      "severity": "warning",
       "category": "semantic"
     },
     "TW029": {
-      "message": "Directive not allowed in this context",
+      "message": "Variable used before its declaration",
       "severity": "error",
       "category": "semantic"
     },
     "TW030": {
-      "message": "Missing required directive",
-      "severity": "warning",
+      "message": "Variable already declared",
+      "severity": "error",
       "category": "semantic"
     },
     "TW031": {
@@ -170,19 +170,19 @@
       "category": "semantic"
     },
     "TW033": {
-      "message": "Invalid binding type",
+      "message": "Component requires slot content",
       "severity": "error",
       "category": "semantic"
     },
     "TW034": {
-      "message": "Slot name conflicts with component name",
+      "message": "Unknown event name",
       "severity": "warning",
       "category": "semantic"
     },
     "TW035": {
-      "message": "Template reference variable not used",
-      "severity": "info",
-      "category": "best-practice"
+      "message": "Unknown directive",
+      "severity": "warning",
+      "category": "semantic"
     },
     "TW036": {
       "message": "Duplicate component definition",
@@ -190,18 +190,18 @@
       "category": "semantic"
     },
     "TW037": {
-      "message": "Component extends itself",
-      "severity": "error",
+      "message": "State variable has no initial value",
+      "severity": "warning",
       "category": "semantic"
     },
     "TW038": {
-      "message": "Invalid layout reference",
-      "severity": "error",
+      "message": "Unreachable code after a terminator",
+      "severity": "warning",
       "category": "semantic"
     },
     "TW039": {
-      "message": "Middleware path is invalid",
-      "severity": "error",
+      "message": "Infinite loop detected",
+      "severity": "warning",
       "category": "semantic"
     },
     "TW040": {
@@ -220,9 +220,9 @@
       "category": "accessibility"
     },
     "TW043": {
-      "message": "Missing ARIA label on interactive element",
-      "severity": "info",
-      "category": "accessibility"
+      "message": "Unreachable code after a return statement",
+      "severity": "warning",
+      "category": "semantic"
     },
     "TW044": {
       "message": "Invalid ARIA role",

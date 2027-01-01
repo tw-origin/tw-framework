@@ -367,13 +367,13 @@ Error TW026: Unused state variable
 
 ---
 
-### TW027 — Unused Variable Declaration
+### TW027 — Variable Declared but Never Used
 
 ```
-Error TW027: State variable redeclared
+Error TW027: Variable declared but never used
 ```
 
-**Cause:** The checker reports a `let`, `const` or `var` declaration that is never used.
+**Cause:** The semantic checker reports a `let`, `const` or `var` declaration that is never used.
 
 **Fix:** Remove the declaration, or use it.
 
@@ -382,7 +382,7 @@ Error TW027: State variable redeclared
 ### TW028 — Variable Shadows an Outer Declaration
 
 ```
-Error TW028: Invalid directive value
+Error TW028: Variable shadows an outer declaration
 ```
 
 **Cause:** A local declaration reuses the name of a binding in an outer scope.
@@ -391,10 +391,10 @@ Error TW028: Invalid directive value
 
 ---
 
-### TW029 — Used Before Its Declaration
+### TW029 — Variable Used Before Its Declaration
 
 ```
-Error TW029: Directive not allowed in this context
+Error TW029: Variable used before its declaration
 ```
 
 **Cause:** A `let`/`const` variable is read before the line that declares it (the temporal dead zone).
@@ -406,7 +406,7 @@ Error TW029: Directive not allowed in this context
 ### TW030 — Variable Already Declared
 
 ```
-Error TW030: Missing required directive
+Error TW030: Variable already declared
 ```
 
 **Cause:** A `var` redeclares a name that already exists as `let` or `const` in the same scope.
@@ -430,7 +430,7 @@ Error TW032: Binding expression is empty
 ### TW033 — Component Requires Slot Content
 
 ```
-Error TW033: Invalid binding type
+Error TW033: Component requires slot content
 ```
 
 **Cause:** A component that declares it needs children was rendered with none.
@@ -442,7 +442,7 @@ Error TW033: Invalid binding type
 ### TW034 — Unknown Event Name
 
 ```
-Error TW034: Slot name conflicts with component name
+Error TW034: Unknown event name
 ```
 
 **Cause:** An event binding whose event name is not a known DOM event.
@@ -451,15 +451,15 @@ Error TW034: Slot name conflicts with component name
 
 ---
 
-### TW035 — Unused Template Reference Variable
+### TW035 — Unknown Directive
 
 ```
-Error TW035: Template reference variable not used
+Error TW035: Unknown directive
 ```
 
-**Cause:** A `#ref` template reference variable that is never read.
+**Cause:** A directive name the compiler does not recognise.
 
-**Fix:** Use it, or remove it.
+**Fix:** Check the directive name against the directive list.
 
 ---
 
@@ -475,10 +475,10 @@ Error TW036: Duplicate component definition
 
 ---
 
-### TW037 — State Variable Without an Initial Value
+### TW037 — State Variable Has No Initial Value
 
 ```
-Error TW037: Component extends itself
+Error TW037: State variable has no initial value
 ```
 
 **Cause:** A `state` declaration with no value and no type.
@@ -487,10 +487,10 @@ Error TW037: Component extends itself
 
 ---
 
-### TW038 — Unreachable Code
+### TW038 — Unreachable Code After a Terminator
 
 ```
-Error TW038: Invalid layout reference
+Error TW038: Unreachable code after a terminator
 ```
 
 **Cause:** Statements after a `return`, `break` or `continue` in the same block.
@@ -499,10 +499,10 @@ Error TW038: Invalid layout reference
 
 ---
 
-### TW039 — Infinite Loop
+### TW039 — Infinite Loop Detected
 
 ```
-Error TW039: Middleware path is invalid
+Error TW039: Infinite loop detected
 ```
 
 **Cause:** A `while true` loop that has no `break` anywhere in its body.
@@ -547,10 +547,10 @@ Error TW042: Button missing accessible text
 
 ---
 
-### TW043 — Unreachable Code After return
+### TW043 — Unreachable Code After a Return Statement
 
 ```
-Error TW043: Missing ARIA label on interactive element
+Error TW043: Unreachable code after a return statement
 ```
 
 **Cause:** Statements after a `return` inside a component or function body.
