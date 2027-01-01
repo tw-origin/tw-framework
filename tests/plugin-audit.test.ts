@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { auditPluginSource } from "../apps/cli/tw/commands/plugin.ts";
+import { auditPluginSource, auditPluginNeeds } from "../apps/cli/tw/commands/plugin.ts";
 
 // tw plugin audit: a static review of the enabled plugins' source.
 
@@ -126,4 +126,24 @@ describe("tw plugin audit", () => {
     expect(out).toContain("clean");
     expect(out).not.toContain("clean.js");
   }, 60000);
+});
+
+describe("hosts and routes in a plugin source", () => {
+  test("a host is read from new URL(...) and from a hostname option", () => {
+    const src = 'const u = new URL("https://api.example.com/v1");\nhttp.request({ hostname: "api.example.com", path: "/x" });\n';
+    const out = auditPluginNeeds(src, ["net:api.example.com"], "p.js");
+    expect(out.some((f) => f.message.includes("declared but not used"))).toBe(false);
+  });
+
+  test("a path: option in an http request is not a route", () => {
+    const src = 'http.request({ hostname: "api.example.com", path: "/x" });\n';
+    const out = auditPluginNeeds(src, ["net:api.example.com"], "p.js");
+    expect(out.some((f) => f.message.includes("registers route"))).toBe(false);
+  });
+
+  test("a routes entry still counts as a route", () => {
+    const src = 'routes: [{ method: "GET", path: "/open", handler }],\n';
+    const out = auditPluginNeeds(src, [], "p.js");
+    expect(out.some((f) => f.message.includes("registers route /open"))).toBe(true);
+  });
 });
