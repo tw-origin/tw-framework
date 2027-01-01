@@ -281,7 +281,7 @@ and [CSRF](./docs/csrf-api.md).
 The complete index of all 200 documents lives in the
 [framework overview](./docs/framework-overview.md).
 
-Release history is in **[CHANGELOG.md](CHANGELOG.md)**, and the step-by-step
+Release history is in **[CHANGELOG.md](https://github.com/tw-origin/tw-framework/blob/main/CHANGELOG.md)**, and the step-by-step
 migration guide is in **[UPGRADING.md](UPGRADING.md)**.
 
 Plugins are npm packages: install one with `tw plugin install <pkg>`, find one with
