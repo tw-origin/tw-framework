@@ -306,8 +306,10 @@ An unknown prefix (`bogus:x`) is a warning too, and is ignored.
 - a declared need the source never uses → LOW (catches a typo)
 - an unknown need prefix → LOW
 
-A host comes from a literal URL (`fetch("https://api.example.com/…")`). A
-variable URL cannot be read, so it is reported as an unknown host.
+A host comes from a literal URL — `fetch(...)`, `new URL(...)`,
+`http.get(...)`, `https.get(...)`, `http.request(...)` — or from a `hostname:`
+option (`http.request({ hostname: "api.example.com" })`). A variable URL cannot
+be read, so it is reported as an unknown host.
 
 ---
 

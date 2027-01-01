@@ -141,6 +141,12 @@ describe("hosts and routes in a plugin source", () => {
     expect(out.some((f) => f.message.includes("registers route"))).toBe(false);
   });
 
+  test("http.get / https.get / http.request literal URLs give a host", () => {
+    const src = 'http.get("https://a.example.com/x");\nhttps.get("https://b.example.com/y");\nhttp.request("https://c.example.com/z");\n';
+    const out = auditPluginNeeds(src, ["net:a.example.com", "net:b.example.com", "net:c.example.com"], "p.js");
+    expect(out.some((f) => f.message.includes("declared but not used"))).toBe(false);
+  });
+
   test("a routes entry still counts as a route", () => {
     const src = 'routes: [{ method: "GET", path: "/open", handler }],\n';
     const out = auditPluginNeeds(src, [], "p.js");
