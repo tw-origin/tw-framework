@@ -33,7 +33,7 @@ Ask one question: **does the app serve `.twm` API routes or middleware-protected
 
 | Platform | Adapter | Serves | Best for |
 |----------|---------|--------|----------|
-| Vercel | `tw adapter vercel` | static output | zero-ops push-to-deploy |
+| Vercel | `tw adapter vercel` | static output, or a serverless function for SSR/API/middleware | zero-ops push-to-deploy |
 | Netlify | `tw adapter netlify` | static output | zero-ops push-to-deploy |
 | Cloudflare Pages | `tw adapter cloudflare` | static output | global CDN, free bandwidth |
 | GitHub Pages | `tw adapter github-pages` | static output | project sites, docs |
