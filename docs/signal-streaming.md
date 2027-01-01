@@ -231,7 +231,10 @@ export default {
 
 The hub is a **process-level singleton** (`signal-stream.ts:314-319`). Two
 workers are two hubs: a `setSignal` in worker A reaches only worker A's
-clients. With `server.cluster` / `workers > 1` (reusePort) a client therefore
+clients. The framework starts no worker processes — `server.cluster` /
+`workers > 1` only switches on `Bun.serve`'s `reusePort` so the processes you
+started share the port, and that flag is Bun-only (the Node shim ignores it,
+so a second `tw serve` gets `EADDRINUSE`). A client therefore
 sees the updates of whichever worker it connected to.
 
 For shared state, run one worker, use sticky sessions, or publish through an
