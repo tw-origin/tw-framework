@@ -72,3 +72,20 @@ describe("TW1007 on a request-time page", () => {
     expect(r.out).not.toContain("Build failed  14");
   }, 60000);
 });
+
+describe("TW1007 and the @tw/client-safe marker", () => {
+  test("a *.server.ts file cannot opt out -- the name wins", () => {
+    const dir = project({
+      page: SSR("../lib/db.server"),
+      libFile: "db.server.ts",
+      lib: 'import "@tw/client-safe"\nexport const secret = "x";\n',
+    });
+    const r = build(dir);
+    rmSync(dir, { recursive: true, force: true });
+    expect(r.out).toContain("TW1007");
+    expect(r.status).toBe(1);
+    // the message says the opt-out is for lib/*.ts only, and to rename
+    expect(r.out).toContain("lib/*.ts only");
+    expect(r.out).toContain("rename");
+  }, 60000);
+});
