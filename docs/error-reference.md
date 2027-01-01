@@ -185,6 +185,576 @@ Error TW007: Mismatched closing tag at home/page.tw:15:1
 
 ---
 
+### TW000 — Generic Error
+
+```
+Error TW000: Generic error with no specific code
+```
+
+**Cause:** An error raised without a code of its own — a `TWError` built from a thrown exception while a page was compiling.
+
+**Fix:** Read the message: the detail is in the text, not the code.
+
+---
+
+### TW008 — Layout Directive Without a Name
+
+```
+Error TW008: Layout directive must specify a layout name
+```
+
+**Cause:** A `layout` directive with no layout name after it.
+
+**Fix:** Name the layout: `layout "main"`.
+
+---
+
+### TW009 — Import Without a Source Module
+
+```
+Error TW009: Import must specify a source module
+```
+
+**Cause:** An `import` line that never says where the names come from.
+
+**Fix:** Add the source: `import { Card } from "./components/Card.tw"`.
+
+---
+
+### TW010 — State Variable Without a Name or Value
+
+```
+Error TW010: State variable must have a name and value
+```
+
+**Cause:** A `state` declaration that is missing its name or its starting value.
+
+**Fix:** `state count = 0` — both parts are required.
+
+---
+
+### TW011 — Invalid Render Mode
+
+```
+Error TW011: Render mode must be one of: static, server, edge, interactive
+```
+
+**Cause:** The value after `render` is not one of the render modes the parser accepts.
+
+**Fix:** Use one of the render modes the error lists, for example `render ssr`.
+
+---
+
+### TW012 — Revalidate Must Be a Positive Number
+
+```
+Error TW012: Revalidate must be a positive number (seconds)
+```
+
+**Cause:** `cache { revalidate ... }` with a value that is zero, negative or not a number.
+
+**Fix:** Give the revalidate window in seconds as a positive number.
+
+---
+
+### TW013 — Redirect Without a Target URL
+
+```
+Error TW013: Redirect must specify a target URL
+```
+
+**Cause:** A `redirect` directive that names no destination.
+
+**Fix:** Add the target: `redirect "/new-path"`.
+
+---
+
+### TW014 — Component Not Found
+
+```
+Error TW014: Component not found
+```
+
+**Cause:** A component tag whose name is neither a registered component nor a built-in one.
+
+**Fix:** Import the component, or check the spelling of the tag.
+
+---
+
+### TW015 — Duplicate Attribute on an Element
+
+```
+Error TW015: Duplicate attribute on element
+```
+
+**Cause:** The same attribute appears twice on one element.
+
+**Fix:** Keep one of the two attributes.
+
+---
+
+### TW018 — Empty Style Block
+
+```
+Error TW018: Style block is empty
+```
+
+**Cause:** A `style { }` block with nothing inside it.
+
+**Fix:** Add rules to the block or remove it.
+
+---
+
+### TW020 — Duplicate Page Directive
+
+```
+Error TW020: Duplicate page directive
+```
+
+**Cause:** A second `page { }` directive in the same file.
+
+**Fix:** Keep one `page { }` block per file.
+
+---
+
+## Structure & Attribute Errors (TW020–TW049)
+
+### TW021 — Undefined Variable Referenced
+
+```
+Error TW021: Undefined variable referenced
+```
+
+**Cause:** An interpolation or expression uses a name that is not in scope — no state variable, loop variable, parameter or import of that name.
+
+**Fix:** Declare it with `state`, or import it.
+
+---
+
+### TW022 — Undefined Component Referenced
+
+```
+Error TW022: Undefined component referenced
+```
+
+**Cause:** A component tag whose name is not registered and is not a built-in component.
+
+**Fix:** Import or register the component first.
+
+---
+
+### TW025 — Unused Import
+
+```
+Error TW025: Unused import
+```
+
+**Cause:** An import whose names are never used in the page.
+
+**Fix:** Remove the import.
+
+---
+
+### TW026 — Unused State Variable
+
+```
+Error TW026: Unused state variable
+```
+
+**Cause:** A state variable that is declared but never read.
+
+**Fix:** Remove it, or use it.
+
+---
+
+### TW027 — Unused Variable Declaration
+
+```
+Error TW027: State variable redeclared
+```
+
+**Cause:** The checker reports a `let`, `const` or `var` declaration that is never used.
+
+**Fix:** Remove the declaration, or use it.
+
+---
+
+### TW028 — Variable Shadows an Outer Declaration
+
+```
+Error TW028: Invalid directive value
+```
+
+**Cause:** A local declaration reuses the name of a binding in an outer scope.
+
+**Fix:** Rename one of the two.
+
+---
+
+### TW029 — Used Before Its Declaration
+
+```
+Error TW029: Directive not allowed in this context
+```
+
+**Cause:** A `let`/`const` variable is read before the line that declares it (the temporal dead zone).
+
+**Fix:** Move the declaration above its first use.
+
+---
+
+### TW030 — Variable Already Declared
+
+```
+Error TW030: Missing required directive
+```
+
+**Cause:** A `var` redeclares a name that already exists as `let` or `const` in the same scope.
+
+**Fix:** Rename one of the two declarations.
+
+---
+
+### TW032 — Empty Binding Expression
+
+```
+Error TW032: Binding expression is empty
+```
+
+**Cause:** A binding such as `:value=""` with no expression after the colon.
+
+**Fix:** Give the binding an expression, or drop the attribute.
+
+---
+
+### TW033 — Component Requires Slot Content
+
+```
+Error TW033: Invalid binding type
+```
+
+**Cause:** A component that declares it needs children was rendered with none.
+
+**Fix:** Pass the content it needs between the tags.
+
+---
+
+### TW034 — Unknown Event Name
+
+```
+Error TW034: Slot name conflicts with component name
+```
+
+**Cause:** An event binding whose event name is not a known DOM event.
+
+**Fix:** Use a real event name such as `click` or `input`.
+
+---
+
+### TW035 — Unused Template Reference Variable
+
+```
+Error TW035: Template reference variable not used
+```
+
+**Cause:** A `#ref` template reference variable that is never read.
+
+**Fix:** Use it, or remove it.
+
+---
+
+### TW036 — Duplicate Component Definition
+
+```
+Error TW036: Duplicate component definition
+```
+
+**Cause:** Two components with the same name in one file.
+
+**Fix:** Rename one of them.
+
+---
+
+### TW037 — State Variable Without an Initial Value
+
+```
+Error TW037: Component extends itself
+```
+
+**Cause:** A `state` declaration with no value and no type.
+
+**Fix:** Give it a starting value: `state count = 0`.
+
+---
+
+### TW038 — Unreachable Code
+
+```
+Error TW038: Invalid layout reference
+```
+
+**Cause:** Statements after a `return`, `break` or `continue` in the same block.
+
+**Fix:** Delete the unreachable statements.
+
+---
+
+### TW039 — Infinite Loop
+
+```
+Error TW039: Middleware path is invalid
+```
+
+**Cause:** A `while true` loop that has no `break` anywhere in its body.
+
+**Fix:** Add a `break` or a real loop condition.
+
+---
+
+### TW040 — Image Missing alt
+
+```
+Error TW040: Image missing alt attribute
+```
+
+**Cause:** An `<img>` element with no `alt` attribute.
+
+**Fix:** Add `alt="description"` — use `alt=""` for a decorative image.
+
+---
+
+### TW041 — Form Input Missing Label
+
+```
+Error TW041: Form input missing label
+```
+
+**Cause:** An `<input>` with no `id`, no `aria-label` and no `<label>` next to it.
+
+**Fix:** Add a `<label>` element or an `aria-label` attribute.
+
+---
+
+### TW042 — Button Missing Accessible Text
+
+```
+Error TW042: Button missing accessible text
+```
+
+**Cause:** A `<button>` with no text content and no `aria-label`.
+
+**Fix:** Add text content or an `aria-label`.
+
+---
+
+### TW043 — Unreachable Code After return
+
+```
+Error TW043: Missing ARIA label on interactive element
+```
+
+**Cause:** Statements after a `return` inside a component or function body.
+
+**Fix:** Remove the unreachable code.
+
+---
+
+### TW044 — Invalid ARIA Role
+
+```
+Error TW044: Invalid ARIA role
+```
+
+**Cause:** A `role="..."` value that is not one of the known ARIA roles.
+
+**Fix:** Use a valid ARIA role name.
+
+---
+
+### TW045 — Invalid ARIA Attribute
+
+```
+Error TW045: Invalid ARIA attribute
+```
+
+**Cause:** An `aria-*` attribute that is not a known ARIA attribute.
+
+**Fix:** Check the attribute name against the ARIA attribute list.
+
+---
+
+### TW046 — Heading Hierarchy Skip
+
+```
+Error TW046: Heading hierarchy skip detected
+```
+
+**Cause:** A heading jumps more than one level, for example `h1` straight to `h3`.
+
+**Fix:** Use the next level down, or keep the order.
+
+---
+
+## Semantic Errors (TW050–TW069)
+
+### TW050 — Large Inline Script
+
+```
+Error TW050: Large inline script -- consider extracting
+```
+
+**Cause:** A `<script>` block over 5000 characters.
+
+**Fix:** Extract it to an external .js file so it caches.
+
+---
+
+### TW051 — Large Inline Style
+
+```
+Error TW051: Large inline style -- consider extracting
+```
+
+**Cause:** A `<style>` block over 5000 characters.
+
+**Fix:** Extract it to an external .css file so it caches.
+
+---
+
+### TW052 — Deeply Nested DOM Tree
+
+```
+Error TW052: Deeply nested DOM tree
+```
+
+**Cause:** The page nests elements more than 20 levels deep.
+
+**Fix:** Flatten the structure, or split it into components.
+
+---
+
+### TW053 — Too Many DOM Nodes
+
+```
+Error TW053: Too many DOM nodes
+```
+
+**Cause:** The page has more than 500 elements.
+
+**Fix:** Break the page into smaller components.
+
+---
+
+### TW054 — Unoptimized Image
+
+```
+Error TW054: Unoptimized image -- consider lazy loading
+```
+
+**Cause:** An `<img>` without `loading="lazy"` — unless it is marked eager or is a small icon (32px or less).
+
+**Fix:** Add `loading="lazy"` for images below the fold.
+
+---
+
+### TW061 — Dangerous HTML Injection
+
+```
+Error TW061: Dangerous HTML injection detected
+```
+
+**Cause:** An interpolated text or a script block mentions `innerHTML` or `document.write`.
+
+**Fix:** Build the DOM with elements instead, or sanitise the HTML first.
+
+---
+
+### TW063 — External Script Without Integrity
+
+```
+Error TW063: External script without integrity check
+```
+
+**Cause:** A `<script src="...">` with no `integrity` attribute.
+
+**Fix:** Add an SRI `integrity` hash for the script.
+
+---
+
+### TW068 — eval() Usage
+
+```
+Error TW068: eval() usage detected
+```
+
+**Cause:** A script block calls `eval(`.
+
+**Fix:** Remove the eval — parse or call the code directly.
+
+---
+
+## Quality Errors (TW070–TW089)
+
+### TW071 — Avoid Inline Styles
+
+```
+Error TW071: Avoid inline styles -- use CSS classes
+```
+
+**Cause:** An element carries inline styles instead of a class.
+
+**Fix:** Move the rules into a CSS class.
+
+---
+
+### TW072 — Use a Button for a Click
+
+```
+Error TW072: Consider using a button instead of a div with click
+```
+
+**Cause:** A `<div>` has a click handler.
+
+**Fix:** Use `<button>` — it is focusable and announced as a button.
+
+---
+
+### TW075 — Image Without width/height
+
+```
+Error TW075: Add width/height to images
+```
+
+**Cause:** An `<img>` with no `width` or `height` attribute.
+
+**Fix:** Set both so the layout does not shift while the image loads.
+
+---
+
+### TW076 — External Link Without rel=noopener
+
+```
+Error TW076: Use rel="noopener" for external links
+```
+
+**Cause:** A link with `target="_blank"` and no `rel="noopener"`.
+
+**Fix:** Add `rel="noopener"` (or `rel="noopener noreferrer"`).
+
+---
+
+### TW088 — Deprecated Import Path
+
+```
+Error TW088: Deprecated import path
+```
+
+**Cause:** An import from a module path that has a documented replacement.
+
+**Fix:** Import from the replacement the message names.
+
+---
+
 ## Routing Errors (TW120–TW140)
 
 ### TW120 — Route Not Found
@@ -339,7 +909,7 @@ Error TW201: Invalid render mode "hybrid"
 
 ---
 
-## Extension Errors (TW300–TW310)
+## Extension Errors (TW300–TW321)
 
 ### TW300 — Wrong Extension for File Type
 
@@ -492,6 +1062,150 @@ Error TW304: middleware.twm must be at project root, not inside home/
 
   Fix: Move home/middleware.twm to ./middleware.twm (project root)
 ```
+
+---
+
+### TW310 — Declaration Value Does Not Match the Property
+
+```
+Error TW310: A declaration value does not match the property's grammar
+```
+
+**Cause:** A CSS declaration whose value does not fit the property's grammar (a length where a colour belongs, for example).
+
+**Fix:** Use a value the property accepts.
+
+---
+
+### TW311 — Private Key or AWS Key Pair in the Client Bundle
+
+```
+Error TW311: A private key or AWS key pair is in a module that reaches the browser
+```
+
+**Cause:** The scan found a private key block or an AWS key id with its secret in a module that reaches the browser.
+
+**Fix:** Move the secret to the server and read it from the environment there.
+
+---
+
+### TW312 — Live-Looking API Key in the Client Bundle
+
+```
+Error TW312: A live-looking API key is in a module that reaches the browser
+```
+
+**Cause:** The scan found a key-shaped literal (a pattern match, not a confirmed secret) in client-reachable code.
+
+**Fix:** Move the key to the server; if it is a false positive, mark the file `@tw/client-safe`.
+
+---
+
+### TW313 — Secret-Named Export Holds a Literal
+
+```
+Error TW313: A secret-named export holds a literal value in client-reachable code
+```
+
+**Cause:** A `export const` whose name says secret/token/key is assigned a string literal in client-reachable code.
+
+**Fix:** Read it from the environment on the server instead.
+
+---
+
+### TW314 — Server-Only Env Var Read in Client Code
+
+```
+Error TW314: A server-only environment variable is read in client-reachable code
+```
+
+**Cause:** Client-reachable code reads a `process.env` variable marked server-only.
+
+**Fix:** Pass the value from the server, or rename the variable if it is really public.
+
+---
+
+### TW315 — Server-Only Package Imported in Client Code
+
+```
+Error TW315: A server-only package is imported by client-reachable code
+```
+
+**Cause:** A package marked server-only is imported by a module that reaches the browser.
+
+**Fix:** Move the import into a server block or a server-only file.
+
+---
+
+### TW316 — @tw/client-safe Marker on a File With a Secret-Shaped Value
+
+```
+Error TW316: The @tw/client-safe marker is on a file that carries a secret-shaped value
+```
+
+**Cause:** A file carrying the `@tw/client-safe` marker still contains a value that looks like a secret.
+
+**Fix:** Remove the secret, or remove the marker if the file is not client-safe.
+
+---
+
+### TW317 — Secret Env Value Appears in the Client Bundle
+
+```
+Error TW317: A secret environment value appears verbatim in the client bundle
+```
+
+**Cause:** A value from a secret environment variable is present verbatim in the built client bundle.
+
+**Fix:** Find where it is inlined and read it on the server instead.
+
+---
+
+### TW318 — TSS Token Is Neither Shorthand Nor CSS Property
+
+```
+Error TW318: A TSS token is neither a shorthand nor a CSS property, so it compiles to an ignored declaration
+```
+
+**Cause:** A token in a `.tss` block is not a TSS shorthand and not a CSS property, so it compiles to a declaration the browser drops.
+
+**Fix:** Use a real CSS property name or a TSS shorthand.
+
+---
+
+### TW319 — Ignored Line in a .tss Block
+
+```
+Error TW319: A line in a .tss block did not form a declaration and was ignored
+```
+
+**Cause:** A line in a `.tss` block did not form a declaration and was skipped.
+
+**Fix:** Write it as `property value`, one declaration per line.
+
+---
+
+### TW320 — Unclosed ( in a .tss Block
+
+```
+Error TW320: A "(" in a .tss block is never closed, so the value runs to the end of the block
+```
+
+**Cause:** A `(` in a `.tss` block is never closed, so the value runs to the end of the block.
+
+**Fix:** Close the parenthesis.
+
+---
+
+### TW321 — Client JS Could Not Be Minified
+
+```
+Error TW321: A client JS file could not be minified by esbuild, so the unminified source is emitted
+```
+
+**Cause:** esbuild could not minify a client JS file, so the unminified source is emitted.
+
+**Fix:** Check the esbuild binary is installed and the file parses.
 
 ---
 
@@ -760,7 +1474,7 @@ per-request freshness.
 
 ---
 
-## State & Loop Errors (TW094–TW097)
+## State & Loop Errors (TW094–TW098)
 
 ### TW094 — Invalid State Literal
 
@@ -806,6 +1520,18 @@ body is emitted a single time. An assignment in the body (`n = n + 1`,
 `n += 1`) runs at build time, the condition is re-checked, and the loop really
 iterates -- no warning then. **Fix:** use a `for` loop for repetition, or move
 the logic into a client-side handler where state can actually mutate.
+
+---
+
+### TW098 — Interpolation Cannot Be Evaluated
+
+```
+Error TW098: Interpolation cannot be evaluated at build time -- it renders as its source text
+```
+
+**Cause:** An interpolation calls something the compiler cannot evaluate at build time, so the `{...}` text is rendered as written.
+
+**Fix:** Compute the value in a state variable, a helper the compiler knows, or a server block.
 
 ---
 
@@ -1070,7 +1796,7 @@ Every error carries a code, a file position and a fix. The general workflow:
 | TW099–TW119 | Server blocks — see [Server Data](./server-data.md) |
 | TW120–TW199 | Routing *(reserved)* |
 | TW200–TW299 | Render modes *(reserved)* |
-| TW300–TW399 | Extensions (`.tw` / `.twm` / `.tss`) — real: TW303, TW306, TW307, TW308 |
+| TW300–TW399 | Extensions (`.tw` / `.twm` / `.tss`) — real: TW303, TW306, TW307, TW308, TW310–TW321 |
 | TW400–TW499 | Imports *(reserved)* |
 | TW500–TW599 | Build *(reserved)* |
 | TW600–TW699 | Runtime *(reserved)* |
