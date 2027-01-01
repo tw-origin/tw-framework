@@ -16,7 +16,7 @@ const RISKY = `export default {
     const key = process.env.API_TOKEN;
     eval("1 + 1");
     fetch("https://example.com");
-    api.registerRoute("/open", () => "hi");
+    api.registerRoute("GET", "/open", () => "hi");
   },
 };
 `;
@@ -49,8 +49,28 @@ describe("auditPluginSource", () => {
   });
 
   test("a private route is not flagged", () => {
-    const out = auditPluginSource('api.registerRoute("/__private", () => 1);\n', "p.js");
+    const out = auditPluginSource('api.registerRoute("GET", "/__private", () => 1);\n', "p.js");
     expect(out.some((f) => f.category === "route")).toBe(false);
+  });
+
+  test("the path is the second argument, not the method", () => {
+    const open = auditPluginSource('api.registerRoute("POST", "/admin/secret", h);\n', "p.js");
+    expect(open.find((f) => f.category === "route")?.message).toContain("/admin/secret");
+    expect(open.find((f) => f.category === "route")?.message).not.toContain("POST");
+    const priv = auditPluginSource('api.registerRoute("GET", "/__stats", h);\n', "p.js");
+    expect(priv.some((f) => f.category === "route")).toBe(false);
+  });
+
+  test("a route in the plugin's routes array is checked too", () => {
+    const out = auditPluginSource('routes: [{ method: "GET", path: "/open", handler }],\n', "p.js");
+    expect(out.find((f) => f.category === "route")?.message).toContain("/open");
+    const priv = auditPluginSource('routes: [{ method: "GET", path: "/__stats", handler }],\n', "p.js");
+    expect(priv.some((f) => f.category === "route")).toBe(false);
+  });
+
+  test("a route path that is not a literal is flagged for a look", () => {
+    const out = auditPluginSource('api.registerRoute("GET", somePath, h);\n', "p.js");
+    expect(out.find((f) => f.category === "route")?.message).toContain("not a literal");
   });
 
   test("a comment line is not a finding", () => {

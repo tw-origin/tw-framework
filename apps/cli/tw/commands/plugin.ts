@@ -311,10 +311,21 @@ export function auditPluginSource(source: string, file: string): AuditFinding[] 
     if (/\batob\s*\(/.test(line) || /Buffer\s*\.\s*from\s*\([^)]*["']base64["']/.test(line))
       add(n, "MEDIUM", "base64", "decodes base64 (hidden text)");
 
-    // registerRoute with a path that is not under /__
-    const rr = /registerRoute\s*\(\s*["'`]([^"'`]+)["'`]/.exec(line);
-    if (rr && !rr[1].startsWith("/__")) {
-      add(n, "MEDIUM", "route", `registers a public route: ${rr[1]}`);
+    // registerRoute(method, path, handler) -- the path is the SECOND argument.
+    if (/registerRoute\s*\(/.test(line)) {
+      const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
+      if (!rr) {
+        add(n, "MEDIUM", "route", "registers a route whose path is not a literal -- check it");
+      } else if (!rr[1].startsWith("/__")) {
+        add(n, "MEDIUM", "route", `registers a public route: ${rr[1]}`);
+      }
+    }
+
+    // The plugin object's own `routes: [{ method, path, handler }]` array is
+    // served too, and follows the same rule.
+    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+    if (rp && !rp[1].startsWith("/__")) {
+      add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
     }
 
     // LOW: read-only filesystem access, worth knowing about
@@ -356,14 +367,18 @@ async function auditPlugins(rootDir: string, strict: boolean): Promise<void> {
     const rel = resolved.file.startsWith(rootDir) ? resolved.file.slice(rootDir.length + 1) : resolved.file;
     const own = auditPluginSource(src, rel);
     // Hardcoded secrets reuse the existing scanner: TW311 is the confirmed
-    // shape (private key block, AWS pair), the rest are pattern matches.
+    // shape (private key block, AWS pair), the rest are pattern matches. The
+    // scanner's wording is about browser bundles, so the browser-only codes are
+    // skipped (our own env line already covers process.env) and the message is
+    // reworded for a plugin, which is server code.
     for (const f of scanSourceForSecrets(src, rel)) {
+      if (f.code === "TW314" || f.code === "TW315") continue;
       own.push({
         file: rel,
         line: f.line,
         severity: f.code === "TW311" ? "HIGH" : "MEDIUM",
         category: "secret",
-        message: f.message,
+        message: f.message.replace(" — this file reaches the browser", " in the plugin source"),
       });
     }
     own.sort((a, b) => a.line - b.line);
