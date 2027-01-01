@@ -1,7 +1,7 @@
 /** tw plugin -- manage project plugins (app-level plugins/ directory). */
 
 import { stripCommentsStringAware, maskSourceStringsAndComments } from "@tw/shared";
-import { readPluginSpecs, pluginsArrayRange, splitTopLevel, entryName } from "@tw/plugins";
+import { readPluginSpecs, pluginsArrayRange, splitTopLevel, entryName, parseNeed } from "@tw/plugins";
 import { join } from "node:path";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 
@@ -336,6 +336,114 @@ export function auditPluginSource(source: string, file: string): AuditFinding[] 
 }
 
 
+
+// --- needs: declared vs used ------------------------------------------------
+
+export interface PluginUsage {
+  envs: { name: string; line: number }[];
+  routes: { path: string; line: number }[];
+  hosts: { host: string; line: number }[];
+  hostUnknown: number[];
+  fsWrites: number[];
+  fsReads: number[];
+}
+
+/** What the source actually touches, with the line it happens on. */
+export function collectPluginUsage(source: string): PluginUsage {
+  const u: PluginUsage = { envs: [], routes: [], hosts: [], hostUnknown: [], fsWrites: [], fsReads: [] };
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (isCommentLine(line)) continue;
+    const n = i + 1;
+
+    let m: RegExpExecArray | null;
+    const envRe = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/g;
+    while ((m = envRe.exec(line))) u.envs.push({ name: m[1] ?? m[2], line: n });
+    // const { JWT_SECRET, DB_URL } = process.env
+    const de = /\{([^}]*)\}\s*=\s*process\.env\b/.exec(line);
+    if (de) {
+      for (const raw of de[1].split(",")) {
+        const name = raw.split(":")[0].trim();
+        if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) u.envs.push({ name, line: n });
+      }
+    }
+
+    const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
+    if (rr) u.routes.push({ path: rr[1], line: n });
+    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+    if (rp) u.routes.push({ path: rp[1], line: n });
+
+    const fl = /fetch\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+    if (fl) u.hosts.push({ host: fl[2], line: n });
+    else if (/\bfetch\s*\(/.test(line)) u.hostUnknown.push(n);
+
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(line))
+      u.fsWrites.push(n);
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line)) u.fsReads.push(n);
+  }
+  return u;
+}
+
+/** The `needs: [...]` literal in a plugin source, as written. */
+export function extractNeeds(source: string): string[] {
+  const m = /\bneeds\s*:\s*\[([\s\S]*?)\]/.exec(source);
+  if (!m) return [];
+  const out: string[] = [];
+  const re = /["'`]([^"'`]+)["'`]/g;
+  let x: RegExpExecArray | null;
+  while ((x = re.exec(m[1]))) out.push(x[1]);
+  return out;
+}
+
+/** Declared needs against what the source does: undeclared use, or a need nobody uses. */
+export function auditPluginNeeds(source: string, needs: string[] | undefined, file: string): AuditFinding[] {
+  const out: AuditFinding[] = [];
+  const declared = new Set((needs ?? []).map(String));
+  const u = collectPluginUsage(source);
+  const add = (line: number, severity: AuditSeverity, message: string) =>
+    out.push({ file, line, severity, category: "needs", message });
+
+  for (const need of declared) {
+    if (!parseNeed(need)) {
+      add(0, "LOW", `unknown need "${need}" -- allowed: env:NAME, net:host, fs:read, fs:write, route:/path`);
+    }
+  }
+  for (const e of u.envs) {
+    if (!declared.has("env:" + e.name))
+      add(e.line, "MEDIUM", `uses env ${e.name} but needs does not declare it (add "env:${e.name}")`);
+  }
+  for (const r of u.routes) {
+    if (!declared.has("route:" + r.path))
+      add(r.line, "MEDIUM", `registers route ${r.path} but needs does not declare it (add "route:${r.path}")`);
+  }
+  for (const h of u.hosts) {
+    if (!declared.has("net:" + h.host))
+      add(h.line, "MEDIUM", `calls ${h.host} but needs does not declare it (add "net:${h.host}")`);
+  }
+  for (const line of u.hostUnknown) {
+    add(line, "MEDIUM", "network call to a host that is not a literal -- declare net:<host> and check it by hand");
+  }
+  if (u.fsWrites.length > 0 && !declared.has("fs:write")) {
+    add(u.fsWrites[0], "MEDIUM", 'writes to the filesystem but needs does not declare "fs:write"');
+  }
+  if (u.fsReads.length > 0 && !declared.has("fs:read")) {
+    add(u.fsReads[0], "LOW", 'reads a file but needs does not declare "fs:read"');
+  }
+
+  for (const need of declared) {
+    const parsed = parseNeed(need);
+    if (!parsed) continue;
+    let used = false;
+    if (parsed.kind === "env") used = u.envs.some((e) => e.name === parsed.value);
+    else if (parsed.kind === "route") used = u.routes.some((r) => r.path === parsed.value);
+    else if (parsed.kind === "net") used = u.hosts.some((h) => h.host === parsed.value);
+    else if (parsed.kind === "fs") used = parsed.value === "write" ? u.fsWrites.length > 0 : u.fsReads.length > 0;
+    if (!used) add(0, "LOW", `declared but not used: ${need}`);
+  }
+  return out;
+}
+
 async function auditPlugins(rootDir: string, strict: boolean): Promise<void> {
   const cfgPath = join(rootDir, "tw.config.ts");
   const enabled = readConfigPlugins(cfgPath);
@@ -381,10 +489,22 @@ async function auditPlugins(rootDir: string, strict: boolean): Promise<void> {
         message: f.message.replace(" — this file reaches the browser", " in the plugin source"),
       });
     }
+    // The plugin's own declaration, compared against the source.
+    const declaredNeeds = extractNeeds(src);
+    own.push(...auditPluginNeeds(src, declaredNeeds, rel));
+    for (const need of declaredNeeds) {
+      const parsed = parseNeed(need);
+      if (parsed?.kind === "env" && process.env[parsed.value] === undefined) {
+        own.push({ file: rel, line: 0, severity: "MEDIUM", category: "needs", message: `needs env ${parsed.value} -- it is not set` });
+      }
+    }
+
     own.sort((a, b) => a.line - b.line);
     console.log(`  ${rel}`);
+    console.log(`    needs: ${declaredNeeds.length ? declaredNeeds.join(", ") : "(none declared)"}`);
     for (const f of own) {
-      console.log(`    ${f.severity.padEnd(6)} line ${String(f.line).padEnd(4)} ${f.category.padEnd(9)} ${f.message}`);
+      const at = f.line > 0 ? `line ${String(f.line).padEnd(4)} ` : "          ";
+      console.log(`    ${f.severity.padEnd(6)} ${at}${f.category.padEnd(9)} ${f.message}`);
     }
     if (own.length === 0) console.log("    no findings");
     findings.push(...own);

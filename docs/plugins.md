@@ -259,6 +259,58 @@ const plugin: TWPlugin = {
 
 ---
 
+## What a Plugin Needs (`needs`)
+
+A plugin can say what it needs:
+
+```ts
+export default {
+  name: "analytics",
+  version: "1.0.0",
+  needs: ["env:DATABASE_URL", "net:api.example.com", "fs:write", "route:/__analytics"],
+  setup(api) { /* ... */ },
+};
+```
+
+| Need | Means |
+|------|-------|
+| `env:NAME` | reads the environment variable `NAME` |
+| `net:host` | makes network calls to `host` (host only — no port, no path) |
+| `fs:read` / `fs:write` | reads / writes the filesystem |
+| `route:/path` | registers a route at `/path` |
+
+**It is a declaration, not a sandbox.** A plugin still runs as full server
+code — `process.env`, the network and the filesystem are all reachable whether
+or not they are listed. `needs` is what makes a third-party plugin reviewable,
+so keep reading the source ([guide-plugins.md](./guide-plugins.md), Security
+Rules).
+
+### Missing environment variable
+
+At load, an `env:NAME` need that is not set prints a warning — it never fails
+the build:
+
+```
+Plugin analytics needs env DATABASE_URL -- it is not set
+```
+
+An unknown prefix (`bogus:x`) is a warning too, and is ignored.
+
+### `tw plugin audit` checks the declaration
+
+`tw plugin audit` prints the declared needs and compares them with the source:
+
+- source uses `env:FOO` but `needs` does not declare `env:FOO` → MEDIUM
+- a route is registered but not declared → MEDIUM
+- a network host is called but not declared → MEDIUM
+- a declared need the source never uses → LOW (catches a typo)
+- an unknown need prefix → LOW
+
+A host comes from a literal URL (`fetch("https://api.example.com/…")`). A
+variable URL cannot be read, so it is reported as an unknown host.
+
+---
+
 ## Dependencies Between Plugins
 
 A plugin names the plugins it needs by their `name`:

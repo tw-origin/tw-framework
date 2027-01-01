@@ -44,11 +44,44 @@ export interface HookEntry {
 
 // --- Plugin Interface -------------------------------------------------------
 
+/**
+ * A capability a plugin declares in `needs`. The shape is `"<kind>:<value>"`:
+ *
+ *   "env:DATABASE_URL"      an environment variable
+ *   "net:api.example.com"   a network host (host only, no port or path)
+ *   "fs:read" / "fs:write"  filesystem access
+ *   "route:/__analytics"    a route the plugin registers
+ *
+ * It is a declaration, not a sandbox -- a plugin still runs as full server
+ * code. `tw plugin audit` compares it against the plugin's source.
+ */
+export type PluginNeed =
+  | `env:${string}`
+  | `net:${string}`
+  | "fs:read"
+  | "fs:write"
+  | `route:${string}`
+  | (string & {});
+
+/** Split a `needs` entry into kind and value, or null when the shape is wrong. */
+export function parseNeed(need: string): { kind: string; value: string } | null {
+  const i = need.indexOf(":");
+  if (i <= 0) return null;
+  const kind = need.slice(0, i);
+  const value = need.slice(i + 1);
+  if (!["env", "net", "fs", "route"].includes(kind)) return null;
+  if (kind === "fs" && value !== "read" && value !== "write") return null;
+  if (!value) return null;
+  return { kind, value };
+}
+
 export interface TWPlugin {
   name: string;
   version: string;
   description?: string;
   dependencies?: string[];
+  /** What the plugin says it needs -- see PluginNeed. */
+  needs?: PluginNeed[];
   priority?: number;
   /** Options passed from tw.config.ts (`{ name, options: {...} }` entries). */
   options?: any;
@@ -543,6 +576,22 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
       // A plugin whose setup() throws is skipped, not fatal -- the same
       // warning it produced when register ran inside the import loop.
       (logger ?? console).warn?.(`  Plugin failed to load (${spec}): ${err?.message ?? err}`);
+    }
+  }
+
+  // Declared needs: an env var that is not set is a warning, never a failure.
+  for (const { plugin } of loaded) {
+    for (const need of plugin.needs ?? []) {
+      const parsed = parseNeed(String(need));
+      if (!parsed) {
+        (logger ?? console).warn?.(
+          `  Plugin ${plugin.name}: unknown need "${need}" -- allowed: env:NAME, net:host, fs:read, fs:write, route:/path`,
+        );
+        continue;
+      }
+      if (parsed.kind === "env" && process.env[parsed.value] === undefined) {
+        (logger ?? console).warn?.(`  Plugin ${plugin.name} needs env ${parsed.value} -- it is not set`);
+      }
     }
   }
 
