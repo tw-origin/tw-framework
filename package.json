@@ -24,6 +24,7 @@
     "evals": "bun evals/run.ts",
     "bench": "bun bench/run.ts",
     "bench:check": "bun bench/run.ts --check",
+    "bench:node": "node bench/run-node.mjs",
     "bench:record": "bun bench/run.ts --record",
     "parity": "bun scripts/check-parity.ts"
   },

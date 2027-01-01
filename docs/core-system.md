@@ -456,8 +456,10 @@ div {
 | State allowed | No | Yes | In islands only | Yes |
 | Events allowed | No | Yes | In islands only | Yes |
 | Best for | Blogs, docs | Dashboards | Content + widgets | Global apps |
-| Speed | Fastest | Fast | Fast | Ultra-fast |
 | SEO | Excellent | Excellent | Good | Good |
+
+There is no speed row: it would be a claim with nothing behind it. Measure
+on your own machine -- see [benchmarks.md](./benchmarks.md).
 
 ---
 
