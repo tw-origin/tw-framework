@@ -108,19 +108,35 @@ docker run -p 8080:8080 -e PORT=8080 my-app-static
 tw adapter vercel
 ```
 
-Writes `vercel.json` wired to the TW build output — `tw build` as the build command, `.tw/` as the output, Bun as the install command:
+Writes `vercel.json` from `.tw/build-summary.json`, so the config matches what
+the app actually needs:
 
-```json
-{
-  "buildCommand": "tw build",
-  "devCommand": "tw dev",
-  "installCommand": "bun install",
-  "outputDirectory": ".tw",
-  "framework": null
-}
-```
+- **static pages only** — `outputDirectory: ".tw"`:
 
-Commit it, connect the repo on Vercel, and every push builds and deploys.
+  ```json
+  {
+    "buildCommand": "npx tw build",
+    "installCommand": "npm install",
+    "outputDirectory": ".tw",
+    "framework": null
+  }
+  ```
+
+- **`ssrPages > 0`, `apiRoutes > 0` or `middleware: true`** — a serverless
+  function plus a rewrite of every route to it, and `api/tw-server.ts` (which
+  runs `TWServer.handleRequest`):
+
+  ```json
+  {
+    "buildCommand": "npx tw build",
+    "installCommand": "npm install",
+    "functions": { "api/tw-server.ts": { "memory": 512 } },
+    "rewrites": [{ "source": "/(.*)", "destination": "/api/tw-server" }]
+  }
+  ```
+
+Run `tw build` first: without a summary the static config is written. Commit
+the files, connect the repo on Vercel, and every push builds and deploys.
 
 ---
 

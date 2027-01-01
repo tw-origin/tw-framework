@@ -15,7 +15,7 @@ The files are meant to be committed; every push redeploys. [Deployment Adapters]
 
 ## Match the Adapter to the Output
 
-- Static output (`render static` / pre-rendered) → netlify, cloudflare, github-pages, firebase, vercel, nginx, caddy, aws-s3
+- Static output (`render static` / pre-rendered) → netlify, cloudflare, github-pages, firebase, vercel, nginx, caddy, aws-s3 (Vercel also runs a serverless function when the build has SSR pages, API routes or middleware)
 - Full server (`.twm` APIs, middleware) → docker, railway, fly, render (docker service), bun
 
 Choosing a static adapter for an API app is the #1 deployment mistake. [Choosing a Platform](./guide-deployment-choose.md)
