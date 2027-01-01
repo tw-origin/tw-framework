@@ -59,9 +59,24 @@ export async function adapterCommand(): Promise<void> {
   // An adapter that cannot run a server silently drops every .twm API route:
   // `tw build` reports "APIs: 1 routes", then GET /api/ping answers 404 from
   // the generated server. Say so before the files are written.
+  // vercel is not on this list: it writes a serverless config (functions +
+  // rewrites + api/tw-server.ts) when the build summary says the app has SSR
+  // pages, .twm API routes or middleware. It only falls back to the static
+  // config when there is no summary yet.
+  if (name === "vercel") {
+    const summary = adaptersMod.readBuildSummary?.(rootDir) ?? null;
+    if (!summary) {
+      console.log("\n  ! no .tw/build-summary.json -- run `tw build` first.");
+      console.log("    Without it the static config is written, and an app with SSR pages,");
+      console.log("    .twm API routes or middleware would answer 404 on Vercel.\n");
+    } else if (adaptersMod.needsServer?.(summary)) {
+      console.log("\n  serverless config: SSR pages, .twm API routes and middleware run as a function.\n");
+    }
+  }
+
   const STATIC_ONLY = new Set([
     "node", "deno", "cloudflare", "netlify", "github-pages", "firebase",
-    "aws", "digitalocean", "render", "nginx", "caddy", "vercel", "static",
+    "aws", "digitalocean", "render", "nginx", "caddy", "static",
   ]);
   if (STATIC_ONLY.has(name)) {
     const apiRoots = [join(rootDir, ".tw", "api"), join(rootDir, "api")];

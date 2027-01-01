@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeAll, afterAll } from "bun:test";
-import { generateAdapter, listAdapters, ADAPTERS } from "@tw/adapters";
+import { generateAdapter, listAdapters, ADAPTERS, readBuildSummary, needsServer, writeVercelFiles } from "@tw/adapters";
 import { mkdtempSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -200,5 +200,51 @@ describe("deployment adapters", () => {
       // (vercel picks static vs serverless from the build summary).
       expect(a.files.length > 0 || typeof a.generate === "function").toBe(true);
     }
+  });
+});
+
+describe("vercel: static or serverless, chosen from the build summary", () => {
+  const dirs: string[] = [];
+  afterAll(() => {
+    for (const d of dirs) rmSync(d, { recursive: true, force: true });
+  });
+
+  const summary = (o: Partial<{ staticPages: number; ssrPages: number; apiRoutes: number; middleware: boolean }>) => ({
+    staticPages: 1, ssrPages: 0, apiRoutes: 0, middleware: false, ...o,
+  });
+
+  test("a static-only summary writes the static config and no function", () => {
+    const d = mkdtempSync(join(tmpdir(), "tw-vercel-"));
+    dirs.push(d);
+    writeVercelFiles(d, needsServer(summary({})));
+    const cfg = JSON.parse(readFileSync(join(d, "vercel.json"), "utf-8"));
+    expect(cfg.outputDirectory).toBe(".tw");
+    expect(cfg.functions).toBeUndefined();
+    expect(existsSync(join(d, "api", "tw-server.ts"))).toBe(false);
+  });
+
+  test("no build summary means static, and that is what needsServer says", () => {
+    expect(needsServer(null)).toBe(false);
+    const d = mkdtempSync(join(tmpdir(), "tw-vercel-"));
+    dirs.push(d);
+    expect(readBuildSummary(d)).toBeNull();
+  });
+
+  test("ssrPages, apiRoutes or middleware each need a server", () => {
+    expect(needsServer(summary({ ssrPages: 1 }))).toBe(true);
+    expect(needsServer(summary({ apiRoutes: 1 }))).toBe(true);
+    expect(needsServer(summary({ middleware: true }))).toBe(true);
+  });
+
+  test("a server summary writes functions, rewrites and the function entry", () => {
+    const d = mkdtempSync(join(tmpdir(), "tw-vercel-"));
+    dirs.push(d);
+    writeVercelFiles(d, needsServer(summary({ ssrPages: 2 })));
+    const cfg = JSON.parse(readFileSync(join(d, "vercel.json"), "utf-8"));
+    expect(cfg.functions["api/tw-server.ts"]).toBeDefined();
+    expect(cfg.rewrites[0].destination).toBe("/api/tw-server");
+    const entry = readFileSync(join(d, "api", "tw-server.ts"), "utf-8");
+    expect(entry).toContain("tw-framework/server");
+    expect(entry).toContain("handleRequest");
   });
 });
