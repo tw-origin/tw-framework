@@ -72,7 +72,7 @@ export function parseDirective(
         message: `Unknown directive: ${keyword}`,
         line: keywordToken.pos.line,
         col: keywordToken.pos.col,
-        code: "TW006",
+        code: "TW035",
         severity: "error",
       } as any);
       return null;
@@ -171,7 +171,7 @@ function parsePageDirective(cursor: TokenCursor, token: Token): PageDirective | 
       message: `Invalid render mode: ${renderMode}. Expected one of: ${Array.from(RENDER_MODES).join(", ")}, ssr`,
       line: token.pos.line,
       col: token.pos.col,
-      code: "TW004",
+      code: "TW011",
       severity: "error",
       category: "syntax",
     } as any);

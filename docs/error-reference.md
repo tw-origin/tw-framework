@@ -115,21 +115,17 @@ a.nav-link "About" {
 
 ---
 
-### TW004 — Duplicate Page Config
+### TW004 — Unknown CSS Property
 
 ```
-Error TW004: Duplicate page { } block at home/page.tw:20:1
-
-  A page { } block was already defined at line 5.
-  Only one page { } block is allowed per file.
-
-  Fix: Remove the duplicate page { } block.
+Error TW004: Unknown CSS property
 ```
 
-**Cause:** You have two `page { }` blocks in the same file.
+**Cause:** A CSS property in a `.tss` block that the browser does not know, so the declaration is dropped.
+
+**Fix:** Check the property name; TSS shorthands such as `fd`, `p` and `bg` compile to real CSS properties.
 
 ---
-
 ### TW005 — Invalid Directive
 
 ```
@@ -145,34 +141,17 @@ Error TW005: Unknown directive "@unknown" at home/page.tw:3:1
 
 ---
 
-### TW006 — State Declaration Error
+### TW006 — Unknown Attribute
 
 ```
-Error TW006: Invalid state declaration at home/page.tw:8:3
-
-  State variable "count" must have an initial value.
-  Found: count (no value)
-
-  Fix: Assign a value: count = 0
+Error TW006: Unknown attribute
 ```
 
-**Cause:** State variable without initial value.
+**Cause:** An attribute on an element that is not a known HTML attribute, ARIA attribute, `data-*` or event.
 
-**Fix:**
-```tw
-// WRONG:
-state {
-  count
-}
-
-// CORRECT:
-state {
-  count = 0
-}
-```
+**Fix:** Check the attribute name.
 
 ---
-
 ### TW007 — Mismatched Closing Tag
 
 ```
@@ -343,6 +322,30 @@ Error TW022: Undefined component referenced
 
 ---
 
+### TW023 — Slot Used Outside of a Component
+
+```
+Error TW023: Slot used outside of a component
+```
+
+**Cause:** A `slot` is rendered in a page rather than inside a component.
+
+**Fix:** Move the slot into the component that owns it.
+
+---
+
+### TW024 — Type Is Not Assignable to Type
+
+```
+Error TW024: Type is not assignable to type
+```
+
+**Cause:** A value's inferred type does not fit the type expected where it is used.
+
+**Fix:** Fix the value or the expected type.
+
+---
+
 ### TW025 — Unused Import
 
 ```
@@ -412,6 +415,18 @@ Error TW030: Variable already declared
 **Cause:** A `var` redeclares a name that already exists as `let` or `const` in the same scope.
 
 **Fix:** Rename one of the two declarations.
+
+---
+
+### TW031 — Type Is Not Assignable to Declared Type
+
+```
+Error TW031: Type is not assignable to declared type
+```
+
+**Cause:** A binding's inferred type does not fit the type written in its annotation.
+
+**Fix:** Change the value, or correct the annotation.
 
 ---
 

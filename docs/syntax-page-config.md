@@ -109,7 +109,7 @@ state { count = 0 }
 div { Header { } }
 ```
 
-Only one `page { }` block per file — a second one is a compile error (TW004).
+Only one `page { }` block per file — a second one is a compile error (TW020).
 
 ---
 
@@ -162,7 +162,7 @@ page { render ssr }       // right
 
 ```tw
 page { title "A" }
-page { render ssr }        // ✗ TW004 — duplicate page config
+page { render ssr }        // ✗ TW020 — duplicate page config
 ```
 
 Merge into one block.
