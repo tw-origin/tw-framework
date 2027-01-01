@@ -831,7 +831,7 @@ function inferAssignmentExpr(node: any, ctx: InferenceContext): TWTypeNode {
       message: `Type '${typeToString(right)}' is not assignable to type '${typeToString(left)}'`,
       line: node.line ?? 0,
       col: node.col ?? 0,
-      code: "TW040",
+      code: "TW024",
       severity: "warning",
       expected: typeToString(left),
       actual: typeToString(right),

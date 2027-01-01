@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T14:43:26.906Z",
+  "generatedAt": "2027-01-01T15:38:40.179Z",
   "count": 140,
   "codes": {
     "TW001": {
@@ -117,16 +117,14 @@
       "category": "semantic"
     },
     "TW023": {
-      "message": "Component prop type mismatch",
+      "message": "Slot used outside of a component",
       "severity": "warning",
-      "category": "semantic",
-      "reserved": true
+      "category": "semantic"
     },
     "TW024": {
-      "message": "Missing required prop",
+      "message": "Type is not assignable to type",
       "severity": "warning",
-      "category": "semantic",
-      "reserved": true
+      "category": "semantic"
     },
     "TW025": {
       "message": "Unused import",
@@ -159,10 +157,9 @@
       "category": "semantic"
     },
     "TW031": {
-      "message": "Event handler not defined",
+      "message": "Type is not assignable to declared type",
       "severity": "warning",
-      "category": "semantic",
-      "reserved": true
+      "category": "semantic"
     },
     "TW032": {
       "message": "Binding expression is empty",
