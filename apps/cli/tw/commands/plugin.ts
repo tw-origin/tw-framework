@@ -378,13 +378,13 @@ export function collectPluginUsage(source: string): PluginUsage {
 
     // A host comes from a literal URL -- fetch(...), new URL(...) -- or from a
     // hostname option (http.request({ hostname: "..." })).
-    const fl = /fetch\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+    const fl = /(?:fetch|https?\.(?:get|request))\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
     const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
     const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
     if (fl) u.hosts.push({ host: fl[2], line: n });
     else if (nu) u.hosts.push({ host: nu[2], line: n });
     else if (hn) u.hosts.push({ host: hn[1], line: n });
-    else if (/\bfetch\s*\(/.test(line)) u.hostUnknown.push(n);
+    else if (/\b(?:fetch|https?\.(?:get|request))\s*\(/.test(line)) u.hostUnknown.push(n);
 
     if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(line))
       u.fsWrites.push(n);
