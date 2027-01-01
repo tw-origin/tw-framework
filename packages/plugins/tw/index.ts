@@ -504,7 +504,12 @@ function orderByDependency(
   return out;
 }
 
-export async function loadPlugins(rootDir: string, config?: any, logger?: any): Promise<PluginManager> {
+export async function loadPlugins(
+  rootDir: string,
+  config?: any,
+  logger?: any,
+  opts?: { bust?: number },
+): Promise<PluginManager> {
   const manager = new PluginManager(config, logger);
   const pluginsDir = join(rootDir, "plugins");
   const cfgList: any[] | null = Array.isArray(config?.plugins) ? config.plugins : null;
@@ -552,9 +557,11 @@ export async function loadPlugins(rootDir: string, config?: any, logger?: any): 
       // A .ts plugin needs a transform on Node (it cannot import TypeScript
       // directly); twImportTs does that, and is a plain import on Bun. A .js or
       // .mjs plugin loads as-is on both.
+      // `bust` re-imports a module the cache already holds (tw dev reload).
+      const bust = opts?.bust;
       const mod: any = /\.ts$/.test(resolved.file)
-        ? await (await import("@tw/shared/tw/node-import")).twImportTs(resolved.file)
-        : await import(pathToFileURL(resolved.file).href);
+        ? await (await import("@tw/shared/tw/node-import")).twImportTs(resolved.file, bust)
+        : await import(pathToFileURL(resolved.file).href + (bust ? "?v=" + bust : ""));
       const plugin: TWPlugin | undefined = mod.default ?? mod.plugin;
       if (!plugin || typeof plugin.name !== "string") {
         (logger ?? console).warn?.(`  Plugin skipped (no name export): ${spec}`);
