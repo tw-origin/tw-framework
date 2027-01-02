@@ -4,6 +4,87 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.4.0]
+
+A minor release. Plugins become something you can review and compose: `tw
+plugin audit` reads the source of the enabled plugins, a plugin can declare
+what it needs with `needs`, plugins can depend on each other, and the
+`plugins` array in `tw.config.ts` is the only switch. `signalStream` gets a
+per-signal guard hook and a typed config section. `render csr` pages ship an
+empty shell with the markup in its own JS file, in development too. `tw check`
+reports an import that never resolved, the error reference covers every code
+the compiler can emit, and the build moves to Bun 1.5.0 with esbuild 0.28.2.
+
+```bash
+npm install tw-framework@2.4.0
+```
+
+### Added
+
+- **`tw plugin audit`** reads the source of the enabled plugins and lists
+  `eval`, `child_process`, `process.env`, network calls, filesystem writes,
+  base64 and public `registerRoute` paths with `file:line` and a severity.
+  `--strict` exits 1 on a HIGH finding.
+- **`needs` on a plugin** — `env:NAME`, `net:host`, `fs:read`, `fs:write`,
+  `route:/path`. A declared env var that is not set warns at load, and the
+  audit compares the declaration with the source.
+- **Plugin dependencies** — `dependencies: ["name"]` loads a plugin after the
+  plugins it needs; a missing dependency or a cycle stops the build.
+- **`signalStream.guard(name, request)`** — a per-signal access check that
+  runs once per connection; a denied signal is left out of the snapshot and of
+  later updates.
+- **`signalStream` is a typed config section** — `maxClients`, `maxHistory`,
+  `clientWrites`, `guard`; a typo is a config error.
+- **`render csr` ships an empty shell** — the markup lives in
+  `__tw_csr_<hash>.js`, and `tw dev` serves the same shell and bundle.
+- **Assignment statements inside a loop body** run in the evaluator.
+- **A page's imported helper and constant** work on `render ssr` pages and at
+  serve time, not only in the build.
+- **`docs/cache-internals.md`** — where the server cache lives, its caps, and
+  what multiple workers mean for it.
+- **Every emitted diagnostic code has an entry** in `docs/error-reference.md`
+  (60 were missing), and a CI check fails when one loses its section.
+- **`tw plugin audit` host detection** reads `fetch(...)`, `new URL(...)`,
+  `http.get`, `https.get`, `http.request` and a `hostname:` option.
+
+### Changed
+
+- **The `plugins` array in `tw.config.ts` is the only switch.** The `plugins/`
+  folder is no longer scanned; an unlisted file is not loaded and is named in a
+  warning, with one summary line saying who loaded and who did not.
+- `tw plugin list` shows `.js` and `.mjs` plugins and a plugin's declared
+  `needs`; `tw help` lists every plugin command.
+- `tw check` resolves the page's imports, so TW096/TW098 now fire there the
+  same as in `tw build`.
+- Diagnostic table messages match what the checker emits, and a code that two
+  rules shared now names one rule (TW011, TW035, TW022, TW023, TW024, TW031).
+- `tw dev` reports a busy port on Node instead of a raw stack trace, and
+  reloads a plugin when its file changes.
+- `tw plugin audit` reads the route path from `registerRoute(method, path,
+  handler)` and checks the plugin's own `routes` array.
+- The `@tw/client-safe` marker is documented as `lib/*.ts` only — a
+  `*.server.*` file is server-only by its name.
+- **esbuild 0.28.2** (from 0.21.5), and `ws` 8.23.4.
+- **Bun 1.5.0** in both workflows, `actions/checkout@v7` and
+  `actions/setup-node@v7`.
+- `docs/benchmarks.md` records measured numbers for Bun and Node, the client
+  runtime size and the zero-script static page.
+- The Vercel adapter writes the serverless config (a function plus a rewrite,
+  with `api/tw-server.ts`) when the build has SSR pages, API routes or
+  middleware; `tw adapter vercel` says when it had no build summary to choose
+  from.
+- Docs for workers: `server.workers` / `server.cluster` only switches on Bun's
+  `reusePort` — no worker processes are spawned, and the flag is Bun-only.
+
+### Fixed
+
+- The signal value cap is measured in UTF-8 bytes, as its message said.
+- The server-data load test timed out: the test stopped reading the server's
+  stdout, the pipe buffer filled and the server blocked on its log line.
+- The `tw plugin audit` route finding read the method as the path.
+- `tw check` reported an import that never resolved as a clean page.
+- `tw dev` on Node answered an unhandled `EADDRINUSE`.
+
 ## [2.3.0]
 
 A minor release. TSS diagnostics now reach `tw build` and `tw dev`, not just
