@@ -26274,7 +26274,7 @@ var init_types4 = __esm({
 var TW_VERSION, TW_GENERATOR_META;
 var init_version = __esm({
   "../../packages/compiler/tw/codegen/version.ts"() {
-    TW_VERSION = "2.4.0";
+    TW_VERSION = "2.4.1";
     TW_GENERATOR_META = `<meta name="generator" content="TW Framework ${TW_VERSION}">`;
   }
 });
@@ -86844,7 +86844,7 @@ async function createPackageJson(dir, name) {
       ship: "tw ship"
     },
     dependencies: {
-      "tw-framework": "^2.4.0"
+      "tw-framework": "^2.4.1"
     },
     devDependencies: {
       typescript: "^5.4.0",
@@ -86931,7 +86931,7 @@ dist/
 async function createReadme(dir, name) {
   const content = `# ${name}
 
-Built with TW Framework 2.4.0.
+Built with TW Framework 2.4.1.
 
 ## Getting Started
 
@@ -90163,7 +90163,7 @@ function ensureTestingShim(rootDir) {
     if (existsSync34(marker)) return;
     const { mkdirSync: mkdirSync12, writeFileSync: writeFileSync15 } = _require("node:fs");
     mkdirSync12(join38(shimPkgDir, "tw"), { recursive: true });
-    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.4.0", private: true }, null, 2));
+    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.4.1", private: true }, null, 2));
     let testingBundle = null;
     try {
       const here = new URL(".", import.meta.url).pathname;
@@ -90792,30 +90792,32 @@ function auditPluginSource(source, file) {
   const out = [];
   const add = (line, severity, category, message) => out.push({ file, line, severity, category, message });
   const lines = source.split("\n");
+  const code = maskSourceStringsAndComments(source).split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const c = code[i] ?? "";
     if (isCommentLine(line)) continue;
     const n = i + 1;
-    if (/\beval\s*\(/.test(line)) add(n, "HIGH", "eval", "eval() runs arbitrary code");
-    if (/\bnew\s+Function\s*\(/.test(line)) add(n, "HIGH", "eval", "new Function() builds a function from a string");
-    if (/\bchild_process\b/.test(line) || /\b(exec|execSync|execFile|spawn|spawnSync)\s*\(/.test(line))
+    if (/\beval\s*\(/.test(c)) add(n, "HIGH", "eval", "eval() runs arbitrary code");
+    if (/\bnew\s+Function\s*\(/.test(c)) add(n, "HIGH", "eval", "new Function() builds a function from a string");
+    if (/\bchild_process\b/.test(c) || /\b(exec|execSync|execFile|spawn|spawnSync)\s*\(/.test(c))
       add(n, "HIGH", "process", "starts a child process");
-    if (/\bprocess\.env\b/.test(line)) {
+    if (/\bprocess\.env\b/.test(c)) {
       const m = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/.exec(line);
       add(n, "MEDIUM", "env", "reads process.env" + (m ? "." + (m[1] ?? m[2]) : ""));
     }
-    if (/\bfetch\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (fetch)");
-    if (/\bhttps?\s*\.\s*(request|get)\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (http)");
-    if (/\bnet\s*\.\s*(connect|createConnection)\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a socket (net)");
-    if (/\bnew\s+WebSocket\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a WebSocket");
-    if (/\bdns\s*\.\s*(lookup|resolve)/.test(line)) add(n, "MEDIUM", "network", "does a DNS lookup");
-    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\s*\(/.test(line))
+    if (/\bfetch\s*\(/.test(c)) add(n, "MEDIUM", "network", "makes a network request (fetch)");
+    if (/\bhttps?\s*\.\s*(request|get)\s*\(/.test(c)) add(n, "MEDIUM", "network", "makes a network request (http)");
+    if (/\bnet\s*\.\s*(connect|createConnection)\s*\(/.test(c)) add(n, "MEDIUM", "network", "opens a socket (net)");
+    if (/\bnew\s+WebSocket\s*\(/.test(c)) add(n, "MEDIUM", "network", "opens a WebSocket");
+    if (/\bdns\s*\.\s*(lookup|resolve)/.test(c)) add(n, "MEDIUM", "network", "does a DNS lookup");
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\s*\(/.test(c))
       add(n, "MEDIUM", "fs-write", "writes to the filesystem");
-    if (/\b(rmSync|rm|unlinkSync|unlink|renameSync|rename|mkdirSync|mkdir)\s*\(/.test(line))
+    if (/\b(rmSync|rm|unlinkSync|unlink|renameSync|rename|mkdirSync|mkdir)\s*\(/.test(c))
       add(n, "MEDIUM", "fs-write", "changes the filesystem");
-    if (/\batob\s*\(/.test(line) || /Buffer\s*\.\s*from\s*\([^)]*["']base64["']/.test(line))
+    if (/\batob\s*\(/.test(c) || /\bBuffer\s*\.\s*from\s*\(/.test(c) && /["']base64["']/.test(line))
       add(n, "MEDIUM", "base64", "decodes base64 (hidden text)");
-    if (/registerRoute\s*\(/.test(line)) {
+    if (/registerRoute\s*\(/.test(c)) {
       const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
       if (!rr) {
         add(n, "MEDIUM", "route", "registers a route whose path is not a literal -- check it");
@@ -90823,11 +90825,13 @@ function auditPluginSource(source, file) {
         add(n, "MEDIUM", "route", `registers a public route: ${rr[1]}`);
       }
     }
-    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
-    if (rp && /\b(method|handler)\s*:/.test(line) && !rp[1].startsWith("/__")) {
-      add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
+    if (/\bpath\s*:/.test(c) && /\b(method|handler)\s*:/.test(c)) {
+      const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+      if (rp && !rp[1].startsWith("/__")) {
+        add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
+      }
     }
-    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line))
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(c))
       add(n, "LOW", "fs-read", "reads a file");
   }
   return out;
@@ -90835,34 +90839,46 @@ function auditPluginSource(source, file) {
 function collectPluginUsage(source) {
   const u = { envs: [], routes: [], hosts: [], hostUnknown: [], fsWrites: [], fsReads: [] };
   const lines = source.split("\n");
+  const code = maskSourceStringsAndComments(source).split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const c = code[i] ?? "";
     if (isCommentLine(line)) continue;
     const n = i + 1;
-    let m;
-    const envRe = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/g;
-    while (m = envRe.exec(line)) u.envs.push({ name: m[1] ?? m[2], line: n });
-    const de = /\{([^}]*)\}\s*=\s*process\.env\b/.exec(line);
-    if (de) {
-      for (const raw of de[1].split(",")) {
-        const name = raw.split(":")[0].trim();
-        if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) u.envs.push({ name, line: n });
+    if (/\bprocess\.env\b/.test(c)) {
+      let m;
+      const envRe = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/g;
+      while (m = envRe.exec(line)) u.envs.push({ name: m[1] ?? m[2], line: n });
+      const de = /\{([^}]*)\}\s*=\s*process\.env\b/.exec(line);
+      if (de) {
+        for (const raw of de[1].split(",")) {
+          const name = raw.split(":")[0].trim();
+          if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) u.envs.push({ name, line: n });
+        }
       }
     }
-    const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
-    if (rr) u.routes.push({ path: rr[1], line: n });
-    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
-    if (rp && /\b(method|handler)\s*:/.test(line)) u.routes.push({ path: rp[1], line: n });
-    const fl = /(?:fetch|https?\.(?:get|request))\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
-    const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
-    const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
-    if (fl) u.hosts.push({ host: fl[2], line: n });
-    else if (nu) u.hosts.push({ host: nu[2], line: n });
-    else if (hn) u.hosts.push({ host: hn[1], line: n });
-    else if (/\b(?:fetch|https?\.(?:get|request))\s*\(/.test(line)) u.hostUnknown.push(n);
-    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(line))
+    if (/registerRoute\s*\(/.test(c)) {
+      const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
+      if (rr) u.routes.push({ path: rr[1], line: n });
+    }
+    if (/\bpath\s*:/.test(c) && /\b(method|handler)\s*:/.test(c)) {
+      const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+      if (rp) u.routes.push({ path: rp[1], line: n });
+    }
+    if (/\b(?:fetch|https?\.(?:get|request))\s*\(/.test(c)) {
+      const fl = /(?:fetch|https?\.(?:get|request))\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+      if (fl) u.hosts.push({ host: fl[2], line: n });
+      else u.hostUnknown.push(n);
+    } else if (/\bnew\s+URL\s*\(/.test(c)) {
+      const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+      if (nu) u.hosts.push({ host: nu[2], line: n });
+    } else if (/\bhost(?:name)?\s*:/.test(c)) {
+      const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
+      if (hn) u.hosts.push({ host: hn[1], line: n });
+    }
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(c))
       u.fsWrites.push(n);
-    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line)) u.fsReads.push(n);
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(c)) u.fsReads.push(n);
   }
   return u;
 }
