@@ -107,8 +107,8 @@ form that submits correctly with **JS off**. `data-tw-form` lets the runtime
 upgrade it to a fetch submit when JS is available. Pass `native "true"` to opt
 out of the upgrade entirely.
 
-Next's `next/form` assumes JavaScript; a plain POST is the accident. Here it is
-the baseline.
+A framework that assumes JavaScript makes a plain POST the accident. Here it
+is the baseline.
 
 ```ts
 import { formAttributesFor, renderForm, renderField } from "@tw/Form";
@@ -135,8 +135,7 @@ export function GET() {
 Renders **SVG** — no satori, no native binary, works on every runtime including
 the edge. `imageResponse()` returns a real `Response` with cache headers.
 
-Next's `ImageResponse` rasterises JSX to PNG. If you need PNG, register a
-rasteriser once and the same call sites work:
+If you need PNG, register a rasteriser once and the same call sites work:
 
 ```ts
 setPngRenderer(async (svg, w, h) => renderWithResvg(svg, w, h));

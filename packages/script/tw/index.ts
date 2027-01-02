@@ -1,11 +1,9 @@
 /**
  * @tw/Script — the TW Framework script loader.
  *
- * Next's `<Script>` gives you three strategies
- * (`beforeInteractive`, `afterInteractive`, `lazyOnload`). TW adds two more —
+ * Five load strategies: `beforeInteractive`, `afterInteractive`, `lazyOnload`,
  * `worker` (runs off the main thread) and `idle` (waits for
- * `requestIdleCallback`) — and bakes in subresource integrity and a CSP nonce,
- * which Next's component cannot do.
+ * `requestIdleCallback`). Subresource integrity and a CSP nonce are built in.
  *
  * The tag compiles to plain HTML plus a `data-tw-strategy` marker the runtime
  * already understands. Nothing from this package ships to the browser.

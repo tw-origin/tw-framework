@@ -1,9 +1,8 @@
 /**
  * @tw/og — social card images, built from TW values.
  *
- * Next's `ImageResponse` takes JSX and rasterises it to PNG through satori.
- * TW's takes a plain description of the card and renders **SVG** — no
- * dependency, no native binary, works on every runtime including the edge.
+ * TW's card is a plain description rendered as **SVG** — no dependency, no
+ * native binary, works on every runtime including the edge.
  *
  * `imageResponse()` returns a real `Response` you can return from a route:
  *

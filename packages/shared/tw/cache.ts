@@ -5,8 +5,7 @@
  * One thing completely: resolve `cache { }` directive metadata
  * (page frontmatter or `fn cached` handler) into absolute seconds.
  *
- * Keys (the same option names Next.js uses, so existing configs carry over;
- * one precise meaning each):
+ * Keys (one precise meaning each):
  *   life       profile name -> { stale, revalidate, expire }
  *   stale      CLIENT-side hint: Cache-Control max-age seconds.
  *              The server render-cache never reads it.
