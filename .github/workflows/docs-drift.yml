@@ -1,0 +1,25 @@
+name: Docs drift
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  docs-drift:
+    name: Docs have not drifted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Install dependencies
+        run: bun install
+
+      # A doc line that was true once and is not any more (a release-era
+      # promise, a stale document count, an old size claim) is documentation
+      # that lies, so it fails here.
+      - name: Docs have not drifted
+        run: bun scripts/check-docs-drift.ts

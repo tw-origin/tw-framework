@@ -1,0 +1,25 @@
+name: CSS tokens
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  css-tokens:
+    name: Examples and scaffold emit only real CSS properties
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Install dependencies
+        run: bun install
+
+      # TW318 is a warning, so a project's build is never broken by it. Here it
+      # is fatal: an example or a scaffold template that compiles to a property
+      # the browser drops is documentation that lies.
+      - name: Examples and scaffold emit only real CSS properties
+        run: bun scripts/check-tss-tokens.ts

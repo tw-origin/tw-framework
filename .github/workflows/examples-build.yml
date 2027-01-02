@@ -1,0 +1,35 @@
+name: Examples build
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  examples-build:
+    name: Every example builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build node bundle
+        run: cd apps/cli && bun scripts/build-node.ts
+
+      - name: Every example builds
+        run: |
+          for dir in examples/*/; do
+            name="$(basename "$dir")"
+            echo "::group::example $name"
+            (cd "$dir" && node $GITHUB_WORKSPACE/apps/cli/dist/tw.mjs build) || { echo "::$error::example $name failed to build"; exit 1; }
+            echo "::endgroup::"
+          done

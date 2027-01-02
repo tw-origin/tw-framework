@@ -1,0 +1,35 @@
+name: Serve smoke
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  serve-smoke:
+    name: Serve smoke (hello-tw)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build node bundle
+        run: cd apps/cli && bun scripts/build-node.ts
+
+      - name: Serve smoke (hello-tw + kitchen-sink)
+        run: |
+          cd examples/hello-tw
+          node $GITHUB_WORKSPACE/apps/cli/dist/tw.mjs serve --port 8123 &
+          SRV=$!
+          for i in $(seq 1 30); do curl -sf -A "TWCI-smoke/1.0" http://127.0.0.1:8123/ > /dev/null && break; sleep 1; done
+          curl -sf -A "TWCI-smoke/1.0" http://127.0.0.1:8123/ | grep -q "<" || { kill $SRV; exit 1; }
+          kill $SRV

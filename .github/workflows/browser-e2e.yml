@@ -1,0 +1,32 @@
+name: Browser E2E
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  browser-e2e:
+    name: Browser E2E (Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Install Chromium
+        run: |
+          cd scripts && npm init -y >/dev/null && npm i playwright-core && npx playwright-core install chromium
+
+      - name: Run browser E2E
+        run: |
+          export NODE_PATH="$PWD/scripts/node_modules"
+          node scripts/browser-e2e.mjs
