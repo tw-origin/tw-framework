@@ -17,7 +17,6 @@ export interface BuildProfile {
   cache: CacheProfile;
   bundles: BundleProfile[];
   suggestions: string[];
-  comparison?: NextJsComparison;
 }
 
 export interface StageProfile {
@@ -61,17 +60,6 @@ export interface BundleProfile {
   gzipSize: number;
   modules: number;
   treeshaken: number;
-}
-
-export interface NextJsComparison {
-  twCompileMs: number;
-  nextJsCompileMs: number;
-  twBundleKB: number;
-  nextJsBundleKB: number;
-  twRuntimeMs: number;
-  nextJsRuntimeMs: number;
-  speedup: number;
-  bundleReduction: number;
 }
 
 // --- Profiler --------------------------------------------------------
@@ -149,30 +137,6 @@ export function generateReport(routes: RouteProfile[], bundles: BundleProfile[],
 }
 
 /**
- * Estimate a comparison against a baseline build.
- *
- * The baseline figures are fixed estimates:
- * - compile: ~5ms per file
- * - runtime: ~42KB
- * - cold start: ~2s
- */
-export function generateComparison(twMs: number, twBundleKB: number): NextJsComparison {
-  const nextMs = twMs * 5; // SWC is ~5x slower per-file
-  const nextBundleKB = twBundleKB + 37; // React adds ~37KB
-
-  return {
-    twCompileMs: twMs,
-    nextJsCompileMs: nextMs,
-    twBundleKB,
-    nextJsBundleKB: nextBundleKB,
-    twRuntimeMs: 1,
-    nextJsRuntimeMs: 8,
-    speedup: nextMs / twMs,
-    bundleReduction: (1 - twBundleKB / nextBundleKB) * 100,
-  };
-}
-
-/**
  * Format the report as a colored terminal output.
  */
 export function formatReport(report: BuildProfile): string {
@@ -205,15 +169,6 @@ export function formatReport(report: BuildProfile): string {
     for (const s of report.suggestions) {
       lines.push(`|   * ${s}`);
     }
-  }
-
-  if (report.comparison) {
-    const c = report.comparison;
-    lines.push("| ");
-    lines.push("| vs Next.js:");
-    lines.push(`|   Compile: ${c.twCompileMs.toFixed(0)}ms vs ${c.nextJsCompileMs.toFixed(0)}ms (${c.speedup.toFixed(1)}x faster)`);
-    lines.push(`|   Bundle:  ${c.twBundleKB.toFixed(0)}KB vs ${c.nextJsBundleKB.toFixed(0)}KB (${c.bundleReduction.toFixed(0)}% smaller)`);
-    lines.push(`|   Runtime: ${c.twRuntimeMs}ms vs ${c.nextJsRuntimeMs}ms (${(c.nextJsRuntimeMs / c.twRuntimeMs).toFixed(1)}x faster)`);
   }
 
   lines.push("+--------------------------------------------------+");
