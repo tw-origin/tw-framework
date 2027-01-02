@@ -283,36 +283,42 @@ export function auditPluginSource(source: string, file: string): AuditFinding[] 
     out.push({ file, line, severity, category, message });
 
   const lines = source.split("\n");
+  // The code-shape rules read a masked copy: `eval(` inside a string or a
+  // comment is not code. The mask is the same length, so line numbers still
+  // line up; a literal value (a URL, a route path) is read from the original
+  // line, and only once the masked line says the call is real code.
+  const code = maskSourceStringsAndComments(source).split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const c = code[i] ?? "";
     if (isCommentLine(line)) continue;
     const n = i + 1;
 
     // HIGH: code execution
-    if (/\beval\s*\(/.test(line)) add(n, "HIGH", "eval", "eval() runs arbitrary code");
-    if (/\bnew\s+Function\s*\(/.test(line)) add(n, "HIGH", "eval", "new Function() builds a function from a string");
-    if (/\bchild_process\b/.test(line) || /\b(exec|execSync|execFile|spawn|spawnSync)\s*\(/.test(line))
+    if (/\beval\s*\(/.test(c)) add(n, "HIGH", "eval", "eval() runs arbitrary code");
+    if (/\bnew\s+Function\s*\(/.test(c)) add(n, "HIGH", "eval", "new Function() builds a function from a string");
+    if (/\bchild_process\b/.test(c) || /\b(exec|execSync|execFile|spawn|spawnSync)\s*\(/.test(c))
       add(n, "HIGH", "process", "starts a child process");
 
     // MEDIUM: environment, network, filesystem, encoding, routes
-    if (/\bprocess\.env\b/.test(line)) {
+    if (/\bprocess\.env\b/.test(c)) {
       const m = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/.exec(line);
       add(n, "MEDIUM", "env", "reads process.env" + (m ? "." + (m[1] ?? m[2]) : ""));
     }
-    if (/\bfetch\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (fetch)");
-    if (/\bhttps?\s*\.\s*(request|get)\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (http)");
-    if (/\bnet\s*\.\s*(connect|createConnection)\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a socket (net)");
-    if (/\bnew\s+WebSocket\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a WebSocket");
-    if (/\bdns\s*\.\s*(lookup|resolve)/.test(line)) add(n, "MEDIUM", "network", "does a DNS lookup");
-    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\s*\(/.test(line))
+    if (/\bfetch\s*\(/.test(c)) add(n, "MEDIUM", "network", "makes a network request (fetch)");
+    if (/\bhttps?\s*\.\s*(request|get)\s*\(/.test(c)) add(n, "MEDIUM", "network", "makes a network request (http)");
+    if (/\bnet\s*\.\s*(connect|createConnection)\s*\(/.test(c)) add(n, "MEDIUM", "network", "opens a socket (net)");
+    if (/\bnew\s+WebSocket\s*\(/.test(c)) add(n, "MEDIUM", "network", "opens a WebSocket");
+    if (/\bdns\s*\.\s*(lookup|resolve)/.test(c)) add(n, "MEDIUM", "network", "does a DNS lookup");
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\s*\(/.test(c))
       add(n, "MEDIUM", "fs-write", "writes to the filesystem");
-    if (/\b(rmSync|rm|unlinkSync|unlink|renameSync|rename|mkdirSync|mkdir)\s*\(/.test(line))
+    if (/\b(rmSync|rm|unlinkSync|unlink|renameSync|rename|mkdirSync|mkdir)\s*\(/.test(c))
       add(n, "MEDIUM", "fs-write", "changes the filesystem");
-    if (/\batob\s*\(/.test(line) || /Buffer\s*\.\s*from\s*\([^)]*["']base64["']/.test(line))
+    if (/\batob\s*\(/.test(c) || (/\bBuffer\s*\.\s*from\s*\(/.test(c) && /["']base64["']/.test(line)))
       add(n, "MEDIUM", "base64", "decodes base64 (hidden text)");
 
     // registerRoute(method, path, handler) -- the path is the SECOND argument.
-    if (/registerRoute\s*\(/.test(line)) {
+    if (/registerRoute\s*\(/.test(c)) {
       const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
       if (!rr) {
         add(n, "MEDIUM", "route", "registers a route whose path is not a literal -- check it");
@@ -322,20 +328,22 @@ export function auditPluginSource(source: string, file: string): AuditFinding[] 
     }
 
     // The plugin object's own `routes: [{ method, path, handler }]` array is
-    // served too, and follows the same rule.
-    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
-    if (rp && /\b(method|handler)\s*:/.test(line) && !rp[1].startsWith("/__")) {
-      add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
+    // served too, and follows the same rule. A route entry carries a method or
+    // a handler on the same line; a bare `path: "/x"` is more likely an
+    // http.request option and is not a route.
+    if (/\bpath\s*:/.test(c) && /\b(method|handler)\s*:/.test(c)) {
+      const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+      if (rp && !rp[1].startsWith("/__")) {
+        add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
+      }
     }
 
     // LOW: read-only filesystem access, worth knowing about
-    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line))
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(c))
       add(n, "LOW", "fs-read", "reads a file");
   }
   return out;
 }
-
-
 
 // --- needs: declared vs used ------------------------------------------------
 
@@ -352,43 +360,57 @@ export interface PluginUsage {
 export function collectPluginUsage(source: string): PluginUsage {
   const u: PluginUsage = { envs: [], routes: [], hosts: [], hostUnknown: [], fsWrites: [], fsReads: [] };
   const lines = source.split("\n");
+  // Same rule as auditPluginSource: the masked copy says whether the call is
+  // code, the original line supplies the literal value.
+  const code = maskSourceStringsAndComments(source).split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const c = code[i] ?? "";
     if (isCommentLine(line)) continue;
     const n = i + 1;
 
-    let m: RegExpExecArray | null;
-    const envRe = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/g;
-    while ((m = envRe.exec(line))) u.envs.push({ name: m[1] ?? m[2], line: n });
-    // const { JWT_SECRET, DB_URL } = process.env
-    const de = /\{([^}]*)\}\s*=\s*process\.env\b/.exec(line);
-    if (de) {
-      for (const raw of de[1].split(",")) {
-        const name = raw.split(":")[0].trim();
-        if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) u.envs.push({ name, line: n });
+    if (/\bprocess\.env\b/.test(c)) {
+      let m: RegExpExecArray | null;
+      const envRe = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/g;
+      while ((m = envRe.exec(line))) u.envs.push({ name: m[1] ?? m[2], line: n });
+      // const { JWT_SECRET, DB_URL } = process.env
+      const de = /\{([^}]*)\}\s*=\s*process\.env\b/.exec(line);
+      if (de) {
+        for (const raw of de[1].split(",")) {
+          const name = raw.split(":")[0].trim();
+          if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) u.envs.push({ name, line: n });
+        }
       }
     }
 
-    const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
-    if (rr) u.routes.push({ path: rr[1], line: n });
+    if (/registerRoute\s*\(/.test(c)) {
+      const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
+      if (rr) u.routes.push({ path: rr[1], line: n });
+    }
     // A route entry carries a method or a handler on the same line; a bare
     // `path: "/x"` is more likely an http.request option and is not a route.
-    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
-    if (rp && /\b(method|handler)\s*:/.test(line)) u.routes.push({ path: rp[1], line: n });
+    if (/\bpath\s*:/.test(c) && /\b(method|handler)\s*:/.test(c)) {
+      const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+      if (rp) u.routes.push({ path: rp[1], line: n });
+    }
 
     // A host comes from a literal URL -- fetch(...), new URL(...) -- or from a
     // hostname option (http.request({ hostname: "..." })).
-    const fl = /(?:fetch|https?\.(?:get|request))\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
-    const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
-    const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
-    if (fl) u.hosts.push({ host: fl[2], line: n });
-    else if (nu) u.hosts.push({ host: nu[2], line: n });
-    else if (hn) u.hosts.push({ host: hn[1], line: n });
-    else if (/\b(?:fetch|https?\.(?:get|request))\s*\(/.test(line)) u.hostUnknown.push(n);
+    if (/\b(?:fetch|https?\.(?:get|request))\s*\(/.test(c)) {
+      const fl = /(?:fetch|https?\.(?:get|request))\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+      if (fl) u.hosts.push({ host: fl[2], line: n });
+      else u.hostUnknown.push(n);
+    } else if (/\bnew\s+URL\s*\(/.test(c)) {
+      const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+      if (nu) u.hosts.push({ host: nu[2], line: n });
+    } else if (/\bhost(?:name)?\s*:/.test(c)) {
+      const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
+      if (hn) u.hosts.push({ host: hn[1], line: n });
+    }
 
-    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(line))
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(c))
       u.fsWrites.push(n);
-    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line)) u.fsReads.push(n);
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(c)) u.fsReads.push(n);
   }
   return u;
 }

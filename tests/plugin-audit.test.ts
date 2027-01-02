@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { auditPluginSource, auditPluginNeeds } from "../apps/cli/tw/commands/plugin.ts";
+import { auditPluginSource, auditPluginNeeds, collectPluginUsage } from "../apps/cli/tw/commands/plugin.ts";
 
 // tw plugin audit: a static review of the enabled plugins' source.
 
@@ -151,5 +151,34 @@ describe("hosts and routes in a plugin source", () => {
     const src = 'routes: [{ method: "GET", path: "/open", handler }],\n';
     const out = auditPluginNeeds(src, [], "p.js");
     expect(out.some((f) => f.message.includes("registers route /open"))).toBe(true);
+  });
+});
+
+describe("the scan reads code, not strings", () => {
+  test("eval( inside a string is not a finding", () => {
+    const out = auditPluginSource('const doc = "never use eval( here";\n', "p.js");
+    expect(out.some((f) => f.category === "eval")).toBe(false);
+  });
+
+  test("a block comment mentioning eval( is not a finding", () => {
+    const out = auditPluginSource("/* eval( x */\n", "p.js");
+    expect(out.some((f) => f.category === "eval")).toBe(false);
+  });
+
+  test("a URL inside a template string gives no host", () => {
+    const src = 'const t = `fetch("https://api.example.com")`;\n';
+    expect(collectPluginUsage(src).hosts.length).toBe(0);
+    expect(auditPluginSource(src, "p.js").some((f) => f.category === "network")).toBe(false);
+  });
+
+  test("real code on the same line still reports its own line number", () => {
+    const src = 'const a = "eval(";\n\neval("1");\n';
+    const hit = auditPluginSource(src, "p.js").find((f) => f.category === "eval");
+    expect(hit?.line).toBe(3);
+  });
+
+  test("a literal URL in real code still gives the host", () => {
+    const src = 'fetch("https://api.example.com/x");\n';
+    expect(collectPluginUsage(src).hosts[0]?.host).toBe("api.example.com");
   });
 });

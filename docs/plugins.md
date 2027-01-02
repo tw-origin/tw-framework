@@ -82,9 +82,11 @@ tw plugin audit --strict       # same, exit 1 on any HIGH finding
 finds, with `file:line` and a severity: HIGH (`eval`, `new Function`,
 `child_process`, a confirmed hardcoded secret), MEDIUM (`process.env`, a
 network call, a filesystem write, base64 decoding, a public `registerRoute`),
-LOW (a file read). It is a review aid, not a sandbox: the default exit code is
-0, `--strict` exits 1 when a HIGH finding is present. A file in `plugins/` that
-`tw.config.ts` does not list is a warning only.
+LOW (a file read). The scan reads code: strings and comments are masked first,
+so `eval(` written inside a string or a comment is not a finding. It is a
+review aid, not a sandbox: the default exit code is 0, `--strict` exits 1 when
+a HIGH finding is present. A file in `plugins/` that `tw.config.ts` does not
+list is a warning only.
 
 ---
 
