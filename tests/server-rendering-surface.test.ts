@@ -34,7 +34,7 @@ import { optimizeImage, imgTag } from "@tw/server";
 import { optimizeFont, generateFontPreload, generateFontCSS } from "@tw/server";
 import { t, setLocale, parseLocalePath, formatDate, formatCurrency, isRTL } from "@tw/server";
 import { scanRoutes, matchRoute, parseSlots, renderParallel } from "@tw/server";
-import { generateReport, generateComparison, formatReport } from "@tw/compiler";
+import { generateReport, formatReport } from "@tw/compiler";
 
 const mockCtx: ServerContext = {
   url: new URL("http://localhost:3000/test"),
@@ -398,19 +398,13 @@ describe("Build Profiler", () => {
     expect(report.cache.hitRate).toBe(0.8);
   });
 
-  test("generates comparison", () => {
-    const comp = generateComparison(100, 30);
-    expect(comp.twCompileMs).toBe(100);
-    expect(comp.nextJsCompileMs).toBe(500);
-    expect(comp.speedup).toBe(5);
-    expect(comp.bundleReduction).toBeGreaterThan(0);
-  });
-
   test("formats report as string", () => {
     const report = generateReport([], [], { hits: 0, misses: 0, hitRate: 0, size: 0, evictions: 0 });
     const formatted = formatReport(report);
     expect(formatted).toContain("TW Build Report");
     expect(formatted).toContain("Total:");
+    // The report shows TW's own numbers only -- no comparison lines.
+    expect(formatted).not.toContain("vs ");
   });
 });
 

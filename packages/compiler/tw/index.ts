@@ -443,8 +443,8 @@ export { ConstantFolder, DEFAULT_OPTS, DEFAULT_PIPELINE_OPTIONS, DependencyGraph
 export type { AdvancedOptDetail, AdvancedOptResult, ConstValue, DCEDetail, DCEResult, FoldResult, GraphNode, HoistOptions, HoistResult, InlineDetail, InlineResult, NodeType, OptimizeOptions, OptimizeStats, OptimizerPipelineOptions, PassResult, PipelineResult, TransformDetail, TransformResult, TreeShakeResult, UnrollOptions, UnrollResult } from "./optimizer";
 export { compileParallel, createHMRMessage, diffForHMR } from "./parallel";
 export type { HMRPatch, ParallelCompileOptions, ParallelCompileResult } from "./parallel";
-export { endStage, formatReport, generateComparison, generateReport, recordFile, startStage } from "./profiler";
-export type { BuildProfile, BundleProfile, CacheProfile, FileProfile, NextJsComparison, RouteProfile, StageProfile } from "./profiler";
+export { endStage, formatReport, generateReport, recordFile, startStage } from "./profiler";
+export type { BuildProfile, BundleProfile, CacheProfile, FileProfile, RouteProfile, StageProfile } from "./profiler";
 export { clearRegistry, determineHydrationStrategy, getComponent, parseClientDirective, registerComponent, renderServerComponent } from "./server-components";
 export type { ComponentKind, IslandManifest, PropSchema, ServerComponent, ServerContext, ServerRenderResult } from "./server-components";
 export { SUSPENSE_CLIENT_RUNTIME, createLoadingState, createSuspense, renderErrorBoundary, renderSuspense, streamSuspense } from "./suspense";
