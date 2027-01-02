@@ -225,12 +225,27 @@ if (typeof globalThis.Bun === "undefined") {
           console.error("[tw:node] request error:", err && err.message);
         }
       });
+      // listen() is async on Node: the bind can still fail after serve() returns.
+      // Without this the port error surfaced as an unhandled EADDRINUSE stack.
+      const ready = new Promise<void>((resolve, reject) => {
+        server.once("listening", () => resolve());
+        server.once("error", (err: any) => {
+          if (err?.code === "EADDRINUSE") {
+            console.error(`\n  Port ${port} is already in use. Stop the other process or start with --port <other>.\n`);
+          } else {
+            console.error(`\n  Could not start the server on port ${port}: ${err?.message ?? err}\n`);
+          }
+          process.exit(1);
+          reject(err);
+        });
+      });
       server.listen(port, hostname);
       return {
         port,
         hostname,
         stop() { server.close(); },
         fetch: opts?.fetch,
+        ready,
       };
     },
 

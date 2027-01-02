@@ -15,8 +15,13 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
   if (typeof require !== "undefined") return require.apply(this, arguments);
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+var __esm = (fn, res, err2) => function __init() {
+  if (err2) throw err2[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err2 = [e], e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -32,7 +37,7 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// packages/shared/tw/hashing/md5.ts
+// ../../packages/shared/tw/hashing/md5.ts
 function bytesToWords(bytes) {
   const words = [];
   for (let i = 0; i < bytes.length * 8; i += 8) {
@@ -150,11 +155,11 @@ function md5(input) {
   }).join("");
 }
 var init_md5 = __esm({
-  "packages/shared/tw/hashing/md5.ts"() {
+  "../../packages/shared/tw/hashing/md5.ts"() {
   }
 });
 
-// packages/shared/tw/hashing/crc32.ts
+// ../../packages/shared/tw/hashing/crc32.ts
 function crc32(data) {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   let crc = 4294967295;
@@ -165,7 +170,7 @@ function crc32(data) {
 }
 var crc32Table;
 var init_crc32 = __esm({
-  "packages/shared/tw/hashing/crc32.ts"() {
+  "../../packages/shared/tw/hashing/crc32.ts"() {
     crc32Table = (() => {
       const table = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -180,7 +185,7 @@ var init_crc32 = __esm({
   }
 });
 
-// packages/shared/tw/hashing/sha.ts
+// ../../packages/shared/tw/hashing/sha.ts
 import { createHash } from "node:crypto";
 function bufferToHex(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -254,7 +259,7 @@ function hashSync(data, algorithm = "sha256") {
 }
 var BunHashSync, HASH_INFO;
 var init_sha = __esm({
-  "packages/shared/tw/hashing/sha.ts"() {
+  "../../packages/shared/tw/hashing/sha.ts"() {
     init_md5();
     init_crc32();
     BunHashSync = class {
@@ -282,13 +287,13 @@ var init_sha = __esm({
   }
 });
 
-// packages/shared/tw/utils.ts
+// ../../packages/shared/tw/utils.ts
 function createObjectUtils() {
   return new ObjectUtils();
 }
 var ObjectUtils;
 var init_utils = __esm({
-  "packages/shared/tw/utils.ts"() {
+  "../../packages/shared/tw/utils.ts"() {
     ObjectUtils = class {
       name = "objectutils";
       config;
@@ -919,7 +924,7 @@ var init_utils = __esm({
   }
 });
 
-// packages/shared/tw/utils/array/manipulate.ts
+// ../../packages/shared/tw/utils/array/manipulate.ts
 function unzip(array) {
   if (array.length === 0) return [];
   const maxLen = Math.max(...array.map((a) => a.length));
@@ -966,12 +971,12 @@ function range(start, end, step = 1) {
 }
 var MAX_RANGE_LENGTH;
 var init_manipulate = __esm({
-  "packages/shared/tw/utils/array/manipulate.ts"() {
+  "../../packages/shared/tw/utils/array/manipulate.ts"() {
     MAX_RANGE_LENGTH = 1e5;
   }
 });
 
-// packages/shared/tw/net/ip.ts
+// ../../packages/shared/tw/net/ip.ts
 function readHeader(bag, name) {
   if (!bag) return void 0;
   if (typeof Request !== "undefined" && bag instanceof Request) return bag.headers.get(name) ?? void 0;
@@ -1129,7 +1134,7 @@ function trustProxy(bag, hops) {
 }
 var IP_HEADERS, trustProxyEnabled;
 var init_ip = __esm({
-  "packages/shared/tw/net/ip.ts"() {
+  "../../packages/shared/tw/net/ip.ts"() {
     IP_HEADERS = [
       "cf-connecting-ip",
       // Cloudflare
@@ -1148,7 +1153,7 @@ var init_ip = __esm({
   }
 });
 
-// packages/shared/tw/net/request-context.ts
+// ../../packages/shared/tw/net/request-context.ts
 function flagFor(country) {
   if (!country || country.length !== 2) return void 0;
   const A = 127462;
@@ -1451,6 +1456,7 @@ async function dynamic(reason = "dynamic()") {
   await connection(reason);
 }
 function staticRoute(reason = "static()") {
+  void reason;
 }
 function dynamicReasons() {
   return [...dynamicRoutes];
@@ -1460,7 +1466,7 @@ function clearDynamicReasons() {
 }
 var clientIp2, EU, pending, waitUntilHook, EnvReader, envSource, env, DEADLINE_MS, metricSink, metricSinkFn, MAX_UA, dynamicRoutes;
 var init_request_context = __esm({
-  "packages/shared/tw/net/request-context.ts"() {
+  "../../packages/shared/tw/net/request-context.ts"() {
     init_ip();
     clientIp2 = clientIp;
     EU = /* @__PURE__ */ new Set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]);
@@ -1469,6 +1475,7 @@ var init_request_context = __esm({
       constructor(source) {
         this.source = source;
       }
+      source;
       get(name) {
         return this.source[name];
       }
@@ -1581,7 +1588,7 @@ var init_request_context = __esm({
   }
 });
 
-// packages/shared/tw/api/response.ts
+// ../../packages/shared/tw/api/response.ts
 function safeHeader(value) {
   return String(value).replace(/[\r\n\u0000]/g, "");
 }
@@ -1659,13 +1666,13 @@ function jsonResponse(data, status = 200, headers = {}) {
 }
 var REDIRECT_PERMANENT, REDIRECT_TEMPORARY;
 var init_response = __esm({
-  "packages/shared/tw/api/response.ts"() {
+  "../../packages/shared/tw/api/response.ts"() {
     REDIRECT_PERMANENT = 308;
     REDIRECT_TEMPORARY = 307;
   }
 });
 
-// packages/shared/tw/api/cache.ts
+// ../../packages/shared/tw/api/cache.ts
 function newStore() {
   return { map: /* @__PURE__ */ new Map(), tags: /* @__PURE__ */ new Map(), hits: 0, misses: 0, evictions: 0 };
 }
@@ -1891,7 +1898,7 @@ async function verifyDraftCookie(value, secret) {
 }
 var stores, globalStore, cachedSeq, inflight, DRAFT_COOKIE, draftSecret;
 var init_cache = __esm({
-  "packages/shared/tw/api/cache.ts"() {
+  "../../packages/shared/tw/api/cache.ts"() {
     init_request_context();
     stores = /* @__PURE__ */ new Map();
     globalStore = newStore();
@@ -1901,7 +1908,7 @@ var init_cache = __esm({
   }
 });
 
-// packages/shared/tw/api/wrappers.ts
+// ../../packages/shared/tw/api/wrappers.ts
 function parseCookieHeader(raw) {
   const out = {};
   if (!raw) return out;
@@ -1919,13 +1926,14 @@ function twRequest(input, init) {
 }
 var CookieJar, TWRequest, TWResponse;
 var init_wrappers = __esm({
-  "packages/shared/tw/api/wrappers.ts"() {
+  "../../packages/shared/tw/api/wrappers.ts"() {
     init_request_context();
     init_response();
     CookieJar = class {
       constructor(incoming = {}) {
         this.incoming = incoming;
       }
+      incoming;
       staged = /* @__PURE__ */ new Map();
       get(name) {
         if (this.staged.has(name)) return this.staged.get(name) ?? void 0;
@@ -2086,7 +2094,7 @@ var init_wrappers = __esm({
   }
 });
 
-// packages/shared/tw/fs/runtime-compat.ts
+// ../../packages/shared/tw/fs/runtime-compat.ts
 import * as nodeFs from "node:fs";
 function getFs() {
   return nodeFs;
@@ -2095,18 +2103,18 @@ function getFsPromises() {
   return nodeFs.promises;
 }
 var init_runtime_compat = __esm({
-  "packages/shared/tw/fs/runtime-compat.ts"() {
+  "../../packages/shared/tw/fs/runtime-compat.ts"() {
   }
 });
 
-// packages/shared/tw/constants/misc.ts
+// ../../packages/shared/tw/constants/misc.ts
 function withCharset(mime) {
   const base = (mime || "application/octet-stream").split(";")[0].trim();
   return TEXTUAL_MIME.test(base) ? base + "; charset=utf-8" : base;
 }
 var MIME_TYPES, ROUTER_KEYS, FILE_CONVENTIONS, JS_RESERVED, VLQ_BASE_SHIFT, VLQ_BASE, VLQ_BASE_MASK, VLQ_CONTINUATION_BIT, VLQ_BASE64_CHARS, PERF_MARKS, TEXTUAL_MIME;
 var init_misc = __esm({
-  "packages/shared/tw/constants/misc.ts"() {
+  "../../packages/shared/tw/constants/misc.ts"() {
     MIME_TYPES = {
       ".html": "text/html",
       ".htm": "text/html",
@@ -2251,7 +2259,7 @@ var init_misc = __esm({
   }
 });
 
-// packages/runtime/tw/utils/path-utils.ts
+// ../../packages/runtime/tw/utils/path-utils.ts
 function normalizePath(path) {
   const isAbsolute = path.startsWith("/");
   const segments = path.split(/[/\\]/);
@@ -2287,11 +2295,11 @@ function extname(path) {
   return name.slice(index);
 }
 var init_path_utils = __esm({
-  "packages/runtime/tw/utils/path-utils.ts"() {
+  "../../packages/runtime/tw/utils/path-utils.ts"() {
   }
 });
 
-// packages/shared/tw/fs/glob.ts
+// ../../packages/shared/tw/fs/glob.ts
 import { join } from "node:path";
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -2382,13 +2390,13 @@ async function walk(dir, opts) {
   return results;
 }
 var init_glob = __esm({
-  "packages/shared/tw/fs/glob.ts"() {
+  "../../packages/shared/tw/fs/glob.ts"() {
     init_runtime_compat();
     init_path_utils();
   }
 });
 
-// packages/shared/tw/fs/async.ts
+// ../../packages/shared/tw/fs/async.ts
 import { join as join2, dirname, extname as extname2 } from "node:path";
 function readFileSync(path) {
   const fs = getFs();
@@ -2546,7 +2554,7 @@ async function readOr(path, fallback) {
   }
 }
 var init_async = __esm({
-  "packages/shared/tw/fs/async.ts"() {
+  "../../packages/shared/tw/fs/async.ts"() {
     init_runtime_compat();
     init_runtime_compat();
     init_misc();
@@ -2554,7 +2562,7 @@ var init_async = __esm({
   }
 });
 
-// packages/shared/tw/fs/sync.ts
+// ../../packages/shared/tw/fs/sync.ts
 import { join as join3, dirname as dirname2, extname as extname3 } from "node:path";
 function mkdirSync(path, recursive = true) {
   const fs = getFs();
@@ -2659,7 +2667,7 @@ function readOrSync(path, fallback) {
 }
 var FileLock;
 var init_sync = __esm({
-  "packages/shared/tw/fs/sync.ts"() {
+  "../../packages/shared/tw/fs/sync.ts"() {
     init_runtime_compat();
     init_runtime_compat();
     init_async();
@@ -2721,7 +2729,7 @@ var init_sync = __esm({
   }
 });
 
-// packages/shared/tw/fs/watch.ts
+// ../../packages/shared/tw/fs/watch.ts
 import { join as join4 } from "node:path";
 function watch(path, callback, opts) {
   const fs = getFs();
@@ -2746,15 +2754,15 @@ function watch(path, callback, opts) {
   };
 }
 var init_watch = __esm({
-  "packages/shared/tw/fs/watch.ts"() {
+  "../../packages/shared/tw/fs/watch.ts"() {
     init_sync();
     init_runtime_compat();
   }
 });
 
-// packages/shared/tw/fs/index.ts
+// ../../packages/shared/tw/fs/index.ts
 var init_fs = __esm({
-  "packages/shared/tw/fs/index.ts"() {
+  "../../packages/shared/tw/fs/index.ts"() {
     init_async();
     init_glob();
     init_sync();
@@ -2762,7 +2770,7 @@ var init_fs = __esm({
   }
 });
 
-// packages/shared/tw/config/defaults.ts
+// ../../packages/shared/tw/config/defaults.ts
 import { join as join5 } from "node:path";
 function createDefaultConfig(rootDir = process.cwd()) {
   return {
@@ -2945,7 +2953,7 @@ function findConfig(rootDir = process.cwd()) {
 }
 var CONFIG_FILES;
 var init_defaults = __esm({
-  "packages/shared/tw/config/defaults.ts"() {
+  "../../packages/shared/tw/config/defaults.ts"() {
     init_fs();
     CONFIG_FILES = [
       "tw.config.ts",
@@ -2960,10 +2968,10 @@ var init_defaults = __esm({
   }
 });
 
-// packages/shared/tw/logger/levels.ts
+// ../../packages/shared/tw/logger/levels.ts
 var LogLevel, LOG_LEVEL_NAMES;
 var init_levels = __esm({
-  "packages/shared/tw/logger/levels.ts"() {
+  "../../packages/shared/tw/logger/levels.ts"() {
     LogLevel = /* @__PURE__ */ ((LogLevel2) => {
       LogLevel2[LogLevel2["SILENT"] = 0] = "SILENT";
       LogLevel2[LogLevel2["ERROR"] = 1] = "ERROR";
@@ -2977,10 +2985,10 @@ var init_levels = __esm({
   }
 });
 
-// packages/shared/tw/logger/colors.ts
+// ../../packages/shared/tw/logger/colors.ts
 var ANSI, LEVEL_COLORS, LEVEL_ICONS;
 var init_colors = __esm({
-  "packages/shared/tw/logger/colors.ts"() {
+  "../../packages/shared/tw/logger/colors.ts"() {
     init_levels();
     ANSI = {
       reset: "\x1B[0m",
@@ -3036,7 +3044,7 @@ var init_colors = __esm({
   }
 });
 
-// packages/shared/tw/logger/transports.ts
+// ../../packages/shared/tw/logger/transports.ts
 function createConsoleTransport(opts) {
   const colorize = opts?.colorize ?? true;
   const showTimestamp = opts?.showTimestamp ?? true;
@@ -3158,12 +3166,12 @@ function formatPlain(entry) {
   return parts.join(" ");
 }
 var init_transports = __esm({
-  "packages/shared/tw/logger/transports.ts"() {
+  "../../packages/shared/tw/logger/transports.ts"() {
     init_colors();
   }
 });
 
-// packages/shared/tw/logger/logger.ts
+// ../../packages/shared/tw/logger/logger.ts
 function getLogger() {
   if (!defaultLogger) {
     const envLevel = process.env.TW_LOG_LEVEL?.toLowerCase();
@@ -3202,7 +3210,7 @@ function resetLogger() {
 }
 var Logger, defaultLogger;
 var init_logger = __esm({
-  "packages/shared/tw/logger/logger.ts"() {
+  "../../packages/shared/tw/logger/logger.ts"() {
     init_levels();
     init_transports();
     Logger = class _Logger {
@@ -3317,7 +3325,7 @@ var init_logger = __esm({
   }
 });
 
-// packages/shared/tw/logger/progress.ts
+// ../../packages/shared/tw/logger/progress.ts
 function printTable(headers, rows) {
   const widths = headers.map((h3, i) => {
     const maxRowLen = Math.max(...rows.map((r) => String(r[i] ?? "").length));
@@ -3335,7 +3343,7 @@ function printTable(headers, rows) {
 }
 var ProgressBar;
 var init_progress = __esm({
-  "packages/shared/tw/logger/progress.ts"() {
+  "../../packages/shared/tw/logger/progress.ts"() {
     init_logger();
     init_colors();
     ProgressBar = class {
@@ -3386,9 +3394,9 @@ var init_progress = __esm({
   }
 });
 
-// packages/shared/tw/logger/index.ts
+// ../../packages/shared/tw/logger/index.ts
 var init_logger2 = __esm({
-  "packages/shared/tw/logger/index.ts"() {
+  "../../packages/shared/tw/logger/index.ts"() {
     init_colors();
     init_levels();
     init_logger();
@@ -3397,7 +3405,7 @@ var init_logger2 = __esm({
   }
 });
 
-// packages/shared/tw/config/strategies.ts
+// ../../packages/shared/tw/config/strategies.ts
 function setPath(obj2, path, value) {
   const [a, b] = path.split(".");
   obj2[a] = obj2[a] ?? {};
@@ -3511,7 +3519,7 @@ function describeStrategies(resolved) {
 }
 var STRATEGY_OPTIONS, DEFAULT_STRATEGIES, STRATEGY_NOTES;
 var init_strategies = __esm({
-  "packages/shared/tw/config/strategies.ts"() {
+  "../../packages/shared/tw/config/strategies.ts"() {
     STRATEGY_OPTIONS = {
       "signals.transport": ["sse", "ws", "long-poll"],
       "css.engine": ["tss", "tailwind", "css", "scss"],
@@ -3612,7 +3620,7 @@ var init_strategies = __esm({
   }
 });
 
-// packages/shared/tw/config/compat.ts
+// ../../packages/shared/tw/config/compat.ts
 function checkCompatibility(s) {
   const out = [];
   for (const rule of COMPAT_RULES) {
@@ -3637,7 +3645,7 @@ function matrixEntryToConfig(entry) {
 }
 var NON_BUN_RUNTIMES, COMPAT_RULES, SUPPORTED_MATRIX;
 var init_compat = __esm({
-  "packages/shared/tw/config/compat.ts"() {
+  "../../packages/shared/tw/config/compat.ts"() {
     NON_BUN_RUNTIMES = ["node", "deno", "edge"];
     COMPAT_RULES = [
       {
@@ -3723,7 +3731,7 @@ var init_compat = __esm({
   }
 });
 
-// packages/shared/tw/config/validate.ts
+// ../../packages/shared/tw/config/validate.ts
 function validateConfig(config) {
   const errors = [];
   const logger = getLogger().child("config:validate");
@@ -3769,6 +3777,33 @@ function validateConfig(config) {
   if (config.security.csp["script-src"]?.includes("'unsafe-inline'")) {
     logger.warn("CSP allows 'unsafe-inline' for scripts -- consider using nonces instead");
   }
+  const ss = config.signalStream;
+  if (ss !== void 0 && (typeof ss !== "object" || ss === null)) {
+    errors.push({ path: "signalStream", message: "must be an object", value: ss });
+  } else if (ss) {
+    const allowed = /* @__PURE__ */ new Set(["maxClients", "maxHistory", "clientWrites", "guard"]);
+    for (const key2 of Object.keys(ss)) {
+      if (!allowed.has(key2)) {
+        errors.push({
+          path: "signalStream." + key2,
+          message: "unknown option -- allowed: maxClients | maxHistory | clientWrites | guard",
+          value: ss[key2]
+        });
+      }
+    }
+    for (const k of ["maxClients", "maxHistory"]) {
+      const v = ss[k];
+      if (v !== void 0 && (typeof v !== "number" || !Number.isFinite(v) || v <= 0)) {
+        errors.push({ path: "signalStream." + k, message: "must be a positive number", value: v });
+      }
+    }
+    if (ss.clientWrites !== void 0 && typeof ss.clientWrites !== "boolean") {
+      errors.push({ path: "signalStream.clientWrites", message: "must be a boolean", value: ss.clientWrites });
+    }
+    if (ss.guard !== void 0 && typeof ss.guard !== "function") {
+      errors.push({ path: "signalStream.guard", message: "must be a function (name, request) => boolean", value: ss.guard });
+    }
+  }
   for (const err2 of errors) {
     logger.error(`Config validation error: ${err2.path} -- ${err2.message}`);
   }
@@ -3793,14 +3828,14 @@ function toPublicConfig(config) {
   return sanitized;
 }
 var init_validate = __esm({
-  "packages/shared/tw/config/validate.ts"() {
+  "../../packages/shared/tw/config/validate.ts"() {
     init_logger2();
     init_strategies();
     init_compat();
   }
 });
 
-// packages/shared/tw/config/loader.ts
+// ../../packages/shared/tw/config/loader.ts
 import { extname as extname4 } from "node:path";
 async function loadConfig(rootDirOrConfig = process.cwd()) {
   const logger = getLogger().child("config");
@@ -4047,7 +4082,7 @@ function resolveEnvVars(config) {
 }
 var ENV_PATTERN;
 var init_loader = __esm({
-  "packages/shared/tw/config/loader.ts"() {
+  "../../packages/shared/tw/config/loader.ts"() {
     init_defaults();
     init_fs();
     init_logger2();
@@ -4056,7 +4091,7 @@ var init_loader = __esm({
   }
 });
 
-// packages/shared/tw/config/effective.ts
+// ../../packages/shared/tw/config/effective.ts
 function resolveDevOptions(cfg) {
   const d = cfg?.dev ?? {};
   return {
@@ -4255,11 +4290,11 @@ function sourcemapVal(v) {
   return true;
 }
 var init_effective = __esm({
-  "packages/shared/tw/config/effective.ts"() {
+  "../../packages/shared/tw/config/effective.ts"() {
   }
 });
 
-// packages/shared/tw/config/package-manager.ts
+// ../../packages/shared/tw/config/package-manager.ts
 var package_manager_exports = {};
 __export(package_manager_exports, {
   commandLine: () => commandLine,
@@ -4399,7 +4434,7 @@ function runInstall(rootDir, manager, packages, opts = {}) {
 }
 var LOCKFILES;
 var init_package_manager = __esm({
-  "packages/shared/tw/config/package-manager.ts"() {
+  "../../packages/shared/tw/config/package-manager.ts"() {
     LOCKFILES = [
       ["bun.lock", "bun"],
       ["bun.lockb", "bun"],
@@ -4410,7 +4445,7 @@ var init_package_manager = __esm({
   }
 });
 
-// packages/shared/tw/config/render-engines.ts
+// ../../packages/shared/tw/config/render-engines.ts
 import { existsSync as existsSync3 } from "node:fs";
 import { join as join7, dirname as dirname4 } from "node:path";
 function renderEnginePackages(engine) {
@@ -4480,11 +4515,11 @@ function resolveRenderEngine(cfg) {
   return e === "react" || e === "preact" || e === "none" || e === "tw-vdom" ? e : "tw-vdom";
 }
 var init_render_engines = __esm({
-  "packages/shared/tw/config/render-engines.ts"() {
+  "../../packages/shared/tw/config/render-engines.ts"() {
   }
 });
 
-// packages/shared/tw/config/api-runtimes.ts
+// ../../packages/shared/tw/config/api-runtimes.ts
 function detectApiRuntime(runtime) {
   if (runtime === "edge") return { runtime: "edge", detail: "V8 isolate -- no fs, no native modules" };
   return { runtime: "node", detail: "the server process -- every Node/Bun API" };
@@ -4613,7 +4648,7 @@ function stripCommentsAndStrings(src) {
 }
 var EDGE_UNSAFE_MODULES, EDGE_UNSAFE_GLOBALS;
 var init_api_runtimes = __esm({
-  "packages/shared/tw/config/api-runtimes.ts"() {
+  "../../packages/shared/tw/config/api-runtimes.ts"() {
     EDGE_UNSAFE_MODULES = /* @__PURE__ */ new Set([
       "fs",
       "node:fs",
@@ -4662,7 +4697,7 @@ var init_api_runtimes = __esm({
   }
 });
 
-// packages/shared/tw/config/state-models.ts
+// ../../packages/shared/tw/config/state-models.ts
 function resolveStateModel(cfg) {
   const m = cfg?.strategies?.state?.model;
   return m === "hooks" || m === "store" ? m : "signals";
@@ -4680,7 +4715,7 @@ function describeStateModel(model, renderEngine) {
 }
 var STATE_MODELS;
 var init_state_models = __esm({
-  "packages/shared/tw/config/state-models.ts"() {
+  "../../packages/shared/tw/config/state-models.ts"() {
     STATE_MODELS = {
       // `signals` is TW's own model (public/private/serverOnly/derived) and works
       // with no client renderer at all -- e.g. render.engine=none +
@@ -4693,7 +4728,7 @@ var init_state_models = __esm({
   }
 });
 
-// packages/shared/tw/config/data-layers.ts
+// ../../packages/shared/tw/config/data-layers.ts
 import { existsSync as existsSync4 } from "node:fs";
 import { join as join8, dirname as dirname5 } from "node:path";
 function resolveDataLayer(cfg) {
@@ -4717,7 +4752,7 @@ function describeDataLayer(layer, rootDir) {
 }
 var DATA_LAYERS;
 var init_data_layers = __esm({
-  "packages/shared/tw/config/data-layers.ts"() {
+  "../../packages/shared/tw/config/data-layers.ts"() {
     DATA_LAYERS = {
       routes: { layer: "routes", detail: "API routes (.twm) + server actions", packages: [] },
       graphql: { layer: "graphql", detail: "GraphQL endpoint + typed client", packages: ["graphql"] },
@@ -4726,7 +4761,7 @@ var init_data_layers = __esm({
   }
 });
 
-// packages/shared/tw/config/cache-modes.ts
+// ../../packages/shared/tw/config/cache-modes.ts
 function resolveCacheMode(cfg) {
   const m = cfg?.strategies?.cache?.mode;
   return m === "swr" || m === "none" || m === "cdn" ? m : "isr";
@@ -4749,7 +4784,7 @@ function purgeManifest(routes) {
 }
 var CACHE_MODES;
 var init_cache_modes = __esm({
-  "packages/shared/tw/config/cache-modes.ts"() {
+  "../../packages/shared/tw/config/cache-modes.ts"() {
     CACHE_MODES = {
       isr: { mode: "isr", detail: "incremental static regeneration", serverCache: true },
       swr: { mode: "swr", detail: "stale-while-revalidate", serverCache: true },
@@ -4759,7 +4794,7 @@ var init_cache_modes = __esm({
   }
 });
 
-// packages/shared/tw/config/auth-models.ts
+// ../../packages/shared/tw/config/auth-models.ts
 import { existsSync as existsSync5 } from "node:fs";
 import { join as join9, dirname as dirname6 } from "node:path";
 function resolveAuthModel(cfg) {
@@ -4783,7 +4818,7 @@ function describeAuthModel(model, rootDir) {
 }
 var AUTH_MODELS;
 var init_auth_models = __esm({
-  "packages/shared/tw/config/auth-models.ts"() {
+  "../../packages/shared/tw/config/auth-models.ts"() {
     AUTH_MODELS = {
       session: { model: "session", detail: "cookie sessions", provider: "createSessionManager", packages: [] },
       jwt: { model: "jwt", detail: "signed tokens", provider: "createJWTManager", packages: [] },
@@ -4792,9 +4827,9 @@ var init_auth_models = __esm({
   }
 });
 
-// packages/shared/tw/config/index.ts
+// ../../packages/shared/tw/config/index.ts
 var init_config = __esm({
-  "packages/shared/tw/config/index.ts"() {
+  "../../packages/shared/tw/config/index.ts"() {
     init_defaults();
     init_loader();
     init_validate();
@@ -4811,7 +4846,7 @@ var init_config = __esm({
   }
 });
 
-// packages/shared/tw/source-mask.ts
+// ../../packages/shared/tw/source-mask.ts
 function blank(s) {
   return s.replace(/[^\n]/g, " ");
 }
@@ -4898,11 +4933,11 @@ function stripCommentsStringAware(src) {
   return out;
 }
 var init_source_mask = __esm({
-  "packages/shared/tw/source-mask.ts"() {
+  "../../packages/shared/tw/source-mask.ts"() {
   }
 });
 
-// packages/shared/tw/cache.ts
+// ../../packages/shared/tw/cache.ts
 function parseCacheBody(body) {
   const meta = {};
   const pairRegex = /\b(life|tag|revalidate|stale|expire)\s*=?\s*(?:"([^"]*)"|'([^']*)'|(\d+))/g;
@@ -5060,7 +5095,7 @@ function parseCacheProfilesSource(src) {
 }
 var BUILTIN_CACHE_PROFILES;
 var init_cache2 = __esm({
-  "packages/shared/tw/cache.ts"() {
+  "../../packages/shared/tw/cache.ts"() {
     init_source_mask();
     BUILTIN_CACHE_PROFILES = {
       seconds: { stale: 1, revalidate: 1, expire: 2 },
@@ -5072,7 +5107,7 @@ var init_cache2 = __esm({
   }
 });
 
-// packages/shared/tw/text/balanced-brace.ts
+// ../../packages/shared/tw/text/balanced-brace.ts
 function findBalancedBraceEnd(src, openIndex) {
   const masked = maskSourceStringsAndComments(src);
   let depth = 0;
@@ -5087,15 +5122,15 @@ function findBalancedBraceEnd(src, openIndex) {
   return src.length;
 }
 var init_balanced_brace = __esm({
-  "packages/shared/tw/text/balanced-brace.ts"() {
+  "../../packages/shared/tw/text/balanced-brace.ts"() {
     init_source_mask();
   }
 });
 
-// packages/shared/tw/constants/aria.ts
+// ../../packages/shared/tw/constants/aria.ts
 var ARIA_ROLES, ARIA_ATTRIBUTES;
 var init_aria = __esm({
-  "packages/shared/tw/constants/aria.ts"() {
+  "../../packages/shared/tw/constants/aria.ts"() {
     ARIA_ROLES = /* @__PURE__ */ new Set([
       "application",
       "banner",
@@ -5235,10 +5270,10 @@ var init_aria = __esm({
   }
 });
 
-// packages/shared/tw/constants/css.ts
+// ../../packages/shared/tw/constants/css.ts
 var CSS_PROPERTIES, CSS_ALIASES, NUMERIC_CSS, CSS_LENGTH_UNITS, CSS_PSEUDO_CLASSES, CSS_PSEUDO_ELEMENTS, CSS_FUNCTIONS, CSS_AT_RULES, CSS_MEDIA_FEATURES;
 var init_css = __esm({
-  "packages/shared/tw/constants/css.ts"() {
+  "../../packages/shared/tw/constants/css.ts"() {
     CSS_PROPERTIES = /* @__PURE__ */ new Set([
       "display",
       "position",
@@ -5989,10 +6024,10 @@ var init_css = __esm({
   }
 });
 
-// packages/shared/tw/constants/events.ts
+// ../../packages/shared/tw/constants/events.ts
 var EVENT_TYPES, RENDER_MODES, REVALIDATE_MODES;
 var init_events = __esm({
-  "packages/shared/tw/constants/events.ts"() {
+  "../../packages/shared/tw/constants/events.ts"() {
     EVENT_TYPES = /* @__PURE__ */ new Set([
       "click",
       "dblclick",
@@ -6139,10 +6174,10 @@ var init_events = __esm({
   }
 });
 
-// packages/shared/tw/constants/html.ts
+// ../../packages/shared/tw/constants/html.ts
 var HTML_ELEMENTS, VOID_TAGS, TEMPLATE_TAGS, RAW_TEXT_TAGS, FOREIGN_ELEMENTS, GLOBAL_ATTRIBUTES, EVENT_HANDLER_ATTRS, BOOLEAN_ATTRS, HTML_ATTRIBUTES;
 var init_html = __esm({
-  "packages/shared/tw/constants/html.ts"() {
+  "../../packages/shared/tw/constants/html.ts"() {
     HTML_ELEMENTS = /* @__PURE__ */ new Set([
       "html",
       "head",
@@ -6690,10 +6725,10 @@ var init_html = __esm({
   }
 });
 
-// packages/shared/tw/constants/http.ts
+// ../../packages/shared/tw/constants/http.ts
 var HTTP_METHODS, HTTP_STATUS_CODES, CSP_DIRECTIVES;
 var init_http = __esm({
-  "packages/shared/tw/constants/http.ts"() {
+  "../../packages/shared/tw/constants/http.ts"() {
     HTTP_METHODS = /* @__PURE__ */ new Set([
       "GET",
       "POST",
@@ -6800,9 +6835,9 @@ var init_http = __esm({
   }
 });
 
-// packages/shared/tw/constants/index.ts
+// ../../packages/shared/tw/constants/index.ts
 var init_constants = __esm({
-  "packages/shared/tw/constants/index.ts"() {
+  "../../packages/shared/tw/constants/index.ts"() {
     init_aria();
     init_css();
     init_events();
@@ -6812,7 +6847,7 @@ var init_constants = __esm({
   }
 });
 
-// packages/shared/tw/crypto/index.ts
+// ../../packages/shared/tw/crypto/index.ts
 import { createHash as createHash2 } from "node:crypto";
 function hashSimple(str2) {
   let hash3 = 0;
@@ -8219,7 +8254,7 @@ function sanitizeForDetectability2(input) {
 }
 var CryptoManager;
 var init_crypto = __esm({
-  "packages/shared/tw/crypto/index.ts"() {
+  "../../packages/shared/tw/crypto/index.ts"() {
     CryptoManager = class {
       keys = /* @__PURE__ */ new Map();
       async generateAESKey(keyLength = 256) {
@@ -8297,7 +8332,7 @@ var init_crypto = __esm({
   }
 });
 
-// packages/shared/tw/env/environment.ts
+// ../../packages/shared/tw/env/environment.ts
 function detectRuntime() {
   if (typeof Bun !== "undefined") return "bun";
   if (typeof Deno !== "undefined") return "deno";
@@ -8384,18 +8419,18 @@ function getEnvironmentInfo() {
   };
 }
 var init_environment = __esm({
-  "packages/shared/tw/env/environment.ts"() {
+  "../../packages/shared/tw/env/environment.ts"() {
   }
 });
 
-// packages/shared/tw/env/index.ts
+// ../../packages/shared/tw/env/index.ts
 var init_env = __esm({
-  "packages/shared/tw/env/index.ts"() {
+  "../../packages/shared/tw/env/index.ts"() {
     init_environment();
   }
 });
 
-// packages/shared/tw/hashing/etag.ts
+// ../../packages/shared/tw/hashing/etag.ts
 function computeETag(data, weak = false) {
   const hash3 = md5(typeof data === "string" ? data : new TextDecoder().decode(data));
   const tag2 = `"${hash3}"`;
@@ -8434,19 +8469,19 @@ function shortHash(data, length = 8) {
   return sha256(data).slice(0, length);
 }
 var init_etag = __esm({
-  "packages/shared/tw/hashing/etag.ts"() {
+  "../../packages/shared/tw/hashing/etag.ts"() {
     init_md5();
     init_sha();
   }
 });
 
-// packages/shared/tw/hashing/hmac.ts
+// ../../packages/shared/tw/hashing/hmac.ts
 var init_hmac = __esm({
-  "packages/shared/tw/hashing/hmac.ts"() {
+  "../../packages/shared/tw/hashing/hmac.ts"() {
   }
 });
 
-// packages/shared/tw/hashing/merkle.ts
+// ../../packages/shared/tw/hashing/merkle.ts
 async function buildMerkleTree(leaves, hashFn = sha256Async) {
   if (leaves.length === 0) {
     const emptyHash = await hashFn("");
@@ -8489,12 +8524,12 @@ async function verifyMerkleProof(leaf, proof, rootHash, hashFn = sha256Async) {
   return currentHash === rootHash;
 }
 var init_merkle = __esm({
-  "packages/shared/tw/hashing/merkle.ts"() {
+  "../../packages/shared/tw/hashing/merkle.ts"() {
     init_sha();
   }
 });
 
-// packages/shared/tw/hashing/uuid.ts
+// ../../packages/shared/tw/hashing/uuid.ts
 function uuid() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -8535,13 +8570,13 @@ function uuidV7(timestamp = Date.now()) {
   return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10, 16).join("")}`;
 }
 var init_uuid = __esm({
-  "packages/shared/tw/hashing/uuid.ts"() {
+  "../../packages/shared/tw/hashing/uuid.ts"() {
   }
 });
 
-// packages/shared/tw/hashing/index.ts
+// ../../packages/shared/tw/hashing/index.ts
 var init_hashing = __esm({
-  "packages/shared/tw/hashing/index.ts"() {
+  "../../packages/shared/tw/hashing/index.ts"() {
     init_crc32();
     init_etag();
     init_hmac();
@@ -8552,7 +8587,7 @@ var init_hashing = __esm({
   }
 });
 
-// packages/shared/tw/routing/constants.ts
+// ../../packages/shared/tw/routing/constants.ts
 function getRouteFileType(baseName) {
   return SPECIAL_FILES[baseName] ?? null;
 }
@@ -8622,7 +8657,7 @@ function resolveRenderMode(raw) {
 }
 var TW_EXTENSION, TWM_EXTENSION, TSS_EXTENSION, ROUTE_EXTENSIONS, SPECIAL_FILES, TW_FILE_TYPES, TWM_FILE_TYPES, VALID_RENDER_MODES, VALID_RUNTIME_TARGETS, RENDER_MODE_ALIASES, RENDER_MODE_NAMES;
 var init_constants2 = __esm({
-  "packages/shared/tw/routing/constants.ts"() {
+  "../../packages/shared/tw/routing/constants.ts"() {
     TW_EXTENSION = ".tw";
     TWM_EXTENSION = ".twm";
     TSS_EXTENSION = ".tss";
@@ -8703,14 +8738,14 @@ var init_constants2 = __esm({
   }
 });
 
-// packages/shared/tw/routing/index.ts
+// ../../packages/shared/tw/routing/index.ts
 var init_routing = __esm({
-  "packages/shared/tw/routing/index.ts"() {
+  "../../packages/shared/tw/routing/index.ts"() {
     init_constants2();
   }
 });
 
-// packages/shared/tw/types/common.ts
+// ../../packages/shared/tw/types/common.ts
 function isSome(val) {
   return val !== null && val !== void 0;
 }
@@ -8731,11 +8766,11 @@ function unwrapOr(result, defaultValue) {
   return result.ok ? result.value : defaultValue;
 }
 var init_common = __esm({
-  "packages/shared/tw/types/common.ts"() {
+  "../../packages/shared/tw/types/common.ts"() {
   }
 });
 
-// packages/shared/tw/types/errors.ts
+// ../../packages/shared/tw/types/errors.ts
 function isError(value) {
   return value instanceof Error;
 }
@@ -8749,7 +8784,7 @@ function toTWError(err2) {
 }
 var TWError, CompileError, ParseError, TypeError_, ValidationError, RuntimeError, ConfigurationError;
 var init_errors = __esm({
-  "packages/shared/tw/types/errors.ts"() {
+  "../../packages/shared/tw/types/errors.ts"() {
     TWError = class extends Error {
       code;
       severity;
@@ -8822,7 +8857,7 @@ var init_errors = __esm({
   }
 });
 
-// packages/shared/tw/types/results.ts
+// ../../packages/shared/tw/types/results.ts
 function unwrapOrElse(result, fn) {
   return result.ok ? result.value : fn(result.error);
 }
@@ -8849,22 +8884,22 @@ async function asyncOk(promise) {
   }
 }
 var init_results = __esm({
-  "packages/shared/tw/types/results.ts"() {
+  "../../packages/shared/tw/types/results.ts"() {
     init_common();
     init_common();
   }
 });
 
-// packages/shared/tw/types/index.ts
+// ../../packages/shared/tw/types/index.ts
 var init_types = __esm({
-  "packages/shared/tw/types/index.ts"() {
+  "../../packages/shared/tw/types/index.ts"() {
     init_common();
     init_errors();
     init_results();
   }
 });
 
-// packages/shared/tw/utils/string/transform.ts
+// ../../packages/shared/tw/utils/string/transform.ts
 function capitalize(str2) {
   if (!str2) return str2;
   return str2.charAt(0).toUpperCase() + str2.slice(1);
@@ -8909,14 +8944,14 @@ function uuidv4() {
   });
 }
 var init_transform = __esm({
-  "packages/shared/tw/utils/string/transform.ts"() {
+  "../../packages/shared/tw/utils/string/transform.ts"() {
     init_crypto();
     init_crypto();
     init_crypto();
   }
 });
 
-// packages/shared/tw/index.ts
+// ../../packages/shared/tw/index.ts
 var tw_exports = {};
 __export(tw_exports, {
   ANSI: () => ANSI,
@@ -9649,7 +9684,7 @@ function hmacVerify(data, key2, signature) {
 }
 var HTML_TAGS;
 var init_tw = __esm({
-  "packages/shared/tw/index.ts"() {
+  "../../packages/shared/tw/index.ts"() {
     init_sha();
     init_utils();
     init_manipulate();
@@ -9790,7 +9825,7 @@ var init_tw = __esm({
   }
 });
 
-// packages/adapters/tw/vercel.ts
+// ../../packages/adapters/tw/vercel.ts
 var vercel_exports = {};
 __export(vercel_exports, {
   needsServer: () => needsServer,
@@ -9866,11 +9901,11 @@ function writeVercelFiles(appDir, serverless) {
   return written;
 }
 var init_vercel = __esm({
-  "packages/adapters/tw/vercel.ts"() {
+  "../../packages/adapters/tw/vercel.ts"() {
   }
 });
 
-// packages/shared/tw/error-paths.ts
+// ../../packages/shared/tw/error-paths.ts
 var error_paths_exports = {};
 __export(error_paths_exports, {
   extractInlineSourceMap: () => extractInlineSourceMap,
@@ -9965,13 +10000,13 @@ function rewriteError(err2) {
 }
 var BUN_TEMP, nodeMaps;
 var init_error_paths = __esm({
-  "packages/shared/tw/error-paths.ts"() {
+  "../../packages/shared/tw/error-paths.ts"() {
     BUN_TEMP = /(\/|^)\.([^/\s:()]+?)\.tw-override-[a-z0-9]+-[a-z0-9]+-[a-z0-9]+(\.[A-Za-z0-9]+)(?=[:)\s"'>]|$)/g;
     nodeMaps = /* @__PURE__ */ new Map();
   }
 });
 
-// apps/cli/tw/components.ts
+// tw/components.ts
 import { existsSync as existsSync7, readdirSync as readdirSync2, readFileSync as readFileSync4, statSync as statSync2 } from "node:fs";
 import { dirname as dirname8, join as join12, resolve } from "node:path";
 function registerComponentsFrom(dir, api, onRegistered, onError) {
@@ -10035,11 +10070,11 @@ function registerImportedComponents(pageFile, rootDir, api, source, onRegistered
   }
 }
 var init_components = __esm({
-  "apps/cli/tw/components.ts"() {
+  "tw/components.ts"() {
   }
 });
 
-// packages/compiler/tw/lexer/blocks.ts
+// ../../packages/compiler/tw/lexer/blocks.ts
 function readScriptBlock(source, start) {
   let i = start;
   const scriptTag = source.slice(i, i + 7).toLowerCase();
@@ -10385,12 +10420,12 @@ function readNestedBlocks(source, start, end) {
   return blocks;
 }
 var init_blocks = __esm({
-  "packages/compiler/tw/lexer/blocks.ts"() {
+  "../../packages/compiler/tw/lexer/blocks.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/lexer/char-utils.ts
+// ../../packages/compiler/tw/lexer/char-utils.ts
 function buildTable(fn) {
   const table = new Uint8Array(256);
   for (let i = 0; i < 256; i++) {
@@ -10602,7 +10637,7 @@ function isLineTerm(code) {
 }
 var OP_CHARS, PUNCT_CHARS, TABLE_ALPHA_UPPER, TABLE_ALPHA_LOWER, TABLE_DIGIT, TABLE_HEX_DIGIT, TABLE_OCTAL, TABLE_BINARY, TABLE_WHITESPACE, TABLE_LINE_TERM, TABLE_TAG_CHAR, TABLE_IDENT_START, TABLE_IDENT_PART, TABLE_ATTR_START, TABLE_ATTR_PART, TABLE_OP_CHAR, TABLE_PUNCT, TABLE_STRING_DELIM, TABLE_VOID_TAG, VOID_TAGS2, RAW_TEXT_TAGS2, PositionTracker;
 var init_char_utils = __esm({
-  "packages/compiler/tw/lexer/char-utils.ts"() {
+  "../../packages/compiler/tw/lexer/char-utils.ts"() {
     OP_CHARS = /* @__PURE__ */ new Set([
       43,
       45,
@@ -10735,7 +10770,7 @@ var init_char_utils = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/tokens/types.ts
+// ../../packages/compiler/tw/lexer/tokens/types.ts
 function makeToken(type, value, pos, end, opts) {
   return {
     type,
@@ -10854,7 +10889,7 @@ function describeToken(token) {
 }
 var KEYWORDS, OPERATORS, TokenStream, VLQ_BASE_SHIFT2, VLQ_BASE2, VLQ_BASE_MASK2;
 var init_types2 = __esm({
-  "packages/compiler/tw/lexer/tokens/types.ts"() {
+  "../../packages/compiler/tw/lexer/tokens/types.ts"() {
     KEYWORDS = /* @__PURE__ */ new Set([
       "page",
       "head",
@@ -11148,7 +11183,7 @@ var init_types2 = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/strings.ts
+// ../../packages/compiler/tw/lexer/strings.ts
 function readString(source, start, quote = '"') {
   if (source[start] !== quote) {
     return { value: "", raw: "", end: start, hasNewline: false, isTemplate: false, expressions: [], error: `Expected ${quote}` };
@@ -11517,7 +11552,7 @@ function readNumber(source, start) {
 }
 var ESCAPE_MAP, LINE_TERMINATORS;
 var init_strings = __esm({
-  "packages/compiler/tw/lexer/strings.ts"() {
+  "../../packages/compiler/tw/lexer/strings.ts"() {
     ESCAPE_MAP = {
       "n": "\n",
       "r": "\r",
@@ -11537,7 +11572,7 @@ var init_strings = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/tokenizer/index.ts
+// ../../packages/compiler/tw/lexer/tokenizer/index.ts
 function isDigitCode(c) {
   return c >= 48 && c <= 57;
 }
@@ -12059,7 +12094,7 @@ function tokenizeArray(source, opts) {
 }
 var CH_DASH, CH_DOT, CH_COLON, CH_AT, CH_UNDERSCORE, CH_DOLLAR, OPERATORS3, OPERATORS2, OPERATORS1, OP_TYPE_MAP;
 var init_tokenizer = __esm({
-  "packages/compiler/tw/lexer/tokenizer/index.ts"() {
+  "../../packages/compiler/tw/lexer/tokenizer/index.ts"() {
     init_types2();
     init_strings();
     init_blocks();
@@ -12140,7 +12175,7 @@ var init_tokenizer = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/clustering.ts
+// ../../packages/compiler/tw/lexer/clustering.ts
 function clusterTokens(tokens) {
   const clusters = [];
   let i = 0;
@@ -12360,7 +12395,7 @@ function clusterStyle(tokens, start) {
 }
 var TokenClusterer;
 var init_clustering = __esm({
-  "packages/compiler/tw/lexer/clustering.ts"() {
+  "../../packages/compiler/tw/lexer/clustering.ts"() {
     init_tokenizer();
     TokenClusterer = class {
       cluster(tokens) {
@@ -12391,7 +12426,7 @@ var init_clustering = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/error-recovery.ts
+// ../../packages/compiler/tw/lexer/error-recovery.ts
 function recoverUnclosedTag(recovery, pos, tagName) {
   return recovery.insertToken("Gt", ">", pos);
 }
@@ -12414,7 +12449,7 @@ function panicRecovery(recovery, tokens, start, mode, pos) {
 }
 var ErrorRecovery, SYNC_POINTS;
 var init_error_recovery = __esm({
-  "packages/compiler/tw/lexer/error-recovery.ts"() {
+  "../../packages/compiler/tw/lexer/error-recovery.ts"() {
     init_types2();
     ErrorRecovery = class {
       errors = [];
@@ -12544,13 +12579,13 @@ var init_error_recovery = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/modes.ts
+// ../../packages/compiler/tw/lexer/modes.ts
 function expandTSS(property) {
   return TSS_SHORTHANDS[property] ?? property;
 }
 var ModeStack, ModeRules, HTML_TOKENS, CSS_TOKENS, JS_TOKENS, TSS_TOKENS, DIRECTIVE_TOKENS, TEMPLATE_TOKENS, TSS_SHORTHANDS, LexerModeStack;
 var init_modes = __esm({
-  "packages/compiler/tw/lexer/modes.ts"() {
+  "../../packages/compiler/tw/lexer/modes.ts"() {
     ModeStack = class {
       stack = [];
       current = "html";
@@ -12656,6 +12691,7 @@ var init_modes = __esm({
             return DIRECTIVE_TOKENS.has(tt);
           case "attr_value":
             return true;
+          // attr values accept anything
           case "template":
             return TEMPLATE_TOKENS.has(tt);
           default:
@@ -12956,7 +12992,7 @@ var init_modes = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/source-map.ts
+// ../../packages/compiler/tw/lexer/source-map.ts
 function encodeVLQ(value) {
   let result = "";
   let vlq = value < 0 ? -value << 1 | 1 : value << 1;
@@ -13056,7 +13092,7 @@ function mergeSourceMaps(upstream, downstream) {
 }
 var BASE64_CHARS, BASE64_LOOKUP, SourceMapBuilder;
 var init_source_map = __esm({
-  "packages/compiler/tw/lexer/source-map.ts"() {
+  "../../packages/compiler/tw/lexer/source-map.ts"() {
     BASE64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     BASE64_LOOKUP = /* @__PURE__ */ new Map();
     for (let i = 0; i < BASE64_CHARS.length; i++) {
@@ -13189,7 +13225,7 @@ var init_source_map = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/token-types.ts
+// ../../packages/compiler/tw/lexer/token-types.ts
 function isKeyword2(value) {
   return KEYWORDS2.has(value);
 }
@@ -13900,7 +13936,7 @@ function tokensToCSV(tokens) {
 }
 var TokenType, KeywordType, KEYWORDS2, RESERVED_WORDS, STRICT_MODE_RESERVED, CONTEXTUAL_KEYWORDS, PUNCTUATORS, MULTI_CHAR_PUNCTUATORS, SINGLE_CHAR_PUNCTUATORS;
 var init_token_types = __esm({
-  "packages/compiler/tw/lexer/token-types.ts"() {
+  "../../packages/compiler/tw/lexer/token-types.ts"() {
     TokenType = /* @__PURE__ */ ((TokenType2) => {
       TokenType2["EOF"] = "EOF";
       TokenType2["UNKNOWN"] = "UNKNOWN";
@@ -14292,16 +14328,16 @@ var init_token_types = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/tokens/index.ts
+// ../../packages/compiler/tw/lexer/tokens/index.ts
 var init_tokens = __esm({
-  "packages/compiler/tw/lexer/tokens/index.ts"() {
+  "../../packages/compiler/tw/lexer/tokens/index.ts"() {
     init_types2();
   }
 });
 
-// packages/compiler/tw/lexer/index.ts
+// ../../packages/compiler/tw/lexer/index.ts
 var init_lexer = __esm({
-  "packages/compiler/tw/lexer/index.ts"() {
+  "../../packages/compiler/tw/lexer/index.ts"() {
     init_blocks();
     init_char_utils();
     init_clustering();
@@ -14315,7 +14351,7 @@ var init_lexer = __esm({
   }
 });
 
-// packages/compiler/tw/ast/nodes/types.ts
+// ../../packages/compiler/tw/ast/nodes/types.ts
 function isElement(node) {
   if (!node) return false;
   return node.type === "Element";
@@ -14592,18 +14628,18 @@ function createSlot(name, line, col) {
   };
 }
 var init_types3 = __esm({
-  "packages/compiler/tw/ast/nodes/types.ts"() {
+  "../../packages/compiler/tw/ast/nodes/types.ts"() {
   }
 });
 
-// packages/compiler/tw/ast/nodes/index.ts
+// ../../packages/compiler/tw/ast/nodes/index.ts
 var init_nodes = __esm({
-  "packages/compiler/tw/ast/nodes/index.ts"() {
+  "../../packages/compiler/tw/ast/nodes/index.ts"() {
     init_types3();
   }
 });
 
-// packages/compiler/tw/parser/recovery/index.ts
+// ../../packages/compiler/tw/parser/recovery/index.ts
 function findSyncPoint(stream, maxLookahead = 50) {
   let looked = 0;
   while (!stream.done && looked < maxLookahead) {
@@ -14750,7 +14786,7 @@ function reportInvalidValue(collector, value, line, col, validValues) {
 }
 var CompilerError, ErrorCollector, SYNC_TOKENS, SYNC_KEYWORDS, CompilerState;
 var init_recovery = __esm({
-  "packages/compiler/tw/parser/recovery/index.ts"() {
+  "../../packages/compiler/tw/parser/recovery/index.ts"() {
     CompilerError = class extends Error {
       line;
       col;
@@ -14951,7 +14987,7 @@ var init_recovery = __esm({
   }
 });
 
-// packages/compiler/tw/parser/expressions/index.ts
+// ../../packages/compiler/tw/parser/expressions/index.ts
 function getPrecedence(op) {
   const map2 = {
     "**": PRECEDENCE.EXPONENT,
@@ -15000,7 +15036,7 @@ function getPrecedence(op) {
 }
 var PRECEDENCE, RIGHT_ASSOCIATIVE, TokenCursor, ExpressionParser;
 var init_expressions = __esm({
-  "packages/compiler/tw/parser/expressions/index.ts"() {
+  "../../packages/compiler/tw/parser/expressions/index.ts"() {
     init_tokens();
     init_recovery();
     PRECEDENCE = {
@@ -15666,7 +15702,7 @@ var init_expressions = __esm({
   }
 });
 
-// packages/compiler/tw/ts-loader.ts
+// ../../packages/compiler/tw/ts-loader.ts
 import { createRequire as nodeCreateRequire } from "node:module";
 function requireBase() {
   const meta = import.meta;
@@ -15689,12 +15725,12 @@ function getTS() {
 }
 var cached2;
 var init_ts_loader = __esm({
-  "packages/compiler/tw/ts-loader.ts"() {
+  "../../packages/compiler/tw/ts-loader.ts"() {
     cached2 = null;
   }
 });
 
-// packages/compiler/tw/parser/server-body.ts
+// ../../packages/compiler/tw/parser/server-body.ts
 function analyzeServerBody(body) {
   const imports = [];
   const declaredNames = [];
@@ -15731,12 +15767,12 @@ function collectBindingNames(name, out) {
   }
 }
 var init_server_body = __esm({
-  "packages/compiler/tw/parser/server-body.ts"() {
+  "../../packages/compiler/tw/parser/server-body.ts"() {
     init_ts_loader();
   }
 });
 
-// packages/compiler/tw/parser/directives/index.ts
+// ../../packages/compiler/tw/parser/directives/index.ts
 function isDirectiveKeyword(value) {
   return DIRECTIVE_KEYWORDS.has(value);
 }
@@ -15783,7 +15819,7 @@ function parseDirective(cursor, keywordToken, parseBody) {
         message: `Unknown directive: ${keyword}`,
         line: keywordToken.pos.line,
         col: keywordToken.pos.col,
-        code: "TW006",
+        code: "TW035",
         severity: "error"
       });
       return null;
@@ -15855,7 +15891,7 @@ function parsePageDirective(cursor, token) {
       message: `Invalid render mode: ${renderMode}. Expected one of: ${Array.from(RENDER_MODES).join(", ")}, ssr`,
       line: token.pos.line,
       col: token.pos.col,
-      code: "TW004",
+      code: "TW011",
       severity: "error",
       category: "syntax"
     });
@@ -16734,7 +16770,7 @@ function parseServerDirective(cursor, keywordToken) {
 }
 var DIRECTIVE_KEYWORDS, SIGNAL_FUNCTIONS;
 var init_directives = __esm({
-  "packages/compiler/tw/parser/directives/index.ts"() {
+  "../../packages/compiler/tw/parser/directives/index.ts"() {
     init_server_body();
     init_tw();
     DIRECTIVE_KEYWORDS = /* @__PURE__ */ new Set([
@@ -16767,7 +16803,7 @@ var init_directives = __esm({
   }
 });
 
-// packages/compiler/tw/parser/statements/index.ts
+// ../../packages/compiler/tw/parser/statements/index.ts
 function parseStatements(cursor, errors, opts) {
   const nodes = [];
   const state = opts?.state ?? new CompilerState(errors);
@@ -16854,6 +16890,21 @@ function parseStatements(cursor, errors, opts) {
               col: token.pos.col
             };
           }
+        }
+        const assignNext = cursor.peek(1);
+        if (assignNext && ASSIGN_OPERATORS[assignNext.type]) {
+          const assign = parseAssignmentStatement(cursor, errors);
+          if (assign) return assign;
+        }
+        if (assignNext && assignNext.type === "EQUALS") {
+          errors.add(new CompilerError(
+            "a comparison is not a statement -- use it in a condition, or assign with `=`",
+            token.pos.line,
+            token.pos.col,
+            "TW097",
+            "error"
+          ));
+          return parseText(cursor);
         }
         const nextTok = cursor.peek(1);
         const VOID_HEAD_TAGS = /* @__PURE__ */ new Set(["meta", "link", "base", "area", "col", "embed", "param", "source", "track", "wbr", "hr", "br", "input", "img"]);
@@ -17009,6 +17060,15 @@ function parseStatements(cursor, errors, opts) {
       case "EOF":
         return null;
       default:
+        if (ASSIGN_OPERATORS[token.type]) {
+          errors.add(new CompilerError(
+            "assignment needs a name on the left -- write `n = 1`, not `= 1`",
+            token.pos.line,
+            token.pos.col,
+            "TW097",
+            "error"
+          ));
+        }
         cursor.advance();
         return null;
     }
@@ -18091,6 +18151,44 @@ function parseForStatement(cursor, errors, parseBody) {
   node.body = forBody;
   return node;
 }
+function parseAssignmentStatement(cursor, errors) {
+  const nameTok = cursor.advance();
+  const opTok = cursor.advance();
+  const operator = ASSIGN_OPERATORS[opTok.type];
+  let value = "";
+  let prevWS = false;
+  let lastLine = opTok.pos.line;
+  while (!cursor.done) {
+    const t3 = cursor.peek();
+    if (!t3 || t3.type === "EOF" || t3.type === "RBRACE" || t3.type === "NEWLINE") break;
+    if (t3.pos.line > lastLine) break;
+    const raw = t3.raw ?? t3.value;
+    if (value && prevWS) value += " ";
+    value += raw;
+    prevWS = !!t3.followedByWhitespace;
+    lastLine = t3.pos.line;
+    cursor.advance();
+  }
+  value = value.trim();
+  if (!value) {
+    errors.add(new CompilerError(
+      `assignment to "${String(nameTok.value)}" has no value on the right`,
+      nameTok.pos.line,
+      nameTok.pos.col,
+      "TW097",
+      "error"
+    ));
+    return null;
+  }
+  return {
+    type: "Assignment",
+    name: String(nameTok.value),
+    operator,
+    value,
+    line: nameTok.pos.line,
+    col: nameTok.pos.col
+  };
+}
 function parseWhileStatement(cursor, errors, parseBody) {
   const whileToken = cursor.advance();
   if (!whileToken) return null;
@@ -18222,9 +18320,9 @@ function parseBlockBody2(cursor, parseBody) {
   }
   return parseBody(["KEYWORD", "RBRACE"]);
 }
-var ATTR_PAIR_NAMES, CLASS_BOUNDARY_BOOLEAN_ATTRS;
+var ATTR_PAIR_NAMES, CLASS_BOUNDARY_BOOLEAN_ATTRS, ASSIGN_OPERATORS;
 var init_statements = __esm({
-  "packages/compiler/tw/parser/statements/index.ts"() {
+  "../../packages/compiler/tw/parser/statements/index.ts"() {
     init_nodes();
     init_recovery();
     init_directives();
@@ -18373,10 +18471,18 @@ var init_statements = __esm({
       "formnovalidate",
       "playsinline"
     ]);
+    ASSIGN_OPERATORS = {
+      ASSIGN: "=",
+      PLUS_ASSIGN: "+=",
+      MINUS_ASSIGN: "-=",
+      MULTIPLY_ASSIGN: "*=",
+      DIVIDE_ASSIGN: "/=",
+      MODULO_ASSIGN: "%="
+    };
   }
 });
 
-// packages/compiler/tw/parser/parser-recovery.ts
+// ../../packages/compiler/tw/parser/parser-recovery.ts
 function continueAfterError(recovery, tokens, pos, context, message) {
   const syncTypes = PARSER_SYNC_POINTS[context] ?? ["Eof"];
   return recovery.panicRecovery(tokens, pos, [...syncTypes], message);
@@ -18439,7 +18545,7 @@ function detectCommonError(tokens, pos, expected) {
 }
 var ParserRecovery, PARSER_SYNC_POINTS, SpeculativeParser;
 var init_parser_recovery = __esm({
-  "packages/compiler/tw/parser/parser-recovery.ts"() {
+  "../../packages/compiler/tw/parser/parser-recovery.ts"() {
     ParserRecovery = class {
       errors = [];
       maxBacktracks = 3;
@@ -18646,7 +18752,7 @@ var init_parser_recovery = __esm({
   }
 });
 
-// packages/compiler/tw/parser/precedence-table.ts
+// ../../packages/compiler/tw/parser/precedence-table.ts
 function getPrecedence2(op) {
   return OP_LEVEL.get(op) ?? -1;
 }
@@ -18708,7 +18814,7 @@ function isUnaryPrefixOp(op) {
 }
 var PRECEDENCE2, OP_LEVEL, OP_ASSOC, OP_NODE, MEMBER_OPS, ASSIGNMENT_OPS, COMPARISON_OPS, UNARY_PREFIX_OPS;
 var init_precedence_table = __esm({
-  "packages/compiler/tw/parser/precedence-table.ts"() {
+  "../../packages/compiler/tw/parser/precedence-table.ts"() {
     PRECEDENCE2 = [
       // Level 15: Member access, call, new with args
       // Handled separately in parsePrimary/parsePostfix
@@ -18794,7 +18900,7 @@ var init_precedence_table = __esm({
   }
 });
 
-// packages/compiler/tw/parser/props.ts
+// ../../packages/compiler/tw/parser/props.ts
 function validateProp(value, type) {
   switch (type.kind) {
     case "primitive":
@@ -18917,7 +19023,7 @@ function typeToString(type) {
 }
 var PropParser;
 var init_props = __esm({
-  "packages/compiler/tw/parser/props.ts"() {
+  "../../packages/compiler/tw/parser/props.ts"() {
     PropParser = class {
       tokens;
       pos = 0;
@@ -19130,7 +19236,7 @@ var init_props = __esm({
   }
 });
 
-// packages/compiler/tw/parser/slots-layout.ts
+// ../../packages/compiler/tw/parser/slots-layout.ts
 function extractSlots(layout) {
   const slots = [];
   function walk3(nodes) {
@@ -19280,7 +19386,7 @@ function renderLayoutWithSlots(layoutAst, filled) {
 }
 var LayoutRegistry;
 var init_slots_layout = __esm({
-  "packages/compiler/tw/parser/slots-layout.ts"() {
+  "../../packages/compiler/tw/parser/slots-layout.ts"() {
     LayoutRegistry = class {
       layouts = /* @__PURE__ */ new Map();
       register(name, layout) {
@@ -19306,7 +19412,7 @@ var init_slots_layout = __esm({
   }
 });
 
-// packages/compiler/tw/ast/visitors/index.ts
+// ../../packages/compiler/tw/ast/visitors/index.ts
 function deepClone(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -19529,7 +19635,7 @@ function getPath2(root, target) {
 }
 var DEFAULT_SKIP_PROPERTIES, NodeVisitor, TransformVisitor;
 var init_visitors = __esm({
-  "packages/compiler/tw/ast/visitors/index.ts"() {
+  "../../packages/compiler/tw/ast/visitors/index.ts"() {
     DEFAULT_SKIP_PROPERTIES = /* @__PURE__ */ new Set([
       "sourceLoc",
       "leadingComments",
@@ -19637,7 +19743,7 @@ var init_visitors = __esm({
   }
 });
 
-// packages/compiler/tw/parser/validator.ts
+// ../../packages/compiler/tw/parser/validator.ts
 function validateTagNesting(ast) {
   const errors = [];
   const voidTags = /* @__PURE__ */ new Set([
@@ -19885,7 +19991,7 @@ function extractVarNames(expr) {
 }
 var VALID_DIRECTIVES, BUILTINS;
 var init_validator = __esm({
-  "packages/compiler/tw/parser/validator.ts"() {
+  "../../packages/compiler/tw/parser/validator.ts"() {
     init_tw();
     init_visitors();
     VALID_DIRECTIVES = /* @__PURE__ */ new Set([
@@ -19957,7 +20063,7 @@ var init_validator = __esm({
   }
 });
 
-// packages/compiler/tw/parser/index.ts
+// ../../packages/compiler/tw/parser/index.ts
 var parser_exports = {};
 __export(parser_exports, {
   CompilerError: () => CompilerError,
@@ -20290,7 +20396,7 @@ function getCacheStats() {
 }
 var parseCache, maxCache;
 var init_parser = __esm({
-  "packages/compiler/tw/parser/index.ts"() {
+  "../../packages/compiler/tw/parser/index.ts"() {
     init_lexer();
     init_nodes();
     init_expressions();
@@ -20312,7 +20418,7 @@ var init_parser = __esm({
   }
 });
 
-// packages/compiler/tw/transform/index.ts
+// ../../packages/compiler/tw/transform/index.ts
 function deepClone3(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -20703,11 +20809,11 @@ function transformApplyLayout(program, layoutAST) {
   return result;
 }
 var init_transform2 = __esm({
-  "packages/compiler/tw/transform/index.ts"() {
+  "../../packages/compiler/tw/transform/index.ts"() {
   }
 });
 
-// packages/compiler/tw/ast/walkers/index.ts
+// ../../packages/compiler/tw/ast/walkers/index.ts
 function findElements(program) {
   return findNodes(program, isElement);
 }
@@ -21004,14 +21110,14 @@ function findCircularComponentRefs(program, componentRegistry3) {
   return cycles;
 }
 var init_walkers = __esm({
-  "packages/compiler/tw/ast/walkers/index.ts"() {
+  "../../packages/compiler/tw/ast/walkers/index.ts"() {
     init_nodes();
     init_visitors();
     init_visitors();
   }
 });
 
-// packages/compiler/tw/optimizer/advanced-passes.ts
+// ../../packages/compiler/tw/optimizer/advanced-passes.ts
 function optimizeAdvanced(program) {
   let current2 = deepClone4(program);
   let totalTransforms = 0;
@@ -21502,7 +21608,7 @@ function deepClone4(obj2) {
 }
 var KNOWN_PROPERTIES, JS_KEYWORDS;
 var init_advanced_passes = __esm({
-  "packages/compiler/tw/optimizer/advanced-passes.ts"() {
+  "../../packages/compiler/tw/optimizer/advanced-passes.ts"() {
     KNOWN_PROPERTIES = /* @__PURE__ */ new Map([
       ["Math", { PI: "3.141592653589793", E: "2.718281828459045", LN2: "0.6931471805599453", LN10: "2.302585092994046", SQRT2: "1.4142135623730951" }]
     ]);
@@ -21561,7 +21667,7 @@ var init_advanced_passes = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/ast-transforms.ts
+// ../../packages/compiler/tw/optimizer/ast-transforms.ts
 function optimizeAST(program) {
   let current2 = deepClone5(program);
   let totalTransforms = 0;
@@ -22032,7 +22138,7 @@ function deepClone5(obj2) {
 }
 var VOID_TAGS3, JS_KEYWORDS2;
 var init_ast_transforms = __esm({
-  "packages/compiler/tw/optimizer/ast-transforms.ts"() {
+  "../../packages/compiler/tw/optimizer/ast-transforms.ts"() {
     VOID_TAGS3 = /* @__PURE__ */ new Set([
       "area",
       "base",
@@ -22113,7 +22219,7 @@ var init_ast_transforms = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/dead-code-elimination.ts
+// ../../packages/compiler/tw/optimizer/dead-code-elimination.ts
 function eliminateDeadCode(program) {
   let current2 = deepClone6(program);
   let totalRemoved = 0;
@@ -22786,7 +22892,7 @@ function deepClone6(obj2) {
 }
 var VOID_TAGS4, KEEP_DIRECTIVES, JS_KEYWORDS3;
 var init_dead_code_elimination = __esm({
-  "packages/compiler/tw/optimizer/dead-code-elimination.ts"() {
+  "../../packages/compiler/tw/optimizer/dead-code-elimination.ts"() {
     VOID_TAGS4 = /* @__PURE__ */ new Set([
       "area",
       "base",
@@ -22911,7 +23017,7 @@ var init_dead_code_elimination = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/constant-folding.ts
+// ../../packages/compiler/tw/optimizer/constant-folding.ts
 function parseRadixLiteral(expr) {
   const negative = expr.startsWith("-");
   const magnitude = Number(negative ? expr.slice(1) : expr);
@@ -22989,7 +23095,7 @@ function foldWithConstants(expr, constants) {
 }
 var ConstantFolder;
 var init_constant_folding = __esm({
-  "packages/compiler/tw/optimizer/constant-folding.ts"() {
+  "../../packages/compiler/tw/optimizer/constant-folding.ts"() {
     ConstantFolder = class {
       /** Variables known to be constant (from @state with literal values) */
       constants = /* @__PURE__ */ new Map();
@@ -23937,7 +24043,7 @@ var init_constant_folding = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/tree-shaker.ts
+// ../../packages/compiler/tw/optimizer/tree-shaker.ts
 function buildDependencyGraph(program) {
   const graph = new DependencyGraph();
   registerDeclarations(program, graph);
@@ -24398,7 +24504,7 @@ function walkAST5(node, visitor, parent) {
 }
 var DependencyGraph, JS_KEYWORDS4;
 var init_tree_shaker = __esm({
-  "packages/compiler/tw/optimizer/tree-shaker.ts"() {
+  "../../packages/compiler/tw/optimizer/tree-shaker.ts"() {
     DependencyGraph = class {
       nodes = /* @__PURE__ */ new Map();
       rootCounter = 0;
@@ -24642,7 +24748,7 @@ var init_tree_shaker = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/function-inliner.ts
+// ../../packages/compiler/tw/optimizer/function-inliner.ts
 function splitArgs2(str2) {
   const result = [];
   let depth = 0;
@@ -24725,7 +24831,7 @@ function inlineFunctions(program) {
 }
 var FunctionInliner, PURE_FUNCTIONS;
 var init_function_inliner = __esm({
-  "packages/compiler/tw/optimizer/function-inliner.ts"() {
+  "../../packages/compiler/tw/optimizer/function-inliner.ts"() {
     FunctionInliner = class {
       estimateNodeCount;
       functions = /* @__PURE__ */ new Map();
@@ -25174,7 +25280,7 @@ var init_function_inliner = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/pipeline.ts
+// ../../packages/compiler/tw/optimizer/pipeline.ts
 function optimizeDeep(program, options) {
   const pipeline = new OptimizerPipeline(options);
   return pipeline.run(program);
@@ -25270,7 +25376,7 @@ function formatBytes(bytes) {
 }
 var DEFAULT_PIPELINE_OPTIONS, OptimizerPipeline;
 var init_pipeline = __esm({
-  "packages/compiler/tw/optimizer/pipeline.ts"() {
+  "../../packages/compiler/tw/optimizer/pipeline.ts"() {
     init_dead_code_elimination();
     init_constant_folding();
     init_tree_shaker();
@@ -25443,9 +25549,9 @@ var init_pipeline = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/barrel.ts
+// ../../packages/compiler/tw/optimizer/barrel.ts
 var init_barrel = __esm({
-  "packages/compiler/tw/optimizer/barrel.ts"() {
+  "../../packages/compiler/tw/optimizer/barrel.ts"() {
     init_optimizer();
     init_dead_code_elimination();
     init_constant_folding();
@@ -25457,7 +25563,7 @@ var init_barrel = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/function-hoister.ts
+// ../../packages/compiler/tw/optimizer/function-hoister.ts
 function hoistFunctions(nodes, options = {}) {
   const opts = { ...DEFAULT_OPTIONS, ...options };
   const hoisted = [];
@@ -25605,7 +25711,7 @@ function getHoistStats(nodes, options = {}) {
 }
 var DEFAULT_OPTIONS, FunctionHoister, HoistPass;
 var init_function_hoister = __esm({
-  "packages/compiler/tw/optimizer/function-hoister.ts"() {
+  "../../packages/compiler/tw/optimizer/function-hoister.ts"() {
     DEFAULT_OPTIONS = {
       hoistFunctionDeclarations: true,
       hoistVariableDeclarations: false,
@@ -25694,7 +25800,7 @@ var init_function_hoister = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/loop-unroller.ts
+// ../../packages/compiler/tw/optimizer/loop-unroller.ts
 function canUnroll(node, options = {}) {
   const opts = { ...DEFAULT_OPTIONS2, ...options };
   if (node.type !== "ForStatement" && node.type !== "WhileStatement") {
@@ -25839,7 +25945,7 @@ function createUnrollPass(options) {
 }
 var DEFAULT_OPTIONS2, LoopUnroller, UnrollPass;
 var init_loop_unroller = __esm({
-  "packages/compiler/tw/optimizer/loop-unroller.ts"() {
+  "../../packages/compiler/tw/optimizer/loop-unroller.ts"() {
     DEFAULT_OPTIONS2 = {
       maxUnrollCount: 32,
       minIterations: 2,
@@ -25930,7 +26036,7 @@ var init_loop_unroller = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/index.ts
+// ../../packages/compiler/tw/optimizer/index.ts
 function deepClone10(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -26114,7 +26220,7 @@ function getStats(program) {
 }
 var DEFAULT_OPTS;
 var init_optimizer = __esm({
-  "packages/compiler/tw/optimizer/index.ts"() {
+  "../../packages/compiler/tw/optimizer/index.ts"() {
     init_walkers();
     init_advanced_passes();
     init_ast_transforms();
@@ -26133,14 +26239,14 @@ var init_optimizer = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer.ts
+// ../../packages/compiler/tw/optimizer.ts
 var init_optimizer2 = __esm({
-  "packages/compiler/tw/optimizer.ts"() {
+  "../../packages/compiler/tw/optimizer.ts"() {
     init_optimizer();
   }
 });
 
-// packages/compiler/tw/codegen/types.ts
+// ../../packages/compiler/tw/codegen/types.ts
 function createContext(mode = "ssr") {
   return {
     mode,
@@ -26160,20 +26266,20 @@ function createContext(mode = "ssr") {
   };
 }
 var init_types4 = __esm({
-  "packages/compiler/tw/codegen/types.ts"() {
+  "../../packages/compiler/tw/codegen/types.ts"() {
   }
 });
 
-// packages/compiler/tw/codegen/version.ts
+// ../../packages/compiler/tw/codegen/version.ts
 var TW_VERSION, TW_GENERATOR_META;
 var init_version = __esm({
-  "packages/compiler/tw/codegen/version.ts"() {
-    TW_VERSION = "2.3.0";
+  "../../packages/compiler/tw/codegen/version.ts"() {
+    TW_VERSION = "2.4.0";
     TW_GENERATOR_META = `<meta name="generator" content="TW Framework ${TW_VERSION}">`;
   }
 });
 
-// packages/image/tw/index.ts
+// ../../packages/image/tw/index.ts
 var tw_exports2 = {};
 __export(tw_exports2, {
   DEFAULT_IMAGE_CONFIG: () => DEFAULT_IMAGE_CONFIG,
@@ -26468,7 +26574,7 @@ function createImageHandler(options) {
 }
 var DEFAULT_IMAGE_CONFIG, IMAGE_EXTENSIONS, SHARP_FORMATS;
 var init_tw2 = __esm({
-  "packages/image/tw/index.ts"() {
+  "../../packages/image/tw/index.ts"() {
     DEFAULT_IMAGE_CONFIG = {
       quality: 75,
       formats: ["avif", "webp"],
@@ -26496,7 +26602,7 @@ var init_tw2 = __esm({
   }
 });
 
-// packages/link/tw/index.ts
+// ../../packages/link/tw/index.ts
 function isDangerousHref(href) {
   return DANGEROUS_SCHEME.test(href.replace(/[\u0000-\u0020]/g, ""));
 }
@@ -26542,12 +26648,12 @@ function linkAttributesFor(opts) {
 }
 var DANGEROUS_SCHEME;
 var init_tw3 = __esm({
-  "packages/link/tw/index.ts"() {
+  "../../packages/link/tw/index.ts"() {
     DANGEROUS_SCHEME = /^(javascript|data|vbscript):/i;
   }
 });
 
-// packages/head/tw/index.ts
+// ../../packages/head/tw/index.ts
 function esc2(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -26594,11 +26700,11 @@ function renderHead(opts) {
   return headTagsFor(opts).map((t3) => t3.html).join("\n");
 }
 var init_tw4 = __esm({
-  "packages/head/tw/index.ts"() {
+  "../../packages/head/tw/index.ts"() {
   }
 });
 
-// packages/script/tw/index.ts
+// ../../packages/script/tw/index.ts
 function esc3(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -26633,11 +26739,11 @@ function renderScript(opts) {
   return `<script ${parts.join(" ")}>${body}</script>`;
 }
 var init_tw5 = __esm({
-  "packages/script/tw/index.ts"() {
+  "../../packages/script/tw/index.ts"() {
   }
 });
 
-// packages/form/tw/index.ts
+// ../../packages/form/tw/index.ts
 function formAttributesFor(opts = {}) {
   const attrs = {};
   const method = (opts.method ?? "GET").toUpperCase();
@@ -26663,11 +26769,11 @@ function renderForm(opts, children = "") {
   return `<form ${parts.join(" ")}>${children}</form>`;
 }
 var init_tw6 = __esm({
-  "packages/form/tw/index.ts"() {
+  "../../packages/form/tw/index.ts"() {
   }
 });
 
-// packages/compiler/tw/codegen/builtin-components.ts
+// ../../packages/compiler/tw/codegen/builtin-components.ts
 function setBuiltinImageConfig(cfg) {
   if (cfg && typeof cfg === "object") {
     imageConfig = {
@@ -26868,7 +26974,7 @@ function generateFormTag(props, children = "") {
 }
 var BUILTIN_COMPONENT_SPECIFIERS, imageConfig, TW_NAMED_BUILTINS;
 var init_builtin_components = __esm({
-  "packages/compiler/tw/codegen/builtin-components.ts"() {
+  "../../packages/compiler/tw/codegen/builtin-components.ts"() {
     init_tw2();
     init_tw3();
     init_tw4();
@@ -26893,7 +26999,7 @@ var init_builtin_components = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/foreign-components.ts
+// ../../packages/compiler/tw/codegen/foreign-components.ts
 function key(name, specifier) {
   return name + "\0" + specifier;
 }
@@ -26938,16 +27044,16 @@ function escapeAttr2(s) {
 }
 var registry, nameSpecifiers;
 var init_foreign_components = __esm({
-  "packages/compiler/tw/codegen/foreign-components.ts"() {
+  "../../packages/compiler/tw/codegen/foreign-components.ts"() {
     registry = /* @__PURE__ */ new Map();
     nameSpecifiers = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/compiler/tw/eval/sandbox.ts
+// ../../packages/compiler/tw/eval/sandbox.ts
 var FORBIDDEN_GLOBALS, Sandbox;
 var init_sandbox = __esm({
-  "packages/compiler/tw/eval/sandbox.ts"() {
+  "../../packages/compiler/tw/eval/sandbox.ts"() {
     FORBIDDEN_GLOBALS = /* @__PURE__ */ new Set([
       "globalThis",
       "process",
@@ -27003,7 +27109,7 @@ var init_sandbox = __esm({
   }
 });
 
-// packages/compiler/tw/eval/interpolate.ts
+// ../../packages/compiler/tw/eval/interpolate.ts
 function interpolate(template, vars) {
   if (!template) return "";
   if (!template.includes("{")) return template;
@@ -27050,12 +27156,12 @@ function interpolate(template, vars) {
   return result;
 }
 var init_interpolate = __esm({
-  "packages/compiler/tw/eval/interpolate.ts"() {
+  "../../packages/compiler/tw/eval/interpolate.ts"() {
     init_evaluate();
   }
 });
 
-// packages/compiler/tw/eval/evaluate.ts
+// ../../packages/compiler/tw/eval/evaluate.ts
 function setEvalBindings(bindings) {
   extraBindings = bindings ?? {};
 }
@@ -27433,7 +27539,7 @@ function coerce(value, targetType) {
 }
 var defaultSandbox, extraBindings, SAFE_MEMBERS;
 var init_evaluate = __esm({
-  "packages/compiler/tw/eval/evaluate.ts"() {
+  "../../packages/compiler/tw/eval/evaluate.ts"() {
     init_sandbox();
     init_builtins();
     init_builtins();
@@ -27500,9 +27606,10 @@ var init_evaluate = __esm({
   }
 });
 
-// packages/compiler/tw/eval/builtins.ts
+// ../../packages/compiler/tw/eval/builtins.ts
 function callBuiltin(fn, arg, sandbox) {
   switch (fn) {
+    // String functions
     case "len":
     case "length":
       return String(arg.length);
@@ -27528,24 +27635,35 @@ function callBuiltin(fn, arg, sandbox) {
       return arg.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase().replace(/\s+/g, "_");
     case "repeat":
       return arg;
+    // needs second arg
     case "padStart":
       return arg;
+    // needs second arg
     case "padEnd":
       return arg;
+    // needs second arg
     case "startsWith":
       return arg;
+    // needs second arg
     case "endsWith":
       return arg;
+    // needs second arg
     case "includes":
       return arg;
+    // needs second arg
     case "indexOf":
       return arg;
+    // needs second arg
     case "slice":
       return arg;
+    // needs second arg
     case "split":
       return arg;
+    // needs second arg
     case "replace":
       return arg;
+    // needs second arg
+    // Math functions
     case "round":
       return String(Math.round(parseFloat(arg) || 0));
     case "floor":
@@ -27558,10 +27676,13 @@ function callBuiltin(fn, arg, sandbox) {
       return String(Math.sqrt(parseFloat(arg) || 0));
     case "pow":
       return arg;
+    // needs second arg
     case "min":
       return arg;
+    // needs second arg
     case "max":
       return arg;
+    // needs second arg
     case "random":
       return String(Math.random());
     case "sin":
@@ -27574,6 +27695,7 @@ function callBuiltin(fn, arg, sandbox) {
       return String(Math.log(parseFloat(arg) || 0));
     case "exp":
       return String(Math.exp(parseFloat(arg) || 0));
+    // Type conversion
     case "int":
     case "parseInt":
       return String(parseInt(arg, 10) || 0);
@@ -27589,6 +27711,7 @@ function callBuiltin(fn, arg, sandbox) {
     case "num":
     case "Number":
       return String(parseFloat(arg) || 0);
+    // JSON
     case "json":
       try {
         return JSON.stringify(JSON.parse(arg));
@@ -27603,12 +27726,14 @@ function callBuiltin(fn, arg, sandbox) {
       }
     case "stringify":
       return JSON.stringify(arg);
+    // Date
     case "now":
       return (/* @__PURE__ */ new Date()).toISOString();
     case "date":
       return new Date(arg).toLocaleDateString();
     case "time":
       return new Date(arg).toLocaleTimeString();
+    // Encoding
     case "encodeURI":
       return encodeURIComponent(arg);
     case "decodeURI":
@@ -27617,12 +27742,17 @@ function callBuiltin(fn, arg, sandbox) {
       return btoa(arg);
     case "base64decode":
       return atob(arg);
+    // Regex
     case "match":
       return arg;
+    // needs pattern arg
     case "test":
       return arg;
+    // needs pattern arg
+    // Array functions
     case "join":
       return arg;
+    // needs separator arg
     case "first":
       try {
         const arr2 = JSON.parse(arg);
@@ -27656,7 +27786,7 @@ function isBuiltinName(fn) {
 }
 var BUILTIN_NAMES;
 var init_builtins = __esm({
-  "packages/compiler/tw/eval/builtins.ts"() {
+  "../../packages/compiler/tw/eval/builtins.ts"() {
     init_evaluate();
     BUILTIN_NAMES = /* @__PURE__ */ new Set([
       "Boolean",
@@ -27726,9 +27856,9 @@ var init_builtins = __esm({
   }
 });
 
-// packages/compiler/tw/eval/index.ts
+// ../../packages/compiler/tw/eval/index.ts
 var init_eval = __esm({
-  "packages/compiler/tw/eval/index.ts"() {
+  "../../packages/compiler/tw/eval/index.ts"() {
     init_builtins();
     init_evaluate();
     init_interpolate();
@@ -27736,10 +27866,10 @@ var init_eval = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/css-properties.ts
+// ../../packages/compiler/tw/codegen/css-properties.ts
 var CSS_PROPERTIES2;
 var init_css_properties = __esm({
-  "packages/compiler/tw/codegen/css-properties.ts"() {
+  "../../packages/compiler/tw/codegen/css-properties.ts"() {
     CSS_PROPERTIES2 = /* @__PURE__ */ new Set([
       "accent-color",
       "align-content",
@@ -28254,7 +28384,7 @@ var init_css_properties = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/tss.ts
+// ../../packages/compiler/tw/codegen/tss.ts
 function validatePlainCss(src, filePath) {
   const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "");
   let buf = "";
@@ -28936,7 +29066,7 @@ function compileTSSWithMap(source) {
 }
 var TSS_SHORTHANDS2, KNOWN_AT_RULES, TSS_ALIASES;
 var init_tss = __esm({
-  "packages/compiler/tw/codegen/tss.ts"() {
+  "../../packages/compiler/tw/codegen/tss.ts"() {
     init_css_properties();
     TSS_SHORTHANDS2 = {
       // background / color
@@ -29084,7 +29214,7 @@ var init_tss = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/scss.ts
+// ../../packages/compiler/tw/codegen/scss.ts
 function stripComments(src) {
   let out = "";
   let i = 0;
@@ -29365,8 +29495,10 @@ function evalCond(cond, env2) {
     switch (op) {
       case "==":
         return x == y;
+      // eslint-disable-line eqeqeq
       case "!=":
         return x != y;
+      // eslint-disable-line eqeqeq
       case ">=":
         return x >= y;
       case "<=":
@@ -29569,6 +29701,8 @@ function emit2(items, parent, env2, mixins, out) {
     }
   };
   absorb(ev.items, env2);
+  void prevWasIf;
+  void ifTaken;
   const childCss = [];
   for (const { item: b, benv } of blocks) {
     const sel = (b.selector ?? "").trim();
@@ -29635,14 +29769,14 @@ function compileSCSS(source) {
 }
 var EXTENDS, USER_FNS, BUILTIN_FNS;
 var init_scss = __esm({
-  "packages/compiler/tw/codegen/scss.ts"() {
+  "../../packages/compiler/tw/codegen/scss.ts"() {
     EXTENDS = /* @__PURE__ */ new Map();
     USER_FNS = /* @__PURE__ */ new Map();
     BUILTIN_FNS = /* @__PURE__ */ new Set(["map-get", "map-merge", "nth", "length", "math.div", "unquote"]);
   }
 });
 
-// packages/compiler/tw/codegen/html.ts
+// ../../packages/compiler/tw/codegen/html.ts
 import { readFileSync as readFileSync6, existsSync as existsSync9 } from "node:fs";
 import { dirname as _dirname, resolve as _resolve } from "node:path";
 function escapeHTML(str2) {
@@ -30050,6 +30184,9 @@ function generateNode(node, ctx) {
       return generateFor(node, ctx);
     case "While":
       return generateWhile(node, ctx);
+    case "Assignment":
+      return "";
+    // runs inside the loop driver, renders nothing
     case "ScriptBlock":
       return generateScriptBlock(node, ctx);
     case "StyleBlock":
@@ -30537,7 +30674,14 @@ function generateFor(node, ctx) {
     const raw = items[i];
     childCtx.stateVars[node.varName] = typeof raw === "object" && raw !== null ? JSON.stringify(raw) : String(raw);
     if (node.indexName) childCtx.stateVars[node.indexName] = String(i);
-    const itemHtml = node.body.map((c) => generateNode(c, childCtx)).join("");
+    const before = { ...ctx.stateVars };
+    const itemOut = [];
+    renderLoopBody(node.body, childCtx, itemOut);
+    const itemHtml = itemOut.join("");
+    for (const k of Object.keys(childCtx.stateVars)) {
+      if (k === node.varName || k === node.indexName) continue;
+      if (childCtx.stateVars[k] !== before[k]) ctx.stateVars[k] = childCtx.stateVars[k];
+    }
     if (i === 0) firstItemHtml = itemHtml;
     html += itemHtml;
   }
@@ -30556,10 +30700,84 @@ function generateFor(node, ctx) {
   }
   return html;
 }
+function bodyHasAssignment(body) {
+  for (const c of body) {
+    if (c?.type === "Assignment") return true;
+    const inner = c?.body;
+    if (Array.isArray(inner) && bodyHasAssignment(inner)) return true;
+  }
+  return false;
+}
+function applyAssignment(node, ctx) {
+  const name = String(node.name);
+  const current2 = ctx.stateVars[name];
+  if (current2 === void 0) {
+    const seen = ctx.__assignReported ??= /* @__PURE__ */ new Set();
+    if (seen.has(name)) return;
+    seen.add(name);
+    (ctx.tssWarnings ??= []).push({
+      code: "TW097",
+      severity: "error",
+      message: `assignment to "${name}" -- it is not a state variable on this page`,
+      filePath: "",
+      line: node.line ?? 0,
+      col: node.col ?? 0
+    });
+    return;
+  }
+  const rhs = evaluate(String(node.value), ctx.stateVars);
+  const a = Number(current2);
+  const b = Number(rhs);
+  let out;
+  switch (node.operator) {
+    case "+=":
+      out = String(a + b);
+      break;
+    case "-=":
+      out = String(a - b);
+      break;
+    case "*=":
+      out = String(a * b);
+      break;
+    case "/=":
+      out = String(a / b);
+      break;
+    case "%=":
+      out = String(a % b);
+      break;
+    default:
+      out = String(rhs);
+  }
+  ctx.stateVars[name] = out;
+}
+function renderLoopBody(body, ctx, out) {
+  for (const c of body) {
+    if (c?.type === "Assignment") applyAssignment(c, ctx);
+    else out.push(generateNode(c, ctx));
+  }
+}
 function generateWhile(node, ctx) {
-  const condVal = evaluate(node.condition, ctx.stateVars);
-  if (!isTruthy2(condVal)) return "";
-  return node.body.map((c) => generateNode(c, ctx)).join("");
+  const mutable = bodyHasAssignment(node.body);
+  const out = [];
+  let passes = 0;
+  for (; ; ) {
+    if (!isTruthy2(evaluate(node.condition, ctx.stateVars))) break;
+    if (passes >= LOOP_ITERATION_CAP) {
+      (ctx.tssWarnings ??= []).push({
+        code: "TW097",
+        severity: "error",
+        message: `while loop ran ${LOOP_ITERATION_CAP} times without the condition turning false`,
+        filePath: "",
+        line: node.line ?? 0,
+        col: node.col ?? 0
+      });
+      break;
+    }
+    passes++;
+    renderLoopBody(node.body, ctx, out);
+    if (!mutable) break;
+  }
+  return out.join("");
 }
 function generateScriptBlock(node, ctx) {
   if (node.src) {
@@ -30609,9 +30827,9 @@ function generateSlot(node, ctx) {
   const fallback = node.fallback.map((c) => generateNode(c, ctx)).join("");
   return `<!-- tw:slot:${node.name} -->${fallback}<!-- /tw:slot:${node.name} -->`;
 }
-var VOID_TAGS5, BOOLEAN_ATTRS2, CSS_CHUNKS, CSS_ROUTE_CHUNKS, CSS_CAPTURE, activeBuiltinImports, SUSPENSE_BOOT_RUNTIME, suspenseCounter, ctx_global_interactive, ctx_global_inhead, lastStateVars, componentRegistry;
+var VOID_TAGS5, BOOLEAN_ATTRS2, CSS_CHUNKS, CSS_ROUTE_CHUNKS, CSS_CAPTURE, activeBuiltinImports, SUSPENSE_BOOT_RUNTIME, suspenseCounter, ctx_global_interactive, ctx_global_inhead, lastStateVars, componentRegistry, LOOP_ITERATION_CAP;
 var init_html2 = __esm({
-  "packages/compiler/tw/codegen/html.ts"() {
+  "../../packages/compiler/tw/codegen/html.ts"() {
     init_types4();
     init_version();
     init_builtin_components();
@@ -30703,10 +30921,11 @@ var init_html2 = __esm({
     ctx_global_inhead = false;
     lastStateVars = {};
     componentRegistry = /* @__PURE__ */ new Map();
+    LOOP_ITERATION_CAP = 1e4;
   }
 });
 
-// packages/compiler/tw/codegen/css-extract.ts
+// ../../packages/compiler/tw/codegen/css-extract.ts
 function scopeSelector(selector, scopeId) {
   return selector.split(",").map((s) => {
     return s.trim().replace(/([.#]?[\w-]+)/, `$1[data-tw-scope="${scopeId}"]`);
@@ -30745,11 +30964,12 @@ function mergeCSS(cssStrings) {
 }
 var CSSExtractor;
 var init_css_extract = __esm({
-  "packages/compiler/tw/codegen/css-extract.ts"() {
+  "../../packages/compiler/tw/codegen/css-extract.ts"() {
     CSSExtractor = class {
       constructor(ctx) {
         this.ctx = ctx;
       }
+      ctx;
       rules = [];
       removedSelectors = [];
       /**
@@ -31112,7 +31332,7 @@ var init_css_extract = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/js-bundle.ts
+// ../../packages/compiler/tw/codegen/js-bundle.ts
 function generateBundle(program, options, ctx) {
   const builder2 = new JSBundleBuilder(options);
   return builder2.build(program, ctx);
@@ -31127,7 +31347,7 @@ function generateBootstrapCode() {
 }
 var JSBundleBuilder;
 var init_js_bundle = __esm({
-  "packages/compiler/tw/codegen/js-bundle.ts"() {
+  "../../packages/compiler/tw/codegen/js-bundle.ts"() {
     JSBundleBuilder = class {
       components = [];
       stateVars = [];
@@ -31670,7 +31890,7 @@ var init_js_bundle = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/minify.ts
+// ../../packages/compiler/tw/codegen/minify.ts
 function minifyHTML2(html, options) {
   const opts = { ...DEFAULT_OPTIONS3, ...options };
   let result = html;
@@ -31810,7 +32030,7 @@ function minifyHTMLWithStats(html, options) {
 }
 var DEFAULT_OPTIONS3, PRESERVE_OPEN_RE, PRESERVE_CLOSE_RE, BOOL_ATTRS, BOOL_ATTR_SAME_RE, BOOL_ATTR_EMPTY_RE;
 var init_minify = __esm({
-  "packages/compiler/tw/codegen/minify.ts"() {
+  "../../packages/compiler/tw/codegen/minify.ts"() {
     DEFAULT_OPTIONS3 = {
       collapseWhitespace: true,
       removeComments: true,
@@ -31830,7 +32050,7 @@ var init_minify = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/streaming.ts
+// ../../packages/compiler/tw/codegen/streaming.ts
 function streamHTML(program, ctx) {
   const gen = new StreamingHTMLGenerator(ctx);
   gen.doctype();
@@ -32055,7 +32275,7 @@ function isTruthy3(val) {
 }
 var BufferPool, bufferPool, StreamingHTMLGenerator;
 var init_streaming = __esm({
-  "packages/compiler/tw/codegen/streaming.ts"() {
+  "../../packages/compiler/tw/codegen/streaming.ts"() {
     init_version();
     BufferPool = class {
       pool = [];
@@ -32075,6 +32295,7 @@ var init_streaming = __esm({
       constructor(ctx) {
         this.ctx = ctx;
       }
+      ctx;
       chunks = [];
       offset = 0;
       buffer = bufferPool.acquire();
@@ -32249,7 +32470,7 @@ var init_streaming = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/vdom-gen.ts
+// ../../packages/compiler/tw/codegen/vdom-gen.ts
 function sanitizeUrlAttr3(name, value) {
   const URL_ATTRS = /* @__PURE__ */ new Set(["href", "src", "action", "formaction", "xlink:href", "poster", "background"]);
   if (!URL_ATTRS.has(name.toLowerCase())) return value;
@@ -32301,11 +32522,12 @@ function parseIterable(expr, vars) {
 }
 var VDOMCodeBuilder;
 var init_vdom_gen = __esm({
-  "packages/compiler/tw/codegen/vdom-gen.ts"() {
+  "../../packages/compiler/tw/codegen/vdom-gen.ts"() {
     VDOMCodeBuilder = class {
       constructor(ctx) {
         this.ctx = ctx;
       }
+      ctx;
       parts = [];
       indent = 0;
       varCounter = 0;
@@ -32390,8 +32612,10 @@ var init_vdom_gen = __esm({
             return this.visitComment(node);
           case "ScriptBlock":
             return "null";
+          // Scripts handled separately
           case "StyleBlock":
             return "null";
+          // Styles handled separately
           case "Doctype":
             return "null";
           default:
@@ -32635,7 +32859,7 @@ var init_vdom_gen = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/template-gen.ts
+// ../../packages/compiler/tw/codegen/template-gen.ts
 function generateStaticHTML(program, ctx) {
   return generateHTML(program, ctx);
 }
@@ -32658,13 +32882,14 @@ function generatePartials(partials, ctx) {
 }
 var TemplateBuilder;
 var init_template_gen = __esm({
-  "packages/compiler/tw/codegen/template-gen.ts"() {
+  "../../packages/compiler/tw/codegen/template-gen.ts"() {
     init_html2();
     TemplateBuilder = class {
       constructor(dataVar = "data", ctx) {
         this.ctx = ctx;
         this.dataVar = dataVar;
       }
+      ctx;
       parts = [];
       dataVar;
       indent = 0;
@@ -32731,6 +32956,7 @@ var init_template_gen = __esm({
             return this.visitScript(node);
           case "StyleBlock":
             return "";
+          // Handled separately
           case "Doctype":
             return "<!DOCTYPE html>";
           default:
@@ -32959,7 +33185,7 @@ var init_template_gen = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/sourcemap.ts
+// ../../packages/compiler/tw/codegen/sourcemap.ts
 function generateSourceMap(generatedCode, sourceFile, sourceContent) {
   const builder2 = new SourceMapBuilder3();
   builder2.addSource(sourceFile, sourceContent);
@@ -32977,7 +33203,7 @@ function generateSourceMap(generatedCode, sourceFile, sourceContent) {
 }
 var SourceMapBuilder3;
 var init_sourcemap = __esm({
-  "packages/compiler/tw/codegen/sourcemap.ts"() {
+  "../../packages/compiler/tw/codegen/sourcemap.ts"() {
     SourceMapBuilder3 = class _SourceMapBuilder {
       mappings = [];
       sources = [];
@@ -33269,7 +33495,7 @@ var init_sourcemap = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/orchestrator.ts
+// ../../packages/compiler/tw/codegen/orchestrator.ts
 function deepGenerate(program, options) {
   const orchestrator = new CodegenOrchestrator(options);
   return orchestrator.generate(program);
@@ -33360,7 +33586,7 @@ function countComponents(program) {
 }
 var DEFAULT_CODEGEN_OPTIONS, CodegenOrchestrator;
 var init_orchestrator = __esm({
-  "packages/compiler/tw/codegen/orchestrator.ts"() {
+  "../../packages/compiler/tw/codegen/orchestrator.ts"() {
     init_css_extract();
     init_streaming();
     init_vdom_gen();
@@ -33505,7 +33731,7 @@ var init_orchestrator = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/source-map-builder.ts
+// ../../packages/compiler/tw/codegen/source-map-builder.ts
 function createSourceMapBuilder(options) {
   return new SourceMapBuilder4(options);
 }
@@ -33529,7 +33755,7 @@ function createTypeChecker(symbolTable) {
 }
 var SourceMapBuilder4, SourceMapMerger, ASTPrinter, TransformerPass, Pipeline, SymbolTable, TypeChecker;
 var init_source_map_builder = __esm({
-  "packages/compiler/tw/codegen/source-map-builder.ts"() {
+  "../../packages/compiler/tw/codegen/source-map-builder.ts"() {
     SourceMapBuilder4 = class {
       entries = [];
       sources = /* @__PURE__ */ new Set();
@@ -34280,7 +34506,7 @@ ${indentation})` : type;
   }
 });
 
-// packages/compiler/tw/codegen/vdom.ts
+// ../../packages/compiler/tw/codegen/vdom.ts
 function stateLiteralForRender(raw) {
   const evalNum = (v) => typeof v === "number" || typeof v === "boolean" ? String(v) : null;
   try {
@@ -34522,6 +34748,9 @@ function generate(program, stateVars, genOpts2) {
   if (genOpts2?.imports) {
     ctx.imports = genOpts2.imports;
     setEvalBindings(genOpts2.imports);
+    for (const [k, v] of Object.entries(genOpts2.imports)) {
+      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") ctx.stateVars[k] = String(v);
+    }
   } else setEvalBindings({});
   if (genOpts2 && genOpts2.scopedStyles === false) ctx.scopedStyles = false;
   if (genOpts2?.scopeId) ctx.scopeId = genOpts2.scopeId;
@@ -34603,7 +34832,7 @@ function generate(program, stateVars, genOpts2) {
   };
 }
 var init_vdom = __esm({
-  "packages/compiler/tw/codegen/vdom.ts"() {
+  "../../packages/compiler/tw/codegen/vdom.ts"() {
     init_types4();
     init_html2();
     init_builtin_components();
@@ -34611,7 +34840,7 @@ var init_vdom = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/css-values.ts
+// ../../packages/compiler/tw/codegen/css-values.ts
 async function validateCssValues(css, load = defaultLoader, sourceDecls) {
   let csstree;
   try {
@@ -34689,7 +34918,7 @@ async function validateCssValues(css, load = defaultLoader, sourceDecls) {
 }
 var defaultLoader, cached3, cachedFailed, DESCRIPTOR_AT_RULES;
 var init_css_values = __esm({
-  "packages/compiler/tw/codegen/css-values.ts"() {
+  "../../packages/compiler/tw/codegen/css-values.ts"() {
     defaultLoader = () => import("css-tree");
     cached3 = null;
     cachedFailed = false;
@@ -34705,7 +34934,7 @@ var init_css_values = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/css-assets.ts
+// ../../packages/compiler/tw/codegen/css-assets.ts
 function routeToCssName(route) {
   if (route === "/" || route === "") return "app";
   return route.slice(1).replace(/\//g, ".").replace(/\[|\]/g, "");
@@ -34768,12 +34997,12 @@ function hashCssPublic(css) {
 }
 var CRITICAL_CSS_INLINE_LIMIT;
 var init_css_assets = __esm({
-  "packages/compiler/tw/codegen/css-assets.ts"() {
+  "../../packages/compiler/tw/codegen/css-assets.ts"() {
     CRITICAL_CSS_INLINE_LIMIT = 200;
   }
 });
 
-// packages/compiler/tw/codegen/tailwind.ts
+// ../../packages/compiler/tw/codegen/tailwind.ts
 import { existsSync as existsSync10, readFileSync as readFileSync7, mkdtempSync, writeFileSync as writeFileSync4, rmSync } from "node:fs";
 import { join as join14 } from "node:path";
 import { tmpdir } from "node:os";
@@ -34818,11 +35047,11 @@ function runTailwind(opts) {
   }
 }
 var init_tailwind = __esm({
-  "packages/compiler/tw/codegen/tailwind.ts"() {
+  "../../packages/compiler/tw/codegen/tailwind.ts"() {
   }
 });
 
-// packages/compiler/tw/codegen/index.ts
+// ../../packages/compiler/tw/codegen/index.ts
 var codegen_exports = {};
 __export(codegen_exports, {
   ASTPrinter: () => ASTPrinter,
@@ -34919,7 +35148,7 @@ __export(codegen_exports, {
   validateCssValues: () => validateCssValues
 });
 var init_codegen = __esm({
-  "packages/compiler/tw/codegen/index.ts"() {
+  "../../packages/compiler/tw/codegen/index.ts"() {
     init_html2();
     init_css_extract();
     init_html2();
@@ -34942,10 +35171,10 @@ var init_codegen = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/codes.ts
+// ../../packages/compiler/tw/diagnostics/codes.ts
 var ERROR_CODES;
 var init_codes = __esm({
-  "packages/compiler/tw/diagnostics/codes.ts"() {
+  "../../packages/compiler/tw/diagnostics/codes.ts"() {
     ERROR_CODES = {
       // Syntax
       TW001: { message: "Unexpected token", severity: "error", category: "syntax" },
@@ -34971,28 +35200,28 @@ var init_codes = __esm({
       // Semantic
       TW021: { message: "Undefined variable referenced", severity: "error", category: "semantic" },
       TW022: { message: "Undefined component referenced", severity: "error", category: "semantic" },
-      TW023: { message: "Component prop type mismatch", severity: "warning", category: "semantic", reserved: true },
-      TW024: { message: "Missing required prop", severity: "warning", category: "semantic", reserved: true },
+      TW023: { message: "Slot used outside of a component", severity: "warning", category: "semantic" },
+      TW024: { message: "Type is not assignable to type", severity: "warning", category: "semantic" },
       TW025: { message: "Unused import", severity: "info", category: "best-practice" },
       TW026: { message: "Unused state variable", severity: "info", category: "best-practice" },
-      TW027: { message: "State variable redeclared", severity: "error", category: "semantic" },
-      TW028: { message: "Invalid directive value", severity: "error", category: "semantic" },
-      TW029: { message: "Directive not allowed in this context", severity: "error", category: "semantic" },
-      TW030: { message: "Missing required directive", severity: "warning", category: "semantic" },
-      TW031: { message: "Event handler not defined", severity: "warning", category: "semantic", reserved: true },
+      TW027: { message: "Variable declared but never used", severity: "warning", category: "semantic" },
+      TW028: { message: "Variable shadows an outer declaration", severity: "warning", category: "semantic" },
+      TW029: { message: "Variable used before its declaration", severity: "error", category: "semantic" },
+      TW030: { message: "Variable already declared", severity: "error", category: "semantic" },
+      TW031: { message: "Type is not assignable to declared type", severity: "warning", category: "semantic" },
       TW032: { message: "Binding expression is empty", severity: "error", category: "semantic" },
-      TW033: { message: "Invalid binding type", severity: "error", category: "semantic" },
-      TW034: { message: "Slot name conflicts with component name", severity: "warning", category: "semantic" },
-      TW035: { message: "Template reference variable not used", severity: "info", category: "best-practice" },
+      TW033: { message: "Component requires slot content", severity: "error", category: "semantic" },
+      TW034: { message: "Unknown event name", severity: "warning", category: "semantic" },
+      TW035: { message: "Unknown directive", severity: "warning", category: "semantic" },
       TW036: { message: "Duplicate component definition", severity: "error", category: "semantic" },
-      TW037: { message: "Component extends itself", severity: "error", category: "semantic" },
-      TW038: { message: "Invalid layout reference", severity: "error", category: "semantic" },
-      TW039: { message: "Middleware path is invalid", severity: "error", category: "semantic" },
+      TW037: { message: "State variable has no initial value", severity: "warning", category: "semantic" },
+      TW038: { message: "Unreachable code after a terminator", severity: "warning", category: "semantic" },
+      TW039: { message: "Infinite loop detected", severity: "warning", category: "semantic" },
       // Accessibility
       TW040: { message: "Image missing alt attribute", severity: "warning", category: "accessibility" },
       TW041: { message: "Form input missing label", severity: "warning", category: "accessibility" },
       TW042: { message: "Button missing accessible text", severity: "warning", category: "accessibility" },
-      TW043: { message: "Missing ARIA label on interactive element", severity: "info", category: "accessibility" },
+      TW043: { message: "Unreachable code after a return statement", severity: "warning", category: "semantic" },
       TW044: { message: "Invalid ARIA role", severity: "warning", category: "accessibility" },
       TW045: { message: "Invalid ARIA attribute", severity: "warning", category: "accessibility" },
       TW046: { message: "Heading hierarchy skip detected", severity: "warning", category: "accessibility" },
@@ -35051,7 +35280,7 @@ var init_codes = __esm({
       TW094: { message: "Invalid state literal -- array/object elements must be comma-separated (and objects need colons)", severity: "error", category: "syntax" },
       TW095: { message: "Invalid for-loop iterable -- use {varName} or a valid comma-separated literal", severity: "error", category: "syntax" },
       TW096: { message: "Unknown state variable in interpolation (renders empty)", severity: "warning", category: "semantic" },
-      TW097: { message: "while with a comparison renders its body ONCE at build time (state cannot mutate during SSR) -- use for loops for repetition", severity: "warning", category: "semantic" },
+      TW097: { message: "while with a comparison renders its body ONCE at build time unless the body assigns to state -- use for loops for repetition", severity: "warning", category: "semantic" },
       TW098: { message: "Interpolation cannot be evaluated at build time -- it renders as its source text", severity: "warning", category: "semantic" },
       // Server blocks (TW099-TW101)
       TW099: { message: "Unknown server modifier (only ':defer' is supported)", severity: "error", category: "syntax" },
@@ -35113,7 +35342,7 @@ var init_codes = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/formatter.ts
+// ../../packages/compiler/tw/diagnostics/formatter.ts
 function formatDiagnostic(diag) {
   const sev = diag.severity.toUpperCase().padEnd(5);
   const loc = `${diag.filePath}:${diag.line}:${diag.col}`;
@@ -35159,11 +35388,11 @@ function countBySeverity(diagnostics) {
   return { errors, warnings, info, hints };
 }
 var init_formatter = __esm({
-  "packages/compiler/tw/diagnostics/formatter.ts"() {
+  "../../packages/compiler/tw/diagnostics/formatter.ts"() {
   }
 });
 
-// packages/compiler/tw/diagnostics/rules.ts
+// ../../packages/compiler/tw/diagnostics/rules.ts
 function checkUnknownTags(program, filePath, diags) {
   forEachNode(program, (node, ctx) => {
     if (!isElement(node)) return;
@@ -35499,7 +35728,7 @@ function checkLoopIterables(program, filePath, diags) {
     }
   });
 }
-function checkUnknownStateVars(program, filePath, diags) {
+function checkUnknownStateVars(program, filePath, diags, resolvedImports) {
   const known = /* @__PURE__ */ new Set();
   for (const decl of collectStateDecls(program)) known.add(decl.name);
   for (const d of program.directives ?? []) {
@@ -35507,11 +35736,14 @@ function checkUnknownStateVars(program, filePath, diags) {
       for (const n of d.declaredNames) known.add(n);
     }
     if (d && d.type === "ImportDirective" && !d.isTypeOnly) {
-      if (d.defaultImport) known.add(String(d.defaultImport));
-      if (d.namespaceImport) known.add(String(d.namespaceImport));
+      const add = (nm) => {
+        if (!resolvedImports || resolvedImports.has(nm)) known.add(nm);
+      };
+      if (d.defaultImport) add(String(d.defaultImport));
+      if (d.namespaceImport) add(String(d.namespaceImport));
       for (const it of d.items ?? []) {
         const nm = String(it).split(/\s+as\s+/).pop()?.trim();
-        if (nm) known.add(nm);
+        if (nm) add(nm);
       }
     }
   }
@@ -35626,9 +35858,19 @@ function checkUnknownStateVars(program, filePath, diags) {
     }
   }
 }
+function hasAssignmentNode(nodes) {
+  if (!Array.isArray(nodes)) return false;
+  for (const n of nodes) {
+    if (!n) continue;
+    if (n.type === "Assignment") return true;
+    if (hasAssignmentNode(n.body)) return true;
+  }
+  return false;
+}
 function checkWhileComparisons(program, filePath, diags) {
   forEachNode(program, (node) => {
     if (!node || node.type !== "While") return;
+    if (hasAssignmentNode(node.body)) return;
     const cond = String(node.condition ?? "");
     if (/[<>=!]/.test(cond)) {
       diags.push(createDiagnostic(
@@ -35679,7 +35921,7 @@ function checkDuplicateDefaultSlots(program, filePath, diags) {
 }
 var HTML_ELEMENTS2, HTML_ATTRIBUTES2, GLOBAL_ATTRIBUTES2, CSS_PROPERTIES3, CSS_ALIASES2, EVENT_TYPES2, ARIA_ROLES2, ARIA_ATTRIBUTES2, BUILTIN_COMPONENT_TAGS, DEPRECATED_IMPORTS;
 var init_rules = __esm({
-  "packages/compiler/tw/diagnostics/rules.ts"() {
+  "../../packages/compiler/tw/diagnostics/rules.ts"() {
     init_visitors();
     init_types3();
     init_walkers();
@@ -36639,7 +36881,7 @@ var init_rules = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/reporter.ts
+// ../../packages/compiler/tw/diagnostics/reporter.ts
 function createDiagnostic(code, line, col, filePath, snippet, suggestions, autofix) {
   const info = ERROR_CODES[code];
   return {
@@ -36655,7 +36897,7 @@ function createDiagnostic(code, line, col, filePath, snippet, suggestions, autof
     category: info.category
   };
 }
-function diagnose(program, filePath) {
+function diagnose(program, filePath, resolvedImports) {
   const diagnostics = [];
   checkUnknownTags(program, filePath, diagnostics);
   checkCSSProperties(program, filePath, diagnostics);
@@ -36671,14 +36913,14 @@ function diagnose(program, filePath) {
   checkDeprecatedImports(program, filePath, diagnostics);
   checkStateLiterals(program, filePath, diagnostics);
   checkLoopIterables(program, filePath, diagnostics);
-  checkUnknownStateVars(program, filePath, diagnostics);
+  checkUnknownStateVars(program, filePath, diagnostics, resolvedImports);
   checkWhileComparisons(program, filePath, diagnostics);
   checkDuplicateDefaultSlots(program, filePath, diagnostics);
   return diagnostics;
 }
 var RuleEngine;
 var init_reporter = __esm({
-  "packages/compiler/tw/diagnostics/reporter.ts"() {
+  "../../packages/compiler/tw/diagnostics/reporter.ts"() {
     init_codes();
     init_rules();
     RuleEngine = class {
@@ -36709,7 +36951,7 @@ var init_reporter = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/rules-engine.ts
+// ../../packages/compiler/tw/diagnostics/rules-engine.ts
 function createRulesEngine() {
   return new RulesEngine();
 }
@@ -36772,7 +37014,7 @@ function getDiagnosticStats(report) {
 }
 var RulesEngine, BUILTIN_RULES;
 var init_rules_engine = __esm({
-  "packages/compiler/tw/diagnostics/rules-engine.ts"() {
+  "../../packages/compiler/tw/diagnostics/rules-engine.ts"() {
     RulesEngine = class {
       rules = /* @__PURE__ */ new Map();
       config = {};
@@ -38850,7 +39092,7 @@ var init_rules_engine = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/index.ts
+// ../../packages/compiler/tw/diagnostics/index.ts
 var diagnostics_exports = {};
 __export(diagnostics_exports, {
   BUILTIN_RULES: () => BUILTIN_RULES,
@@ -38871,7 +39113,7 @@ __export(diagnostics_exports, {
   getDiagnosticStats: () => getDiagnosticStats
 });
 var init_diagnostics = __esm({
-  "packages/compiler/tw/diagnostics/index.ts"() {
+  "../../packages/compiler/tw/diagnostics/index.ts"() {
     init_codes();
     init_formatter();
     init_reporter();
@@ -38879,7 +39121,128 @@ var init_diagnostics = __esm({
   }
 });
 
-// packages/compiler/tw/server-blocks/serialize.ts
+// ../../packages/shared/tw/node-import.ts
+var node_import_exports = {};
+__export(node_import_exports, {
+  twImportTs: () => twImportTs
+});
+import { join as join15, dirname as dirname9, basename as basename2, extname as extname6 } from "node:path";
+import { tmpdir as tmpdir2 } from "node:os";
+import { pathToFileURL as pathToFileURL2 } from "node:url";
+import { writeFileSync as writeFileSync5, readFileSync as readFileSync8, rmSync as rmSync2 } from "node:fs";
+async function twImportTs(tsPath, bust, opts) {
+  const q = bust ? "?v=" + bust : "";
+  const override = opts?.source;
+  if (!globalThis.__TW_NODE) {
+    if (override === void 0) return import(tsPath + q);
+    const ext = extname6(tsPath) || ".ts";
+    const unique = process.pid + "-" + (overrideSeq++).toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    const tmpPath = join15(dirname9(tsPath), "." + basename2(tsPath, ext) + ".tw-override-" + unique + ext);
+    writeFileSync5(tmpPath, override, "utf-8");
+    try {
+      return await import(tmpPath + q);
+    } finally {
+      try {
+        rmSync2(tmpPath, { force: true });
+      } catch {
+      }
+    }
+  }
+  const esbuildMain = globalThis.__TW_ESBUILD_MODULE;
+  const esbuild = await (esbuildMain ? import(esbuildMain) : import("esbuild"));
+  const safe = tsPath.replace(/[^a-zA-Z0-9]/g, "_").slice(-120);
+  const cachePath = join15(tmpdir2(), "tw-" + safe + (bust ? "-" + bust : "") + ".mjs");
+  await esbuild.build({
+    // stdin + resolveDir keeps relative imports resolving from the original
+    // file's directory, and sourcefile keeps error locations on the real file.
+    ...override === void 0 ? { entryPoints: [tsPath] } : { stdin: { contents: override, resolveDir: dirname9(tsPath), sourcefile: tsPath, loader: extname6(tsPath) === ".js" ? "js" : "ts" } },
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    target: "node18",
+    outfile: cachePath,
+    // The bundle is deleted as soon as it is imported, so the map has to travel
+    // inside the file -- a sibling .map would be gone by the time a stack is
+    // read, and node:module could no longer resolve a late throw.
+    sourcemap: "inline",
+    logLevel: "silent"
+  });
+  try {
+    const nodeModule = await import("node:module");
+    globalThis.__TW_NODE_MODULE = nodeModule;
+    const { extractInlineSourceMap: extractInlineSourceMap2, registerNodeMap: registerNodeMap2 } = await Promise.resolve().then(() => (init_error_paths(), error_paths_exports));
+    const map2 = extractInlineSourceMap2(readFileSync8(cachePath, "utf-8"));
+    if (map2) registerNodeMap2(pathToFileURL2(cachePath).href, map2);
+  } catch {
+  }
+  try {
+    return await import(pathToFileURL2(cachePath).href + q);
+  } finally {
+    try {
+      rmSync2(cachePath, { force: true });
+    } catch {
+    }
+  }
+}
+var overrideSeq;
+var init_node_import = __esm({
+  "../../packages/shared/tw/node-import.ts"() {
+    overrideSeq = 0;
+  }
+});
+
+// ../../packages/compiler/tw/page-imports.ts
+import { dirname as dirname10, resolve as resolvePath } from "node:path";
+import { readFileSync as readFileSync9 } from "node:fs";
+async function resolvePageImports(source, filePath, rootDir) {
+  const out = {};
+  try {
+    const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
+    const parsed = parseWithDetails(source, filePath);
+    const prog = parsed?.program ?? parsed?.ast;
+    for (const d of prog?.directives ?? []) {
+      if (d?.type !== "ImportDirective" || !d.source || d.isTypeOnly) continue;
+      const spec = String(d.source);
+      if (!(spec.startsWith("./") || spec.startsWith("../") || spec.startsWith("@./"))) continue;
+      const abs = spec.startsWith("@./") ? resolvePath(rootDir, spec.slice(3)) : resolvePath(dirname10(filePath), spec);
+      const mod = await twImportTs2(abs);
+      if (d.namespaceImport) out[d.namespaceImport] = mod;
+      if (d.defaultImport) out[d.defaultImport] = mod?.default ?? mod;
+      for (const it of d.items ?? []) {
+        const name = String(it).split(/\s+as\s+/).pop()?.trim();
+        if (name && mod && name in mod) out[name] = mod[name];
+      }
+    }
+  } catch (e) {
+    if (process.env.TW_DEBUG === "1") console.error("[tw] page imports failed:", e?.message ?? e);
+  }
+  return out;
+}
+function pageImportsSync(filePath) {
+  return importCache.get(filePath) ?? {};
+}
+async function preloadPageImports(files, rootDir) {
+  for (const f of files) {
+    if (!f || importCache.has(f)) continue;
+    let src = "";
+    try {
+      src = readFileSync9(f, "utf-8");
+    } catch {
+      importCache.set(f, {});
+      continue;
+    }
+    importCache.set(f, await resolvePageImports(src, f, rootDir));
+  }
+}
+var importCache;
+var init_page_imports = __esm({
+  "../../packages/compiler/tw/page-imports.ts"() {
+    init_parser();
+    importCache = /* @__PURE__ */ new Map();
+  }
+});
+
+// ../../packages/compiler/tw/server-blocks/serialize.ts
 function validateSerializable(value, file, variable, path = "", depth = 0, seen = /* @__PURE__ */ new Set()) {
   const bad2 = (kind) => {
     throw new ServerSerializationError(kind, file, variable, path);
@@ -39056,7 +39419,7 @@ function lintSsrf(body) {
 }
 var ServerSerializationError, MAX_DEPTH;
 var init_serialize = __esm({
-  "packages/compiler/tw/server-blocks/serialize.ts"() {
+  "../../packages/compiler/tw/server-blocks/serialize.ts"() {
     init_ts_loader();
     ServerSerializationError = class extends Error {
       file;
@@ -39076,78 +39439,8 @@ var init_serialize = __esm({
   }
 });
 
-// packages/shared/tw/node-import.ts
-var node_import_exports = {};
-__export(node_import_exports, {
-  twImportTs: () => twImportTs
-});
-import { join as join15, dirname as dirname9, basename as basename2, extname as extname6 } from "node:path";
-import { tmpdir as tmpdir2 } from "node:os";
-import { pathToFileURL as pathToFileURL2 } from "node:url";
-import { writeFileSync as writeFileSync5, readFileSync as readFileSync8, rmSync as rmSync2 } from "node:fs";
-async function twImportTs(tsPath, bust, opts) {
-  const q = bust ? "?v=" + bust : "";
-  const override = opts?.source;
-  if (!globalThis.__TW_NODE) {
-    if (override === void 0) return import(tsPath + q);
-    const ext = extname6(tsPath) || ".ts";
-    const unique = process.pid + "-" + (overrideSeq++).toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-    const tmpPath = join15(dirname9(tsPath), "." + basename2(tsPath, ext) + ".tw-override-" + unique + ext);
-    writeFileSync5(tmpPath, override, "utf-8");
-    try {
-      return await import(tmpPath + q);
-    } finally {
-      try {
-        rmSync2(tmpPath, { force: true });
-      } catch {
-      }
-    }
-  }
-  const esbuildMain = globalThis.__TW_ESBUILD_MODULE;
-  const esbuild = await (esbuildMain ? import(esbuildMain) : import("esbuild"));
-  const safe = tsPath.replace(/[^a-zA-Z0-9]/g, "_").slice(-120);
-  const cachePath = join15(tmpdir2(), "tw-" + safe + (bust ? "-" + bust : "") + ".mjs");
-  await esbuild.build({
-    // stdin + resolveDir keeps relative imports resolving from the original
-    // file's directory, and sourcefile keeps error locations on the real file.
-    ...override === void 0 ? { entryPoints: [tsPath] } : { stdin: { contents: override, resolveDir: dirname9(tsPath), sourcefile: tsPath, loader: extname6(tsPath) === ".js" ? "js" : "ts" } },
-    bundle: true,
-    format: "esm",
-    platform: "node",
-    target: "node18",
-    outfile: cachePath,
-    // The bundle is deleted as soon as it is imported, so the map has to travel
-    // inside the file -- a sibling .map would be gone by the time a stack is
-    // read, and node:module could no longer resolve a late throw.
-    sourcemap: "inline",
-    logLevel: "silent"
-  });
-  try {
-    const nodeModule = await import("node:module");
-    globalThis.__TW_NODE_MODULE = nodeModule;
-    const { extractInlineSourceMap: extractInlineSourceMap2, registerNodeMap: registerNodeMap2 } = await Promise.resolve().then(() => (init_error_paths(), error_paths_exports));
-    const map2 = extractInlineSourceMap2(readFileSync8(cachePath, "utf-8"));
-    if (map2) registerNodeMap2(pathToFileURL2(cachePath).href, map2);
-  } catch {
-  }
-  try {
-    return await import(pathToFileURL2(cachePath).href + q);
-  } finally {
-    try {
-      rmSync2(cachePath, { force: true });
-    } catch {
-    }
-  }
-}
-var overrideSeq;
-var init_node_import = __esm({
-  "packages/shared/tw/node-import.ts"() {
-    overrideSeq = 0;
-  }
-});
-
-// packages/compiler/tw/server-blocks/index.ts
-import { readFileSync as readFileSync9, existsSync as existsSync11 } from "node:fs";
+// ../../packages/compiler/tw/server-blocks/index.ts
+import { readFileSync as readFileSync10, existsSync as existsSync11 } from "node:fs";
 function encodeServerValue(v) {
   if (v === void 0) return "";
   if (v === null) return "null";
@@ -39437,7 +39730,7 @@ async function resolveServerImports(block, pageFile, opts = {}) {
   if (!block.imports.length) return {};
   const out = {};
   const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
-  const { dirname: dirname19, resolve: resolve12 } = await import("node:path");
+  const { dirname: dirname20, resolve: resolve12 } = await import("node:path");
   const { statSync: statSync13 } = await import("node:fs");
   for (const imp of block.imports) {
     if (!imp.specifier) continue;
@@ -39446,7 +39739,7 @@ async function resolveServerImports(block, pageFile, opts = {}) {
     let mod;
     if (spec.startsWith("./") || spec.startsWith("../") || spec.startsWith("@./")) {
       const rel = spec.startsWith("@./") ? spec.slice(2) : spec;
-      const abs = resolve12(dirname19(pageFile), rel);
+      const abs = resolve12(dirname20(pageFile), rel);
       let bust;
       if (opts.dev) {
         try {
@@ -39465,7 +39758,7 @@ async function resolveServerImports(block, pageFile, opts = {}) {
             }
           }
         }
-        const raw = readFileSync9(realAbs, "utf-8");
+        const raw = readFileSync10(realAbs, "utf-8");
         MARKER_IMPORT_RE.lastIndex = 0;
         if (MARKER_IMPORT_RE.test(raw)) {
           MARKER_IMPORT_RE.lastIndex = 0;
@@ -39689,19 +39982,20 @@ function parsePageCache(source) {
 }
 var REQUEST_IDENTIFIERS, SERVER_REDIRECT_BRAND, SERVER_NOT_FOUND_BRAND, ServerRedirect, ServerNotFound, isServerRedirect, isServerNotFound, DEFAULT_SERVER_BLOCK_TIMEOUT_MS, MARKER_IMPORT_RE, RESERVED_BLOCK_BINDINGS;
 var init_server_blocks = __esm({
-  "packages/compiler/tw/server-blocks/index.ts"() {
+  "../../packages/compiler/tw/server-blocks/index.ts"() {
     init_codes();
     init_serialize();
     init_ts_loader();
     REQUEST_IDENTIFIERS = /* @__PURE__ */ new Set(["headers", "cookies", "query", "params"]);
-    SERVER_REDIRECT_BRAND = Symbol.for("tw.serverRedirect");
-    SERVER_NOT_FOUND_BRAND = Symbol.for("tw.serverNotFound");
+    SERVER_REDIRECT_BRAND = /* @__PURE__ */ Symbol.for("tw.serverRedirect");
+    SERVER_NOT_FOUND_BRAND = /* @__PURE__ */ Symbol.for("tw.serverNotFound");
     ServerRedirect = class extends Error {
       constructor(target) {
         super("TW server redirect: " + target);
         this.target = target;
         this.name = "ServerRedirect";
       }
+      target;
       [SERVER_REDIRECT_BRAND] = true;
     };
     ServerNotFound = class extends Error {
@@ -39730,7 +40024,7 @@ var init_server_blocks = __esm({
   }
 });
 
-// packages/compiler/tw/parallel.ts
+// ../../packages/compiler/tw/parallel.ts
 async function compileParallel(files, options) {
   const start = performance.now();
   const numWorkers = options?.workers ?? detectCoreCount();
@@ -39877,12 +40171,12 @@ function createHMRMessage(patch) {
   });
 }
 var init_parallel = __esm({
-  "packages/compiler/tw/parallel.ts"() {
+  "../../packages/compiler/tw/parallel.ts"() {
     init_tw7();
   }
 });
 
-// packages/compiler/tw/profiler.ts
+// ../../packages/compiler/tw/profiler.ts
 function startStage(name, files = 0) {
   timers.set(name, { start: performance.now(), files });
 }
@@ -39988,14 +40282,14 @@ function formatReport(report) {
 }
 var timers, stageResults, fileResults;
 var init_profiler = __esm({
-  "packages/compiler/tw/profiler.ts"() {
+  "../../packages/compiler/tw/profiler.ts"() {
     timers = /* @__PURE__ */ new Map();
     stageResults = [];
     fileResults = [];
   }
 });
 
-// packages/compiler/tw/server-components.ts
+// ../../packages/compiler/tw/server-components.ts
 function safeJsonParse(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -40109,14 +40403,14 @@ function parseClientDirective(source) {
 }
 var componentRegistry2;
 var init_server_components = __esm({
-  "packages/compiler/tw/server-components.ts"() {
+  "../../packages/compiler/tw/server-components.ts"() {
     init_tw();
     init_tw7();
     componentRegistry2 = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/compiler/tw/suspense.ts
+// ../../packages/compiler/tw/suspense.ts
 function createSuspense(fallback, children, options) {
   return {
     id: options?.id ?? generateId(),
@@ -40161,7 +40455,7 @@ function generateId() {
 }
 var SUSPENSE_CLIENT_RUNTIME;
 var init_suspense = __esm({
-  "packages/compiler/tw/suspense.ts"() {
+  "../../packages/compiler/tw/suspense.ts"() {
     SUSPENSE_CLIENT_RUNTIME = `
 // TW Suspense + ErrorBoundary Client Runtime (~800 bytes)
 window.__TW_RESOLVE__ = function(id, content) {
@@ -40184,7 +40478,7 @@ window.__TW_ERROR__ = function(id, err) {
   }
 });
 
-// packages/compiler/tw/ast/builders/index.ts
+// ../../packages/compiler/tw/ast/builders/index.ts
 function builder(filePath) {
   return new ASTBuilder(filePath);
 }
@@ -40198,7 +40492,7 @@ function mergeElements(...elements) {
 }
 var ASTBuilder, ElementBuilder, ComponentBuilder, IfBuilder, ForBuilder, FragmentBuilder;
 var init_builders = __esm({
-  "packages/compiler/tw/ast/builders/index.ts"() {
+  "../../packages/compiler/tw/ast/builders/index.ts"() {
     init_nodes();
     ASTBuilder = class {
       program;
@@ -40649,7 +40943,7 @@ var init_builders = __esm({
   }
 });
 
-// packages/compiler/tw/ast/printers/index.ts
+// ../../packages/compiler/tw/ast/printers/index.ts
 function safeJsonParse2(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -40925,14 +41219,14 @@ function dumpTree(node, indent = 0) {
   return lines.join("\n");
 }
 var init_printers = __esm({
-  "packages/compiler/tw/ast/printers/index.ts"() {
+  "../../packages/compiler/tw/ast/printers/index.ts"() {
     init_nodes();
   }
 });
 
-// packages/compiler/tw/ast/index.ts
+// ../../packages/compiler/tw/ast/index.ts
 var init_ast = __esm({
-  "packages/compiler/tw/ast/index.ts"() {
+  "../../packages/compiler/tw/ast/index.ts"() {
     init_builders();
     init_nodes();
     init_printers();
@@ -40941,7 +41235,7 @@ var init_ast = __esm({
   }
 });
 
-// packages/compiler/tw/server-blocks/server-fetch.ts
+// ../../packages/compiler/tw/server-blocks/server-fetch.ts
 function hostPath(url) {
   try {
     const u = new URL(url);
@@ -41068,7 +41362,7 @@ function wrapJsonErrors(res) {
 }
 var SERVER_FETCH_BUILD_ID, ServerFetchError, CACHE, TAG_INDEX, DEDUPE_HEADER_NAMES;
 var init_server_fetch = __esm({
-  "packages/compiler/tw/server-blocks/server-fetch.ts"() {
+  "../../packages/compiler/tw/server-blocks/server-fetch.ts"() {
     init_tw();
     SERVER_FETCH_BUILD_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     ServerFetchError = class extends Error {
@@ -41085,10 +41379,10 @@ var init_server_fetch = __esm({
   }
 });
 
-// packages/compiler/tw/cache/memory.ts
+// ../../packages/compiler/tw/cache/memory.ts
 var MemoryCache;
 var init_memory = __esm({
-  "packages/compiler/tw/cache/memory.ts"() {
+  "../../packages/compiler/tw/cache/memory.ts"() {
     MemoryCache = class {
       entries = /* @__PURE__ */ new Map();
       maxSize;
@@ -41181,12 +41475,12 @@ var init_memory = __esm({
   }
 });
 
-// packages/compiler/tw/cache/disk.ts
-import { existsSync as existsSync12, readFileSync as readFileSync10, writeFileSync as writeFileSync6, mkdirSync as mkdirSync4, unlinkSync, readdirSync as readdirSync3 } from "node:fs";
-import { join as join16, dirname as dirname10 } from "node:path";
+// ../../packages/compiler/tw/cache/disk.ts
+import { existsSync as existsSync12, readFileSync as readFileSync11, writeFileSync as writeFileSync6, mkdirSync as mkdirSync4, unlinkSync, readdirSync as readdirSync3 } from "node:fs";
+import { join as join16, dirname as dirname11 } from "node:path";
 var DiskCache;
 var init_disk = __esm({
-  "packages/compiler/tw/cache/disk.ts"() {
+  "../../packages/compiler/tw/cache/disk.ts"() {
     init_tw();
     DiskCache = class {
       constructor(cacheDir) {
@@ -41195,11 +41489,12 @@ var init_disk = __esm({
           mkdirSync4(cacheDir, { recursive: true });
         }
       }
+      cacheDir;
       get(key2) {
         const path = this.keyToPath(key2);
         if (!existsSync12(path)) return null;
         try {
-          const data = JSON.parse(readFileSync10(path, "utf-8"));
+          const data = JSON.parse(readFileSync11(path, "utf-8"));
           return data.value;
         } catch {
           return null;
@@ -41207,7 +41502,7 @@ var init_disk = __esm({
       }
       set(key2, value, hash3) {
         const path = this.keyToPath(key2);
-        mkdirSync4(dirname10(path), { recursive: true });
+        mkdirSync4(dirname11(path), { recursive: true });
         const entry = { key: key2, value, hash: hash3, createdAt: Date.now() };
         writeFileSync6(path, JSON.stringify(entry));
       }
@@ -41253,10 +41548,10 @@ var init_disk = __esm({
   }
 });
 
-// packages/compiler/tw/cache/cache.ts
+// ../../packages/compiler/tw/cache/cache.ts
 var UnifiedCache;
 var init_cache3 = __esm({
-  "packages/compiler/tw/cache/cache.ts"() {
+  "../../packages/compiler/tw/cache/cache.ts"() {
     init_memory();
     init_disk();
     UnifiedCache = class {
@@ -41305,7 +41600,7 @@ var init_cache3 = __esm({
   }
 });
 
-// packages/compiler/tw/cache/keys.ts
+// ../../packages/compiler/tw/cache/keys.ts
 function makeKey(filePath, source) {
   return sha256(`${filePath}:${source}`).slice(0, 16);
 }
@@ -41319,14 +41614,14 @@ function makeConfigKey(config) {
   return sha256(JSON.stringify(config)).slice(0, 16);
 }
 var init_keys = __esm({
-  "packages/compiler/tw/cache/keys.ts"() {
+  "../../packages/compiler/tw/cache/keys.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/cache/index.ts
+// ../../packages/compiler/tw/cache/index.ts
 var init_cache4 = __esm({
-  "packages/compiler/tw/cache/index.ts"() {
+  "../../packages/compiler/tw/cache/index.ts"() {
     init_cache3();
     init_disk();
     init_keys();
@@ -41334,7 +41629,7 @@ var init_cache4 = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/grammar.ts
+// ../../packages/compiler/tw/grammar/grammar.ts
 function getGrammarRule(name) {
   return TW_GRAMMAR.find((r) => r.name === name) ?? null;
 }
@@ -41343,7 +41638,7 @@ function getAllRules() {
 }
 var TW_GRAMMAR;
 var init_grammar = __esm({
-  "packages/compiler/tw/grammar/grammar.ts"() {
+  "../../packages/compiler/tw/grammar/grammar.ts"() {
     TW_GRAMMAR = [
       {
         name: "Program",
@@ -41381,7 +41676,7 @@ var init_grammar = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/precedence.ts
+// ../../packages/compiler/tw/grammar/precedence.ts
 function getPrecedence3(op) {
   const entry = PRECEDENCE_TABLE.find((e) => e.operator === op);
   return entry?.precedence ?? -1;
@@ -41401,7 +41696,7 @@ function hasEqualPrecedence2(op1, op2) {
 }
 var PRECEDENCE_TABLE;
 var init_precedence = __esm({
-  "packages/compiler/tw/grammar/precedence.ts"() {
+  "../../packages/compiler/tw/grammar/precedence.ts"() {
     PRECEDENCE_TABLE = [
       { operator: "**", precedence: 12, associativity: "right" },
       { operator: "*", precedence: 11, associativity: "left" },
@@ -41448,7 +41743,7 @@ var init_precedence = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/rules.ts
+// ../../packages/compiler/tw/grammar/rules.ts
 function validateSyntax(token, ruleName) {
   const rule = SYNTAX_RULES.find((r) => r.name === ruleName);
   if (!rule) return true;
@@ -41459,7 +41754,7 @@ function getRule(name) {
 }
 var SYNTAX_RULES;
 var init_rules2 = __esm({
-  "packages/compiler/tw/grammar/rules.ts"() {
+  "../../packages/compiler/tw/grammar/rules.ts"() {
     SYNTAX_RULES = [
       {
         name: "valid-tag-name",
@@ -41500,16 +41795,16 @@ var init_rules2 = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/index.ts
+// ../../packages/compiler/tw/grammar/index.ts
 var init_grammar2 = __esm({
-  "packages/compiler/tw/grammar/index.ts"() {
+  "../../packages/compiler/tw/grammar/index.ts"() {
     init_grammar();
     init_precedence();
     init_rules2();
   }
 });
 
-// packages/compiler/tw/incremental/index.ts
+// ../../packages/compiler/tw/incremental/index.ts
 function deepClone11(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -41701,12 +41996,12 @@ function removeFile(graph, file) {
   }
 }
 var init_incremental = __esm({
-  "packages/compiler/tw/incremental/index.ts"() {
+  "../../packages/compiler/tw/incremental/index.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/native/child-process.ts
+// ../../packages/compiler/tw/native/child-process.ts
 import { spawn } from "node:child_process";
 import { existsSync as existsSync13 } from "node:fs";
 import { join as join17 } from "node:path";
@@ -41827,7 +42122,7 @@ function destroyPool() {
 }
 var cachedBinaryPath, POOL_SIZE, pool, ProcessPool;
 var init_child_process = __esm({
-  "packages/compiler/tw/native/child-process.ts"() {
+  "../../packages/compiler/tw/native/child-process.ts"() {
     cachedBinaryPath = void 0;
     POOL_SIZE = 1;
     pool = null;
@@ -41839,6 +42134,8 @@ var init_child_process = __esm({
           this.spawnWorker();
         }
       }
+      binaryPath;
+      size;
       workers = [];
       queue = [];
       spawnWorker() {
@@ -41920,7 +42217,7 @@ var init_child_process = __esm({
   }
 });
 
-// packages/compiler/tw/native/loader.ts
+// ../../packages/compiler/tw/native/loader.ts
 function loadNative() {
   if (cachedModule !== void 0) return cachedModule;
   try {
@@ -41969,12 +42266,12 @@ function compileHtmlNative(source) {
 }
 var cachedModule;
 var init_loader2 = __esm({
-  "packages/compiler/tw/native/loader.ts"() {
+  "../../packages/compiler/tw/native/loader.ts"() {
     cachedModule = void 0;
   }
 });
 
-// packages/compiler/tw/native/hybrid.ts
+// ../../packages/compiler/tw/native/hybrid.ts
 function safeJsonParse4(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -42110,7 +42407,7 @@ function shutdown() {
 }
 var detectedBackend, detectionCache;
 var init_hybrid = __esm({
-  "packages/compiler/tw/native/hybrid.ts"() {
+  "../../packages/compiler/tw/native/hybrid.ts"() {
     init_tw7();
     init_loader2();
     init_child_process();
@@ -42119,16 +42416,16 @@ var init_hybrid = __esm({
   }
 });
 
-// packages/compiler/tw/native/index.ts
+// ../../packages/compiler/tw/native/index.ts
 var init_native = __esm({
-  "packages/compiler/tw/native/index.ts"() {
+  "../../packages/compiler/tw/native/index.ts"() {
     init_child_process();
     init_hybrid();
     init_loader2();
   }
 });
 
-// packages/compiler/tw/semantic/scope-deep.ts
+// ../../packages/compiler/tw/semantic/scope-deep.ts
 function createScope(kind, name, parent = null, node = null) {
   return {
     kind,
@@ -42769,7 +43066,7 @@ function scopeToString(scope, indent = 0) {
 }
 var KEYWORDS3;
 var init_scope_deep = __esm({
-  "packages/compiler/tw/semantic/scope-deep.ts"() {
+  "../../packages/compiler/tw/semantic/scope-deep.ts"() {
     KEYWORDS3 = /* @__PURE__ */ new Set([
       "if",
       "else",
@@ -42837,7 +43134,7 @@ var init_scope_deep = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/type-system-deep.ts
+// ../../packages/compiler/tw/semantic/type-system-deep.ts
 function prim(name) {
   let t3 = _primCache.get(name);
   if (!t3) {
@@ -43546,7 +43843,7 @@ function isStringLiteralValue(s) {
 }
 var _primCache, STRING, NUMBER, BOOLEAN, NULL, UNDEFINED, VOID, NEVER, ANY, UNKNOWN, OBJECT, BIGINT, SYMBOL, BUILTIN_TYPES;
 var init_type_system_deep = __esm({
-  "packages/compiler/tw/semantic/type-system-deep.ts"() {
+  "../../packages/compiler/tw/semantic/type-system-deep.ts"() {
     _primCache = /* @__PURE__ */ new Map();
     STRING = prim("string");
     NUMBER = prim("number");
@@ -43616,7 +43913,7 @@ var init_type_system_deep = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/inference-deep.ts
+// ../../packages/compiler/tw/semantic/inference-deep.ts
 function createInferenceContext(scope) {
   return {
     scope,
@@ -43651,6 +43948,7 @@ function inferNode(node, ctx) {
   const nodeType = node.type;
   let result;
   switch (nodeType) {
+    // Literals
     case "Text":
       result = STRING;
       break;
@@ -43670,6 +43968,7 @@ function inferNode(node, ctx) {
     case "UndefinedLiteral":
       result = UNDEFINED;
       break;
+    // Structural types
     case "Element":
       result = inferElement(node, ctx);
       break;
@@ -43682,6 +43981,7 @@ function inferNode(node, ctx) {
     case "Slot":
       result = inferSlot(node, ctx);
       break;
+    // Control flow
     case "If":
       result = inferIf(node, ctx);
       break;
@@ -43694,6 +43994,7 @@ function inferNode(node, ctx) {
     case "Switch":
       result = inferSwitch(node, ctx);
       break;
+    // Expressions
     case "BinaryExpr":
     case "BinaryExpression":
       result = inferBinaryExpr(node, ctx);
@@ -43758,6 +44059,7 @@ function inferNode(node, ctx) {
     case "SequenceExpression":
       result = inferSequenceExpr(node, ctx);
       break;
+    // Directives
     case "StateDirective":
       result = inferStateDirective(node, ctx);
       break;
@@ -44191,7 +44493,7 @@ function inferAssignmentExpr(node, ctx) {
       message: `Type '${typeToString2(right)}' is not assignable to type '${typeToString2(left)}'`,
       line: node.line ?? 0,
       col: node.col ?? 0,
-      code: "TW040",
+      code: "TW024",
       severity: "warning",
       expected: typeToString2(left),
       actual: typeToString2(right)
@@ -44555,7 +44857,7 @@ function getBuiltinProperty(objType, propName) {
 }
 var BUILTIN_FN_RETURN, GLOBAL_TYPES;
 var init_inference_deep = __esm({
-  "packages/compiler/tw/semantic/inference-deep.ts"() {
+  "../../packages/compiler/tw/semantic/inference-deep.ts"() {
     init_type_system_deep();
     init_scope_deep();
     BUILTIN_FN_RETURN = /* @__PURE__ */ new Map([
@@ -44647,7 +44949,7 @@ var init_inference_deep = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/checker.ts
+// ../../packages/compiler/tw/semantic/checker.ts
 function check(program) {
   const errors = [];
   const warnings = [];
@@ -45246,7 +45548,7 @@ function checkSlotUsage(program, warnings) {
         message: `Slot used outside of a component`,
         line: node.line ?? 0,
         col: node.col ?? 0,
-        code: "TW040",
+        code: "TW023",
         severity: "warning",
         rule: "slot-in-component",
         suggestion: `Slots should only be used inside components`
@@ -45313,7 +45615,7 @@ function checkComponentRegistration(program, scope, warnings) {
       message: `Component '${name}' is used but not defined`,
       line: pos.line,
       col: pos.col,
-      code: "TW041",
+      code: "TW022",
       severity: "warning",
       rule: "no-undefined-component",
       suggestion: `Define or import '${name}'`
@@ -45333,7 +45635,7 @@ function checkTypeAnnotations(program, scope, inference, warnings) {
             message: `Type '${typeToString2(inferred)}' is not assignable to declared type '${annotated}'`,
             line: binding.declarationLine,
             col: binding.declarationCol,
-            code: "TW042",
+            code: "TW031",
             severity: "warning",
             rule: "type-assignable",
             context: `variable '${name}'`
@@ -45538,7 +45840,7 @@ function parseSimpleType(typeStr) {
 }
 var KEYWORDS4;
 var init_checker = __esm({
-  "packages/compiler/tw/semantic/checker.ts"() {
+  "../../packages/compiler/tw/semantic/checker.ts"() {
     init_scope_deep();
     init_inference_deep();
     init_type_system_deep();
@@ -45656,7 +45958,7 @@ var init_checker = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/inference.ts
+// ../../packages/compiler/tw/semantic/inference.ts
 function inferNodeType(node) {
   if (!node) return "any";
   switch (node.type) {
@@ -45735,11 +46037,11 @@ function inferLiteralType(value) {
   return "any";
 }
 var init_inference = __esm({
-  "packages/compiler/tw/semantic/inference.ts"() {
+  "../../packages/compiler/tw/semantic/inference.ts"() {
   }
 });
 
-// packages/compiler/tw/semantic/scope.ts
+// ../../packages/compiler/tw/semantic/scope.ts
 function createScope2(kind, name, parent = null, node = null) {
   return { kind, name, parent, bindings: /* @__PURE__ */ new Map(), children: [], node };
 }
@@ -45886,11 +46188,11 @@ function buildScopeTree2(program) {
   return root;
 }
 var init_scope = __esm({
-  "packages/compiler/tw/semantic/scope.ts"() {
+  "../../packages/compiler/tw/semantic/scope.ts"() {
   }
 });
 
-// packages/compiler/tw/semantic/symbol-table.ts
+// ../../packages/compiler/tw/semantic/symbol-table.ts
 function buildSymbolTable(scope) {
   const table = new SymbolTable2(scope);
   for (const b of getAllBindings2(scope)) {
@@ -45900,12 +46202,13 @@ function buildSymbolTable(scope) {
 }
 var SymbolTable2;
 var init_symbol_table = __esm({
-  "packages/compiler/tw/semantic/symbol-table.ts"() {
+  "../../packages/compiler/tw/semantic/symbol-table.ts"() {
     init_scope();
     SymbolTable2 = class {
       constructor(rootScope) {
         this.rootScope = rootScope;
       }
+      rootScope;
       symbols = /* @__PURE__ */ new Map();
       allRefs = [];
       declare(name, kind, type, node, scope, isExported = false, isImported = false) {
@@ -45964,7 +46267,7 @@ var init_symbol_table = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/resolver.ts
+// ../../packages/compiler/tw/semantic/resolver.ts
 function resolveReferences(program) {
   const scope = buildScopeTree2(program);
   const symbolTable = buildSymbolTable(scope);
@@ -46107,14 +46410,14 @@ function isLiteral6(name) {
   return name === "true" || name === "false" || name === "null" || name === "undefined" || name === "NaN" || name === "Infinity" || /^-?\d+(\.\d+)?$/.test(name);
 }
 var init_resolver = __esm({
-  "packages/compiler/tw/semantic/resolver.ts"() {
+  "../../packages/compiler/tw/semantic/resolver.ts"() {
     init_nodes();
     init_scope();
     init_symbol_table();
   }
 });
 
-// packages/compiler/tw/semantic/type-system.ts
+// ../../packages/compiler/tw/semantic/type-system.ts
 function isAssignable(source, target) {
   if (source === target) return true;
   if (target === "any") return true;
@@ -46139,11 +46442,11 @@ function parseType(typeStr) {
   return { type: "any" };
 }
 var init_type_system = __esm({
-  "packages/compiler/tw/semantic/type-system.ts"() {
+  "../../packages/compiler/tw/semantic/type-system.ts"() {
   }
 });
 
-// packages/compiler/tw/semantic/validator.ts
+// ../../packages/compiler/tw/semantic/validator.ts
 function validate(program) {
   const errors = [];
   const scope = buildScopeTree2(program);
@@ -46252,7 +46555,7 @@ function isLiteral7(name) {
   return name === "true" || name === "false" || name === "null" || name === "undefined" || name === "NaN" || name === "Infinity" || /^-?\d+(\.\d+)?$/.test(name);
 }
 var init_validator2 = __esm({
-  "packages/compiler/tw/semantic/validator.ts"() {
+  "../../packages/compiler/tw/semantic/validator.ts"() {
     init_nodes();
     init_scope();
     init_symbol_table();
@@ -46260,9 +46563,9 @@ var init_validator2 = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/index.ts
+// ../../packages/compiler/tw/semantic/index.ts
 var init_semantic = __esm({
-  "packages/compiler/tw/semantic/index.ts"() {
+  "../../packages/compiler/tw/semantic/index.ts"() {
     init_checker();
     init_inference_deep();
     init_inference();
@@ -46276,23 +46579,23 @@ var init_semantic = __esm({
   }
 });
 
-// packages/compiler/tw/utils/string/escape.ts
+// ../../packages/compiler/tw/utils/string/escape.ts
 function escapeHTML3(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
 var init_escape = __esm({
-  "packages/compiler/tw/utils/string/escape.ts"() {
+  "../../packages/compiler/tw/utils/string/escape.ts"() {
   }
 });
 
-// packages/compiler/tw/utils/string/case.ts
+// ../../packages/compiler/tw/utils/string/case.ts
 var init_case = __esm({
-  "packages/compiler/tw/utils/string/case.ts"() {
+  "../../packages/compiler/tw/utils/string/case.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/index.ts
+// ../../packages/compiler/tw/index.ts
 var tw_exports3 = {};
 __export(tw_exports3, {
   ANY: () => ANY,
@@ -46940,6 +47243,7 @@ __export(tw_exports3, {
   optimizeInline: () => optimizeInline,
   optimizeShake: () => optimizeShake,
   optimizeTransform: () => optimizeTransform,
+  pageImportsSync: () => pageImportsSync,
   pairwiseTokens: () => pairwiseTokens,
   panicRecovery: () => panicRecovery,
   parse: () => parse,
@@ -46953,6 +47257,7 @@ __export(tw_exports3, {
   parseTokens: () => parseTokens,
   parseType: () => parseType,
   parseWithDetails: () => parseWithDetails,
+  preloadPageImports: () => preloadPageImports,
   printAST: () => printAST,
   printMinified: () => printMinified,
   query: () => query,
@@ -46989,6 +47294,7 @@ __export(tw_exports3, {
   resolveConditional: () => resolveConditional,
   resolveForeignComponent: () => resolveForeignComponent,
   resolveLayoutChain: () => resolveLayoutChain,
+  resolvePageImports: () => resolvePageImports,
   resolveReferences: () => resolveReferences,
   resolveRenderMode: () => resolveRenderMode,
   resolveServerImports: () => resolveServerImports,
@@ -47196,7 +47502,7 @@ async function compile(source, opts) {
   let diagnostics = [];
   if (opts?.diagnostics !== false) {
     const { diagnose: diagnose2 } = await Promise.resolve().then(() => (init_diagnostics(), diagnostics_exports));
-    diagnostics = diagnose2(ast, filePath);
+    diagnostics = diagnose2(ast, filePath, opts?.imports ? new Set(Object.keys(opts.imports)) : void 0);
     const parseErrors = parseResult.errors ?? [];
     for (const err2 of parseErrors) {
       diagnostics.push({
@@ -47263,7 +47569,7 @@ function compileSync(source, opts) {
   const codegenTime = performance.now() - codegenStart;
   let diagnostics = [];
   if (opts?.diagnostics !== false) {
-    diagnostics = diagnose(ast, filePath);
+    diagnostics = diagnose(ast, filePath, opts?.imports ? new Set(Object.keys(opts.imports)) : void 0);
     const parseErrors = parseResult.errors ?? [];
     for (const err2 of parseErrors) {
       diagnostics.push({
@@ -47315,12 +47621,13 @@ function compileSync(source, opts) {
   };
 }
 var init_tw7 = __esm({
-  "packages/compiler/tw/index.ts"() {
+  "../../packages/compiler/tw/index.ts"() {
     init_parser();
     init_transform2();
     init_optimizer2();
     init_codegen();
     init_diagnostics();
+    init_page_imports();
     init_server_blocks();
     init_optimizer2();
     init_parallel();
@@ -47354,7 +47661,7 @@ var init_tw7 = __esm({
   }
 });
 
-// apps/cli/tw/commands/client-bundle.ts
+// tw/commands/client-bundle.ts
 var client_bundle_exports = {};
 __export(client_bundle_exports, {
   BUILTIN_CLIENT_OK_SPECIFIERS: () => BUILTIN_CLIENT_OK_SPECIFIERS,
@@ -47373,7 +47680,7 @@ __export(client_bundle_exports, {
   setClientOutputRoot: () => setClientOutputRoot
 });
 import { join as join18, resolve as resolve4 } from "node:path";
-import { existsSync as existsSync14, readFileSync as readFileSync11, writeFileSync as writeFileSync7, mkdirSync as mkdirSync5, unlinkSync as unlinkSync2 } from "node:fs";
+import { existsSync as existsSync14, readFileSync as readFileSync12, writeFileSync as writeFileSync7, mkdirSync as mkdirSync5, unlinkSync as unlinkSync2 } from "node:fs";
 import { spawnSync as spawnSync4 } from "node:child_process";
 function isClientImportSpecifier(spec) {
   if (spec.startsWith("@./") || spec.startsWith("./") || spec.startsWith("../")) return false;
@@ -47512,7 +47819,7 @@ function minifyJsSource(rootDir, source, target = "es2019", onFallback) {
       onFallback?.(r.status === null ? "esbuild could not start" : "esbuild exited with " + r.status);
       return source;
     }
-    const out = readFileSync11(outPath, "utf-8");
+    const out = readFileSync12(outPath, "utf-8");
     if (!out) {
       onFallback?.("esbuild produced no output");
       return source;
@@ -47564,7 +47871,7 @@ function buildEntryPoint(rootDir, entry, flags = {}) {
     }
     return "";
   }
-  const code = readFileSync11(tmpOut, "utf-8");
+  const code = readFileSync12(tmpOut, "utf-8");
   const url = "js/e-" + contentHash2(code) + ".js";
   writeFileSync7(join18(rootDir, OUT_ROOT, url), code);
   try {
@@ -47624,7 +47931,7 @@ function buildClientChunk(rootDir, importLine, flagsOrMinify = true, sourcemap =
     }
     return "";
   }
-  const code = readFileSync11(tmpOut, "utf-8");
+  const code = readFileSync12(tmpOut, "utf-8");
   const url = "js/c-" + contentHash2(code) + ".js";
   writeFileSync7(join18(rootDir, OUT_ROOT, url), code);
   try {
@@ -47647,7 +47954,7 @@ function buildPageScope(rootDir, ownImportLines) {
 }
 var IMPORT_RE, BUILTIN_CLIENT_OK_SPECIFIERS, RUNTIME_CLIENT_OK_SPECIFIERS, chunkCache, OUT_ROOT;
 var init_client_bundle = __esm({
-  "apps/cli/tw/commands/client-bundle.ts"() {
+  "tw/commands/client-bundle.ts"() {
     IMPORT_RE = /^[ \t]*import\s+([^\n]+?)\s+from\s+["'']([^"'']+)["''][; \t]*$/gm;
     BUILTIN_CLIENT_OK_SPECIFIERS = builtinClientOkSpecifiers();
     RUNTIME_CLIENT_OK_SPECIFIERS = ["@tw/runtime"];
@@ -47656,8 +47963,8 @@ var init_client_bundle = __esm({
   }
 });
 
-// packages/plugins/tw/resolve.ts
-import { existsSync as existsSync15, readFileSync as readFileSync12 } from "node:fs";
+// ../../packages/plugins/tw/resolve.ts
+import { existsSync as existsSync15, readFileSync as readFileSync13 } from "node:fs";
 import { join as join19 } from "node:path";
 function isExplicitPath(spec) {
   return spec.startsWith(".") || spec.startsWith("/");
@@ -47689,7 +47996,7 @@ function readPackageManifest(packageName2, rootDir) {
   const pj = join19(dir, "package.json");
   if (!existsSync15(pj)) return null;
   try {
-    return JSON.parse(readFileSync12(pj, "utf-8"));
+    return JSON.parse(readFileSync13(pj, "utf-8"));
   } catch {
     return null;
   }
@@ -47704,13 +48011,25 @@ function resolvePlugin(spec, rootDir) {
   }
   if (isExplicitPath(spec)) {
     const base = join19(rootDir, spec);
-    for (const candidate of [base, base + ".ts", join19(base, "index.ts")]) {
+    const candidates = [
+      base,
+      base + ".ts",
+      base + ".js",
+      base + ".mjs",
+      base + ".cjs",
+      join19(base, "index.ts"),
+      join19(base, "index.js"),
+      join19(base, "index.mjs")
+    ];
+    for (const candidate of candidates) {
       if (existsSync15(candidate)) return { spec, kind: "path", file: candidate };
     }
     return { spec, kind: "path", error: `path not found: ${spec}` };
   }
-  const local = join19(rootDir, "plugins", spec + ".ts");
-  if (existsSync15(local)) return { spec, kind: "local", file: local };
+  const localBase = join19(rootDir, "plugins", spec);
+  for (const candidate of [localBase + ".ts", localBase + ".js", localBase + ".mjs"]) {
+    if (existsSync15(candidate)) return { spec, kind: "local", file: candidate };
+  }
   const file = resolvePackageFile(spec, rootDir);
   if (file) {
     const manifest = readPackageManifest(spec, rootDir);
@@ -47725,19 +48044,19 @@ function resolvePlugin(spec, rootDir) {
   return {
     spec,
     kind: "local",
-    error: `not found: no plugins/${spec}.ts and no package "${spec}" installed`
+    error: `not found: no plugins/${spec}.ts (or .js/.mjs) and no package "${spec}" installed`
   };
 }
 var PLUGIN_KEYWORD, COMMUNITY_PREFIX, OFFICIAL_SCOPE;
 var init_resolve = __esm({
-  "packages/plugins/tw/resolve.ts"() {
+  "../../packages/plugins/tw/resolve.ts"() {
     PLUGIN_KEYWORD = "tw-plugin";
     COMMUNITY_PREFIX = "tw-plugin-";
     OFFICIAL_SCOPE = "@tw/";
   }
 });
 
-// packages/plugins/tw/hooks/index.ts
+// ../../packages/plugins/tw/hooks/index.ts
 function createHookSystem() {
   return new HookSystem();
 }
@@ -47755,7 +48074,7 @@ function createHookMiddleware() {
 }
 var HookSystem, LifecycleHooks, EventSystem, MiddlewareSystem, HookMiddleware;
 var init_hooks = __esm({
-  "packages/plugins/tw/hooks/index.ts"() {
+  "../../packages/plugins/tw/hooks/index.ts"() {
     HookSystem = class {
       hooks = /* @__PURE__ */ new Map();
       waterfalls = /* @__PURE__ */ new Map();
@@ -48175,8 +48494,8 @@ var init_hooks = __esm({
   }
 });
 
-// packages/plugins/tw/upgrade.ts
-import { existsSync as existsSync16, readFileSync as readFileSync13 } from "node:fs";
+// ../../packages/plugins/tw/upgrade.ts
+import { existsSync as existsSync16, readFileSync as readFileSync14 } from "node:fs";
 import { join as join20 } from "node:path";
 function extractPluginsArray(source) {
   const at = /plugins\s*:\s*\[/.exec(source);
@@ -48299,7 +48618,7 @@ function installedVersion(pkg, rootDir) {
   const pj = join20(rootDir, "node_modules", ...pkg.split("/"), "package.json");
   if (!existsSync16(pj)) return null;
   try {
-    return JSON.parse(readFileSync13(pj, "utf-8")).version ?? null;
+    return JSON.parse(readFileSync14(pj, "utf-8")).version ?? null;
   } catch {
     return null;
   }
@@ -48365,12 +48684,12 @@ function outdated(plans) {
   return plans.filter((p) => p.behind);
 }
 var init_upgrade = __esm({
-  "packages/plugins/tw/upgrade.ts"() {
+  "../../packages/plugins/tw/upgrade.ts"() {
     init_resolve();
   }
 });
 
-// packages/plugins/tw/index.ts
+// ../../packages/plugins/tw/index.ts
 var tw_exports4 = {};
 __export(tw_exports4, {
   COMMUNITY_PREFIX: () => COMMUNITY_PREFIX,
@@ -48382,6 +48701,7 @@ __export(tw_exports4, {
   OFFICIAL_SCOPE: () => OFFICIAL_SCOPE,
   PLUGIN_KEYWORD: () => PLUGIN_KEYWORD,
   PluginAPI: () => PluginAPI,
+  PluginDependencyError: () => PluginDependencyError,
   PluginManager: () => PluginManager,
   classifySpec: () => classifySpec,
   compareVersions: () => compareVersions,
@@ -48400,6 +48720,7 @@ __export(tw_exports4, {
   loadPlugins: () => loadPlugins,
   looksLikeSpec: () => looksLikeSpec,
   outdated: () => outdated,
+  parseNeed: () => parseNeed,
   planUpgrade: () => planUpgrade,
   pluginsArrayRange: () => pluginsArrayRange,
   readPackageManifest: () => readPackageManifest,
@@ -48411,24 +48732,75 @@ __export(tw_exports4, {
 import { existsSync as existsSync17, readdirSync as readdirSync5 } from "node:fs";
 import { join as join21, extname as extname7 } from "node:path";
 import { pathToFileURL as pathToFileURL3 } from "node:url";
-async function loadPlugins(rootDir, config, logger) {
+function parseNeed(need) {
+  const i = need.indexOf(":");
+  if (i <= 0) return null;
+  const kind = need.slice(0, i);
+  const value = need.slice(i + 1);
+  if (!["env", "net", "fs", "route"].includes(kind)) return null;
+  if (kind === "fs" && value !== "read" && value !== "write") return null;
+  if (!value) return null;
+  return { kind, value };
+}
+function orderByDependency(loaded) {
+  const byName = /* @__PURE__ */ new Map();
+  for (const e of loaded) byName.set(e.plugin.name, e);
+  for (const e of loaded) {
+    for (const dep of e.plugin.dependencies ?? []) {
+      if (!byName.has(dep)) {
+        throw new PluginDependencyError(
+          `Plugin ${e.plugin.name} needs ${dep} -- add ${dep} to plugins in tw.config.ts`
+        );
+      }
+    }
+  }
+  const out = [];
+  const state = /* @__PURE__ */ new Map();
+  const stack = [];
+  const visit = (name) => {
+    const st = state.get(name);
+    if (st === "done") return;
+    if (st === "visiting") {
+      const i = stack.indexOf(name);
+      throw new PluginDependencyError(
+        "Plugin dependency cycle: " + [...stack.slice(i), name].join(" -> ")
+      );
+    }
+    state.set(name, "visiting");
+    stack.push(name);
+    const entry = byName.get(name);
+    for (const dep of entry.plugin.dependencies ?? []) visit(dep);
+    stack.pop();
+    state.set(name, "done");
+    out.push(entry);
+  };
+  for (const e of loaded) visit(e.plugin.name);
+  return out;
+}
+async function loadPlugins(rootDir, config, logger, opts) {
   const manager = new PluginManager(config, logger);
   const pluginsDir = join21(rootDir, "plugins");
   const cfgList = Array.isArray(config?.plugins) ? config.plugins : null;
   const specs = [];
-  if (cfgList) {
-    for (const entry of cfgList) {
-      if (typeof entry === "string") specs.push(entry);
-      else if (entry && typeof entry === "object" && typeof entry.name === "string") specs.push(entry.name);
-    }
-  } else if (existsSync17(pluginsDir)) {
+  for (const entry of cfgList ?? []) {
+    if (typeof entry === "string") specs.push(entry);
+    else if (entry && typeof entry === "object" && typeof entry.name === "string") specs.push(entry.name);
+  }
+  const listed = new Set(specs);
+  const notListed = [];
+  if (existsSync17(pluginsDir)) {
     for (const file of readdirSync5(pluginsDir)) {
-      if (/\.ts$/.test(file) && !file.endsWith(".d.ts")) specs.push(file.replace(/\.ts$/, ""));
+      if (!/\.(ts|js|mjs)$/.test(file) || file.endsWith(".d.ts")) continue;
+      const name = file.replace(/\.(ts|js|mjs)$/, "");
+      if (!listed.has(name)) notListed.push(name);
     }
   }
+  const loaded = [];
+  const notFound3 = [];
   for (const spec of specs) {
     const resolved = resolvePlugin(spec, rootDir);
     if (resolved.error || !resolved.file) {
+      notFound3.push(spec);
       (logger ?? console).warn?.(`  Plugin not found, skipped: ${spec}`);
       continue;
     }
@@ -48438,7 +48810,8 @@ async function loadPlugins(rootDir, config, logger) {
       );
     }
     try {
-      const mod = await import(pathToFileURL3(resolved.file).href);
+      const bust = opts?.bust;
+      const mod = /\.ts$/.test(resolved.file) ? await (await Promise.resolve().then(() => (init_node_import(), node_import_exports))).twImportTs(resolved.file, bust) : await import(pathToFileURL3(resolved.file).href + (bust ? "?v=" + bust : ""));
       const plugin = mod.default ?? mod.plugin;
       if (!plugin || typeof plugin.name !== "string") {
         (logger ?? console).warn?.(`  Plugin skipped (no name export): ${spec}`);
@@ -48446,16 +48819,53 @@ async function loadPlugins(rootDir, config, logger) {
       }
       const cfgEntry = cfgList?.find((e) => e && typeof e === "object" && e.name === plugin.name);
       if (cfgEntry?.options) plugin.options = cfgEntry.options;
+      loaded.push({ spec, plugin });
+    } catch (err2) {
+      (logger ?? console).warn?.(`  Plugin failed to load (${spec}): ${err2?.message ?? err2}`);
+    }
+  }
+  for (const { spec, plugin } of orderByDependency(loaded)) {
+    try {
       manager.register(plugin);
     } catch (err2) {
       (logger ?? console).warn?.(`  Plugin failed to load (${spec}): ${err2?.message ?? err2}`);
     }
   }
+  for (const { plugin } of loaded) {
+    for (const need of plugin.needs ?? []) {
+      const parsed = parseNeed(String(need));
+      if (!parsed) {
+        (logger ?? console).warn?.(
+          `  Plugin ${plugin.name}: unknown need "${need}" -- allowed: env:NAME, net:host, fs:read, fs:write, route:/path`
+        );
+        continue;
+      }
+      if (parsed.kind === "env" && process.env[parsed.value] === void 0) {
+        (logger ?? console).warn?.(`  Plugin ${plugin.name} needs env ${parsed.value} -- it is not set`);
+      }
+    }
+  }
+  const loadedNames = loaded.map((e) => e.plugin.name);
+  const out = logger ?? console;
+  if (notListed.length > 0) {
+    out.warn?.(
+      `  plugins/ has ${notListed.length} file${notListed.length === 1 ? "" : "s"} not listed in tw.config.ts -- not loaded: ${notListed.join(", ")}. Add them to plugins in tw.config.ts.`
+    );
+  }
+  if (loadedNames.length > 0 || notListed.length > 0 || notFound3.length > 0) {
+    const missing = [
+      ...notListed.map((n) => `${n} (not in tw.config.ts)`),
+      ...notFound3.map((n) => `${n} (not found)`)
+    ];
+    out.log?.(
+      "  Plugins: loaded " + (loadedNames.length ? loadedNames.join(", ") : "none") + (missing.length ? " | not loaded: " + missing.join(", ") : "")
+    );
+  }
   return manager;
 }
-var PluginAPI, PluginManager;
+var PluginAPI, PluginManager, PluginDependencyError;
 var init_tw8 = __esm({
-  "packages/plugins/tw/index.ts"() {
+  "../../packages/plugins/tw/index.ts"() {
     init_resolve();
     init_hooks();
     init_resolve();
@@ -48720,10 +49130,16 @@ var init_tw8 = __esm({
         return total;
       }
     };
+    PluginDependencyError = class extends Error {
+      constructor(message) {
+        super(message);
+        this.name = "PluginDependencyError";
+      }
+    };
   }
 });
 
-// apps/cli/tw/commands/island-bundle.ts
+// tw/commands/island-bundle.ts
 var island_bundle_exports = {};
 __export(island_bundle_exports, {
   buildIslandChunk: () => buildIslandChunk,
@@ -48736,8 +49152,8 @@ __export(island_bundle_exports, {
   resolveForeignPath: () => resolveForeignPath,
   scanForeignImports: () => scanForeignImports
 });
-import { existsSync as existsSync18, readFileSync as readFileSync14, writeFileSync as writeFileSync8, mkdirSync as mkdirSync6, unlinkSync as unlinkSync3, readdirSync as readdirSync6, statSync as statSync5 } from "node:fs";
-import { join as join22, dirname as dirname11, resolve as resolve5 } from "node:path";
+import { existsSync as existsSync18, readFileSync as readFileSync15, writeFileSync as writeFileSync8, mkdirSync as mkdirSync6, unlinkSync as unlinkSync3, readdirSync as readdirSync6, statSync as statSync5 } from "node:fs";
+import { join as join22, dirname as dirname12, resolve as resolve5 } from "node:path";
 import { spawnSync as spawnSync5 } from "node:child_process";
 import { createHash as createHash4 } from "node:crypto";
 import { pathToFileURL as pathToFileURL4 } from "node:url";
@@ -48756,11 +49172,11 @@ function resolveForeignPath(fromFile, specifier, rootDir) {
   const rel = specifier.replace(/^@/, "").replace(/^\.?\//, "");
   const direct = join22(rootDir, rel);
   if (existsSync18(direct)) return direct;
-  let dir = dirname11(fromFile);
+  let dir = dirname12(fromFile);
   for (let i = 0; i < 12; i++) {
     const candidate = join22(dir, rel);
     if (existsSync18(candidate)) return candidate;
-    const parent = dirname11(dir);
+    const parent = dirname12(dir);
     if (parent === dir || !parent.startsWith(rootDir)) break;
     dir = parent;
   }
@@ -48771,7 +49187,7 @@ function scanForeignImports(rootDir, twFiles) {
   for (const file of twFiles) {
     let src = "";
     try {
-      src = readFileSync14(file, "utf-8");
+      src = readFileSync15(file, "utf-8");
     } catch {
       continue;
     }
@@ -48919,7 +49335,7 @@ async function loadSsrRenderer(rootDir, absPath, engine = "preact") {
   mkdirSync6(dir, { recursive: true });
   let contentHash3 = "";
   try {
-    contentHash3 = hash2(readFileSync14(absPath, "utf-8"));
+    contentHash3 = hash2(readFileSync15(absPath, "utf-8"));
   } catch {
   }
   const stamp = hash2(absPath + ":" + engine + ":" + contentHash3);
@@ -48949,7 +49365,7 @@ function buildIslandChunk(rootDir, absPath, name, minify, engine = "preact", str
   } catch {
   }
   if (!res.ok) throw new Error("esbuild (island) failed: " + res.err);
-  const code = readFileSync14(outFile, "utf-8");
+  const code = readFileSync15(outFile, "utf-8");
   const url = "js/island-" + hash2(code) + ".js";
   mkdirSync6(join22(rootDir, ".tw", "js"), { recursive: true });
   writeFileSync8(join22(rootDir, ".tw", url), code);
@@ -48976,7 +49392,7 @@ function pruneIslandCache(rootDir) {
 }
 var FOREIGN_RE, SKIP_DIRS, ENGINES;
 var init_island_bundle = __esm({
-  "apps/cli/tw/commands/island-bundle.ts"() {
+  "tw/commands/island-bundle.ts"() {
     init_tw();
     FOREIGN_RE = /^\s*import\s+([A-Za-z_$][\w$]*)\s+from\s+["']([^"']+\.(?:tsx|jsx))["']/;
     SKIP_DIRS = /* @__PURE__ */ new Set(["node_modules", ".git", ".tw", "dist", "coverage"]);
@@ -49022,7 +49438,7 @@ var init_island_bundle = __esm({
   }
 });
 
-// packages/server/tw/routing/revalidate.ts
+// ../../packages/server/tw/routing/revalidate.ts
 function setActivePipeline(p) {
   activePipeline = p;
 }
@@ -49047,23 +49463,27 @@ function revalidateTag(tag2) {
 }
 var activePipeline, twmTagInvalidator;
 var init_revalidate = __esm({
-  "packages/server/tw/routing/revalidate.ts"() {
+  "../../packages/server/tw/routing/revalidate.ts"() {
     init_tw7();
     activePipeline = null;
     twmTagInvalidator = null;
   }
 });
 
-// packages/server/tw/routing/signal-stream.ts
+// ../../packages/server/tw/routing/signal-stream.ts
 var signal_stream_exports = {};
 __export(signal_stream_exports, {
   SignalHub: () => SignalHub,
   createSignalStream: () => createSignalStream,
   getSignalHub: () => getSignalHub,
+  loadPageSignals: () => loadPageSignals,
+  resolveAllowedSignals: () => resolveAllowedSignals,
   setSignal: () => setSignal,
   sseFrameWithId: () => sseFrameWithId,
   writeSignalFromClient: () => writeSignalFromClient
 });
+import { existsSync as existsSync19, readFileSync as readFileSync16 } from "node:fs";
+import { join as join23 } from "node:path";
 function getSignalHub() {
   if (!hub) hub = new SignalHub();
   return hub;
@@ -49092,6 +49512,43 @@ function sseFrameWithId(payload) {
   } catch {
   }
   return "data: " + payload + "\n\n";
+}
+function loadPageSignals(staticDir, route) {
+  if (!staticDir || !route) return void 0;
+  const key2 = staticDir + "|" + route;
+  if (pageSignalCache.has(key2)) return pageSignalCache.get(key2);
+  let res;
+  try {
+    const rel = route === "/" ? "index.html" : route.replace(/^\/+/, "") + "/index.html";
+    const file = join23(staticDir, rel);
+    if (existsSync19(file)) {
+      const html = readFileSync16(file, "utf-8");
+      const st = /<script id="__tw_state" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+      const sg = /<script id="__TW_SIGNALS__" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+      res = {
+        defaults: st ? JSON.parse(st[1]) : {},
+        kinds: sg ? JSON.parse(sg[1]).signals ?? {} : {}
+      };
+    }
+  } catch {
+  }
+  pageSignalCache.set(key2, res);
+  return res;
+}
+async function resolveAllowedSignals(guard, request, names, onDeny) {
+  if (!guard) return void 0;
+  const allowed = /* @__PURE__ */ new Set();
+  for (const name of new Set(names)) {
+    let ok3 = false;
+    try {
+      ok3 = await guard(name, request) === true;
+    } catch {
+      ok3 = false;
+    }
+    if (ok3) allowed.add(name);
+    else onDeny?.(name);
+  }
+  return allowed;
 }
 function createSignalStream(request, url, opts) {
   const hub2 = getSignalHub();
@@ -49134,8 +49591,16 @@ function createSignalStream(request, url, opts) {
   let registered = null;
   let keepAlive = null;
   const stream = new ReadableStream({
-    start(controller) {
+    async start(controller) {
+      const page = loadPageSignals(opts?.staticDir, url.searchParams.get("route") ?? void 0);
+      const allowed = await resolveAllowedSignals(
+        opts?.guard,
+        request,
+        [...declared.keys(), ...hub2.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+        opts?.onDeny
+      );
       const client = hub2.register(declared, session);
+      client.allowed = allowed;
       registered = client;
       const cleanup = () => {
         if (keepAlive) clearInterval(keepAlive);
@@ -49153,7 +49618,7 @@ function createSignalStream(request, url, opts) {
         }
       };
       client.close = cleanup;
-      for (const payload of hub2.connectPayloads(since, declared, session)) {
+      for (const payload of hub2.connectPayloads(since, declared, session, page, allowed)) {
         try {
           controller.enqueue(sse(payload));
         } catch {
@@ -49228,9 +49693,9 @@ async function writeSignalFromClient(request, opts) {
     headers: { "Content-Type": "application/json" }
   });
 }
-var BATCH_MS, HISTORY_LIMIT, MAX_CLIENTS, MAX_VALUE_BYTES, MAX_NAME_LEN, NAME_RE, SignalHub, hub;
+var BATCH_MS, HISTORY_LIMIT, MAX_CLIENTS, MAX_VALUE_BYTES, MAX_NAME_LEN, NAME_RE, SignalHub, hub, pageSignalCache;
 var init_signal_stream = __esm({
-  "packages/server/tw/routing/signal-stream.ts"() {
+  "../../packages/server/tw/routing/signal-stream.ts"() {
     BATCH_MS = 100;
     HISTORY_LIMIT = 1e3;
     MAX_CLIENTS = 500;
@@ -49305,7 +49770,8 @@ var init_signal_stream = __esm({
         if (!NAME_RE.test(name)) return "signal name has invalid characters";
         if (value === void 0) return "signal value is undefined";
         try {
-          const size = typeof value === "string" ? value.length : JSON.stringify(value)?.length ?? 0;
+          const raw = typeof value === "string" ? value : JSON.stringify(value) ?? "";
+          const size = new TextEncoder().encode(raw).length;
           if (size > MAX_VALUE_BYTES) return "signal value exceeds " + MAX_VALUE_BYTES + " bytes";
         } catch {
           return "signal value is not serializable";
@@ -49362,29 +49828,34 @@ var init_signal_stream = __esm({
         this.clients.delete(id);
       }
       /** Build the replay/snapshot preamble for a connecting client. */
-      connectPayloads(since, declared, session) {
+      connectPayloads(since, declared, session, page, allowed) {
         const out = [];
-        if (since <= 0 && this.values.size > 0) {
+        if (since <= 0) {
           const snap = {};
           for (const [name, value] of this.values) {
-            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name])) snap[name] = value;
+            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name], allowed)) snap[name] = value;
           }
-          if (Object.keys(snap).length > 0) {
-            out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
+          for (const [name, value] of Object.entries(page?.defaults ?? {})) {
+            if (name in snap) continue;
+            if (allowed && !allowed.has(name)) continue;
+            const kind = page?.kinds?.[name] ?? this.kinds.get(name) ?? "public";
+            if (kind !== "public" && !declared.has(name)) continue;
+            snap[name] = value;
           }
+          out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
           return out;
         }
         const hasCoverage = since <= this.seq && this.history.length > 0 && since >= this.history[0].seq - 1;
         if (hasCoverage) {
           for (const entry of this.history) {
-            if (entry.seq > since && this.sessionMatches(session, entry) && this.deliversTo(declared, entry.names)) {
+            if (entry.seq > since && this.sessionMatches(session, entry) && this.deliversTo(declared, entry.names, allowed)) {
               out.push(entry.payload);
             }
           }
         } else if (this.values.size > 0) {
           const snap = {};
           for (const [name, value] of this.values) {
-            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name])) snap[name] = value;
+            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name], allowed)) snap[name] = value;
           }
           if (Object.keys(snap).length > 0) {
             out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
@@ -49398,11 +49869,16 @@ var init_signal_stream = __esm({
         if (!entry.session) return true;
         return entry.session === clientSession;
       }
-      deliversTo(declared, names) {
+      deliversTo(declared, names, allowed) {
         return names.some((n) => {
+          if (allowed && !allowed.has(n)) return false;
           const kind = this.kinds.get(n) ?? "public";
           return kind === "public" || declared.has(n);
         });
+      }
+      /** Every signal name the hub knows about (values and kinds). */
+      knownSignalNames() {
+        return [.../* @__PURE__ */ new Set([...this.values.keys(), ...this.kinds.keys()])];
       }
       flush() {
         this.timer = null;
@@ -49420,7 +49896,7 @@ var init_signal_stream = __esm({
         this.batchesFlushed++;
         if (this.history.length > this.historyLimit) this.history.shift();
         for (const client of this.clients.values()) {
-          if (this.sessionMatches(client.session, { names, session }) && this.deliversTo(client.declared, names)) client.send(payload);
+          if (this.sessionMatches(client.session, { names, session }) && this.deliversTo(client.declared, names, client.allowed)) client.send(payload);
         }
       }
       frame(obj2) {
@@ -49428,10 +49904,11 @@ var init_signal_stream = __esm({
       }
     };
     hub = null;
+    pageSignalCache = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/server/tw/routing/twm-rules.ts
+// ../../packages/server/tw/routing/twm-rules.ts
 var twm_rules_exports = {};
 __export(twm_rules_exports, {
   corsHeadersFor: () => corsHeadersFor,
@@ -49717,13 +50194,15 @@ function evaluateRules(rules, request) {
 }
 var Parser, rateBuckets, RATE_BUCKETS_MAX;
 var init_twm_rules = __esm({
-  "packages/server/tw/routing/twm-rules.ts"() {
+  "../../packages/server/tw/routing/twm-rules.ts"() {
     init_tw();
     Parser = class {
       constructor(toks, file) {
         this.toks = toks;
         this.file = file;
       }
+      toks;
+      file;
       pos = 0;
       peek() {
         return this.toks[this.pos];
@@ -49919,7 +50398,7 @@ var init_twm_rules = __esm({
   }
 });
 
-// packages/server/tw/i18n.ts
+// ../../packages/server/tw/i18n.ts
 function normalizeI18nStrategy(s) {
   if (s === "prefix") return "subpath";
   if (s === "subpath" || s === "domain" || s === "cookie" || s === "header") return s;
@@ -50029,7 +50508,7 @@ function getHtmlDir(locale) {
 }
 var DEFAULT_I18N_CONFIG, activeConfig, translationCache, currentLocale, RTL_LOCALES;
 var init_i18n = __esm({
-  "packages/server/tw/i18n.ts"() {
+  "../../packages/server/tw/i18n.ts"() {
     DEFAULT_I18N_CONFIG = {
       locales: ["en"],
       defaultLocale: "en",
@@ -50044,10 +50523,10 @@ var init_i18n = __esm({
   }
 });
 
-// packages/server/tw/websocket-manager.ts
+// ../../packages/server/tw/websocket-manager.ts
 var DEFAULT_MAX_ROOMS, DEFAULT_MAX_ROOM_SIZE, WebSocketManager;
 var init_websocket_manager = __esm({
-  "packages/server/tw/websocket-manager.ts"() {
+  "../../packages/server/tw/websocket-manager.ts"() {
     DEFAULT_MAX_ROOMS = 1e3;
     DEFAULT_MAX_ROOM_SIZE = 1e4;
     WebSocketManager = class {
@@ -50174,7 +50653,7 @@ var init_websocket_manager = __esm({
   }
 });
 
-// packages/server/tw/routing/layout-chain.ts
+// ../../packages/server/tw/routing/layout-chain.ts
 function resolveLayoutChain2(matchResult) {
   const { node, chain: chain2, params } = matchResult;
   const layouts = [];
@@ -50300,16 +50779,16 @@ function extractRenderMode(page) {
 }
 var renderModeCache;
 var init_layout_chain = __esm({
-  "packages/server/tw/routing/layout-chain.ts"() {
+  "../../packages/server/tw/routing/layout-chain.ts"() {
     renderModeCache = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/server/tw/routing/scanner.ts
-import { existsSync as existsSync19, readdirSync as readdirSync7, statSync as statSync6 } from "node:fs";
-import { join as join23, relative, basename as basename3, extname as extname8 } from "node:path";
+// ../../packages/server/tw/routing/scanner.ts
+import { existsSync as existsSync20, readdirSync as readdirSync7, statSync as statSync6 } from "node:fs";
+import { join as join24, relative, basename as basename3, extname as extname8 } from "node:path";
 function scanRouteTree(opts) {
-  if (!existsSync19(opts.homeDir)) return null;
+  if (!existsSync20(opts.homeDir)) return null;
   const root = {
     segment: "",
     relativePath: "",
@@ -50333,7 +50812,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     return;
   }
   for (const entry of entries) {
-    const fullPath = join23(dirPath, entry);
+    const fullPath = join24(dirPath, entry);
     const ext = extname8(entry);
     if (!ROUTE_EXTENSIONS.has(ext)) continue;
     let stat;
@@ -50358,7 +50837,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     parentNode.files.push(routeFile);
   }
   for (const entry of entries) {
-    const fullPath = join23(dirPath, entry);
+    const fullPath = join24(dirPath, entry);
     let stat;
     try {
       stat = statSync6(fullPath);
@@ -50653,13 +51132,13 @@ function printNode(node, prefix, isLast, lines) {
   }
 }
 var init_scanner = __esm({
-  "packages/server/tw/routing/scanner.ts"() {
+  "../../packages/server/tw/routing/scanner.ts"() {
     init_tw();
   }
 });
 
-// packages/sdk/tw/helpers.ts
-function join24(...paths) {
+// ../../packages/sdk/tw/helpers.ts
+function join25(...paths) {
   return paths.filter(Boolean).join("/");
 }
 function corsMiddlewareFactory(opts) {
@@ -50709,16 +51188,16 @@ function loggingMiddlewareFactory(opts) {
 }
 var loggingMiddleware, corsMiddleware;
 var init_helpers = __esm({
-  "packages/sdk/tw/helpers.ts"() {
+  "../../packages/sdk/tw/helpers.ts"() {
     init_tw();
     loggingMiddleware = loggingMiddlewareFactory();
     corsMiddleware = corsMiddlewareFactory({ origin: "*" });
   }
 });
 
-// packages/server/tw/routing/render-pipeline.ts
-import { readFileSync as readFileSync15, existsSync as existsSync20 } from "node:fs";
-import { dirname as dirname12 } from "node:path";
+// ../../packages/server/tw/routing/render-pipeline.ts
+import { readFileSync as readFileSync17, existsSync as existsSync21 } from "node:fs";
+import { dirname as dirname13 } from "node:path";
 function getCacheProfiles(rootDir) {
   if (__profilesCache && __profilesCache.rootDir === rootDir) return __profilesCache.profiles;
   let profiles = {};
@@ -50734,7 +51213,7 @@ function createRenderPipeline(opts) {
 }
 var __profilesCache, RenderPipeline;
 var init_render_pipeline = __esm({
-  "packages/server/tw/routing/render-pipeline.ts"() {
+  "../../packages/server/tw/routing/render-pipeline.ts"() {
     init_tw7();
     init_tw();
     init_twm_loader();
@@ -50834,10 +51313,10 @@ var init_render_pipeline = __esm({
       /** Read a route file, memoised outside dev. See `sourceCache`. */
       readSource(file) {
         const key2 = file.absolutePath;
-        if (this.dev) return readFileSync15(key2, "utf-8");
+        if (this.dev) return readFileSync17(key2, "utf-8");
         const hit = this.sourceCache.get(key2);
         if (hit !== void 0) return hit;
-        const src = readFileSync15(key2, "utf-8");
+        const src = readFileSync17(key2, "utf-8");
         this.sourceCache.set(key2, src);
         return src;
       }
@@ -50856,12 +51335,28 @@ var init_render_pipeline = __esm({
        * @returns RouteRenderResult with complete HTML
        */
       async renderWithServerBlocks(pathname, request) {
-        if (!this.serverBlocksFlag) return this.render(pathname);
+        if (!this.serverBlocksFlag) {
+          const t0 = this.getRouteTree();
+          const m0 = t0 ? matchRoute(t0, pathname) : null;
+          const c0 = m0 ? resolveLayoutChain2(m0) : null;
+          const pf0 = c0?.page?.absolutePath;
+          if (pf0) {
+            await preloadPageImports(
+              [pf0, ...(c0?.layouts ?? []).map((l) => l?.absolutePath)].filter(Boolean),
+              this.rootDir
+            );
+          }
+          return this.render(pathname);
+        }
         const tree = this.getRouteTree();
         const match = tree ? matchRoute(tree, pathname) : null;
         const ctx = match ? resolveLayoutChain2(match) : null;
         const pageFile = ctx?.page?.absolutePath;
         if (!pageFile) return this.render(pathname);
+        await preloadPageImports(
+          [pageFile, ...(ctx?.layouts ?? []).map((l) => l?.absolutePath)].filter(Boolean),
+          this.rootDir
+        );
         try {
           if (await this.isUnenumeratedParam(pageFile, match?.params ?? {})) {
             this.__forceNotFound = true;
@@ -51296,10 +51791,10 @@ ${bodyHTML}`;
           let headExtra = "";
           try {
             const headCandidates = [];
-            const globalHead = join24(this.rootDir, "home", "head.tw");
-            if (existsSync20(globalHead)) headCandidates.push(globalHead);
-            const siblingHead = join24(dirname12(ctx.page.absolutePath), "head.tw");
-            if (siblingHead !== globalHead && existsSync20(siblingHead)) headCandidates.push(siblingHead);
+            const globalHead = join25(this.rootDir, "home", "head.tw");
+            if (existsSync21(globalHead)) headCandidates.push(globalHead);
+            const siblingHead = join25(dirname13(ctx.page.absolutePath), "head.tw");
+            if (siblingHead !== globalHead && existsSync21(siblingHead)) headCandidates.push(siblingHead);
             for (const hp of headCandidates) {
               const headCompiled = this.compileFile({ absolutePath: hp, type: "head" });
               const m = headCompiled.html.match(/<body>([\s\S]*)<\/body>/);
@@ -51397,13 +51892,13 @@ ${bodyHTML}`;
         this.__compsRegistered = true;
         try {
           const { readdirSync: readdirSync15 } = __require("node:fs");
-          const { join: join44 } = __require("node:path");
-          const dir = join44(this.rootDir, "components");
+          const { join: join45 } = __require("node:path");
+          const dir = join45(this.rootDir, "components");
           if (!__require("node:fs").existsSync(dir)) return;
           for (const f of readdirSync15(dir).filter((f2) => f2.endsWith(".tw"))) {
             try {
-              const src = __require("node:fs").readFileSync(join44(dir, f), "utf-8");
-              const r = compileSync(src, { filePath: join44(dir, f), transforms: false, optimize: false, diagnostics: false });
+              const src = __require("node:fs").readFileSync(join45(dir, f), "utf-8");
+              const r = compileSync(src, { filePath: join45(dir, f), transforms: false, optimize: false, diagnostics: false });
               if (r.ast) registerComponentTemplate(f.replace(/\.tw$/, ""), r.ast);
             } catch {
             }
@@ -51433,7 +51928,7 @@ ${bodyHTML}`;
             }
           };
         }
-        if (!existsSync20(file.absolutePath)) {
+        if (!existsSync21(file.absolutePath)) {
           throw new Error(`Route file not found: ${file.absolutePath}`);
         }
         const source = this.readSource(file);
@@ -51444,6 +51939,7 @@ ${bodyHTML}`;
           diagnostics: false,
           transforms: true,
           stateVars,
+          imports: pageImportsSync(file.absolutePath),
           serverBlocks: true
         });
         const isServerModule = file.extension === ".twm";
@@ -51826,8 +52322,8 @@ ${devScript}
        * Returns a Response if middleware intercepted, or void to continue.
        */
       async runMiddleware(pathname, request) {
-        const middlewarePath = join24(this.rootDir, "middleware.twm");
-        if (!existsSync20(middlewarePath)) return;
+        const middlewarePath = join25(this.rootDir, "middleware.twm");
+        if (!existsSync21(middlewarePath)) return;
         const mod = await loadTWMModule(middlewarePath, this.rootDir);
         if (mod.config?.matcher && !shouldMatchMiddleware(mod.config.matcher, pathname)) {
           return;
@@ -51858,7 +52354,7 @@ ${devScript}
   }
 });
 
-// packages/server/tw/routing/parallel-slots.ts
+// ../../packages/server/tw/routing/parallel-slots.ts
 function parseSlots(layout) {
   const names = [];
   const re = new RegExp(SLOT_TAG_RE.source, SLOT_TAG_RE.flags);
@@ -51908,12 +52404,12 @@ function matchFlatRoute(pathname, routes) {
 }
 var SLOT_TAG_RE;
 var init_parallel_slots = __esm({
-  "packages/server/tw/routing/parallel-slots.ts"() {
+  "../../packages/server/tw/routing/parallel-slots.ts"() {
     SLOT_TAG_RE = /<slot\s+name=["']([^"']+)["']\s*\/?>(?:<\/slot>)?/gi;
   }
 });
 
-// packages/server/tw/routing/index.ts
+// ../../packages/server/tw/routing/index.ts
 var routing_exports = {};
 __export(routing_exports, {
   RenderPipeline: () => RenderPipeline,
@@ -51945,7 +52441,7 @@ __export(routing_exports, {
   shouldMatchMiddleware: () => shouldMatchMiddleware
 });
 var init_routing2 = __esm({
-  "packages/server/tw/routing/index.ts"() {
+  "../../packages/server/tw/routing/index.ts"() {
     init_signal_stream();
     init_layout_chain();
     init_render_pipeline();
@@ -51956,7 +52452,7 @@ var init_routing2 = __esm({
   }
 });
 
-// packages/server/tw/fs-compat.ts
+// ../../packages/server/tw/fs-compat.ts
 import { readFile as readFile2 } from "node:fs/promises";
 import { gzipSync as zlibGzipSync } from "node:zlib";
 async function readTextFile(path) {
@@ -51973,17 +52469,17 @@ function gzipBytes(bytes) {
 }
 var BUN;
 var init_fs_compat = __esm({
-  "packages/server/tw/fs-compat.ts"() {
+  "../../packages/server/tw/fs-compat.ts"() {
     BUN = globalThis.Bun;
   }
 });
 
-// packages/server/tw/router/index.ts
-import { existsSync as existsSync21, readdirSync as readdirSync8, statSync as statSync7 } from "node:fs";
-import { join as join25 } from "node:path";
+// ../../packages/server/tw/router/index.ts
+import { existsSync as existsSync22, readdirSync as readdirSync8, statSync as statSync7 } from "node:fs";
+import { join as join26 } from "node:path";
 var RouteRegistry;
 var init_router = __esm({
-  "packages/server/tw/router/index.ts"() {
+  "../../packages/server/tw/router/index.ts"() {
     init_fs_compat();
     RouteRegistry = class {
       routes = [];
@@ -52048,7 +52544,7 @@ var init_router = __esm({
         return [...this.routes];
       }
       loadFromDir(pagesDir, basePath = "/") {
-        if (!existsSync21(pagesDir)) return;
+        if (!existsSync22(pagesDir)) return;
         const files = [];
         this.collectFiles(pagesDir, ".tw", files, "");
         for (const file of files) {
@@ -52066,7 +52562,7 @@ var init_router = __esm({
           }
           if (!routePath.startsWith("/")) routePath = "/" + routePath;
           const fullPattern = basePath === "/" ? routePath : `${basePath}${routePath}`;
-          const filePath = join25(pagesDir, file + ".tw");
+          const filePath = join26(pagesDir, file + ".tw");
           this.get(fullPattern, async (ctx) => {
             try {
               const { compile: compile2 } = await Promise.resolve().then(() => (init_tw7(), tw_exports3));
@@ -52084,12 +52580,12 @@ var init_router = __esm({
       collectFiles(dir, ext, results, relPath) {
         const entries = readdirSync8(dir);
         for (const entry of entries) {
-          const fullPath = join25(dir, entry);
+          const fullPath = join26(dir, entry);
           const stat = statSync7(fullPath);
           if (stat.isDirectory()) {
-            this.collectFiles(fullPath, ext, results, join25(relPath, entry));
+            this.collectFiles(fullPath, ext, results, join26(relPath, entry));
           } else if (entry.endsWith(ext)) {
-            results.push(join25(relPath, entry.replace(ext, "")));
+            results.push(join26(relPath, entry.replace(ext, "")));
           }
         }
       }
@@ -52192,7 +52688,7 @@ var init_router = __esm({
   }
 });
 
-// packages/server/tw/middleware/express.ts
+// ../../packages/server/tw/middleware/express.ts
 function asMiddleware(expressMw) {
   return async (ctx, next) => {
     const setCookies = [];
@@ -52241,11 +52737,11 @@ function asMiddleware(expressMw) {
   };
 }
 var init_express = __esm({
-  "packages/server/tw/middleware/express.ts"() {
+  "../../packages/server/tw/middleware/express.ts"() {
   }
 });
 
-// packages/server/tw/middleware/body-parser.ts
+// ../../packages/server/tw/middleware/body-parser.ts
 function setRequestBody(req, value) {
   Object.defineProperty(req, "body", {
     value,
@@ -53227,7 +53723,7 @@ function combinedSecurityMiddleware(options = {}) {
 }
 var DEFAULT_LIMIT, BodyParser, MemoryStore;
 var init_body_parser = __esm({
-  "packages/server/tw/middleware/body-parser.ts"() {
+  "../../packages/server/tw/middleware/body-parser.ts"() {
     init_tw();
     DEFAULT_LIMIT = 1024 * 1024;
     BodyParser = class {
@@ -53298,7 +53794,7 @@ var init_body_parser = __esm({
   }
 });
 
-// packages/server/tw/middleware/index.ts
+// ../../packages/server/tw/middleware/index.ts
 function corsMiddleware2(opts) {
   const origin = opts.origin ?? "*";
   const methods = (opts.methods ?? ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]).join(", ");
@@ -53479,7 +53975,7 @@ function bodyParserMiddleware(opts) {
 }
 var MiddlewarePipeline;
 var init_middleware = __esm({
-  "packages/server/tw/middleware/index.ts"() {
+  "../../packages/server/tw/middleware/index.ts"() {
     init_express();
     init_body_parser();
     MiddlewarePipeline = class {
@@ -53534,14 +54030,14 @@ var init_middleware = __esm({
   }
 });
 
-// packages/server/tw/middleware.ts
+// ../../packages/server/tw/middleware.ts
 var init_middleware2 = __esm({
-  "packages/server/tw/middleware.ts"() {
+  "../../packages/server/tw/middleware.ts"() {
     init_middleware();
   }
 });
 
-// packages/server/tw/compression.ts
+// ../../packages/server/tw/compression.ts
 function shouldCompress(contentType, options = {}) {
   const opts = { ...DEFAULT_OPTIONS4, ...options };
   const ct = contentType.split(";")[0].trim();
@@ -53636,7 +54132,7 @@ async function compressResponse(body, contentType, acceptEncoding, options = {})
 }
 var DEFAULT_OPTIONS4, StreamingCompressor;
 var init_compression = __esm({
-  "packages/server/tw/compression.ts"() {
+  "../../packages/server/tw/compression.ts"() {
     DEFAULT_OPTIONS4 = {
       level: 6,
       threshold: 1024,
@@ -53696,7 +54192,7 @@ var init_compression = __esm({
   }
 });
 
-// packages/server/tw/routing/signal-transports.ts
+// ../../packages/server/tw/routing/signal-transports.ts
 function parseStreamQuery(request, url) {
   const names = (url.searchParams.get("s") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
   let since = Number(url.searchParams.get("since") ?? "0") || 0;
@@ -53713,7 +54209,8 @@ function parseStreamQuery(request, url) {
     if (m) session = decodeURIComponent(m[1].trim().replace(/^"|"$/g, ""));
   } catch {
   }
-  return { names, since, declared, session };
+  const route = url.searchParams.get("route") ?? void 0;
+  return { names, since, declared, session, route };
 }
 async function createSignalLongPoll(request, url, opts) {
   const hub2 = getSignalHub();
@@ -53726,11 +54223,19 @@ async function createSignalLongPoll(request, url, opts) {
       headers: { "Content-Type": "text/plain", "Retry-After": "5" }
     });
   }
-  const { since, declared, session } = parseStreamQuery(request, url);
+  const { since, declared, session, route } = parseStreamQuery(request, url);
+  const page = loadPageSignals(opts?.staticDir, route);
   const frames = [];
-  for (const p of hub2.connectPayloads(since, declared, session)) frames.push(p);
+  const allowed = await resolveAllowedSignals(
+    opts?.guard,
+    request,
+    [...declared.keys(), ...hub2.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+    opts?.onDeny
+  );
+  for (const p of hub2.connectPayloads(since, declared, session, page, allowed)) frames.push(p);
   const maxWaitMs = opts?.maxWaitMs ?? 25e3;
   const client = hub2.register(declared, session);
+  client.allowed = allowed;
   try {
     if (frames.length === 0) {
       await new Promise((resolve12) => {
@@ -53754,12 +54259,11 @@ async function createSignalLongPoll(request, url, opts) {
   }
   return json({ v: 1, frames });
 }
-function attachSignalSocket(ws, url) {
+function attachSignalSocket(ws, url, staticDir, guard, onDeny) {
   const hub2 = getSignalHub();
-  const { since, declared, session } = parseStreamQuery(
-    { headers: { get: () => null } },
-    url
-  );
+  const request = { headers: { get: () => null } };
+  const { since, declared, session, route } = parseStreamQuery(request, url);
+  const page = loadPageSignals(staticDir, route);
   const client = hub2.register(declared, session);
   client.send = (payload) => {
     try {
@@ -53777,7 +54281,20 @@ function attachSignalSocket(ws, url) {
     } catch {
     }
   };
-  for (const p of hub2.connectPayloads(since, declared, session)) client.send(p);
+  if (!guard) {
+    for (const p of hub2.connectPayloads(since, declared, session, page)) client.send(p);
+    return client;
+  }
+  void (async () => {
+    const allowed = await resolveAllowedSignals(
+      guard,
+      request,
+      [...declared.keys(), ...hub2.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+      onDeny
+    );
+    client.allowed = allowed;
+    for (const p of hub2.connectPayloads(since, declared, session, page, allowed)) client.send(p);
+  })();
   return client;
 }
 function detachSignalSocket(client) {
@@ -53797,17 +54314,17 @@ function json(body) {
   });
 }
 var init_signal_transports = __esm({
-  "packages/server/tw/routing/signal-transports.ts"() {
+  "../../packages/server/tw/routing/signal-transports.ts"() {
     init_signal_stream();
   }
 });
 
-// packages/server/tw/static/index.ts
-import { existsSync as existsSync22, statSync as statSync8 } from "node:fs";
-import { join as join26, extname as extname9, normalize as normalize2, resolve as resolve6, sep } from "node:path";
+// ../../packages/server/tw/static/index.ts
+import { existsSync as existsSync23, statSync as statSync8 } from "node:fs";
+import { join as join27, extname as extname9, normalize as normalize2, resolve as resolve6, sep } from "node:path";
 var StaticHandler;
 var init_static = __esm({
-  "packages/server/tw/static/index.ts"() {
+  "../../packages/server/tw/static/index.ts"() {
     init_fs_compat();
     init_tw();
     init_tw();
@@ -53832,7 +54349,7 @@ var init_static = __esm({
       async serve(pathname, request) {
         const safePath = normalize2(pathname).replace(/^(\.\.[/\\])+/, "");
         const rootResolved = resolve6(this.root);
-        const candidate = resolve6(join26(this.root, safePath));
+        const candidate = resolve6(join27(this.root, safePath));
         if (candidate !== rootResolved && !candidate.startsWith(rootResolved + sep)) {
           return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
         }
@@ -53843,27 +54360,27 @@ var init_static = __esm({
         if (isServerFile || hasDotSegment) {
           return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
         }
-        let filePath = join26(this.root, safePath);
-        if (existsSync22(filePath) && statSync8(filePath).isDirectory()) {
-          filePath = join26(filePath, this.indexFile);
+        let filePath = join27(this.root, safePath);
+        if (existsSync23(filePath) && statSync8(filePath).isDirectory()) {
+          filePath = join27(filePath, this.indexFile);
         }
-        if (!existsSync22(filePath)) {
-          filePath = join26(this.root, safePath + ".html");
+        if (!existsSync23(filePath)) {
+          filePath = join27(this.root, safePath + ".html");
         }
         let notFoundFallback = false;
-        if (!existsSync22(filePath)) {
-          filePath = join26(this.root, safePath, this.indexFile);
+        if (!existsSync23(filePath)) {
+          filePath = join27(this.root, safePath, this.indexFile);
         }
-        if (!existsSync22(filePath)) {
+        if (!existsSync23(filePath)) {
           if (this.spa) {
-            filePath = join26(this.root, this.indexFile);
-            if (!existsSync22(filePath)) {
+            filePath = join27(this.root, this.indexFile);
+            if (!existsSync23(filePath)) {
               return new Response("Not Found", { status: 404 });
             }
           } else {
-            filePath = join26(this.root, "404.html");
+            filePath = join27(this.root, "404.html");
             notFoundFallback = true;
-            if (!existsSync22(filePath)) {
+            if (!existsSync23(filePath)) {
               return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
             }
           }
@@ -53987,11 +54504,11 @@ var init_static = __esm({
   }
 });
 
-// packages/security/tw/policy.ts
+// ../../packages/security/tw/policy.ts
 import { createHash as createHash5, randomBytes as randomBytes2 } from "node:crypto";
 var CSPBuilder, XSSSanitizer, RateLimiter, CSRFProtection, InputValidator;
 var init_policy = __esm({
-  "packages/security/tw/policy.ts"() {
+  "../../packages/security/tw/policy.ts"() {
     CSPBuilder = class _CSPBuilder {
       directives = /* @__PURE__ */ new Map();
       nonces = /* @__PURE__ */ new Set();
@@ -54408,7 +54925,7 @@ var init_policy = __esm({
   }
 });
 
-// packages/security/tw/xss-detector.ts
+// ../../packages/security/tw/xss-detector.ts
 function createXSSDetector() {
   return new XSSDetector();
 }
@@ -54420,7 +54937,7 @@ function createPasswordPolicy() {
 }
 var XSSDetector, SQLInjectionDetector, PasswordPolicy;
 var init_xss_detector = __esm({
-  "packages/security/tw/xss-detector.ts"() {
+  "../../packages/security/tw/xss-detector.ts"() {
     XSSDetector = class {
       patterns;
       stats = { totalScans: 0, totalFindings: 0, criticalFindings: 0, highFindings: 0, mediumFindings: 0, lowFindings: 0 };
@@ -55093,13 +55610,13 @@ var init_xss_detector = __esm({
   }
 });
 
-// packages/security/tw/audit/logger.ts
+// ../../packages/security/tw/audit/logger.ts
 function createAuditLogger(config) {
   return new AuditLogger(config);
 }
 var AuditLogger;
 var init_logger3 = __esm({
-  "packages/security/tw/audit/logger.ts"() {
+  "../../packages/security/tw/audit/logger.ts"() {
     AuditLogger = class {
       events = [];
       maxEvents;
@@ -55244,14 +55761,14 @@ var init_logger3 = __esm({
   }
 });
 
-// packages/security/tw/audit/index.ts
+// ../../packages/security/tw/audit/index.ts
 var init_audit = __esm({
-  "packages/security/tw/audit/index.ts"() {
+  "../../packages/security/tw/audit/index.ts"() {
     init_logger3();
   }
 });
 
-// packages/security/tw/auth/jwt.ts
+// ../../packages/security/tw/auth/jwt.ts
 function base64urlEncode(data) {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   let binary = "";
@@ -55301,7 +55818,7 @@ function createJWTManager(config) {
 }
 var JWTManager;
 var init_jwt = __esm({
-  "packages/security/tw/auth/jwt.ts"() {
+  "../../packages/security/tw/auth/jwt.ts"() {
     JWTManager = class {
       secret;
       algorithm;
@@ -55481,7 +55998,7 @@ var init_jwt = __esm({
   }
 });
 
-// packages/security/tw/auth/password.ts
+// ../../packages/security/tw/auth/password.ts
 function generateSalt(length) {
   const bytes = new Uint8Array(length);
   crypto.getRandomValues(bytes);
@@ -55523,7 +56040,7 @@ function createPasswordManager(config) {
 }
 var DEFAULTS, PasswordManager;
 var init_password = __esm({
-  "packages/security/tw/auth/password.ts"() {
+  "../../packages/security/tw/auth/password.ts"() {
     DEFAULTS = {
       minEntropy: 50,
       minLength: 8,
@@ -55627,7 +56144,7 @@ var init_password = __esm({
   }
 });
 
-// packages/security/tw/auth/session.ts
+// ../../packages/security/tw/auth/session.ts
 async function hashString2(str2) {
   const data = new TextEncoder().encode(str2);
   const hash3 = await crypto.subtle.digest("SHA-256", data);
@@ -55643,7 +56160,7 @@ function createSessionManager(config) {
 }
 var MemorySessionStore, SessionManager;
 var init_session = __esm({
-  "packages/security/tw/auth/session.ts"() {
+  "../../packages/security/tw/auth/session.ts"() {
     MemorySessionStore = class {
       sessions = /* @__PURE__ */ new Map();
       maxSessions;
@@ -55850,22 +56367,22 @@ var init_session = __esm({
   }
 });
 
-// packages/security/tw/auth/index.ts
+// ../../packages/security/tw/auth/index.ts
 var init_auth = __esm({
-  "packages/security/tw/auth/index.ts"() {
+  "../../packages/security/tw/auth/index.ts"() {
     init_jwt();
     init_password();
     init_session();
   }
 });
 
-// packages/security/tw/bot-detection/detector.ts
+// ../../packages/security/tw/bot-detection/detector.ts
 function createBotDetector(config) {
   return new BotDetector(config);
 }
 var BOT_PATTERNS, SUSPICIOUS_PATTERNS, BotDetector;
 var init_detector = __esm({
-  "packages/security/tw/bot-detection/detector.ts"() {
+  "../../packages/security/tw/bot-detection/detector.ts"() {
     BOT_PATTERNS = [
       { pattern: /googlebot/i, name: "Googlebot", type: "search-engine" },
       { pattern: /bingbot/i, name: "Bingbot", type: "search-engine" },
@@ -56088,14 +56605,14 @@ var init_detector = __esm({
   }
 });
 
-// packages/security/tw/bot-detection/index.ts
+// ../../packages/security/tw/bot-detection/index.ts
 var init_bot_detection = __esm({
-  "packages/security/tw/bot-detection/index.ts"() {
+  "../../packages/security/tw/bot-detection/index.ts"() {
     init_detector();
   }
 });
 
-// packages/security/tw/content-security/protector.ts
+// ../../packages/security/tw/content-security/protector.ts
 function sanitizeFilename(filename) {
   const basename4 = filename.replace(/^.*[\\/]/, "");
   let clean = basename4.replace(/\x00/g, "");
@@ -56136,7 +56653,7 @@ function createContentProtector(options) {
 }
 var FILE_SIGNATURES, DANGEROUS_EXTENSIONS, DANGEROUS_MIME_TYPES, ContentSecurityProtector;
 var init_protector = __esm({
-  "packages/security/tw/content-security/protector.ts"() {
+  "../../packages/security/tw/content-security/protector.ts"() {
     FILE_SIGNATURES = [
       // Executables and HTML: without these, content renamed to an image extension
       // had no detected type, the signature check was skipped, and the upload was
@@ -56404,14 +56921,14 @@ var init_protector = __esm({
   }
 });
 
-// packages/security/tw/content-security/index.ts
+// ../../packages/security/tw/content-security/index.ts
 var init_content_security = __esm({
-  "packages/security/tw/content-security/index.ts"() {
+  "../../packages/security/tw/content-security/index.ts"() {
     init_protector();
   }
 });
 
-// packages/security/tw/encryption/hashing.ts
+// ../../packages/security/tw/encryption/hashing.ts
 function bytesToHex(bytes) {
   return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -56432,7 +56949,7 @@ function randomToken2(length) {
 }
 var Hashing;
 var init_hashing2 = __esm({
-  "packages/security/tw/encryption/hashing.ts"() {
+  "../../packages/security/tw/encryption/hashing.ts"() {
     Hashing = class {
       /** Computes a hash of the input string. */
       static async hash(input, algorithm = "SHA-256") {
@@ -56545,13 +57062,13 @@ var init_hashing2 = __esm({
   }
 });
 
-// packages/security/tw/cookies/secure-cookie.ts
+// ../../packages/security/tw/cookies/secure-cookie.ts
 function createCookieManager(config) {
   return new SecureCookieManager(config);
 }
 var SecureCookieManager;
 var init_secure_cookie = __esm({
-  "packages/security/tw/cookies/secure-cookie.ts"() {
+  "../../packages/security/tw/cookies/secure-cookie.ts"() {
     init_hashing2();
     SecureCookieManager = class {
       secret;
@@ -56667,14 +57184,14 @@ var init_secure_cookie = __esm({
   }
 });
 
-// packages/security/tw/cookies/index.ts
+// ../../packages/security/tw/cookies/index.ts
 var init_cookies = __esm({
-  "packages/security/tw/cookies/index.ts"() {
+  "../../packages/security/tw/cookies/index.ts"() {
     init_secure_cookie();
   }
 });
 
-// packages/security/tw/cors/handler.ts
+// ../../packages/security/tw/cors/handler.ts
 function createCORSHandler(config) {
   return new CORSHandler(config);
 }
@@ -56697,7 +57214,7 @@ function strictCORS(allowedOrigins) {
 }
 var DEFAULT_METHODS, DEFAULT_HEADERS, DEFAULT_MAX_AGE, CORSHandler;
 var init_handler = __esm({
-  "packages/security/tw/cors/handler.ts"() {
+  "../../packages/security/tw/cors/handler.ts"() {
     DEFAULT_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
     DEFAULT_HEADERS = [
       "Content-Type",
@@ -56850,14 +57367,14 @@ var init_handler = __esm({
   }
 });
 
-// packages/security/tw/cors/index.ts
+// ../../packages/security/tw/cors/index.ts
 var init_cors = __esm({
-  "packages/security/tw/cors/index.ts"() {
+  "../../packages/security/tw/cors/index.ts"() {
     init_handler();
   }
 });
 
-// packages/security/tw/csp/content-security-policy.ts
+// ../../packages/security/tw/csp/content-security-policy.ts
 function createCSPManager(options) {
   return new CSPManager(options);
 }
@@ -56869,7 +57386,7 @@ function createRateLimiter(options) {
 }
 var DEFAULT_DIRECTIVES, CSPManager, CSRFProtection2, RateLimiter2;
 var init_content_security_policy = __esm({
-  "packages/security/tw/csp/content-security-policy.ts"() {
+  "../../packages/security/tw/csp/content-security-policy.ts"() {
     DEFAULT_DIRECTIVES = {
       "default-src": ["'self'"],
       "script-src": ["'self'"],
@@ -57363,7 +57880,7 @@ var init_content_security_policy = __esm({
   }
 });
 
-// packages/security/tw/csp/nonce-manager.ts
+// ../../packages/security/tw/csp/nonce-manager.ts
 function createNonceManager(options) {
   return new NonceManager(options);
 }
@@ -57380,7 +57897,7 @@ function nonceMiddleware(manager) {
 }
 var NonceManager;
 var init_nonce_manager = __esm({
-  "packages/security/tw/csp/nonce-manager.ts"() {
+  "../../packages/security/tw/csp/nonce-manager.ts"() {
     NonceManager = class {
       nonces = /* @__PURE__ */ new Map();
       nonceLength;
@@ -57543,7 +58060,7 @@ var init_nonce_manager = __esm({
   }
 });
 
-// packages/security/tw/csp/policy-builder.ts
+// ../../packages/security/tw/csp/policy-builder.ts
 function escapeSource(src) {
   const trimmed = src.trim();
   if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
@@ -57635,7 +58152,7 @@ function devCSP() {
 }
 var CSPPolicyBuilder;
 var init_policy_builder = __esm({
-  "packages/security/tw/csp/policy-builder.ts"() {
+  "../../packages/security/tw/csp/policy-builder.ts"() {
     CSPPolicyBuilder = class _CSPPolicyBuilder {
       directives;
       reportOnly;
@@ -57818,13 +58335,13 @@ var init_policy_builder = __esm({
   }
 });
 
-// packages/security/tw/csp/violation-reporter.ts
+// ../../packages/security/tw/csp/violation-reporter.ts
 function createViolationReporter(options) {
   return new CSPViolationReporter(options);
 }
 var CSPViolationReporter;
 var init_violation_reporter = __esm({
-  "packages/security/tw/csp/violation-reporter.ts"() {
+  "../../packages/security/tw/csp/violation-reporter.ts"() {
     CSPViolationReporter = class {
       violations = [];
       maxReports;
@@ -57989,9 +58506,9 @@ var init_violation_reporter = __esm({
   }
 });
 
-// packages/security/tw/csp/index.ts
+// ../../packages/security/tw/csp/index.ts
 var init_csp = __esm({
-  "packages/security/tw/csp/index.ts"() {
+  "../../packages/security/tw/csp/index.ts"() {
     init_content_security_policy();
     init_nonce_manager();
     init_policy_builder();
@@ -57999,13 +58516,13 @@ var init_csp = __esm({
   }
 });
 
-// packages/security/tw/csrf/middleware.ts
+// ../../packages/security/tw/csrf/middleware.ts
 function createCSRFMiddleware(options) {
   return new CSRFMiddleware(options);
 }
 var MUTATING_METHODS, CSRFMiddleware;
 var init_middleware3 = __esm({
-  "packages/security/tw/csrf/middleware.ts"() {
+  "../../packages/security/tw/csrf/middleware.ts"() {
     MUTATING_METHODS = /* @__PURE__ */ new Set(["POST", "PUT", "PATCH", "DELETE"]);
     CSRFMiddleware = class {
       manager;
@@ -58193,7 +58710,7 @@ var init_middleware3 = __esm({
   }
 });
 
-// packages/security/tw/csrf/token-manager.ts
+// ../../packages/security/tw/csrf/token-manager.ts
 async function hmacSign3(secret, data) {
   const encoder2 = new TextEncoder();
   const key2 = await crypto.subtle.importKey(
@@ -58225,7 +58742,7 @@ function createCSRFManager(options) {
 }
 var CSRFTokenManager;
 var init_token_manager = __esm({
-  "packages/security/tw/csrf/token-manager.ts"() {
+  "../../packages/security/tw/csrf/token-manager.ts"() {
     CSRFTokenManager = class {
       secret;
       tokenLength;
@@ -58469,15 +58986,15 @@ var init_token_manager = __esm({
   }
 });
 
-// packages/security/tw/csrf/index.ts
+// ../../packages/security/tw/csrf/index.ts
 var init_csrf = __esm({
-  "packages/security/tw/csrf/index.ts"() {
+  "../../packages/security/tw/csrf/index.ts"() {
     init_middleware3();
     init_token_manager();
   }
 });
 
-// packages/security/tw/encryption/aes.ts
+// ../../packages/security/tw/encryption/aes.ts
 function strToBytes2(str2) {
   return new TextEncoder().encode(str2);
 }
@@ -58497,7 +59014,7 @@ function createAESEncryption(config) {
 }
 var AESEncryption;
 var init_aes = __esm({
-  "packages/security/tw/encryption/aes.ts"() {
+  "../../packages/security/tw/encryption/aes.ts"() {
     AESEncryption = class {
       keyLength;
       ivLength;
@@ -58621,21 +59138,21 @@ var init_aes = __esm({
   }
 });
 
-// packages/security/tw/encryption/index.ts
+// ../../packages/security/tw/encryption/index.ts
 var init_encryption = __esm({
-  "packages/security/tw/encryption/index.ts"() {
+  "../../packages/security/tw/encryption/index.ts"() {
     init_aes();
     init_hashing2();
   }
 });
 
-// packages/security/tw/headers/hsts.ts
+// ../../packages/security/tw/headers/hsts.ts
 function createHSTSManager(config) {
   return new HSTSManager(config);
 }
 var DEFAULT_HSTS, HSTSManager;
 var init_hsts = __esm({
-  "packages/security/tw/headers/hsts.ts"() {
+  "../../packages/security/tw/headers/hsts.ts"() {
     DEFAULT_HSTS = {
       maxAge: 31536e3,
       // 1 year
@@ -58720,7 +59237,7 @@ var init_hsts = __esm({
   }
 });
 
-// packages/security/tw/headers/security-headers.ts
+// ../../packages/security/tw/headers/security-headers.ts
 function buildHSTS(config) {
   const parts = [`max-age=${config.hstsMaxAge}`];
   if (config.hstsIncludeSubdomains) parts.push("includeSubDomains");
@@ -58772,7 +59289,7 @@ function devSecurityHeaders() {
 }
 var BASELINE_CSP, DEFAULTS2, SecurityHeaders2;
 var init_security_headers = __esm({
-  "packages/security/tw/headers/security-headers.ts"() {
+  "../../packages/security/tw/headers/security-headers.ts"() {
     BASELINE_CSP = // 'unsafe-eval' is needed: the client runtime evaluates state expressions and event handlers with new Function (packages/runtime/tw/client/hydration-runtime.js). Apps that precompile can drop it via the csp option.
     "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
     DEFAULTS2 = {
@@ -58891,15 +59408,15 @@ var init_security_headers = __esm({
   }
 });
 
-// packages/security/tw/headers/index.ts
+// ../../packages/security/tw/headers/index.ts
 var init_headers = __esm({
-  "packages/security/tw/headers/index.ts"() {
+  "../../packages/security/tw/headers/index.ts"() {
     init_hsts();
     init_security_headers();
   }
 });
 
-// packages/security/tw/injection/command-detector.ts
+// ../../packages/security/tw/injection/command-detector.ts
 function escapeShellArg(input) {
   return "'" + input.replace(/'/g, "'\\''") + "'";
 }
@@ -58915,7 +59432,7 @@ function createCommandDetector(options) {
 }
 var SHELL_METACHARACTERS, DANGEROUS_COMMANDS, ENV_PATTERNS, CommandInjectionDetector;
 var init_command_detector = __esm({
-  "packages/security/tw/injection/command-detector.ts"() {
+  "../../packages/security/tw/injection/command-detector.ts"() {
     SHELL_METACHARACTERS = [
       { char: ";", name: "Command separator", severity: 9 },
       { char: "|", name: "Pipe", severity: 8 },
@@ -59080,7 +59597,7 @@ var init_command_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/ldap-detector.ts
+// ../../packages/security/tw/injection/ldap-detector.ts
 function escapeLDAP(input) {
   let result = "";
   for (const char of input) {
@@ -59105,7 +59622,7 @@ function createLDAPDetector() {
 }
 var LDAP_PATTERNS, LDAP_SPECIAL_CHARS, LDAPInjectionDetector;
 var init_ldap_detector = __esm({
-  "packages/security/tw/injection/ldap-detector.ts"() {
+  "../../packages/security/tw/injection/ldap-detector.ts"() {
     LDAP_PATTERNS = [
       // LDAP filter manipulation
       { pattern: /\)\(/, name: "Filter closing + opening", severity: 9 },
@@ -59195,7 +59712,7 @@ var init_ldap_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/nosql-detector.ts
+// ../../packages/security/tw/injection/nosql-detector.ts
 function sanitizeValue(value) {
   if (value === null || value === void 0) return value;
   if (typeof value === "string") return value;
@@ -59226,7 +59743,7 @@ function createNoSQLDetector() {
 }
 var MONGO_OPERATORS, NOSQL_PATTERNS, NoSQLInjectionDetector;
 var init_nosql_detector = __esm({
-  "packages/security/tw/injection/nosql-detector.ts"() {
+  "../../packages/security/tw/injection/nosql-detector.ts"() {
     MONGO_OPERATORS = [
       { name: "$gt", severity: 8 },
       { name: "$gte", severity: 8 },
@@ -59381,7 +59898,7 @@ var init_nosql_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/sql-detector.ts
+// ../../packages/security/tw/injection/sql-detector.ts
 function escapeForSQL(input) {
   return input.replace(/'/g, "''").replace(/\\/g, "\\\\").replace(/\x00/g, "\\0").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\x1a/g, "\\Z");
 }
@@ -59397,7 +59914,7 @@ function createSQLDetector(options) {
 }
 var SQL_KEYWORDS, SQL_COMMENTS, INJECTION_PATTERNS, SQLInjectionDetector2;
 var init_sql_detector = __esm({
-  "packages/security/tw/injection/sql-detector.ts"() {
+  "../../packages/security/tw/injection/sql-detector.ts"() {
     SQL_KEYWORDS = [
       "SELECT",
       "INSERT",
@@ -59624,7 +60141,7 @@ var init_sql_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/xpath-detector.ts
+// ../../packages/security/tw/injection/xpath-detector.ts
 function escapeXPathString(input) {
   if (!input.includes("'")) {
     return `'${input}'`;
@@ -59647,7 +60164,7 @@ function createXPathDetector() {
 }
 var XPATH_PATTERNS, XPathInjectionDetector;
 var init_xpath_detector = __esm({
-  "packages/security/tw/injection/xpath-detector.ts"() {
+  "../../packages/security/tw/injection/xpath-detector.ts"() {
     XPATH_PATTERNS = [
       // XPath query manipulation
       { pattern: /'\s*\]/, name: "Quote + bracket", severity: 8 },
@@ -59735,9 +60252,9 @@ var init_xpath_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/index.ts
+// ../../packages/security/tw/injection/index.ts
 var init_injection = __esm({
-  "packages/security/tw/injection/index.ts"() {
+  "../../packages/security/tw/injection/index.ts"() {
     init_command_detector();
     init_ldap_detector();
     init_nosql_detector();
@@ -59746,7 +60263,7 @@ var init_injection = __esm({
   }
 });
 
-// packages/security/tw/path-traversal/preventer.ts
+// ../../packages/security/tw/path-traversal/preventer.ts
 function normalizePath2(path) {
   let normalized = path.replace(/\\/g, "/");
   try {
@@ -59808,7 +60325,7 @@ function createPathPreventer(options) {
 }
 var TRAVERSAL_PATTERNS, DANGEROUS_EXTENSIONS2, SENSITIVE_PATHS, PathTraversalPreventer;
 var init_preventer = __esm({
-  "packages/security/tw/path-traversal/preventer.ts"() {
+  "../../packages/security/tw/path-traversal/preventer.ts"() {
     TRAVERSAL_PATTERNS = [
       // Basic traversal
       { pattern: /\.\.\//, name: "../ traversal", severity: 9 },
@@ -59987,20 +60504,20 @@ var init_preventer = __esm({
   }
 });
 
-// packages/security/tw/path-traversal/index.ts
+// ../../packages/security/tw/path-traversal/index.ts
 var init_path_traversal = __esm({
-  "packages/security/tw/path-traversal/index.ts"() {
+  "../../packages/security/tw/path-traversal/index.ts"() {
     init_preventer();
   }
 });
 
-// packages/security/tw/permissions/acl.ts
+// ../../packages/security/tw/permissions/acl.ts
 function createACL() {
   return new ACLManager();
 }
 var ACLManager;
 var init_acl = __esm({
-  "packages/security/tw/permissions/acl.ts"() {
+  "../../packages/security/tw/permissions/acl.ts"() {
     ACLManager = class {
       entries = [];
       indexByResource = /* @__PURE__ */ new Map();
@@ -60130,7 +60647,7 @@ var init_acl = __esm({
   }
 });
 
-// packages/security/tw/permissions/rbac.ts
+// ../../packages/security/tw/permissions/rbac.ts
 function createRBAC() {
   return new RBACManager();
 }
@@ -60139,7 +60656,7 @@ function perm(resource, action) {
 }
 var RBACManager;
 var init_rbac = __esm({
-  "packages/security/tw/permissions/rbac.ts"() {
+  "../../packages/security/tw/permissions/rbac.ts"() {
     RBACManager = class {
       roles = /* @__PURE__ */ new Map();
       userAssignments = /* @__PURE__ */ new Map();
@@ -60309,21 +60826,21 @@ var init_rbac = __esm({
   }
 });
 
-// packages/security/tw/permissions/index.ts
+// ../../packages/security/tw/permissions/index.ts
 var init_permissions = __esm({
-  "packages/security/tw/permissions/index.ts"() {
+  "../../packages/security/tw/permissions/index.ts"() {
     init_acl();
     init_rbac();
   }
 });
 
-// packages/security/tw/rate-limit/fixed-window.ts
+// ../../packages/security/tw/rate-limit/fixed-window.ts
 function createFixedWindow(options) {
   return new FixedWindowLimiter(options);
 }
 var FixedWindowLimiter;
 var init_fixed_window = __esm({
-  "packages/security/tw/rate-limit/fixed-window.ts"() {
+  "../../packages/security/tw/rate-limit/fixed-window.ts"() {
     FixedWindowLimiter = class {
       counters = /* @__PURE__ */ new Map();
       maxRequests;
@@ -60433,7 +60950,7 @@ var init_fixed_window = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/middleware.ts
+// ../../packages/security/tw/rate-limit/middleware.ts
 function apiKeyKeyExtractor(headerName = "x-api-key") {
   return (req) => req.headers.get(headerName) ?? "anonymous";
 }
@@ -60452,7 +60969,7 @@ function createRateLimitMiddleware(options) {
 }
 var RATE_LIMIT_HEADERS, RateLimitMiddleware, defaultKeyExtractor;
 var init_middleware4 = __esm({
-  "packages/security/tw/rate-limit/middleware.ts"() {
+  "../../packages/security/tw/rate-limit/middleware.ts"() {
     init_tw();
     RATE_LIMIT_HEADERS = {
       limit: "X-RateLimit-Limit",
@@ -60555,13 +61072,13 @@ var init_middleware4 = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/sliding-window.ts
+// ../../packages/security/tw/rate-limit/sliding-window.ts
 function createSlidingWindow(options) {
   return new SlidingWindowLimiter(options);
 }
 var WindowEntry, SlidingWindowLimiter;
 var init_sliding_window = __esm({
-  "packages/security/tw/rate-limit/sliding-window.ts"() {
+  "../../packages/security/tw/rate-limit/sliding-window.ts"() {
     WindowEntry = class {
       timestamps = [];
       maxRequests;
@@ -60724,13 +61241,13 @@ var init_sliding_window = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/token-bucket.ts
+// ../../packages/security/tw/rate-limit/token-bucket.ts
 function createTokenBucket(options) {
   return new TokenBucketLimiter(options);
 }
 var Bucket, TokenBucketLimiter;
 var init_token_bucket = __esm({
-  "packages/security/tw/rate-limit/token-bucket.ts"() {
+  "../../packages/security/tw/rate-limit/token-bucket.ts"() {
     Bucket = class {
       capacity;
       refillRate;
@@ -60879,9 +61396,9 @@ var init_token_bucket = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/index.ts
+// ../../packages/security/tw/rate-limit/index.ts
 var init_rate_limit = __esm({
-  "packages/security/tw/rate-limit/index.ts"() {
+  "../../packages/security/tw/rate-limit/index.ts"() {
     init_fixed_window();
     init_middleware4();
     init_sliding_window();
@@ -60889,13 +61406,13 @@ var init_rate_limit = __esm({
   }
 });
 
-// packages/security/tw/redirect/preventer.ts
+// ../../packages/security/tw/redirect/preventer.ts
 function createRedirectPreventer(config) {
   return new RedirectPreventer(config);
 }
 var DANGEROUS_PATTERNS, RedirectPreventer;
 var init_preventer2 = __esm({
-  "packages/security/tw/redirect/preventer.ts"() {
+  "../../packages/security/tw/redirect/preventer.ts"() {
     DANGEROUS_PATTERNS = [
       { pattern: /javascript:/i, name: "javascript: protocol" },
       { pattern: /data:/i, name: "data: protocol" },
@@ -61066,14 +61583,14 @@ var init_preventer2 = __esm({
   }
 });
 
-// packages/security/tw/redirect/index.ts
+// ../../packages/security/tw/redirect/index.ts
 var init_redirect = __esm({
-  "packages/security/tw/redirect/index.ts"() {
+  "../../packages/security/tw/redirect/index.ts"() {
     init_preventer2();
   }
 });
 
-// packages/security/tw/sanitize/escape.ts
+// ../../packages/security/tw/sanitize/escape.ts
 function escapeHtml(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/\//g, "&#x2F;");
 }
@@ -61107,11 +61624,11 @@ function escapeUrl2(url) {
   return escapeAttribute(url);
 }
 var init_escape2 = __esm({
-  "packages/security/tw/sanitize/escape.ts"() {
+  "../../packages/security/tw/sanitize/escape.ts"() {
   }
 });
 
-// packages/security/tw/sanitize/html-sanitizer.ts
+// ../../packages/security/tw/sanitize/html-sanitizer.ts
 function escapeHtml2(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
@@ -61168,7 +61685,7 @@ function createSanitizer(config) {
 }
 var ALLOWED_TAGS, GLOBAL_ATTRIBUTES3, TAG_ATTRIBUTES, ALLOWED_PROTOCOLS, DANGEROUS_TAGS, URL_ATTRIBUTES, ALLOWED_CSS_PROPS, HTMLSanitizer;
 var init_html_sanitizer = __esm({
-  "packages/security/tw/sanitize/html-sanitizer.ts"() {
+  "../../packages/security/tw/sanitize/html-sanitizer.ts"() {
     ALLOWED_TAGS = /* @__PURE__ */ new Set([
       "a",
       "abbr",
@@ -61551,13 +62068,13 @@ var init_html_sanitizer = __esm({
   }
 });
 
-// packages/security/tw/sanitize/url-sanitizer.ts
+// ../../packages/security/tw/sanitize/url-sanitizer.ts
 function createURLSanitizer(options) {
   return new URLSanitizer(options);
 }
 var SAFE_PROTOCOLS, IMAGE_SAFE_PROTOCOLS, URLSanitizer;
 var init_url_sanitizer = __esm({
-  "packages/security/tw/sanitize/url-sanitizer.ts"() {
+  "../../packages/security/tw/sanitize/url-sanitizer.ts"() {
     SAFE_PROTOCOLS = /* @__PURE__ */ new Set([
       "http:",
       "https:",
@@ -61671,22 +62188,22 @@ var init_url_sanitizer = __esm({
   }
 });
 
-// packages/security/tw/sanitize/index.ts
+// ../../packages/security/tw/sanitize/index.ts
 var init_sanitize = __esm({
-  "packages/security/tw/sanitize/index.ts"() {
+  "../../packages/security/tw/sanitize/index.ts"() {
     init_escape2();
     init_html_sanitizer();
     init_url_sanitizer();
   }
 });
 
-// packages/security/tw/smuggling/preventer.ts
+// ../../packages/security/tw/smuggling/preventer.ts
 function createSmugglingPreventer(config) {
   return new SmugglingPreventer(config);
 }
 var SmugglingPreventer;
 var init_preventer3 = __esm({
-  "packages/security/tw/smuggling/preventer.ts"() {
+  "../../packages/security/tw/smuggling/preventer.ts"() {
     SmugglingPreventer = class {
       rejectAmbiguousCL;
       rejectMultipleCL;
@@ -61829,14 +62346,14 @@ var init_preventer3 = __esm({
   }
 });
 
-// packages/security/tw/smuggling/index.ts
+// ../../packages/security/tw/smuggling/index.ts
 var init_smuggling = __esm({
-  "packages/security/tw/smuggling/index.ts"() {
+  "../../packages/security/tw/smuggling/index.ts"() {
     init_preventer3();
   }
 });
 
-// packages/security/tw/ssrf/protector.ts
+// ../../packages/security/tw/ssrf/protector.ts
 function isAlwaysLocalHostname(hostname) {
   if (ALWAYS_LOCAL_HOSTNAMES.has(hostname)) return true;
   if (hostname.endsWith(".localhost")) return true;
@@ -61878,7 +62395,7 @@ function createSSRFProtector(config) {
 }
 var PRIVATE_RANGES, LOOPBACK_RANGES, LINK_LOCAL_RANGES, CLOUD_METADATA_HOSTS, ALWAYS_LOCAL_HOSTNAMES, SSRFProtector;
 var init_protector2 = __esm({
-  "packages/security/tw/ssrf/protector.ts"() {
+  "../../packages/security/tw/ssrf/protector.ts"() {
     PRIVATE_RANGES = [
       "10.0.0.0/8",
       "172.16.0.0/12",
@@ -62127,14 +62644,14 @@ var init_protector2 = __esm({
   }
 });
 
-// packages/security/tw/ssrf/index.ts
+// ../../packages/security/tw/ssrf/index.ts
 var init_ssrf = __esm({
-  "packages/security/tw/ssrf/index.ts"() {
+  "../../packages/security/tw/ssrf/index.ts"() {
     init_protector2();
   }
 });
 
-// packages/security/tw/timing/protector.ts
+// ../../packages/security/tw/timing/protector.ts
 function constantTimeCompare2(a, b) {
   if (a.length !== b.length) {
     const maxLen = Math.max(a.length, b.length);
@@ -62173,7 +62690,7 @@ function createTimingProtector(config) {
 }
 var TimingProtector;
 var init_protector3 = __esm({
-  "packages/security/tw/timing/protector.ts"() {
+  "../../packages/security/tw/timing/protector.ts"() {
     TimingProtector = class {
       normalizeResponseTime;
       minResponseTime;
@@ -62223,12 +62740,12 @@ var init_protector3 = __esm({
        */
       wrap(fn) {
         const self2 = this;
-        return async (...args) => {
+        return (async (...args) => {
           const start = Date.now();
           const result = await fn(...args);
           await self2.normalize(start);
           return result;
-        };
+        });
       }
       /**
        * Creates a middleware that normalizes response timing.
@@ -62248,20 +62765,20 @@ var init_protector3 = __esm({
   }
 });
 
-// packages/security/tw/timing/index.ts
+// ../../packages/security/tw/timing/index.ts
 var init_timing = __esm({
-  "packages/security/tw/timing/index.ts"() {
+  "../../packages/security/tw/timing/index.ts"() {
     init_protector3();
   }
 });
 
-// packages/security/tw/validation/schema.ts
+// ../../packages/security/tw/validation/schema.ts
 function createValidator(schema, sanitize) {
   return new SchemaValidator(schema, sanitize);
 }
 var SchemaValidator, patterns, validators;
 var init_schema = __esm({
-  "packages/security/tw/validation/schema.ts"() {
+  "../../packages/security/tw/validation/schema.ts"() {
     SchemaValidator = class {
       schema;
       sanitize;
@@ -62495,20 +63012,20 @@ var init_schema = __esm({
   }
 });
 
-// packages/security/tw/validation/index.ts
+// ../../packages/security/tw/validation/index.ts
 var init_validation = __esm({
-  "packages/security/tw/validation/index.ts"() {
+  "../../packages/security/tw/validation/index.ts"() {
     init_schema();
   }
 });
 
-// packages/security/tw/xss/detector.ts
+// ../../packages/security/tw/xss/detector.ts
 var init_detector2 = __esm({
-  "packages/security/tw/xss/detector.ts"() {
+  "../../packages/security/tw/xss/detector.ts"() {
   }
 });
 
-// packages/security/tw/xss/prevention.ts
+// ../../packages/security/tw/xss/prevention.ts
 function validateUrl(url) {
   const trimmed = url.trim();
   if (!trimmed) return "";
@@ -62530,7 +63047,7 @@ function createXSSPrevention(options) {
 }
 var URL_ATTRIBUTES2, SAFE_PROTOCOLS2, XSSPrevention;
 var init_prevention = __esm({
-  "packages/security/tw/xss/prevention.ts"() {
+  "../../packages/security/tw/xss/prevention.ts"() {
     init_escape2();
     URL_ATTRIBUTES2 = /* @__PURE__ */ new Set(["href", "src", "action", "formaction", "data", "poster"]);
     SAFE_PROTOCOLS2 = /* @__PURE__ */ new Set(["http:", "https:", "mailto:", "tel:", "blob:"]);
@@ -62685,15 +63202,15 @@ var init_prevention = __esm({
   }
 });
 
-// packages/security/tw/xss/index.ts
+// ../../packages/security/tw/xss/index.ts
 var init_xss = __esm({
-  "packages/security/tw/xss/index.ts"() {
+  "../../packages/security/tw/xss/index.ts"() {
     init_detector2();
     init_prevention();
   }
 });
 
-// packages/security/tw/index.ts
+// ../../packages/security/tw/index.ts
 var tw_exports5 = {};
 __export(tw_exports5, {
   ACLManager: () => ACLManager,
@@ -62811,7 +63328,7 @@ __export(tw_exports5, {
   validators: () => validators
 });
 var init_tw9 = __esm({
-  "packages/security/tw/index.ts"() {
+  "../../packages/security/tw/index.ts"() {
     init_policy();
     init_xss_detector();
     init_audit();
@@ -62838,10 +63355,10 @@ var init_tw9 = __esm({
   }
 });
 
-// packages/server/tw/ssr/index.ts
-import { readFileSync as readFileSync16, writeFileSync as writeFileSync9, existsSync as existsSync23, mkdirSync as mkdirSync7 } from "node:fs";
+// ../../packages/server/tw/ssr/index.ts
+import { readFileSync as readFileSync18, writeFileSync as writeFileSync9, existsSync as existsSync24, mkdirSync as mkdirSync7 } from "node:fs";
 import { createHash as createHash6 } from "node:crypto";
-import { join as join27 } from "node:path";
+import { join as join28 } from "node:path";
 import { existsSync as existsSyncSync } from "node:fs";
 function escapeHtml3(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -62851,9 +63368,9 @@ function getCachedSSR(pathname) {
   if (mem && mem.expires > Date.now()) {
     return { html: mem.html, etag: mem.etag };
   }
-  const diskPath = join27(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
+  const diskPath = join28(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
   if (existsSyncSync(diskPath)) {
-    const content = readFileSync16(diskPath, "utf-8");
+    const content = readFileSync18(diskPath, "utf-8");
     const etag = createHash6("sha256").update(content).digest("hex").slice(0, 16);
     _ssrCache.set(pathname, { html: content, etag, expires: Date.now() + 6e4 });
     return { html: content, etag };
@@ -62865,7 +63382,7 @@ function setCachedSSR(pathname, html) {
   _ssrCache.set(pathname, { html, etag, expires: Date.now() + 6e4 });
   try {
     if (!existsSyncSync(_diskCacheDir)) mkdirSync7(_diskCacheDir, { recursive: true });
-    const diskPath = join27(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
+    const diskPath = join28(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
     writeFileSync9(diskPath, html);
   } catch {
   }
@@ -62895,7 +63412,7 @@ function generatePreloadHints(assets) {
 }
 var SSRRenderer, _ssrCache, _diskCacheDir;
 var init_ssr = __esm({
-  "packages/server/tw/ssr/index.ts"() {
+  "../../packages/server/tw/ssr/index.ts"() {
     init_fs_compat();
     init_tw();
     SSRRenderer = class {
@@ -62969,9 +63486,9 @@ var init_ssr = __esm({
           }
         }
         const filePath = this.resolveRoute(pathname);
-        if (!filePath || !existsSync23(filePath)) return null;
+        if (!filePath || !existsSync24(filePath)) return null;
         try {
-          const source = readFileSync16(filePath, "utf-8");
+          const source = readFileSync18(filePath, "utf-8");
           return {
             html: `<html><body>SSR sync not available</body></html>`,
             css: "",
@@ -63005,52 +63522,52 @@ var init_ssr = __esm({
         const segments = pathname.split("/").filter(Boolean);
         let currentDir = this.pagesDir;
         if (segments.length === 0) {
-          const pagePath = join27(this.pagesDir, "page.tw");
-          if (existsSync23(pagePath)) return pagePath;
-          const indexPath = join27(this.pagesDir, "index.tw");
-          if (existsSync23(indexPath)) return indexPath;
+          const pagePath = join28(this.pagesDir, "page.tw");
+          if (existsSync24(pagePath)) return pagePath;
+          const indexPath = join28(this.pagesDir, "index.tw");
+          if (existsSync24(indexPath)) return indexPath;
           return null;
         }
         for (let i = 0; i < segments.length; i++) {
           const seg = segments[i];
           const isLast = i === segments.length - 1;
-          const entries = existsSync23(currentDir) ? __require("node:fs").readdirSync(currentDir) : [];
+          const entries = existsSync24(currentDir) ? __require("node:fs").readdirSync(currentDir) : [];
           if (isLast) {
-            const exactPath = join27(currentDir, seg + ".tw");
-            if (existsSync23(exactPath)) return exactPath;
-            const dirPage = join27(currentDir, seg, "page.tw");
-            if (existsSync23(dirPage)) return dirPage;
+            const exactPath = join28(currentDir, seg + ".tw");
+            if (existsSync24(exactPath)) return exactPath;
+            const dirPage = join28(currentDir, seg, "page.tw");
+            if (existsSync24(dirPage)) return dirPage;
             const paramFile = entries.find((e) => e.match(/^\[([^\]]+)\]\.tw$/));
-            if (paramFile) return join27(currentDir, paramFile);
+            if (paramFile) return join28(currentDir, paramFile);
             const paramDir = entries.find((e) => e.match(/^\[([^\]]+)\]$/));
             if (paramDir) {
-              const p = join27(currentDir, paramDir, "page.tw");
-              if (existsSync23(p)) return p;
-              const pIdx = join27(currentDir, paramDir, "index.tw");
-              if (existsSync23(pIdx)) return pIdx;
+              const p = join28(currentDir, paramDir, "page.tw");
+              if (existsSync24(p)) return p;
+              const pIdx = join28(currentDir, paramDir, "index.tw");
+              if (existsSync24(pIdx)) return pIdx;
             }
-            const idx = join27(currentDir, seg, "index.tw");
-            if (existsSync23(idx)) return idx;
+            const idx = join28(currentDir, seg, "index.tw");
+            if (existsSync24(idx)) return idx;
             return null;
           }
-          const dirPath = join27(currentDir, seg);
-          if (existsSync23(dirPath) && __require("node:fs").statSync(dirPath).isDirectory()) {
+          const dirPath = join28(currentDir, seg);
+          if (existsSync24(dirPath) && __require("node:fs").statSync(dirPath).isDirectory()) {
             currentDir = dirPath;
           } else {
             const paramDir = entries.find((e) => e.match(/^\[([^\]]+)\]$/));
             if (!paramDir) return null;
-            currentDir = join27(currentDir, paramDir);
+            currentDir = join28(currentDir, paramDir);
           }
         }
         return null;
       }
     };
     _ssrCache = /* @__PURE__ */ new Map();
-    _diskCacheDir = join27(process.cwd(), ".tw", "ssr-cache");
+    _diskCacheDir = join28(process.cwd(), ".tw", "ssr-cache");
   }
 });
 
-// packages/server/tw/edge.ts
+// ../../packages/server/tw/edge.ts
 function createEdgeHandler(config) {
   const cache2 = /* @__PURE__ */ new Map();
   return async function handle(request) {
@@ -63148,11 +63665,11 @@ function createDenoHandler(config) {
   };
 }
 var init_edge = __esm({
-  "packages/server/tw/edge.ts"() {
+  "../../packages/server/tw/edge.ts"() {
   }
 });
 
-// packages/server/tw/font.ts
+// ../../packages/server/tw/font.ts
 function optimizeFont(config) {
   const display = config.display ?? "swap";
   const fallback = config.fallback ?? ["system-ui", "sans-serif"];
@@ -63239,11 +63756,11 @@ function getFallbackMetrics(family) {
   return metrics[family.toLowerCase()] ?? { ascent: 1854, descent: -434, lineGap: 0, unitsPerEm: 2048, capHeight: 1491, xHeight: 1092 };
 }
 var init_font = __esm({
-  "packages/server/tw/font.ts"() {
+  "../../packages/server/tw/font.ts"() {
   }
 });
 
-// packages/server/tw/image.ts
+// ../../packages/server/tw/image.ts
 function optimizeImage(src, options, config = DEFAULT_IMAGE_CONFIG2) {
   const width = options.width ?? 0;
   const height = options.height ?? 0;
@@ -63299,7 +63816,7 @@ function imgTag(opt, alt = "") {
 }
 var DEFAULT_IMAGE_CONFIG2;
 var init_image = __esm({
-  "packages/server/tw/image.ts"() {
+  "../../packages/server/tw/image.ts"() {
     DEFAULT_IMAGE_CONFIG2 = {
       sourceDir: "./public",
       outputDir: "./.tw/img",
@@ -63313,7 +63830,7 @@ var init_image = __esm({
   }
 });
 
-// packages/server/tw/security-headers.ts
+// ../../packages/server/tw/security-headers.ts
 import { createHash as createHash7 } from "node:crypto";
 function generateNonce2(length = 32) {
   const bytes = new Uint8Array(length);
@@ -63440,7 +63957,7 @@ function createProdCSP() {
 }
 var DEFAULT_CSP, DEFAULT_OPTIONS5, nonceCounter;
 var init_security_headers2 = __esm({
-  "packages/server/tw/security-headers.ts"() {
+  "../../packages/server/tw/security-headers.ts"() {
     DEFAULT_CSP = {
       "default-src": ["'self'"],
       "script-src": ["'self'"],
@@ -63477,7 +63994,7 @@ var init_security_headers2 = __esm({
   }
 });
 
-// packages/server/tw/i18n-runtime.ts
+// ../../packages/server/tw/i18n-runtime.ts
 function interpolate6(value, vars) {
   if (!vars) return value;
   let out = value;
@@ -63569,11 +64086,11 @@ function createI18n(config) {
   return instance;
 }
 var init_i18n_runtime = __esm({
-  "packages/server/tw/i18n-runtime.ts"() {
+  "../../packages/server/tw/i18n-runtime.ts"() {
   }
 });
 
-// packages/server/tw/plugin-host.ts
+// ../../packages/server/tw/plugin-host.ts
 function createPluginHost(opts = {}) {
   const dev = opts.dev ?? false;
   const log = opts.log ?? ((m) => console.log(m));
@@ -63640,14 +64157,15 @@ function createPluginHost(opts = {}) {
       initialised = false;
     }
   };
+  void initialised;
   return host;
 }
 var init_plugin_host = __esm({
-  "packages/server/tw/plugin-host.ts"() {
+  "../../packages/server/tw/plugin-host.ts"() {
   }
 });
 
-// packages/server/tw/db-runtime.ts
+// ../../packages/server/tw/db-runtime.ts
 async function createSqlAdapter(opts = {}) {
   let db = null;
   try {
@@ -63824,11 +64342,11 @@ async function createDb(config = {}) {
   return { adapter, sql, store: sql, close: () => sql.close() };
 }
 var init_db_runtime = __esm({
-  "packages/server/tw/db-runtime.ts"() {
+  "../../packages/server/tw/db-runtime.ts"() {
   }
 });
 
-// packages/server/tw/image-loader.ts
+// ../../packages/server/tw/image-loader.ts
 function isAllowedSource(src, allowHosts = []) {
   if (!/^https?:\/\//i.test(src)) return true;
   let host;
@@ -63911,11 +64429,11 @@ function createImageLoader(config = {}) {
   };
 }
 var init_image_loader = __esm({
-  "packages/server/tw/image-loader.ts"() {
+  "../../packages/server/tw/image-loader.ts"() {
   }
 });
 
-// packages/server/tw/edge-runtime.ts
+// ../../packages/server/tw/edge-runtime.ts
 var edge_runtime_exports = {};
 __export(edge_runtime_exports, {
   EDGE_BLOCKED_GLOBALS: () => EDGE_BLOCKED_GLOBALS,
@@ -64023,7 +64541,7 @@ function createEdgeAdapter(handler, limits = {}) {
 }
 var EDGE_BLOCKED_GLOBALS, chain;
 var init_edge_runtime = __esm({
-  "packages/server/tw/edge-runtime.ts"() {
+  "../../packages/server/tw/edge-runtime.ts"() {
     EDGE_BLOCKED_GLOBALS = [
       "process",
       "require",
@@ -64039,7 +64557,7 @@ var init_edge_runtime = __esm({
   }
 });
 
-// packages/server/tw/data-runtime.ts
+// ../../packages/server/tw/data-runtime.ts
 function tokenize3(src) {
   const out = [];
   const re = /([A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|"[^"]*"|\$[A-Za-z_][A-Za-z0-9_]*|[{}\[\]():,!])/g;
@@ -64207,11 +64725,11 @@ function createTrpcRouter(procedures) {
   };
 }
 var init_data_runtime = __esm({
-  "packages/server/tw/data-runtime.ts"() {
+  "../../packages/server/tw/data-runtime.ts"() {
   }
 });
 
-// packages/server/tw/auth-runtime.ts
+// ../../packages/server/tw/auth-runtime.ts
 function readCookie2(request, name) {
   const header = request?.headers?.get?.("cookie") ?? request?.headers?.cookie ?? "";
   for (const part of String(header).split(";")) {
@@ -64329,11 +64847,11 @@ function createAuth(config = {}) {
   };
 }
 var init_auth_runtime = __esm({
-  "packages/server/tw/auth-runtime.ts"() {
+  "../../packages/server/tw/auth-runtime.ts"() {
   }
 });
 
-// packages/server/tw/index.ts
+// ../../packages/server/tw/index.ts
 var tw_exports6 = {};
 __export(tw_exports6, {
   BodyParser: () => BodyParser,
@@ -64517,6 +65035,7 @@ __export(tw_exports6, {
   scanRouteTree: () => scanRouteTree,
   scanRoutes: () => scanRouteTree,
   securityHeadersMiddleware: () => securityHeadersMiddleware2,
+  serveScheme: () => serveScheme,
   sessionMiddleware: () => sessionMiddleware,
   setCachedSSR: () => setCachedSSR,
   setDraftSecret: () => setDraftSecret,
@@ -64547,8 +65066,8 @@ __export(tw_exports6, {
   waitUntil: () => waitUntil,
   wwwRedirect: () => wwwRedirect
 });
-import { join as join28 } from "node:path";
-import { existsSync as existsSync24, readFileSync as readFileSync17 } from "node:fs";
+import { join as join29 } from "node:path";
+import { existsSync as existsSync25, readFileSync as readFileSync19 } from "node:fs";
 function normalizePathname(p) {
   return p.replace(/\/{2,}/g, "/");
 }
@@ -64589,9 +65108,12 @@ function applyRewrites(rewrites, pathname) {
   }
   return null;
 }
+function serveScheme(ssl) {
+  return ssl?.cert && ssl?.key ? "https" : "http";
+}
 var TWServer;
 var init_tw10 = __esm({
-  "packages/server/tw/index.ts"() {
+  "../../packages/server/tw/index.ts"() {
     init_tw();
     init_tw2();
     init_i18n();
@@ -64840,12 +65362,12 @@ var init_tw10 = __esm({
           } catch {
           }
         }
-        const staticDir = this.options.staticDir ?? join28(options.rootDir, ".tw");
-        if (existsSync24(staticDir)) {
+        const staticDir = this.options.staticDir ?? join29(options.rootDir, ".tw");
+        if (existsSync25(staticDir)) {
           try {
-            const manifestPath = join28(staticDir, "routes.json");
-            if (existsSync24(manifestPath)) {
-              const manifest = JSON.parse(readFileSync17(manifestPath, "utf-8"));
+            const manifestPath = join29(staticDir, "routes.json");
+            if (existsSync25(manifestPath)) {
+              const manifest = JSON.parse(readFileSync19(manifestPath, "utf-8"));
               for (const [route, secs] of Object.entries(manifest)) {
                 this.isrRoutes.set(route, secs);
               }
@@ -64862,8 +65384,8 @@ var init_tw10 = __esm({
             spa: false
           });
         }
-        const homeDir = this.options.pagesDir ?? join28(options.rootDir, "home");
-        if (existsSync24(homeDir)) {
+        const homeDir = this.options.pagesDir ?? join29(options.rootDir, "home");
+        if (existsSync25(homeDir)) {
           this.ssr = new SSRRenderer({ pagesDir: homeDir, enableCache: true, cacheTTL: 6e4 });
         }
       }
@@ -64902,19 +65424,19 @@ var init_tw10 = __esm({
       }
       // Load routes from home directory
       loadRoutes(pagesDir) {
-        const dir = pagesDir ?? join28(this.options.rootDir, "home");
+        const dir = pagesDir ?? join29(this.options.rootDir, "home");
         this.router.loadFromDir(dir);
         return this;
       }
       // Load root-level middleware.twm file
       middlewarePath = null;
       loadMiddleware() {
-        const middlewarePath = join28(this.options.rootDir, "middleware.twm");
-        if (existsSync24(middlewarePath)) {
+        const middlewarePath = join29(this.options.rootDir, "middleware.twm");
+        if (existsSync25(middlewarePath)) {
           this.middlewarePath = middlewarePath;
           console.log("  Middleware: middleware.twm loaded");
           try {
-            const src = readFileSync17(middlewarePath, "utf-8");
+            const src = readFileSync19(middlewarePath, "utf-8");
             const rules = parseRules(src, "middleware.twm");
             for (const r of rules) {
               const conds = [];
@@ -64979,7 +65501,13 @@ var init_tw10 = __esm({
                 open: (ws) => {
                   try {
                     const u = new URL(ws.data?.url ?? "http://localhost/_tw/ws");
-                    ws.data.signalClient = attachSignalSocket(ws, u);
+                    const wsCfg = this.options.config?.signalStream;
+                    ws.data.signalClient = attachSignalSocket(
+                      ws,
+                      u,
+                      this.options.staticDir ?? join29(this.options.rootDir, ".tw"),
+                      typeof wsCfg?.guard === "function" ? wsCfg.guard : void 0
+                    );
                   } catch {
                   }
                 },
@@ -65024,6 +65552,13 @@ var init_tw10 = __esm({
 `);
           throw lastErr ?? new Error("could not start server");
         }
+        if (bound?.ready) {
+          try {
+            await bound.ready;
+          } catch {
+            process.exit(1);
+          }
+        }
         this.server = bound;
         this.options.port = port;
         this.isRunning = true;
@@ -65039,7 +65574,7 @@ var init_tw10 = __esm({
         } catch {
         }
         console.log(`
-  TW Server running at ${tlsOpt ? "https" : "http"}://${host}:${port}
+  TW Server running at ${serveScheme(this.options.ssl)}://${host}:${port}
 `);
         try {
           await this.pluginManager?.runHook?.("server:start", { host, port, rootDir: this.options.rootDir });
@@ -65366,7 +65901,11 @@ var init_tw10 = __esm({
        */
       handleSignalStream(request, url) {
         const cfg = this.options.config?.signalStream;
-        return createSignalStream(request, url, cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : void 0);
+        return createSignalStream(request, url, {
+          ...cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : {},
+          staticDir: this.options.staticDir ?? join29(this.options.rootDir, ".tw"),
+          ...typeof cfg?.guard === "function" ? { guard: cfg.guard } : {}
+        });
       }
       async handleClientSignalWrite(request) {
         const cfg = this.options.config?.signalStream;
@@ -65404,8 +65943,8 @@ var init_tw10 = __esm({
         if (!boundaryId || !/^[A-Za-z0-9_-]+$/.test(boundaryId)) {
           return new Response("Bad Request", { status: 400 });
         }
-        const homeDir = join28(this.options.rootDir, "home");
-        if (!existsSync24(homeDir)) return new Response("Not Found", { status: 404 });
+        const homeDir = join29(this.options.rootDir, "home");
+        if (!existsSync25(homeDir)) return new Response("Not Found", { status: 404 });
         try {
           const { createRenderPipeline: createRenderPipeline2 } = await Promise.resolve().then(() => (init_routing2(), routing_exports));
           if (!this.renderPipeline) {
@@ -65529,7 +66068,11 @@ var init_tw10 = __esm({
           return this.handleSignalStream(request, url);
         }
         if (pathname === "/_tw/poll") {
-          return createSignalLongPoll(request, url);
+          const lpCfg = this.options.config?.signalStream;
+          return createSignalLongPoll(request, url, {
+            staticDir: this.options.staticDir ?? join29(this.options.rootDir, ".tw"),
+            ...typeof lpCfg?.guard === "function" ? { guard: lpCfg.guard } : {}
+          });
         }
         if (pathname === "/_tw/signal" && method === "POST") {
           return this.handleClientSignalWrite(request);
@@ -65553,8 +66096,8 @@ var init_tw10 = __esm({
         if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/api.")) {
           try {
             const { createRenderPipeline: createRenderPipeline2 } = await Promise.resolve().then(() => (init_routing2(), routing_exports));
-            const homeDir = join28(this.options.rootDir, "home");
-            if (existsSync24(homeDir)) {
+            const homeDir = join29(this.options.rootDir, "home");
+            if (existsSync25(homeDir)) {
               const pipeline = createRenderPipeline2({
                 rootDir: this.options.rootDir,
                 homeDir,
@@ -65613,8 +66156,8 @@ ${err2.stack ?? ""}`));
           if (!ext || !["js", "css", "png", "jpg", "jpeg", "gif", "svg", "woff", "woff2", "ttf", "ico", "webp", "avif", "mp4", "webm"].includes(ext)) {
             try {
               const { createRenderPipeline: createRenderPipeline2, setActivePipeline: setActivePipeline2 } = await Promise.resolve().then(() => (init_routing2(), routing_exports));
-              const homeDir = join28(this.options.rootDir, "home");
-              if (existsSync24(homeDir)) {
+              const homeDir = join29(this.options.rootDir, "home");
+              if (existsSync25(homeDir)) {
                 if (!this.renderPipeline) {
                   this.renderPipeline = createRenderPipeline2({
                     rootDir: this.options.rootDir,
@@ -65732,7 +66275,7 @@ ${err2.stack ?? ""}`));
   }
 });
 
-// packages/runtime/tw/dependency-graph.ts
+// ../../packages/runtime/tw/dependency-graph.ts
 function flushPendingSubs() {
   if (isFlushing || !pendingSubs) return;
   isFlushing = true;
@@ -65781,7 +66324,7 @@ function batch(fn) {
 }
 function signal(value, equals) {
   const impl = new SignalImpl(value, equals);
-  const getter = () => impl.get();
+  const getter = (() => impl.get());
   getter.set = (v) => impl.set(v);
   getter.update = (fn) => impl.update(fn);
   getter.peek = () => impl.peek();
@@ -65789,7 +66332,7 @@ function signal(value, equals) {
 }
 function computed(fn, equals) {
   const impl = new ComputedImpl(fn, equals);
-  const getter = () => impl.get();
+  const getter = (() => impl.get());
   getter.set = (v) => impl.set(v);
   getter.update = (fn2) => impl.update(fn2);
   getter.peek = () => impl.peek();
@@ -65952,7 +66495,7 @@ function createScope3() {
 }
 var currentEffect, batchDepth, batchedEffects, pendingSubs, isFlushing, SignalImpl, ComputedImpl, watchEffect, currentCleanup, ReactiveScope;
 var init_dependency_graph = __esm({
-  "packages/runtime/tw/dependency-graph.ts"() {
+  "../../packages/runtime/tw/dependency-graph.ts"() {
     currentEffect = null;
     batchDepth = 0;
     batchedEffects = /* @__PURE__ */ new Set();
@@ -66100,7 +66643,7 @@ var init_dependency_graph = __esm({
   }
 });
 
-// packages/runtime/tw/animation-frame.ts
+// ../../packages/runtime/tw/animation-frame.ts
 function getAnimationLoop() {
   if (!globalAnimLoop) globalAnimLoop = new AnimationLoop();
   return globalAnimLoop;
@@ -66176,7 +66719,7 @@ function animateProperty(obj2, property, from, to, duration, options) {
 }
 var easings, AnimationLoop, globalAnimLoop;
 var init_animation_frame = __esm({
-  "packages/runtime/tw/animation-frame.ts"() {
+  "../../packages/runtime/tw/animation-frame.ts"() {
     easings = {
       linear: (t3) => t3,
       easeInQuad: (t3) => t3 * t3,
@@ -66405,7 +66948,7 @@ var init_animation_frame = __esm({
   }
 });
 
-// packages/runtime/tw/async-components.ts
+// ../../packages/runtime/tw/async-components.ts
 function defineAsyncComponent(options) {
   const loader = new AsyncComponentLoader(options);
   const factory = () => {
@@ -66440,7 +66983,7 @@ async function withSuspense(fallback, fn) {
 }
 var AsyncComponentLoader, asyncLoaders, SuspenseManager, globalSuspenseManager;
 var init_async_components = __esm({
-  "packages/runtime/tw/async-components.ts"() {
+  "../../packages/runtime/tw/async-components.ts"() {
     AsyncComponentLoader = class {
       _timeoutTimer = null;
       options;
@@ -66564,6 +67107,7 @@ var init_async_components = __esm({
         });
         this.boundaries.push(boundary);
         this.currentBoundary = boundary;
+        void promise;
         return boundary;
       }
       /**
@@ -66616,7 +67160,7 @@ var init_async_components = __esm({
   }
 });
 
-// packages/runtime/tw/cache-manager.ts
+// ../../packages/runtime/tw/cache-manager.ts
 function getCacheManager() {
   if (!globalCacheManager) globalCacheManager = new CacheManager();
   return globalCacheManager;
@@ -66641,7 +67185,7 @@ function cacheStats() {
 }
 var MemoryCache2, PersistentCache, CacheManager, globalCacheManager;
 var init_cache_manager = __esm({
-  "packages/runtime/tw/cache-manager.ts"() {
+  "../../packages/runtime/tw/cache-manager.ts"() {
     MemoryCache2 = class {
       cache = /* @__PURE__ */ new Map();
       maxSize;
@@ -66914,7 +67458,7 @@ var init_cache_manager = __esm({
   }
 });
 
-// packages/runtime/tw/clipboard-utils.ts
+// ../../packages/runtime/tw/clipboard-utils.ts
 function getClipboardManager() {
   if (!globalClipboard) globalClipboard = new ClipboardManager();
   return globalClipboard;
@@ -66936,7 +67480,7 @@ async function pasteFromClipboard() {
 }
 var ClipboardManager, globalClipboard;
 var init_clipboard_utils = __esm({
-  "packages/runtime/tw/clipboard-utils.ts"() {
+  "../../packages/runtime/tw/clipboard-utils.ts"() {
     ClipboardManager = class {
       isSupported = false;
       constructor() {
@@ -67095,7 +67639,7 @@ var init_clipboard_utils = __esm({
   }
 });
 
-// packages/runtime/tw/performance/metrics.ts
+// ../../packages/runtime/tw/performance/metrics.ts
 function getRating(value, thresholds) {
   if (value <= thresholds.good) return "good";
   if (value <= thresholds.poor) return "needs-improvement";
@@ -67243,7 +67787,7 @@ function observeAllVitals(callback) {
 }
 var LCP_THRESHOLDS, FID_THRESHOLDS, CLS_THRESHOLDS, INP_THRESHOLDS, TTFB_THRESHOLDS, FCP_THRESHOLDS, clsValue, sessionValue, sessionEntries;
 var init_metrics = __esm({
-  "packages/runtime/tw/performance/metrics.ts"() {
+  "../../packages/runtime/tw/performance/metrics.ts"() {
     LCP_THRESHOLDS = { good: 2500, poor: 4e3 };
     FID_THRESHOLDS = { good: 100, poor: 300 };
     CLS_THRESHOLDS = { good: 0.1, poor: 0.25 };
@@ -67256,7 +67800,7 @@ var init_metrics = __esm({
   }
 });
 
-// packages/runtime/tw/hooks.ts
+// ../../packages/runtime/tw/hooks.ts
 function stateFor(instance) {
   let st = states.get(instance);
   if (!st) {
@@ -67376,13 +67920,13 @@ function sameDeps(a, b) {
 }
 var states, current;
 var init_hooks2 = __esm({
-  "packages/runtime/tw/hooks.ts"() {
+  "../../packages/runtime/tw/hooks.ts"() {
     states = /* @__PURE__ */ new WeakMap();
     current = null;
   }
 });
 
-// packages/runtime/tw/ssr-streaming.ts
+// ../../packages/runtime/tw/ssr-streaming.ts
 function toUint8(chunk) {
   return encoder.encode(chunk);
 }
@@ -67550,6 +68094,7 @@ function renderToReadableStream(node, options = {}) {
       }
     },
     cancel(reason) {
+      void reason;
     }
   });
 }
@@ -67559,14 +68104,14 @@ async function renderStreamToString(node, options = {}) {
 }
 var encoder;
 var init_ssr_streaming = __esm({
-  "packages/runtime/tw/ssr-streaming.ts"() {
+  "../../packages/runtime/tw/ssr-streaming.ts"() {
     init_render();
     init_render();
     encoder = new TextEncoder();
   }
 });
 
-// packages/runtime/tw/vdom.ts
+// ../../packages/runtime/tw/vdom.ts
 function nextId() {
   return ++_vnodeId;
 }
@@ -67753,13 +68298,13 @@ function markVNode(vnode) {
 }
 var _vnodeId, VNODE_SYMBOL;
 var init_vdom2 = __esm({
-  "packages/runtime/tw/vdom.ts"() {
+  "../../packages/runtime/tw/vdom.ts"() {
     _vnodeId = 0;
-    VNODE_SYMBOL = Symbol("vnode");
+    VNODE_SYMBOL = /* @__PURE__ */ Symbol("vnode");
   }
 });
 
-// packages/runtime/tw/render.ts
+// ../../packages/runtime/tw/render.ts
 function escapeHtml4(value) {
   const str2 = value == null ? "" : String(value);
   return str2.replace(/[&<>"'`]/g, (ch) => ATTR_ESCAPE_MAP[ch] ?? ch);
@@ -67902,7 +68447,7 @@ function renderToStreamAsync(node) {
 }
 var VOID_ELEMENTS, TEXT_ESCAPE_MAP, ATTR_ESCAPE_MAP, UNITLESS, INTERNAL_PROP_RE;
 var init_render = __esm({
-  "packages/runtime/tw/render.ts"() {
+  "../../packages/runtime/tw/render.ts"() {
     init_ssr_streaming();
     init_vdom2();
     init_ssr_streaming();
@@ -67955,7 +68500,7 @@ var init_render = __esm({
   }
 });
 
-// packages/runtime/tw/component.ts
+// ../../packages/runtime/tw/component.ts
 function defineComponent(options) {
   const factory = (props) => {
     class OptionsComponent extends TWComponent {
@@ -68123,7 +68668,7 @@ function shallowEqual(a, b) {
   return true;
 }
 function memo(component, compare2 = shallowEqual) {
-  const memoized = (props) => {
+  const memoized = ((props) => {
     if (memoized._lastProps !== void 0 && memoized._lastResult !== void 0 && compare2(memoized._lastProps, props)) {
       return memoized._lastResult;
     }
@@ -68131,7 +68676,7 @@ function memo(component, compare2 = shallowEqual) {
     memoized._lastProps = props;
     memoized._lastResult = result;
     return result;
-  };
+  });
   memoized._wrapped = component;
   memoized._compare = compare2;
   return memoized;
@@ -68160,7 +68705,7 @@ function h2(tag2, props, ...children) {
 }
 var TWComponent, scopeStack, ErrorBoundary, Suspense, Fragment;
 var init_component = __esm({
-  "packages/runtime/tw/component.ts"() {
+  "../../packages/runtime/tw/component.ts"() {
     init_hooks2();
     init_render();
     TWComponent = class {
@@ -68265,7 +68810,7 @@ var init_component = __esm({
   }
 });
 
-// packages/runtime/tw/context.ts
+// ../../packages/runtime/tw/context.ts
 function useContext(context) {
   for (let i = contextStack.length - 1; i >= 0; i--) {
     const layer = contextStack[i];
@@ -68335,14 +68880,14 @@ function clearAllContexts() {
 }
 var contextRegistry, contextStack;
 var init_context = __esm({
-  "packages/runtime/tw/context.ts"() {
+  "../../packages/runtime/tw/context.ts"() {
     init_dependency_graph();
     contextRegistry = /* @__PURE__ */ new Map();
     contextStack = [];
   }
 });
 
-// packages/runtime/tw/debug-utils.ts
+// ../../packages/runtime/tw/debug-utils.ts
 function getDebugger() {
   if (!globalDebugger) globalDebugger = new Debugger();
   return globalDebugger;
@@ -68379,7 +68924,7 @@ function inspectObject(obj2, depth) {
 }
 var LEVEL_PRIORITY, COLORS, RESET, Debugger, TaggedLogger, globalDebugger;
 var init_debug_utils = __esm({
-  "packages/runtime/tw/debug-utils.ts"() {
+  "../../packages/runtime/tw/debug-utils.ts"() {
     LEVEL_PRIORITY = {
       trace: 0,
       debug: 1,
@@ -68767,7 +69312,7 @@ var init_debug_utils = __esm({
   }
 });
 
-// packages/runtime/tw/devtools.ts
+// ../../packages/runtime/tw/devtools.ts
 function getDevTools() {
   if (!globalDevTools) globalDevTools = new TWDevTools();
   return globalDevTools;
@@ -68783,7 +69328,7 @@ function isDevToolsEnabled() {
 }
 var TWDevTools, globalDevTools;
 var init_devtools = __esm({
-  "packages/runtime/tw/devtools.ts"() {
+  "../../packages/runtime/tw/devtools.ts"() {
     TWDevTools = class {
       enabled = false;
       componentTree = /* @__PURE__ */ new Map();
@@ -68913,7 +69458,7 @@ var init_devtools = __esm({
   }
 });
 
-// packages/runtime/tw/diff.ts
+// ../../packages/runtime/tw/diff.ts
 function diffTextNode(oldNode, newText) {
   if (oldNode.text === newText) return null;
   return { kind: "text", text: newText };
@@ -69230,7 +69775,7 @@ function removeAllEventListeners(vnode) {
 }
 var HTML_ESCAPE_MAP, HTML_ESCAPE_REGEX, EVENT_HANDLERS_KEY, _detachedDiffEl;
 var init_diff = __esm({
-  "packages/runtime/tw/diff.ts"() {
+  "../../packages/runtime/tw/diff.ts"() {
     init_vdom2();
     HTML_ESCAPE_MAP = {
       // These four mapped to THEMSELVES, so a <script> tag passed through
@@ -69247,7 +69792,7 @@ var init_diff = __esm({
   }
 });
 
-// packages/runtime/tw/diff-optimized.ts
+// ../../packages/runtime/tw/diff-optimized.ts
 function diffKeyed(oldChildren, newChildren, _options) {
   const oldLen = oldChildren.length;
   const newLen = newChildren.length;
@@ -69408,7 +69953,7 @@ function generateKeyedPatches(oldChildren, newChildren) {
 }
 var KEYED_OP_KIND, DEFAULT_POOL_CONFIG, VNodePool, globalPool;
 var init_diff_optimized = __esm({
-  "packages/runtime/tw/diff-optimized.ts"() {
+  "../../packages/runtime/tw/diff-optimized.ts"() {
     init_vdom2();
     init_diff();
     KEYED_OP_KIND = {
@@ -69488,13 +70033,13 @@ var init_diff_optimized = __esm({
   }
 });
 
-// packages/runtime/tw/diff-engine.ts
+// ../../packages/runtime/tw/diff-engine.ts
 function createDiffEngine(domOps) {
   return new DiffEngine(domOps);
 }
 var defaultDOMOps, DiffEngine;
 var init_diff_engine = __esm({
-  "packages/runtime/tw/diff-engine.ts"() {
+  "../../packages/runtime/tw/diff-engine.ts"() {
     init_vdom2();
     init_diff();
     init_diff_optimized();
@@ -70082,7 +70627,7 @@ var init_diff_engine = __esm({
   }
 });
 
-// packages/runtime/tw/directives.ts
+// ../../packages/runtime/tw/directives.ts
 function getDirectiveRegistry() {
   return globalRegistry;
 }
@@ -70105,7 +70650,7 @@ function registerBuiltinDirectives() {
 }
 var DirectiveRegistry, globalRegistry, focusDirective, intersectionDirective, clickOutsideDirective, resizeDirective, mutationDirective, clipboardDirective, debounceDirective, longpressDirective, lazyDirective;
 var init_directives2 = __esm({
-  "packages/runtime/tw/directives.ts"() {
+  "../../packages/runtime/tw/directives.ts"() {
     DirectiveRegistry = class {
       directives = /* @__PURE__ */ new Map();
       instances = /* @__PURE__ */ new Map();
@@ -70364,7 +70909,7 @@ var init_directives2 = __esm({
   }
 });
 
-// packages/runtime/tw/dom-utils.ts
+// ../../packages/runtime/tw/dom-utils.ts
 function addClass(el, ...classes) {
   el.classList.add(...classes);
 }
@@ -70540,14 +71085,14 @@ function getScrollParent(el) {
 }
 var readQueue, writeQueue, isScheduled;
 var init_dom_utils = __esm({
-  "packages/runtime/tw/dom-utils.ts"() {
+  "../../packages/runtime/tw/dom-utils.ts"() {
     readQueue = [];
     writeQueue = [];
     isScheduled = false;
   }
 });
 
-// packages/runtime/tw/drag-drop.ts
+// ../../packages/runtime/tw/drag-drop.ts
 function makeDraggable(element, options) {
   return new DraggableManager(element, options);
 }
@@ -70556,7 +71101,7 @@ function makeSortable(container, options) {
 }
 var DraggableManager, SortableManager;
 var init_drag_drop = __esm({
-  "packages/runtime/tw/drag-drop.ts"() {
+  "../../packages/runtime/tw/drag-drop.ts"() {
     DraggableManager = class {
       element;
       options;
@@ -70861,7 +71406,7 @@ var init_drag_drop = __esm({
   }
 });
 
-// packages/runtime/tw/error-recovery.ts
+// ../../packages/runtime/tw/error-recovery.ts
 function getErrorRecovery() {
   if (!globalErrorRecovery) globalErrorRecovery = new ErrorRecoveryManager();
   return globalErrorRecovery;
@@ -70904,7 +71449,7 @@ function createErrorBoundary(fallback, onError) {
 }
 var ErrorRecoveryManager, globalErrorRecovery;
 var init_error_recovery2 = __esm({
-  "packages/runtime/tw/error-recovery.ts"() {
+  "../../packages/runtime/tw/error-recovery.ts"() {
     ErrorRecoveryManager = class {
       instances = /* @__PURE__ */ new Map();
       errorLog = [];
@@ -71054,7 +71599,7 @@ var init_error_recovery2 = __esm({
   }
 });
 
-// packages/runtime/tw/event-bus.ts
+// ../../packages/runtime/tw/event-bus.ts
 function patternToRegex(pattern) {
   const escaped = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
   return new RegExp(`^${escaped}$`);
@@ -71080,7 +71625,7 @@ function createEventBus() {
 }
 var EventBus, globalEventBus;
 var init_event_bus = __esm({
-  "packages/runtime/tw/event-bus.ts"() {
+  "../../packages/runtime/tw/event-bus.ts"() {
     EventBus = class {
       listeners = /* @__PURE__ */ new Map();
       wildcardListeners = [];
@@ -71104,11 +71649,11 @@ var init_event_bus = __esm({
         if (event.includes("*")) {
           const regex = patternToRegex(event);
           const patternListener = {
-            handler: (data, meta) => {
+            handler: ((data, meta) => {
               if (regex.test(meta.name)) {
                 handler(data, meta.name);
               }
-            },
+            }),
             priority: options.priority ?? 0,
             once: options.once ?? false,
             namespace: options.namespace ?? "default"
@@ -71255,7 +71800,7 @@ var init_event_bus = __esm({
   }
 });
 
-// packages/runtime/tw/event-delegation.ts
+// ../../packages/runtime/tw/event-delegation.ts
 function initEventDelegation(root) {
   if (globalDelegator) {
     globalDelegator.destroy();
@@ -71329,7 +71874,7 @@ function buildSelector(event, handlerId) {
 }
 var EventDelegator, globalDelegator;
 var init_event_delegation = __esm({
-  "packages/runtime/tw/event-delegation.ts"() {
+  "../../packages/runtime/tw/event-delegation.ts"() {
     EventDelegator = class {
       root;
       handlers = /* @__PURE__ */ new Map();
@@ -71508,7 +72053,7 @@ var init_event_delegation = __esm({
   }
 });
 
-// packages/runtime/tw/fetch-utils.ts
+// ../../packages/runtime/tw/fetch-utils.ts
 function getHttpClient() {
   if (!globalHttpClient) globalHttpClient = new HttpClient();
   return globalHttpClient;
@@ -71569,7 +72114,7 @@ async function uploadFile(url, file, options = {}) {
 }
 var HttpClient, globalHttpClient;
 var init_fetch_utils = __esm({
-  "packages/runtime/tw/fetch-utils.ts"() {
+  "../../packages/runtime/tw/fetch-utils.ts"() {
     init_cache_manager();
     HttpClient = class {
       baseURL;
@@ -71792,7 +72337,7 @@ var init_fetch_utils = __esm({
   }
 });
 
-// packages/runtime/tw/focus-trap.ts
+// ../../packages/runtime/tw/focus-trap.ts
 function createFocusTrap(container, options) {
   return new FocusTrap(container, options);
 }
@@ -71819,7 +72364,7 @@ function autoFocus(container, selector) {
 }
 var FocusTrap, FocusStack, globalFocusStack;
 var init_focus_trap = __esm({
-  "packages/runtime/tw/focus-trap.ts"() {
+  "../../packages/runtime/tw/focus-trap.ts"() {
     FocusTrap = class {
       container;
       options;
@@ -72005,7 +72550,7 @@ var init_focus_trap = __esm({
   }
 });
 
-// packages/runtime/tw/form-validation.ts
+// ../../packages/runtime/tw/form-validation.ts
 function createForm(config) {
   return new TWForm(config);
 }
@@ -72014,7 +72559,7 @@ function createFormFromSchema(schema) {
 }
 var validators2, TWForm;
 var init_form_validation = __esm({
-  "packages/runtime/tw/form-validation.ts"() {
+  "../../packages/runtime/tw/form-validation.ts"() {
     init_dependency_graph();
     validators2 = {
       required: (message = "This field is required") => (value) => {
@@ -72353,7 +72898,7 @@ var init_form_validation = __esm({
   }
 });
 
-// packages/runtime/tw/gesture-recognition.ts
+// ../../packages/runtime/tw/gesture-recognition.ts
 function createGestureRecognizer(element, options) {
   return new GestureRecognizer(element, options);
 }
@@ -72382,7 +72927,7 @@ function onPinch(element, handler, options) {
 }
 var GestureRecognizer;
 var init_gesture_recognition = __esm({
-  "packages/runtime/tw/gesture-recognition.ts"() {
+  "../../packages/runtime/tw/gesture-recognition.ts"() {
     GestureRecognizer = class {
       element;
       options;
@@ -72614,7 +73159,7 @@ var init_gesture_recognition = __esm({
   }
 });
 
-// packages/runtime/tw/hydration.ts
+// ../../packages/runtime/tw/hydration.ts
 function findHydrationTargets(root, selector) {
   const list2 = root.querySelectorAll(selector);
   const seen = /* @__PURE__ */ new Set();
@@ -72789,14 +73334,14 @@ function unmarkForHydration(element) {
 }
 var DEFAULT_SELECTOR, HYDRATE_ATTR, mountVNode;
 var init_hydration = __esm({
-  "packages/runtime/tw/hydration.ts"() {
+  "../../packages/runtime/tw/hydration.ts"() {
     DEFAULT_SELECTOR = "[data-tw-hydrate]";
     HYDRATE_ATTR = "data-tw-hydrate";
     mountVNode = null;
   }
 });
 
-// packages/runtime/tw/i18n-runtime.ts
+// ../../packages/runtime/tw/i18n-runtime.ts
 function initI18n(options) {
   globalI18n = new I18n(options);
   return globalI18n;
@@ -72846,7 +73391,7 @@ function useTranslation(key2, params) {
 }
 var I18n, globalI18n;
 var init_i18n_runtime2 = __esm({
-  "packages/runtime/tw/i18n-runtime.ts"() {
+  "../../packages/runtime/tw/i18n-runtime.ts"() {
     init_dependency_graph();
     I18n = class {
       locale;
@@ -73056,7 +73601,7 @@ var init_i18n_runtime2 = __esm({
   }
 });
 
-// packages/runtime/tw/id-generator.ts
+// ../../packages/runtime/tw/id-generator.ts
 function uuid2() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -73214,7 +73759,7 @@ function clearRegisteredIds() {
 }
 var NANO_ALPHABET, NANO_DEFAULT_SIZE, ULID_ALPHABET, ULID_TIME_LEN, ULID_RANDOM_LEN, sequentialCounter, EPOCH, WORKER_ID_BITS, SEQUENCE_BITS, MAX_SEQUENCE, snowflakeWorkerId, snowflakeSequence, snowflakeLastTimestamp, HASH_ALPHABET, usedIds;
 var init_id_generator = __esm({
-  "packages/runtime/tw/id-generator.ts"() {
+  "../../packages/runtime/tw/id-generator.ts"() {
     NANO_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-";
     NANO_DEFAULT_SIZE = 21;
     ULID_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -73233,7 +73778,7 @@ var init_id_generator = __esm({
   }
 });
 
-// packages/runtime/tw/image-optimizer.ts
+// ../../packages/runtime/tw/image-optimizer.ts
 function getImageOptimizer() {
   if (!globalImageOptimizer) globalImageOptimizer = new ImageOptimizer();
   return globalImageOptimizer;
@@ -73249,7 +73794,7 @@ function preloadImage(url) {
 }
 var ImageOptimizer, globalImageOptimizer;
 var init_image_optimizer = __esm({
-  "packages/runtime/tw/image-optimizer.ts"() {
+  "../../packages/runtime/tw/image-optimizer.ts"() {
     ImageOptimizer = class {
       supportedFormats = /* @__PURE__ */ new Set();
       preloadedUrls = /* @__PURE__ */ new Set();
@@ -73440,7 +73985,7 @@ var init_image_optimizer = __esm({
   }
 });
 
-// packages/runtime/tw/intersection-observer.ts
+// ../../packages/runtime/tw/intersection-observer.ts
 function getVisibilityManager() {
   if (!globalVisibilityManager) globalVisibilityManager = new VisibilityManager();
   return globalVisibilityManager;
@@ -73465,7 +74010,7 @@ function getScrollDirection() {
 }
 var VisibilityManager, globalVisibilityManager, ScrollDirectionDetector, globalScrollDetector;
 var init_intersection_observer = __esm({
-  "packages/runtime/tw/intersection-observer.ts"() {
+  "../../packages/runtime/tw/intersection-observer.ts"() {
     init_dependency_graph();
     VisibilityManager = class {
       observers = /* @__PURE__ */ new Map();
@@ -73627,13 +74172,13 @@ var init_intersection_observer = __esm({
   }
 });
 
-// packages/runtime/tw/keep-alive.ts
+// ../../packages/runtime/tw/keep-alive.ts
 function createKeepAlive(options) {
   return new KeepAlive(options);
 }
 var KeepAlive;
 var init_keep_alive = __esm({
-  "packages/runtime/tw/keep-alive.ts"() {
+  "../../packages/runtime/tw/keep-alive.ts"() {
     KeepAlive = class {
       cache = /* @__PURE__ */ new Map();
       options;
@@ -73840,7 +74385,7 @@ var init_keep_alive = __esm({
   }
 });
 
-// packages/runtime/tw/keyboard-shortcuts.ts
+// ../../packages/runtime/tw/keyboard-shortcuts.ts
 function getKeyboardManager() {
   if (!globalKeyboardManager) globalKeyboardManager = new KeyboardShortcutManager();
   return globalKeyboardManager;
@@ -73856,7 +74401,7 @@ function getShortcutHelp() {
 }
 var KeyboardShortcutManager, globalKeyboardManager;
 var init_keyboard_shortcuts = __esm({
-  "packages/runtime/tw/keyboard-shortcuts.ts"() {
+  "../../packages/runtime/tw/keyboard-shortcuts.ts"() {
     KeyboardShortcutManager = class {
       shortcuts = /* @__PURE__ */ new Map();
       sequences = /* @__PURE__ */ new Map();
@@ -74081,7 +74626,7 @@ var init_keyboard_shortcuts = __esm({
   }
 });
 
-// packages/runtime/tw/logger.ts
+// ../../packages/runtime/tw/logger.ts
 function consoleTransport() {
   return (record) => {
     const parts = [];
@@ -74166,7 +74711,7 @@ function createLogger(options) {
 }
 var LEVELS, Logger2, globalLogger;
 var init_logger4 = __esm({
-  "packages/runtime/tw/logger.ts"() {
+  "../../packages/runtime/tw/logger.ts"() {
     LEVELS = {
       trace: 0,
       debug: 1,
@@ -74314,7 +74859,7 @@ var init_logger4 = __esm({
   }
 });
 
-// packages/runtime/tw/media-query.ts
+// ../../packages/runtime/tw/media-query.ts
 function useMediaQuery(query2) {
   const result = signal(false);
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -74438,7 +74983,7 @@ function useConnectionType() {
 }
 var defaultBreakpoints;
 var init_media_query = __esm({
-  "packages/runtime/tw/media-query.ts"() {
+  "../../packages/runtime/tw/media-query.ts"() {
     init_dependency_graph();
     defaultBreakpoints = {
       xs: 0,
@@ -74451,7 +74996,7 @@ var init_media_query = __esm({
   }
 });
 
-// packages/runtime/tw/memory-pool.ts
+// ../../packages/runtime/tw/memory-pool.ts
 function createVNode2() {
   return {
     type: "element",
@@ -74508,7 +75053,7 @@ function destroyMemoryManager() {
 }
 var ObjectPool, vnodePool, DOMElementPool, globalDOMPool, MemoryManager, globalMemoryManager;
 var init_memory_pool = __esm({
-  "packages/runtime/tw/memory-pool.ts"() {
+  "../../packages/runtime/tw/memory-pool.ts"() {
     ObjectPool = class {
       pool = [];
       factory;
@@ -74665,7 +75210,7 @@ var init_memory_pool = __esm({
   }
 });
 
-// packages/runtime/tw/modal-dialog.ts
+// ../../packages/runtime/tw/modal-dialog.ts
 function getModalManager() {
   if (!globalModalManager) globalModalManager = new ModalManager();
   return globalModalManager;
@@ -74690,7 +75235,7 @@ function closeAllModals() {
 }
 var ModalManager, globalModalManager;
 var init_modal_dialog = __esm({
-  "packages/runtime/tw/modal-dialog.ts"() {
+  "../../packages/runtime/tw/modal-dialog.ts"() {
     init_focus_trap();
     ModalManager = class {
       modals = /* @__PURE__ */ new Map();
@@ -74928,7 +75473,7 @@ var init_modal_dialog = __esm({
   }
 });
 
-// packages/runtime/tw/pagination.ts
+// ../../packages/runtime/tw/pagination.ts
 function createPagination(options) {
   return new OffsetPagination(options);
 }
@@ -74937,7 +75482,7 @@ function createCursorPagination(fetchFn, pageSize) {
 }
 var OffsetPagination, CursorPagination;
 var init_pagination = __esm({
-  "packages/runtime/tw/pagination.ts"() {
+  "../../packages/runtime/tw/pagination.ts"() {
     init_dependency_graph();
     OffsetPagination = class {
       currentPage;
@@ -75117,7 +75662,7 @@ var init_pagination = __esm({
   }
 });
 
-// packages/runtime/tw/plugin-system.ts
+// ../../packages/runtime/tw/plugin-system.ts
 function getPluginManager() {
   if (!globalPluginManager) globalPluginManager = new PluginManager2();
   return globalPluginManager;
@@ -75150,7 +75695,7 @@ function createAnalyticsPlugin(trackFn) {
 }
 var PluginManager2, globalPluginManager, devtoolsPlugin;
 var init_plugin_system = __esm({
-  "packages/runtime/tw/plugin-system.ts"() {
+  "../../packages/runtime/tw/plugin-system.ts"() {
     PluginManager2 = class {
       plugins = /* @__PURE__ */ new Map();
       components = /* @__PURE__ */ new Map();
@@ -75293,7 +75838,7 @@ var init_plugin_system = __esm({
   }
 });
 
-// packages/runtime/tw/portal.ts
+// ../../packages/runtime/tw/portal.ts
 function createPortal(id, options) {
   if (portalRegistry.has(id)) {
     const portal2 = portalRegistry.get(id);
@@ -75323,7 +75868,7 @@ function createTeleportNode(target, children) {
 }
 var Portal, portalRegistry, teleport, Teleport;
 var init_portal = __esm({
-  "packages/runtime/tw/portal.ts"() {
+  "../../packages/runtime/tw/portal.ts"() {
     Portal = class {
       id;
       target;
@@ -75432,7 +75977,7 @@ var init_portal = __esm({
   }
 });
 
-// packages/runtime/tw/profiler.ts
+// ../../packages/runtime/tw/profiler.ts
 function getProfiler() {
   if (!globalProfiler) globalProfiler = new Profiler();
   return globalProfiler;
@@ -75451,7 +75996,7 @@ function getProfilerStats() {
 }
 var Profiler, globalProfiler;
 var init_profiler2 = __esm({
-  "packages/runtime/tw/profiler.ts"() {
+  "../../packages/runtime/tw/profiler.ts"() {
     Profiler = class {
       enabled = false;
       sessions = [];
@@ -75684,7 +76229,7 @@ var init_profiler2 = __esm({
   }
 });
 
-// packages/runtime/tw/provide-inject.ts
+// ../../packages/runtime/tw/provide-inject.ts
 function initProviderTree() {
   rootNode = new ProviderNode("root");
   currentNode = rootNode;
@@ -75741,7 +76286,7 @@ function disposeProviderTree() {
 }
 var ProviderNode, rootNode, currentNode, nodeStack;
 var init_provide_inject = __esm({
-  "packages/runtime/tw/provide-inject.ts"() {
+  "../../packages/runtime/tw/provide-inject.ts"() {
     init_dependency_graph();
     ProviderNode = class _ProviderNode {
       id;
@@ -75827,7 +76372,7 @@ var init_provide_inject = __esm({
   }
 });
 
-// packages/runtime/tw/reactivity.ts
+// ../../packages/runtime/tw/reactivity.ts
 function isReactive(v) {
   return v !== null && typeof v === "object" && v.__isReactive === true;
 }
@@ -75864,13 +76409,13 @@ function blueprintToHydrationData(bp, state = {}) {
 }
 var CLIENT_RUNTIME;
 var init_reactivity = __esm({
-  "packages/runtime/tw/reactivity.ts"() {
+  "../../packages/runtime/tw/reactivity.ts"() {
     init_hydration();
     CLIENT_RUNTIME = "tw-vdom-client-v1";
   }
 });
 
-// packages/runtime/tw/router.ts
+// ../../packages/runtime/tw/router.ts
 function compilePath(path, caseSensitive = false) {
   const keys = [];
   const normalised = path === "/" ? "/" : path.replace(/\/$/, "");
@@ -76036,6 +76581,7 @@ function createRouter(options) {
         const from = current2;
         current2 = next;
         for (const listener of listeners) listener(next);
+        void from;
       });
     }
   }
@@ -76310,13 +76856,13 @@ function redirectTo(path) {
 }
 var activeRouter;
 var init_router2 = __esm({
-  "packages/runtime/tw/router.ts"() {
+  "../../packages/runtime/tw/router.ts"() {
     init_render();
     activeRouter = null;
   }
 });
 
-// packages/runtime/tw/scheduler.ts
+// ../../packages/runtime/tw/scheduler.ts
 function nextTick(cb) {
   return new Promise((resolve12) => {
     queueJob(() => {
@@ -76478,7 +77024,7 @@ function flushSync() {
 }
 var PRIORITY_RANK, lastStats, queues, seqCounter, flushScheduled, dedupedSinceFlush, autoIdCounter;
 var init_scheduler = __esm({
-  "packages/runtime/tw/scheduler.ts"() {
+  "../../packages/runtime/tw/scheduler.ts"() {
     PRIORITY_RANK = Object.freeze({
       high: 3,
       normal: 2,
@@ -76503,7 +77049,7 @@ var init_scheduler = __esm({
   }
 });
 
-// packages/runtime/tw/service-worker.ts
+// ../../packages/runtime/tw/service-worker.ts
 function getServiceWorkerManager() {
   if (!globalSWManager) globalSWManager = new ServiceWorkerManager();
   return globalSWManager;
@@ -76592,7 +77138,7 @@ self.addEventListener("message", (event) => {
 }
 var ServiceWorkerManager, globalSWManager;
 var init_service_worker = __esm({
-  "packages/runtime/tw/service-worker.ts"() {
+  "../../packages/runtime/tw/service-worker.ts"() {
     ServiceWorkerManager = class {
       registration = null;
       options;
@@ -76761,7 +77307,7 @@ var init_service_worker = __esm({
   }
 });
 
-// packages/runtime/tw/slots.ts
+// ../../packages/runtime/tw/slots.ts
 function getSlotRegistry() {
   return globalRegistry2;
 }
@@ -76804,7 +77350,7 @@ function createFallback(text) {
 }
 var SlotRegistry, globalRegistry2;
 var init_slots = __esm({
-  "packages/runtime/tw/slots.ts"() {
+  "../../packages/runtime/tw/slots.ts"() {
     SlotRegistry = class {
       slots = /* @__PURE__ */ new Map();
       currentComponent = "";
@@ -76871,7 +77417,7 @@ var init_slots = __esm({
   }
 });
 
-// packages/runtime/tw/store.ts
+// ../../packages/runtime/tw/store.ts
 function computed4(deps, fn) {
   const rv = new ReactiveValue(fn());
   for (const dep of deps) {
@@ -77075,7 +77621,7 @@ function createGlobalState(initial) {
 }
 var ReactiveValue, storeRegistry, currentRenderingComponent;
 var init_store = __esm({
-  "packages/runtime/tw/store.ts"() {
+  "../../packages/runtime/tw/store.ts"() {
     ReactiveValue = class {
       _value;
       _listeners = /* @__PURE__ */ new Set();
@@ -77122,7 +77668,7 @@ var init_store = __esm({
   }
 });
 
-// packages/runtime/tw/theme-manager.ts
+// ../../packages/runtime/tw/theme-manager.ts
 function getThemeManager() {
   if (!globalThemeManager) globalThemeManager = new ThemeManager();
   return globalThemeManager;
@@ -77149,7 +77695,7 @@ function isDarkMode() {
 }
 var lightTheme, darkTheme, ThemeManager, globalThemeManager;
 var init_theme_manager = __esm({
-  "packages/runtime/tw/theme-manager.ts"() {
+  "../../packages/runtime/tw/theme-manager.ts"() {
     init_dependency_graph();
     lightTheme = {
       name: "light",
@@ -77389,7 +77935,7 @@ var init_theme_manager = __esm({
   }
 });
 
-// packages/runtime/tw/toast-notifications.ts
+// ../../packages/runtime/tw/toast-notifications.ts
 function getToastManager() {
   if (!globalToastManager) globalToastManager = new ToastManager();
   return globalToastManager;
@@ -77417,7 +77963,7 @@ function dismissAllToasts() {
 }
 var ToastManager, globalToastManager;
 var init_toast_notifications = __esm({
-  "packages/runtime/tw/toast-notifications.ts"() {
+  "../../packages/runtime/tw/toast-notifications.ts"() {
     ToastManager = class {
       clickHandlers = [];
       toasts = [];
@@ -77649,7 +78195,7 @@ var init_toast_notifications = __esm({
   }
 });
 
-// packages/runtime/tw/transitions.ts
+// ../../packages/runtime/tw/transitions.ts
 function createBuiltinTransitions() {
   return {
     fade: {
@@ -77760,7 +78306,7 @@ function initTransitionManager(root) {
 }
 var TransitionManager, globalTransitionManager;
 var init_transitions = __esm({
-  "packages/runtime/tw/transitions.ts"() {
+  "../../packages/runtime/tw/transitions.ts"() {
     TransitionManager = class {
       root;
       definitions = /* @__PURE__ */ new Map();
@@ -78039,7 +78585,7 @@ var init_transitions = __esm({
   }
 });
 
-// packages/runtime/tw/virtual-list.ts
+// ../../packages/runtime/tw/virtual-list.ts
 function createVirtualList(container, options) {
   const list2 = new VirtualList(container, options);
   list2.attachScrollListener();
@@ -78047,7 +78593,7 @@ function createVirtualList(container, options) {
 }
 var VirtualList;
 var init_virtual_list = __esm({
-  "packages/runtime/tw/virtual-list.ts"() {
+  "../../packages/runtime/tw/virtual-list.ts"() {
     VirtualList = class {
       container;
       options;
@@ -78343,7 +78889,7 @@ var init_virtual_list = __esm({
   }
 });
 
-// packages/runtime/tw/watch-deep.ts
+// ../../packages/runtime/tw/watch-deep.ts
 function deepEqual(a, b) {
   if (a === b) return true;
   if (a === null || b === null) return false;
@@ -78483,13 +79029,13 @@ function watchOnce(source, callback, options) {
   return watch3(source, callback, { ...options, once: true });
 }
 var init_watch_deep = __esm({
-  "packages/runtime/tw/watch-deep.ts"() {
+  "../../packages/runtime/tw/watch-deep.ts"() {
     init_dependency_graph();
     init_scheduler();
   }
 });
 
-// packages/runtime/tw/websocket-manager.ts
+// ../../packages/runtime/tw/websocket-manager.ts
 function createConnection(name, options) {
   if (connections.has(name)) {
     const conn2 = connections.get(name);
@@ -78517,7 +79063,7 @@ function closeAllConnections() {
 }
 var TWWebSocket, connections;
 var init_websocket_manager2 = __esm({
-  "packages/runtime/tw/websocket-manager.ts"() {
+  "../../packages/runtime/tw/websocket-manager.ts"() {
     init_dependency_graph();
     TWWebSocket = class {
       name;
@@ -78747,7 +79293,7 @@ var init_websocket_manager2 = __esm({
   }
 });
 
-// packages/runtime/tw/worker-pool.ts
+// ../../packages/runtime/tw/worker-pool.ts
 function createWorkerPool(name, options) {
   const pool2 = new WorkerPool(options);
   pools.set(name, pool2);
@@ -78779,7 +79325,7 @@ function createInlineWorker(fn) {
 }
 var WorkerPool, pools;
 var init_worker_pool = __esm({
-  "packages/runtime/tw/worker-pool.ts"() {
+  "../../packages/runtime/tw/worker-pool.ts"() {
     WorkerPool = class {
       workers = [];
       availableWorkers = [];
@@ -78965,7 +79511,7 @@ var init_worker_pool = __esm({
   }
 });
 
-// packages/runtime/tw/i18n/index.ts
+// ../../packages/runtime/tw/i18n/index.ts
 function createI18n2(options) {
   return new I18nManager(options);
 }
@@ -78980,7 +79526,7 @@ function createDragDropManager() {
 }
 var DEFAULT_OPTIONS6, I18nManager, ThemeManager2, FormValidator, DragDropManager, GestureRecognizer2;
 var init_i18n2 = __esm({
-  "packages/runtime/tw/i18n/index.ts"() {
+  "../../packages/runtime/tw/i18n/index.ts"() {
     DEFAULT_OPTIONS6 = {
       defaultLocale: "en",
       fallbackLocale: "en",
@@ -79830,7 +80376,7 @@ var init_i18n2 = __esm({
   }
 });
 
-// packages/runtime/tw/index.ts
+// ../../packages/runtime/tw/index.ts
 var tw_exports7 = {};
 __export(tw_exports7, {
   CLIENT_RUNTIME: () => CLIENT_RUNTIME,
@@ -80290,7 +80836,7 @@ function createReactive(value) {
 }
 var VERSION, VDOM;
 var init_tw11 = __esm({
-  "packages/runtime/tw/index.ts"() {
+  "../../packages/runtime/tw/index.ts"() {
     init_dependency_graph();
     init_animation_frame();
     init_async_components();
@@ -80369,7 +80915,7 @@ var init_tw11 = __esm({
   }
 });
 
-// packages/server/tw/routing/twm-loader.ts
+// ../../packages/server/tw/routing/twm-loader.ts
 var twm_loader_exports = {};
 __export(twm_loader_exports, {
   clearRouteCache: () => clearRouteCache,
@@ -80384,15 +80930,15 @@ __export(twm_loader_exports, {
   stripCommentsSafe: () => stripCommentsSafe,
   validateTWMSyntax: () => validateTWMSyntax
 });
-import { readFileSync as readFileSync18, existsSync as existsSync25 } from "node:fs";
-import { join as join29, dirname as dirname13 } from "node:path";
+import { readFileSync as readFileSync20, existsSync as existsSync26 } from "node:fs";
+import { join as join30, dirname as dirname14 } from "node:path";
 function clearTWMCache() {
   moduleCache.clear();
 }
 function validateTWMSyntax(filePath) {
   let source;
   try {
-    source = readFileSync18(filePath, "utf-8");
+    source = readFileSync20(filePath, "utf-8");
   } catch (err2) {
     return "cannot read: " + (err2?.message ?? err2);
   }
@@ -80491,8 +81037,8 @@ async function loadLibModule(rootDir, name) {
   if (rel.endsWith(".ts")) rel = rel.slice(0, -3);
   const cacheKey = rootDir + "/" + rel;
   if (libCache.has(cacheKey)) return libCache.get(cacheKey);
-  const libPath = join29(rootDir, "lib", rel + ".ts");
-  if (!existsSync25(libPath)) {
+  const libPath = join30(rootDir, "lib", rel + ".ts");
+  if (!existsSync26(libPath)) {
     throw new Error("Module '" + name + "' not found. Create lib/" + name + ".ts");
   }
   try {
@@ -80534,10 +81080,10 @@ async function loadTWMModule(filePath, rootDir) {
   const cacheKey = filePath;
   const cached4 = moduleCache.get(cacheKey);
   if (cached4) return cached4;
-  if (!existsSync25(filePath)) {
+  if (!existsSync26(filePath)) {
     throw new Error("TWM module not found: " + filePath);
   }
-  const source = readFileSync18(filePath, "utf-8");
+  const source = readFileSync20(filePath, "utf-8");
   const rd = rootDir || process.cwd();
   if (isRuleDsl(source)) {
     try {
@@ -80593,8 +81139,8 @@ async function loadTWMModule(filePath, rootDir) {
       if (!runtime) {
         try {
           const { pathToFileURL: pathToFileURL5 } = await import("node:url");
-          const { join: join44 } = await import("node:path");
-          runtime = await import(pathToFileURL5(join44(rd, "node_modules", "tw-framework", "dist", "tw-runtime-client.mjs")).href);
+          const { join: join45 } = await import("node:path");
+          runtime = await import(pathToFileURL5(join45(rd, "node_modules", "tw-framework", "dist", "tw-runtime-client.mjs")).href);
         } catch {
           runtime = null;
         }
@@ -81067,8 +81613,8 @@ function shouldMatchMiddleware(matchers, pathname) {
 }
 async function isUnenumeratedParam(pageFile, params, rootDir) {
   if (!/\[[^\]]+\]/.test(pageFile)) return false;
-  const paramsTwm = dirname13(pageFile) + "/params.twm";
-  if (!existsSync25(paramsTwm)) return false;
+  const paramsTwm = dirname14(pageFile) + "/params.twm";
+  if (!existsSync26(paramsTwm)) return false;
   try {
     const pmod = await loadTWMModule(paramsTwm, rootDir);
     if (typeof pmod?.generate !== "function") return false;
@@ -81085,7 +81631,7 @@ async function isUnenumeratedParam(pageFile, params, rootDir) {
 }
 var moduleCache, libCache, apiRuntime, routeCache, IMPURE_PATTERNS, NONDET_PATTERN, __twmProfiles, handlerCache, pendingHandlerRefresh;
 var init_twm_loader = __esm({
-  "packages/server/tw/routing/twm-loader.ts"() {
+  "../../packages/server/tw/routing/twm-loader.ts"() {
     init_revalidate();
     init_signal_stream();
     init_twm_rules();
@@ -81117,7 +81663,7 @@ var init_twm_loader = __esm({
   }
 });
 
-// apps/cli/tw/commands/server-boundary.ts
+// tw/commands/server-boundary.ts
 var server_boundary_exports = {};
 __export(server_boundary_exports, {
   CLIENT_SAFE_MARKER: () => CLIENT_SAFE_MARKER,
@@ -81130,8 +81676,8 @@ __export(server_boundary_exports, {
   resolveBlockImports: () => resolveBlockImports,
   walkClientGraph: () => walkClientGraph
 });
-import { readFileSync as readFileSync19, existsSync as existsSync26 } from "node:fs";
-import { dirname as dirname14, resolve as resolve7, extname as extname10, relative as relative2, sep as sep2 } from "node:path";
+import { readFileSync as readFileSync21, existsSync as existsSync27 } from "node:fs";
+import { dirname as dirname15, resolve as resolve7, extname as extname10, relative as relative2, sep as sep2 } from "node:path";
 function hasMarker(src, marker) {
   return src.includes(`"${marker}"`) || src.includes(`'${marker}'`);
 }
@@ -81168,8 +81714,8 @@ function isLocal(spec) {
 function resolveLocal(spec, fromDir) {
   const rel = spec.startsWith("@./") ? spec.slice(2) : spec;
   const base = resolve7(fromDir, rel);
-  if (existsSync26(base) && extname10(base)) return base;
-  for (const e of LOCAL_EXT) if (existsSync26(base + e)) return base + e;
+  if (existsSync27(base) && extname10(base)) return base;
+  for (const e of LOCAL_EXT) if (existsSync27(base + e)) return base + e;
   return null;
 }
 function matchesOnlyPackages(spec, only) {
@@ -81198,10 +81744,10 @@ function walkClientGraph(entryFiles, opts = {}) {
     const { file, chain: chain2 } = queue.shift();
     if (seen.has(file)) continue;
     seen.add(file);
-    if (!existsSync26(file)) continue;
+    if (!existsSync27(file)) continue;
     let src;
     try {
-      src = readFileSync19(file, "utf8");
+      src = readFileSync21(file, "utf8");
     } catch {
       continue;
     }
@@ -81211,15 +81757,26 @@ function walkClientGraph(entryFiles, opts = {}) {
       let layer = null;
       if (isServerOnlyByName(spec)) layer = "name";
       else if (isLocal(spec)) {
-        const resolvedLocal = resolveLocal(spec, dirname14(file));
+        const resolvedLocal = resolveLocal(spec, dirname15(file));
         const libRoot = opts.rootDir ? resolve7(opts.rootDir, "lib") : null;
         if (resolvedLocal && libRoot && (resolvedLocal === libRoot || resolvedLocal.startsWith(libRoot + sep2))) {
           let clientSafe = false;
           try {
-            clientSafe = hasMarker(readFileSync19(resolvedLocal, "utf8"), CLIENT_SAFE_MARKER);
+            clientSafe = hasMarker(readFileSync21(resolvedLocal, "utf8"), CLIENT_SAFE_MARKER);
           } catch {
           }
           if (!clientSafe) layer = "lib";
+        }
+      } else if (/^lib(\/|$)/.test(spec)) {
+        const resolvedBare = opts.rootDir ? resolveLocal(spec, opts.rootDir) : null;
+        const libRootBare = opts.rootDir ? resolve7(opts.rootDir, "lib") : null;
+        if (resolvedBare && libRootBare && (resolvedBare === libRootBare || resolvedBare.startsWith(libRootBare + sep2))) {
+          let clientSafeBare = false;
+          try {
+            clientSafeBare = hasMarker(readFileSync21(resolvedBare, "utf8"), CLIENT_SAFE_MARKER);
+          } catch {
+          }
+          if (!clientSafeBare) layer = "lib";
         }
       } else if (spec === SERVER_ONLY_MARKER) layer = "L4";
       else if (spec === CLIENT_SAFE_MARKER) continue;
@@ -81236,7 +81793,7 @@ function walkClientGraph(entryFiles, opts = {}) {
         continue;
       }
       if (isLocal(spec)) {
-        const local = resolveLocal(spec, dirname14(file));
+        const local = resolveLocal(spec, dirname15(file));
         if (local) queue.push({ file: local, chain: [...chain2, label(local)] });
       }
     }
@@ -81282,7 +81839,7 @@ async function resolveBlockImports(resolveImports, opts) {
 }
 var SERVER_ONLY_MARKER, CLIENT_SAFE_MARKER, DENY_NODE_BUILTINS, DEFAULT_DENY_PACKAGES, LOCAL_EXT;
 var init_server_boundary = __esm({
-  "apps/cli/tw/commands/server-boundary.ts"() {
+  "tw/commands/server-boundary.ts"() {
     init_ts_loader();
     SERVER_ONLY_MARKER = "@tw/server-only";
     CLIENT_SAFE_MARKER = "@tw/client-safe";
@@ -81338,7 +81895,7 @@ var init_server_boundary = __esm({
   }
 });
 
-// apps/cli/tw/commands/secret-scan.ts
+// tw/commands/secret-scan.ts
 var secret_scan_exports = {};
 __export(secret_scan_exports, {
   AWS_PAIR_MAX_DISTANCE: () => AWS_PAIR_MAX_DISTANCE,
@@ -81468,7 +82025,7 @@ function overlapsDenylist(denylist, hints = SERVER_ONLY_HINTS) {
 }
 var SERVER_ONLY_HINTS, SECRET_NAME, PUBLIC_PREFIX, PRIVATE_KEY, AWS_ID, AWS_SECRET, LIVE_KEYS, SECRET_EXPORT, CLIENT_SAFE_MARKER2, PLACEHOLDER, AWS_PAIR_MAX_DISTANCE, REVEAL;
 var init_secret_scan = __esm({
-  "apps/cli/tw/commands/secret-scan.ts"() {
+  "tw/commands/secret-scan.ts"() {
     SERVER_ONLY_HINTS = [
       "stripe",
       "twilio",
@@ -81498,16 +82055,17 @@ var init_secret_scan = __esm({
   }
 });
 
-// apps/cli/tw/commands/build.ts
+// tw/commands/build.ts
 var build_exports = {};
 __export(build_exports, {
   buildCommand: () => buildCommand,
+  csrScriptKey: () => csrScriptKey,
   csrifyHtml: () => csrifyHtml,
   extractRenderMode: () => extractRenderMode2
 });
-import { join as join30, resolve as resolve8, dirname as dirname15, extname as extname11 } from "node:path";
+import { join as join31, resolve as resolve8, dirname as dirname16, extname as extname11 } from "node:path";
 import { createHash as createHash8 } from "node:crypto";
-import { existsSync as existsSync27, mkdirSync as mkdirSync8, writeFileSync as writeFileSync10, readFileSync as readFileSync20, readdirSync as readdirSync9, statSync as statSync9, copyFileSync as copyFileSync2, unlinkSync as unlinkSync4, rmdirSync } from "node:fs";
+import { existsSync as existsSync28, mkdirSync as mkdirSync8, writeFileSync as writeFileSync10, readFileSync as readFileSync22, readdirSync as readdirSync9, statSync as statSync9, copyFileSync as copyFileSync2, unlinkSync as unlinkSync4, rmdirSync } from "node:fs";
 function findCompilerPath() {
   const fileUrl = import.meta.url.replace("file://", "");
   const cmdDir = fileUrl.substring(0, fileUrl.lastIndexOf("/"));
@@ -81517,7 +82075,7 @@ function findCompilerPath() {
     resolve8(process.cwd(), "node_modules/tw-framework/packages/compiler/tw/index.ts")
   ];
   for (const p of candidates) {
-    if (existsSync27(p)) return p;
+    if (existsSync28(p)) return p;
   }
   return resolve8(process.cwd(), "packages/compiler/tw/index.ts");
 }
@@ -81527,30 +82085,39 @@ function extractRenderMode2(src) {
   );
   return m ? m[1] : "static";
 }
-function csrifyHtml(html) {
+function csrScriptKey(html) {
+  return createHash8("sha1").update(html).digest("hex").slice(0, 10);
+}
+function csrifyHtml(html, scriptSrc = "/__tw_csr.js") {
   const m = /<body[^>]*>([\s\S]*)<\/body>/.exec(html);
-  const markup = m ? m[1].trim() : "";
-  return html.replace(
-    /<body[^>]*>[\s\S]*<\/body>/,
-    [
-      "<body>",
-      '<div id="tw-root"></div>',
-      '<template id="tw-csr-template">' + markup + "</template>",
-      "<script>(function(){var t=document.getElementById('tw-csr-template');",
-      "var r=document.getElementById('tw-root');",
-      "if(t&&r){r.appendChild(t.content.cloneNode(true));t.remove();}})();</script>",
-      "</body>"
-    ].join("\n")
-  );
+  const body = m ? m[1] : "";
+  const scripts = body.match(/<script[\s\S]*?<\/script>/g) ?? [];
+  const markup = body.replace(/<script[\s\S]*?<\/script>/g, "").trim();
+  const script = "window.__TW_CSR__=" + JSON.stringify(markup) + ";";
+  return {
+    script,
+    html: html.replace(
+      /<body[^>]*>[\s\S]*<\/body>/,
+      [
+        "<body>",
+        '<div id="tw-root"></div>',
+        ...scripts.map((t3) => t3.trim()),
+        '<script src="' + scriptSrc + '"></script>',
+        "<script>(function(){var r=document.getElementById('tw-root');",
+        "if(r)r.innerHTML=window.__TW_CSR__||'';})();</script>",
+        "</body>"
+      ].join("\n")
+    )
+  };
 }
 function matchesPageFile(entry, stem) {
   return entry === stem || entry === stem + ".tw";
 }
 function collectFiles(dir, fileName, results) {
-  if (!existsSync27(dir)) return;
+  if (!existsSync28(dir)) return;
   for (const entry of readdirSync9(dir)) {
     if (entry.startsWith("_") || entry.startsWith("@")) continue;
-    const fullPath = join30(dir, entry);
+    const fullPath = join31(dir, entry);
     const stat = statSync9(fullPath);
     if (stat.isDirectory()) {
       collectFiles(fullPath, fileName, results);
@@ -81560,11 +82127,11 @@ function collectFiles(dir, fileName, results) {
   }
 }
 function copyDir2(src, dest) {
-  if (!existsSync27(src)) return;
+  if (!existsSync28(src)) return;
   mkdirSync8(dest, { recursive: true });
   for (const entry of readdirSync9(src)) {
-    const srcPath = join30(src, entry);
-    const destPath = join30(dest, entry);
+    const srcPath = join31(src, entry);
+    const destPath = join31(dest, entry);
     const stat = statSync9(srcPath);
     if (stat.isDirectory()) {
       copyDir2(srcPath, destPath);
@@ -81578,8 +82145,8 @@ function findLayoutChain(dir, homeDir) {
   let cur = dir;
   const homeAbs = resolve8(homeDir);
   for (let i = 0; i < 16; i++) {
-    const cand = join30(cur, "layout.tw");
-    if (existsSync27(cand)) chain2.push(cand);
+    const cand = join31(cur, "layout.tw");
+    if (existsSync28(cand)) chain2.push(cand);
     if (resolve8(cur) === homeAbs) break;
     const parent = resolve8(cur, "..");
     if (parent === resolve8(cur) || !parent.startsWith(homeAbs)) break;
@@ -81588,8 +82155,8 @@ function findLayoutChain(dir, homeDir) {
   return chain2.reverse();
 }
 function loadGlobalStyles(rootDir) {
-  const legacy = join30(rootDir, "style.css");
-  if (existsSync27(legacy)) return readFileSync20(legacy, "utf-8");
+  const legacy = join31(rootDir, "style.css");
+  if (existsSync28(legacy)) return readFileSync22(legacy, "utf-8");
   return "";
 }
 function collectComponentUsages(node, out) {
@@ -81677,7 +82244,7 @@ async function transformEmittedFiles(outDir, pm) {
       return;
     }
     for (const e of entries) {
-      const p = join30(dir, e.name);
+      const p = join31(dir, e.name);
       if (e.isDirectory()) {
         await walk3(p);
         continue;
@@ -81686,13 +82253,13 @@ async function transformEmittedFiles(outDir, pm) {
       const rel = p.slice(outDir.length).replace(/^[\\/]/, "");
       try {
         if (js && (ext === ".js" || ext === ".mjs")) {
-          const out = await pm.runHookChain("transform:js", readFileSync20(p, "utf-8"), { file: rel });
+          const out = await pm.runHookChain("transform:js", readFileSync22(p, "utf-8"), { file: rel });
           if (typeof out === "string") writeFileSync10(p, out);
         } else if (css && ext === ".css") {
-          const out = await pm.runHookChain("transform:css", readFileSync20(p, "utf-8"), { file: rel });
+          const out = await pm.runHookChain("transform:css", readFileSync22(p, "utf-8"), { file: rel });
           if (typeof out === "string") writeFileSync10(p, out);
         } else if (asset && ![".html", ".json", ".js", ".mjs", ".css"].includes(ext)) {
-          const buf = readFileSync20(p);
+          const buf = readFileSync22(p);
           const out = await pm.runHookChain("optimize:asset", buf, { file: rel });
           if (out && out !== buf) writeFileSync10(p, out);
         }
@@ -81770,10 +82337,10 @@ async function buildCommand() {
     }
     return out;
   };
-  const envPath = join30(rootDir, ".env");
-  if (existsSync27(envPath)) {
+  const envPath = join31(rootDir, ".env");
+  if (existsSync28(envPath)) {
     try {
-      for (const line of readFileSync20(envPath, "utf-8").split("\n")) {
+      for (const line of readFileSync22(envPath, "utf-8").split("\n")) {
         const m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
         if (m && !(m[1] in process.env)) {
           process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
@@ -81798,17 +82365,18 @@ async function buildCommand() {
   let incCache = {};
   const incNext = {};
   const incHash = (t3) => createHash8("sha256").update(t3).digest("hex").slice(0, 16);
-  let homeDir = join30(rootDir, "home");
-  let outDir = join30(rootDir, ".tw");
+  let homeDir = join31(rootDir, "home");
+  let outDir = join31(rootDir, ".tw");
   let apiDirName = "api";
   let resolvedCfg = null;
-  const publicDir = join30(rootDir, "public");
-  const libDir = join30(rootDir, "lib");
-  const stylePath = join30(rootDir, "style.css");
+  const publicDir = join31(rootDir, "public");
+  const libDir = join31(rootDir, "lib");
+  const stylePath = join31(rootDir, "style.css");
   console.log("\n  \x1B[36mtw build\x1B[0m -- compiling project for production\n");
   console.log("  Root:   " + rootDir);
   const pageClientLines = /* @__PURE__ */ new Map();
   const tw1007 = [];
+  const csrScripts = /* @__PURE__ */ new Map();
   const clientChunkUrls = /* @__PURE__ */ new Set();
   if (typeof _compileSync !== "function") {
     console.log("  \x1B[31mError: Could not load compiler\x1B[0m\n");
@@ -81903,8 +82471,8 @@ async function buildCommand() {
     }
   };
   try {
-    const cfgPath = join30(rootDir, "tw.config.ts");
-    if (existsSync27(cfgPath)) {
+    const cfgPath = join31(rootDir, "tw.config.ts");
+    if (existsSync28(cfgPath)) {
       const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
       const cfgMod = await twImportTs2(cfgPath);
       const cfg = cfgMod.default ?? cfgMod;
@@ -81950,7 +82518,11 @@ async function buildCommand() {
         const { loadPlugins: loadPlugins2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
         pluginManager = await loadPlugins2(rootDir, cfg);
         await runBuildHook("config:resolve", { config: cfg, rootDir });
-      } catch {
+      } catch (e) {
+        if (e?.name === "PluginDependencyError") {
+          console.error("\n  \x1B[31m\u2717 " + e.message + "\x1B[0m\n");
+          process.exit(1);
+        }
       }
       _compilerMod.setBuiltinImageConfig?.(cfg?.images);
       cacheProfiles = cfg?.cache?.profiles ?? {};
@@ -81968,10 +82540,10 @@ async function buildCommand() {
       } catch {
       }
       if (buildOpts) {
-        outDir = join30(rootDir, buildOpts.outputDir);
+        outDir = join31(rootDir, buildOpts.outputDir);
         if (buildOpts.incremental) {
           try {
-            incCache = JSON.parse(readFileSync20(join30(outDir, ".build-cache.json"), "utf-8"));
+            incCache = JSON.parse(readFileSync22(join31(outDir, ".build-cache.json"), "utf-8"));
           } catch {
             incCache = {};
           }
@@ -82000,13 +82572,19 @@ async function buildCommand() {
       if (am === "session" || am === "jwt" || am === "oauth") authModel = am;
       const re = cfg?.strategies?.render?.engine;
       if (re === "tw-vdom" || re === "react" || re === "preact" || re === "none") renderEngine = re;
+    } else {
+      try {
+        const { loadPlugins: loadPlugins2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
+        pluginManager = await loadPlugins2(rootDir, void 0);
+      } catch {
+      }
     }
   } catch {
   }
   if (resolvedCfg) {
     try {
       if (typeof resolvedCfg.source === "string" && resolvedCfg.source.trim()) {
-        homeDir = join30(rootDir, resolvedCfg.source);
+        homeDir = join31(rootDir, resolvedCfg.source);
       }
     } catch {
     }
@@ -82017,7 +82595,7 @@ async function buildCommand() {
     } catch {
     }
   }
-  if (existsSync27(outDir)) {
+  if (existsSync28(outDir)) {
     rmDirRecursive(outDir);
   }
   mkdirSync8(outDir, { recursive: true });
@@ -82063,7 +82641,7 @@ async function buildCommand() {
       const plan = foreign.map((fi) => {
         let src = "";
         try {
-          src = readFileSync20(fi.absPath, "utf-8");
+          src = readFileSync22(fi.absPath, "utf-8");
         } catch {
         }
         return { fi, engine: ib.detectEngine(src, renderEngine), ...ib.parseClientStrategy(src) };
@@ -82099,9 +82677,9 @@ async function buildCommand() {
     const m = _compilerMod;
     if (typeof m.runTailwind === "function") {
       const globs = [
-        join30(rootDir, "home") + "/**/*.tw",
-        join30(rootDir, "components") + "/**/*.tw",
-        join30(rootDir, "layouts") + "/**/*.tw"
+        join31(rootDir, "home") + "/**/*.tw",
+        join31(rootDir, "components") + "/**/*.tw",
+        join31(rootDir, "layouts") + "/**/*.tw"
       ];
       try {
         const twCss = m.runTailwind({ rootDir, content: globs, extraArgs: ["--minify"] });
@@ -82162,12 +82740,12 @@ async function buildCommand() {
   if (apiRuntime2 === "edge") {
     const { checkEdgeSafety: checkEdgeSafety2 } = await Promise.resolve().then(() => (init_tw(), tw_exports));
     const apiFiles = [];
-    const apiRoot = join30(homeDir, apiDirName);
-    collectFiles(existsSync27(apiRoot) ? apiRoot : homeDir, "route.twm", apiFiles);
+    const apiRoot = join31(homeDir, apiDirName);
+    collectFiles(existsSync28(apiRoot) ? apiRoot : homeDir, "route.twm", apiFiles);
     const violations = [];
     for (const f of apiFiles) {
       try {
-        violations.push(...checkEdgeSafety2(readFileSync20(f, "utf-8"), f));
+        violations.push(...checkEdgeSafety2(readFileSync22(f, "utf-8"), f));
       } catch {
       }
     }
@@ -82194,23 +82772,23 @@ async function buildCommand() {
         pf,
         rootDir,
         { compileSync: _compileSync, registerComponentTemplate: _registerComponentTemplate, clearComponentRegistry: _clearComponentRegistry },
-        readFileSync20(pf, "utf-8"),
+        readFileSync22(pf, "utf-8"),
         (name) => registeredComponentNames.add(name)
       );
     } catch {
     }
   }
   for (const pf of pageFiles) {
-    if (existsSync27(join30(dirname15(pf), "index.tw"))) {
-      console.log("  \x1B[33m!\x1B[0m " + dirname15(pf).replace(homeDir, "").replace(/^\//, "") + "/ has BOTH page.tw and index.tw");
+    if (existsSync28(join31(dirname16(pf), "index.tw"))) {
+      console.log("  \x1B[33m!\x1B[0m " + dirname16(pf).replace(homeDir, "").replace(/^\//, "") + "/ has BOTH page.tw and index.tw");
       console.log("      index.tw wins this route -- delete one of them");
     }
   }
   {
     const shapes = /* @__PURE__ */ new Map();
     for (const pf of pageFiles) {
-      const dir = dirname15(pf);
-      if (existsSync27(join30(dir, "page.twm"))) {
+      const dir = dirname16(pf);
+      if (existsSync28(join31(dir, "page.twm"))) {
         console.log("  \x1B[33m!\x1B[0m " + dir.replace(homeDir, "").replace(/^\//, "") + "/ has BOTH page.tw and page.twm");
         console.log("      the .twm handler never runs -- delete one of them");
       }
@@ -82241,26 +82819,26 @@ async function buildCommand() {
     const routeName = relativePath.replace(/\/?page(?:\.tw)?$/, "").replace(/\\/g, "/");
     const routePath = routeName === "" ? "/" : "/" + routeName;
     if (buildOpts?.incremental) {
-      const deps = [pageFile, ...findLayoutChain(dirname15(pageFile), homeDir)];
+      const deps = [pageFile, ...findLayoutChain(dirname16(pageFile), homeDir)];
       let raw = "";
       for (const d of deps) {
         try {
-          raw += d + "\0" + readFileSync20(d, "utf-8");
+          raw += d + "\0" + readFileSync22(d, "utf-8");
         } catch {
         }
       }
       const h3 = incHash(raw);
       incNext[pageFile] = h3;
-      const outHtml = join30(outDir, routeName, "index.html");
-      if (incCache[pageFile] === h3 && existsSync27(outHtml)) {
+      const outHtml = join31(outDir, routeName, "index.html");
+      if (incCache[pageFile] === h3 && existsSync28(outHtml)) {
         skippedPages++;
         continue;
       }
     }
     let paramSets = [{}];
     if (/\[[^\]]+\]/.test(pageFile)) {
-      const paramsTwm = join30(dirname15(pageFile), "params.twm");
-      if (existsSync27(paramsTwm)) {
+      const paramsTwm = join31(dirname16(pageFile), "params.twm");
+      if (existsSync28(paramsTwm)) {
         try {
           const { loadTWMModule: loadTWMModule2 } = await Promise.resolve().then(() => (init_twm_loader(), twm_loader_exports));
           const pmod = await loadTWMModule2(paramsTwm, rootDir);
@@ -82294,10 +82872,10 @@ async function buildCommand() {
         continue;
       }
     }
-    const renderMode = extractRenderMode2(readFileSync20(pageFile, "utf8"));
+    const renderMode = extractRenderMode2(readFileSync22(pageFile, "utf8"));
     try {
       const { parseWithDetails: _pd, checkDeclarationConflicts: checkDeclarationConflicts2 } = _compilerMod;
-      const _prog = _pd(readFileSync20(pageFile, "utf-8"), { filePath: pageFile, cache: false }).program;
+      const _prog = _pd(readFileSync22(pageFile, "utf-8"), { filePath: pageFile, cache: false }).program;
       const _paramNames = routePath.split("/").filter((seg) => seg.startsWith("[")).map((seg) => seg.replace(/^\[+/, "").replace(/\]+$/, "").replace(/^\.\.\./, ""));
       for (const c of checkDeclarationConflicts2(_prog, _paramNames)) {
         console.error("  \x1B[33m!\x1B[0m " + pageFile.replace(rootDir + "/", "") + ":" + c.line + "  " + c.code + "  " + c.message);
@@ -82306,7 +82884,7 @@ async function buildCommand() {
     } catch {
     }
     {
-      const pageSrc = readFileSync20(pageFile, "utf-8");
+      const pageSrc = readFileSync22(pageFile, "utf-8");
       const { extractCacheDirective: extractCacheDirective2, resolveCache: resolveCache2 } = await Promise.resolve().then(() => (init_tw(), tw_exports));
       const cacheMeta = extractCacheDirective2(pageSrc);
       let resolved = null;
@@ -82344,7 +82922,7 @@ async function buildCommand() {
       console.log("  \x1B[36m~\x1B[0m " + routePath + " [" + renderMode + ": rendered at request time]");
       isrRoutes.set(routePath === "" ? "/" : routePath, 0);
       try {
-        const src = readFileSync20(pageFile, "utf-8");
+        const src = readFileSync22(pageFile, "utf-8");
         if (serverBlocksOn) {
           try {
             const { parseWithDetails: parseWithDetails2, collectServerBlocks: collectServerBlocks2, checkServerBlocks: checkServerBlocks2, collectReferencedNames: collectReferencedNames3, extractVary: extractVary2 } = _compilerMod;
@@ -82368,7 +82946,8 @@ async function buildCommand() {
           } catch {
           }
         }
-        const r = _compileSync(src, { filePath: pageFile, ...compilePassOpts() });
+        const ssrImports = await _compilerMod.resolvePageImports?.(src, pageFile, rootDir) ?? {};
+        const r = _compileSync(src, { filePath: pageFile, imports: ssrImports, ...compilePassOpts() });
         const errs = (r.diagnostics || []).filter((d) => d.severity === "error");
         if (errs.length > 0) {
           console.log("  \x1B[33m! " + routePath + " (" + errs.length + " diagnostics)\x1B[0m");
@@ -82402,12 +82981,33 @@ async function buildCommand() {
         console.log("  \x1B[33m! " + routePath + ": " + (rewriteError(e)?.message ?? String(e)) + "\x1B[0m");
         errorCount++;
       }
+      try {
+        const ssrSource = readFileSync22(pageFile, "utf-8");
+        const ssrChain = findLayoutChain(dirname16(pageFile), homeDir);
+        if (serverBlocksOn) {
+          const { walkClientGraph: walkClientGraph2, formatChain: formatChain2 } = await Promise.resolve().then(() => (init_server_boundary(), server_boundary_exports));
+          const viols = walkClientGraph2([pageFile, ...ssrChain], {
+            onlyPackages: serverOnlyPackages,
+            stripServerRegions: stripServerRegionsForScan,
+            rootDir
+          });
+          for (const v of viols) tw1007.push({ file: pageFile, spec: `${v.layer}:${v.specifier}  [${formatChain2(v)}]` });
+        } else {
+          const { findServerOnlyViolations: findServerOnlyViolations2 } = await Promise.resolve().then(() => (init_client_bundle(), client_bundle_exports));
+          for (const v of findServerOnlyViolations2(ssrSource)) tw1007.push({ file: pageFile, spec: v });
+          for (const lf of ssrChain) {
+            const ls = readFileSync22(lf, "utf-8");
+            for (const v of findServerOnlyViolations2(ls)) tw1007.push({ file: lf, spec: v });
+          }
+        }
+      } catch {
+      }
       continue;
     }
     _compilerMod.beginCssRouteCapture?.(routePath);
     for (const paramSet of paramSets) {
       try {
-        const source = readFileSync20(pageFile, "utf-8");
+        const source = readFileSync22(pageFile, "utf-8");
         let serverVars = {};
         if (serverBlocksOn) {
           const { parseWithDetails: parseWithDetails2, collectServerBlocks: collectServerBlocks2, checkServerBlocks: checkServerBlocks2, executeServerBlocks: executeServerBlocks2, encodeServerValues: encodeServerValues2, collectReferencedNames: collectReferencedNames3, extractVary: extractVary2, secretEnvValues: secretEnvValues3, resolveServerImports: resolveServerImports2 } = _compilerMod;
@@ -82467,29 +83067,7 @@ async function buildCommand() {
           }
         }
         const scopeVars = { ...paramSet, params: paramSet, ...serverVars };
-        let pageImports = {};
-        try {
-          const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
-          const { dirname: dirname19, resolve: resolvePath } = await import("node:path");
-          const parseFn = _compilerMod.parseWithDetails;
-          const parsed = parseFn(source, pageFile);
-          const prog = parsed?.program ?? parsed?.ast;
-          for (const d of prog?.directives ?? []) {
-            if (d?.type !== "ImportDirective" || !d.source || d.isTypeOnly) continue;
-            const spec = String(d.source);
-            if (!(spec.startsWith("./") || spec.startsWith("../") || spec.startsWith("@./"))) continue;
-            const abs = spec.startsWith("@./") ? resolvePath(rootDir, spec.slice(3)) : resolvePath(dirname19(pageFile), spec);
-            const mod = await twImportTs2(abs);
-            if (d.namespaceImport) pageImports[d.namespaceImport] = mod;
-            if (d.defaultImport) pageImports[d.defaultImport] = mod?.default ?? mod;
-            for (const it of d.items ?? []) {
-              const name = String(it).split(/\s+as\s+/).pop()?.trim();
-              if (name && mod && name in mod) pageImports[name] = mod[name];
-            }
-          }
-        } catch (e) {
-          if (process.env.TW_DEBUG === "1") console.error("[tw] page imports failed:", e?.message ?? e);
-        }
+        const pageImports = await _compilerMod.resolvePageImports?.(source, pageFile, rootDir) ?? {};
         const result = _compileSync(source, { filePath: pageFile, stateVars: scopeVars, imports: pageImports, ...compilePassOpts() });
         {
           const used = /* @__PURE__ */ new Set();
@@ -82507,10 +83085,10 @@ async function buildCommand() {
           }
         }
         let html = result.html;
-        const layoutChain = findLayoutChain(dirname15(pageFile), homeDir);
+        const layoutChain = findLayoutChain(dirname16(pageFile), homeDir);
         if (layoutChain.length > 0) {
           const layoutPrograms = layoutChain.map((lp) => {
-            const ls = readFileSync20(lp, "utf-8");
+            const ls = readFileSync22(lp, "utf-8");
             const lr = _compileSync(ls, { filePath: lp, ...compilePassOpts() });
             if (serverBlocksOn) {
               const { checkServerBlocks: checkServerBlocks2 } = _compilerMod;
@@ -82532,13 +83110,13 @@ async function buildCommand() {
           html = html.replace(/<title>([^<]*)<\/title>/, (m, t3) => "<title>" + t3.replace(/\{(\w+)\}/g, (_mm, k) => paramSet[k] ?? _mm) + "</title>");
         }
         const headSources = [];
-        const globalHeadTw = join30(homeDir, "head.tw");
-        if (existsSync27(globalHeadTw)) headSources.push(globalHeadTw);
-        const headTwPath = join30(dirname15(pageFile), "head.tw");
-        if (headTwPath !== globalHeadTw && existsSync27(headTwPath)) headSources.push(headTwPath);
+        const globalHeadTw = join31(homeDir, "head.tw");
+        if (existsSync28(globalHeadTw)) headSources.push(globalHeadTw);
+        const headTwPath = join31(dirname16(pageFile), "head.tw");
+        if (headTwPath !== globalHeadTw && existsSync28(headTwPath)) headSources.push(headTwPath);
         for (const headSrc of headSources) {
           try {
-            const headSource = readFileSync20(headSrc, "utf-8");
+            const headSource = readFileSync22(headSrc, "utf-8");
             const headResult = _compileSync(headSource, { filePath: headSrc });
             const headBody = headResult.html.match(/<body>([\s\S]*)<\/body>/);
             if (headBody && headBody[1].trim()) {
@@ -82567,7 +83145,7 @@ async function buildCommand() {
           }
           let pageMods = pageClientLines.get(pageFile);
           if (!pageMods) {
-            const chainFiles = findLayoutChain(dirname15(pageFile), homeDir);
+            const chainFiles = findLayoutChain(dirname16(pageFile), homeDir);
             const own = /* @__PURE__ */ new Set();
             const deps = /* @__PURE__ */ new Set();
             const { collectClientImportsFromSource: collectClientImportsFromSource2, findServerOnlyViolations: findServerOnlyViolations2 } = await Promise.resolve().then(() => (init_client_bundle(), client_bundle_exports));
@@ -82585,7 +83163,7 @@ async function buildCommand() {
               for (const v of findServerOnlyViolations2(source)) tw1007.push({ file: pageFile, spec: v });
             }
             for (const lf of chainFiles) {
-              const ls = readFileSync20(lf, "utf-8");
+              const ls = readFileSync22(lf, "utf-8");
               for (const l of collectClientImportsFromSource2(ls)) deps.add(l);
               if (!serverBlocksOn) for (const v of findServerOnlyViolations2(ls)) tw1007.push({ file: lf, spec: v });
             }
@@ -82624,7 +83202,10 @@ async function buildCommand() {
           }
         }
         if (renderMode === "csr") {
-          html = csrifyHtml(html);
+          const key2 = csrScriptKey(html);
+          const shell = csrifyHtml(html, "/__tw_csr_" + key2 + ".js");
+          html = shell.html;
+          csrScripts.set(key2, shell.script);
         } else if (renderMode === "ppr") {
           html = html.replace(/<div data-tw-suspense=/g, "<div data-tw-ppr data-tw-suspense=");
         } else if (renderMode === "signalStream") {
@@ -82658,7 +83239,7 @@ async function buildCommand() {
           if (m && paramSet[m[1]] !== void 0) return paramSet[m[1]];
           return seg;
         }).filter((seg) => seg !== "").join("/");
-        const outputDir = outRoute === "" ? outDir : join30(outDir, outRoute);
+        const outputDir = outRoute === "" ? outDir : join31(outDir, outRoute);
         mkdirSync8(outputDir, { recursive: true });
         htmlOutputs.push({ outputDir, html, route: routePath });
         const errors = result.diagnostics.filter((d) => d.severity === "error");
@@ -82699,9 +83280,9 @@ async function buildCommand() {
   for (const twmFile of twmFiles) {
     const relativePath = twmFile.replace(homeDir, "").replace(/^\//, "");
     const routeName = relativePath.replace(/\/route\.twm$/, "").replace(/\\/g, "/");
-    const outputDir = routeName === "" ? outDir : join30(outDir, routeName);
+    const outputDir = routeName === "" ? outDir : join31(outDir, routeName);
     mkdirSync8(outputDir, { recursive: true });
-    copyFileSync2(twmFile, join30(outputDir, "route.twm"));
+    copyFileSync2(twmFile, join31(outputDir, "route.twm"));
     const { validateTWMSyntax: validateTWMSyntax2 } = await Promise.resolve().then(() => (init_twm_loader(), twm_loader_exports));
     const syntaxError = validateTWMSyntax2(twmFile);
     if (syntaxError) {
@@ -82713,27 +83294,29 @@ async function buildCommand() {
       apiCount++;
     }
   }
-  if (existsSync27(publicDir)) {
+  if (existsSync28(publicDir)) {
     copyDir2(publicDir, outDir);
     console.log("  \x1B[32mOK\x1B[0m public/");
   }
-  if (existsSync27(stylePath)) {
-    copyFileSync2(stylePath, join30(outDir, "style.css"));
+  if (existsSync28(stylePath)) {
+    copyFileSync2(stylePath, join31(outDir, "style.css"));
     console.log("  \x1B[32mOK\x1B[0m style.css");
   }
   if (tw1007.length > 0) {
-    console.log("\n  \x1B[31m\u2717 Build failed  14 server-only module in client module\x1B[0m");
+    console.log("\n  \x1B[31m\u2717 Build failed \u2014 server-only module in client module\x1B[0m");
     for (const v of tw1007) {
       const rel = v.file.startsWith(rootDir) ? v.file.slice(rootDir.length + 1) : v.file;
       console.log("    TW1007: " + rel + " \u2192 " + v.spec);
       console.log("      Server-only modules (lib/, .twm, @tw/*) cannot be imported from page.tw / layout.tw.");
-      console.log('      A shared helper that lives in lib/ can opt out with: import "@tw/client-safe";');
-      console.log('      A server module outside lib/ can be marked with:      import "@tw/server-only";');
+      console.log('      A shared helper in lib/ can opt out with:  import "@tw/client-safe";');
+      console.log("      That opt-out is for lib/*.ts only -- a *.server.* file is server-only by its name");
+      console.log("      and cannot opt out; rename it (foo.server.ts -> foo.ts) to use the marker.");
+      console.log('      A server module outside lib/ can be marked with: import "@tw/server-only";');
     }
     process.exit(1);
   }
-  if (existsSync27(libDir)) {
-    copyDir2(libDir, join30(outDir, "lib"));
+  if (existsSync28(libDir)) {
+    copyDir2(libDir, join31(outDir, "lib"));
     console.log("  \x1B[32mOK\x1B[0m lib/");
   }
   if (clientChunkUrls.size > 0) {
@@ -82751,16 +83334,16 @@ async function buildCommand() {
       reachable.add(f);
       let src = "";
       try {
-        src = readFileSync20(f, "utf-8");
+        src = readFileSync22(f, "utf-8");
       } catch {
         continue;
       }
       for (const m of src.matchAll(/(?:import|export)[^"']*from\s*["']([^"']+)["']|import\s*["']([^"']+)["']/g)) {
         const spec = m[1] ?? m[2];
         if (!spec.startsWith(".")) continue;
-        const base = resolve8(dirname15(f), spec);
+        const base = resolve8(dirname16(f), spec);
         for (const ext of ["", ".ts", ".js", ".tsx", ".jsx", ".tw"]) {
-          if (existsSync27(base + ext) && statSync9(base + ext).isFile()) {
+          if (existsSync28(base + ext) && statSync9(base + ext).isFile()) {
             queue.push(base + ext);
             break;
           }
@@ -82773,7 +83356,7 @@ async function buildCommand() {
       if (f.includes("node_modules")) continue;
       let src = "";
       try {
-        src = readFileSync20(f, "utf-8");
+        src = readFileSync22(f, "utf-8");
       } catch {
         continue;
       }
@@ -82792,7 +83375,7 @@ async function buildCommand() {
         if (!f.endsWith(".js") && !f.endsWith(".mjs")) continue;
         let text = "";
         try {
-          text = readFileSync20(f, "utf-8");
+          text = readFileSync22(f, "utf-8");
         } catch {
           continue;
         }
@@ -82808,9 +83391,9 @@ async function buildCommand() {
       console.log("    docs/security.md explains what this does and does not detect.");
     }
   }
-  const mwPath = join30(rootDir, "middleware.twm");
-  if (existsSync27(mwPath)) {
-    copyFileSync2(mwPath, join30(outDir, "middleware.twm"));
+  const mwPath = join31(rootDir, "middleware.twm");
+  if (existsSync28(mwPath)) {
+    copyFileSync2(mwPath, join31(outDir, "middleware.twm"));
     console.log("  \x1B[32mOK\x1B[0m middleware.twm");
   }
   if (cacheMode === "cdn") {
@@ -82822,7 +83405,7 @@ async function buildCommand() {
     }
     const manifest = purgeManifest2(routes);
     if (manifest) {
-      writeFileSync10(join30(outDir, "cdn-purge.json"), JSON.stringify(manifest, null, 2));
+      writeFileSync10(join31(outDir, "cdn-purge.json"), JSON.stringify(manifest, null, 2));
       console.log("  \x1B[36m\u26A1\x1B[0m cdn: purge manifest for " + routes.length + " route" + (routes.length === 1 ? "" : "s"));
     }
   }
@@ -82862,7 +83445,7 @@ async function buildCommand() {
       const linkedNames = /* @__PURE__ */ new Set();
       for (const p of plan.routes.values()) for (const l of p.links) linkedNames.add(l.replace("/assets/", ""));
       if (linkedNames.size > 0) {
-        mkdirSync8(join30(outDir, assetsDirName()), { recursive: true });
+        mkdirSync8(join31(outDir, assetsDirName()), { recursive: true });
         const postCss = (body) => {
           let out = cssOpts?.autoprefixer ? autoprefixCss(body, cssOpts.targets) : body;
           if (cssOpts?.minify) {
@@ -82873,7 +83456,7 @@ async function buildCommand() {
           }
           return out;
         };
-        for (const f of plan.files) if (linkedNames.has(f.name)) writeFileSync10(join30(outDir, assetsDirName(), f.name), postCss(f.css));
+        for (const f of plan.files) if (linkedNames.has(f.name)) writeFileSync10(join31(outDir, assetsDirName(), f.name), postCss(f.css));
       }
       let inlined = 0;
       for (const out of htmlOutputs) {
@@ -82889,24 +83472,24 @@ async function buildCommand() {
         }
         if (inject2) out.html = out.html.replace("</head>", inject2 + "\n</head>");
         const finalHtml = await runBuildHookValue("transform:html", out.html, { route: out.route });
-        writeFileSync10(join30(out.outputDir, "index.html"), finalHtml);
+        writeFileSync10(join31(out.outputDir, "index.html"), finalHtml);
       }
       const linked = htmlOutputs.length - inlined;
       console.log("  \x1B[36m\u26A1\x1B[0m styles: " + linkedNames.size + " css file" + (plan.files.length === 1 ? "" : "s") + " (route-split, content-hashed)" + (inlined > 0 ? " + " + inlined + " route" + (inlined === 1 ? "" : "s") + " inlined critical css" : "") + " [" + linked + " page" + (linked === 1 ? "" : "s") + " linked]");
     } else {
       for (const out of htmlOutputs) {
         const finalHtml = await runBuildHookValue("transform:html", out.html, { route: out.route });
-        writeFileSync10(join30(out.outputDir, "index.html"), finalHtml);
+        writeFileSync10(join31(out.outputDir, "index.html"), finalHtml);
       }
     }
     m.clearCssCapture?.();
   }
   end("css");
   {
-    const nfFile = join30(homeDir, "not-found.tw");
-    if (existsSync27(nfFile)) {
+    const nfFile = join31(homeDir, "not-found.tw");
+    if (existsSync28(nfFile)) {
       try {
-        const nfSource = readFileSync20(nfFile, "utf-8");
+        const nfSource = readFileSync22(nfFile, "utf-8");
         try {
           registerImportedComponents(
             nfFile,
@@ -82919,14 +83502,14 @@ async function buildCommand() {
         }
         const nfResult = _compileSync(nfSource, { filePath: nfFile });
         let nfHtml = nfResult.html;
-        const nfChain = findLayoutChain(dirname15(nfFile), homeDir);
+        const nfChain = findLayoutChain(dirname16(nfFile), homeDir);
         if (nfChain.length > 0 && _generateWithLayoutChain) {
-          const layoutPrograms = nfChain.map((lp) => _compileSync(readFileSync20(lp, "utf-8"), { filePath: lp }).ast).filter(Boolean);
+          const layoutPrograms = nfChain.map((lp) => _compileSync(readFileSync22(lp, "utf-8"), { filePath: lp }).ast).filter(Boolean);
           if (layoutPrograms.length > 0) nfHtml = _generateWithLayoutChain(layoutPrograms, nfResult.ast, {});
         }
         if (css) nfHtml = nfHtml.replace("</head>", "<style>" + css + "</style>\n</head>");
         const finalNf = await runBuildHookValue("transform:html", nfHtml, { route: "/404" });
-        writeFileSync10(join30(outDir, "404.html"), finalNf);
+        writeFileSync10(join31(outDir, "404.html"), finalNf);
         console.log("  \x1B[32mOK\x1B[0m /404 -> 404.html (" + nfFile.replace(rootDir + "/", "") + ")");
       } catch (e) {
         console.log("  \x1B[31mX\x1B[0m " + nfFile.replace(rootDir + "/", "") + ": " + e.message + "\x1B[0m");
@@ -82939,8 +83522,8 @@ async function buildCommand() {
     const _fu = import.meta.url.replace("file://", "");
     const _srcDir = _fu.substring(0, _fu.lastIndexOf("/"));
     const runtimeSrc = _bundleDir ? resolve8(_bundleDir, "hydration-runtime.js") : resolve8(_srcDir, "../../../..", "packages/runtime/tw/client/hydration-runtime.js");
-    if (existsSync27(runtimeSrc)) {
-      const raw = readFileSync20(runtimeSrc, "utf-8");
+    if (existsSync28(runtimeSrc)) {
+      const raw = readFileSync22(runtimeSrc, "utf-8");
       let code = raw;
       const warnNotMinified = (reason) => {
         if (ignoredWarnings.has("TW321")) return;
@@ -82954,7 +83537,10 @@ async function buildCommand() {
       } catch (e) {
         warnNotMinified(e && e.message ? String(e.message) : "client-bundle could not be loaded");
       }
-      writeFileSync10(join30(outDir, "__tw_runtime.js"), code);
+      writeFileSync10(join31(outDir, "__tw_runtime.js"), code);
+      for (const [key2, script] of csrScripts) {
+        writeFileSync10(join31(outDir, "__tw_csr_" + key2 + ".js"), script);
+      }
       const saved = raw.length - code.length;
       console.log("  \x1B[36m\u26A1\x1B[0m hydration runtime: .tw/__tw_runtime.js" + (saved > 0 ? " (" + (saved / 1024).toFixed(1) + " KB smaller)" : ""));
     }
@@ -82966,17 +83552,17 @@ async function buildCommand() {
   if (pageCount === 0) console.warn("  [!] No static pages were compiled -- every page is SSR/API. Static hosts (Vercel/Cloudflare Pages output) will serve an empty site. Use `render static` or check your render modes.");
   console.log("  APIs:  " + apiCount + " routes");
   try {
-    writeFileSync10(join30(outDir, "build-summary.json"), JSON.stringify({
+    writeFileSync10(join31(outDir, "build-summary.json"), JSON.stringify({
       staticPages: pageCount,
       ssrPages: requestRenderedCount,
       apiRoutes: apiCount,
-      middleware: existsSync27(join30(rootDir, "middleware.twm"))
+      middleware: existsSync28(join31(rootDir, "middleware.twm"))
     }, null, 2));
   } catch {
   }
   if (buildOpts?.incremental) {
     try {
-      writeFileSync10(join30(outDir, ".build-cache.json"), JSON.stringify(incNext));
+      writeFileSync10(join31(outDir, ".build-cache.json"), JSON.stringify(incNext));
     } catch {
     }
     if (skippedPages > 0) console.log("  \x1B[36m~\x1B[0m incremental: " + skippedPages + " page(s) unchanged, reused");
@@ -82998,7 +83584,7 @@ async function buildCommand() {
       const files = [];
       const walk3 = (dir) => {
         for (const ent of readdirSync9(dir, { withFileTypes: true })) {
-          const fp = join30(dir, ent.name);
+          const fp = join31(dir, ent.name);
           if (ent.isDirectory()) walk3(fp);
           else {
             const rel = fp.slice(outDir.length + 1).replace(/\\/g, "/");
@@ -83011,7 +83597,7 @@ async function buildCommand() {
       files.sort((a, b) => b.size - a.size);
       const total = files.reduce((n, f) => n + f.size, 0);
       if (buildOpts.metafile) {
-        writeFileSync10(join30(outDir, "build-meta.json"), JSON.stringify({ total, files }, null, 2));
+        writeFileSync10(join31(outDir, "build-meta.json"), JSON.stringify({ total, files }, null, 2));
       }
       if (buildOpts.bundleAnalysis) {
         console.log("\n  Bundle analysis (largest first):");
@@ -83024,7 +83610,7 @@ async function buildCommand() {
   if (isrRoutes.size > 0) {
     const manifest = {};
     for (const [k, v] of isrRoutes) manifest[k] = v;
-    writeFileSync10(join30(outDir, "routes.json"), JSON.stringify(manifest, null, 2));
+    writeFileSync10(join31(outDir, "routes.json"), JSON.stringify(manifest, null, 2));
     console.log("  \x1B[36m~\x1B[0m ISR: " + isrRoutes.size + " route(s) with cache windows -> .tw/routes.json");
   }
   {
@@ -83033,12 +83619,12 @@ async function buildCommand() {
     const walkTwm = (dir) => {
       for (const ent of rds(dir, { withFileTypes: true })) {
         if (ent.name.startsWith(".") || ent.name === "node_modules") continue;
-        const fp = join30(dir, ent.name);
+        const fp = join31(dir, ent.name);
         if (ent.isDirectory()) walkTwm(fp);
         else if (ent.name === "route.twm" || ent.name === "middleware.twm") twmFiles2.push(fp);
       }
     };
-    const homeDirB = join30(rootDir, "home");
+    const homeDirB = join31(rootDir, "home");
     if (ex(homeDirB)) walkTwm(homeDirB);
     for (const f of twmFiles2) {
       const src = rd(f, "utf8");
@@ -83108,9 +83694,9 @@ async function buildCommand() {
   if (errorCount > 0 || tw1007.length > 0) process.exit(1);
 }
 function rmDirRecursive(dir) {
-  if (!existsSync27(dir)) return;
+  if (!existsSync28(dir)) return;
   for (const entry of readdirSync9(dir)) {
-    const fullPath = join30(dir, entry);
+    const fullPath = join31(dir, entry);
     const stat = statSync9(fullPath);
     if (stat.isDirectory()) {
       rmDirRecursive(fullPath);
@@ -83128,7 +83714,7 @@ function rmDirRecursive(dir) {
 }
 var _compilerMod, _compileSync, _registerComponentTemplate, _clearComponentRegistry, _generateWithLayout, _generateWithLayoutChain, _compileTSS, registeredComponentNames;
 var init_build = __esm({
-  async "apps/cli/tw/commands/build.ts"() {
+  async "tw/commands/build.ts"() {
     init_error_paths();
     init_tw();
     init_components();
@@ -83149,7 +83735,7 @@ var init_build = __esm({
   }
 });
 
-// packages/adapters/tw/index.ts
+// ../../packages/adapters/tw/index.ts
 var tw_exports8 = {};
 __export(tw_exports8, {
   ADAPTERS: () => ADAPTERS,
@@ -83162,17 +83748,17 @@ __export(tw_exports8, {
   vercelStaticConfig: () => vercelStaticConfig,
   writeVercelFiles: () => writeVercelFiles
 });
-import { existsSync as existsSync30, mkdirSync as mkdirSync9, readFileSync as readFileSync22, writeFileSync as writeFileSync11 } from "node:fs";
-import { join as join33, dirname as dirname17 } from "node:path";
+import { existsSync as existsSync31, mkdirSync as mkdirSync9, readFileSync as readFileSync24, writeFileSync as writeFileSync11 } from "node:fs";
+import { join as join34, dirname as dirname18 } from "node:path";
 import { fileURLToPath } from "node:url";
 function resolvePkgDir() {
-  const self2 = dirname17(fileURLToPath(import.meta.url));
+  const self2 = dirname18(fileURLToPath(import.meta.url));
   const bundleDir = globalThis.__TW_BUNDLE_DIR;
   if (bundleDir) {
-    const fromBundle = join33(bundleDir, "adapters");
-    if (existsSync30(join33(fromBundle, "node", "server.mjs"))) return fromBundle;
+    const fromBundle = join34(bundleDir, "adapters");
+    if (existsSync31(join34(fromBundle, "node", "server.mjs"))) return fromBundle;
   }
-  if (existsSync30(join33(self2, "node", "server.mjs"))) return self2;
+  if (existsSync31(join34(self2, "node", "server.mjs"))) return self2;
   return self2;
 }
 function generateAdapter(name, appDir) {
@@ -83183,11 +83769,11 @@ function generateAdapter(name, appDir) {
   if (adapter.generate) return adapter.generate(appDir);
   const written = [];
   for (const f of adapter.files) {
-    const src = join33(PKG_DIR, f.from);
-    if (!existsSync30(src)) throw new Error(`Adapter file missing: ${f.from}`);
-    const dest = join33(appDir, f.to);
-    mkdirSync9(dirname17(dest), { recursive: true });
-    writeFileSync11(dest, readFileSync22(src));
+    const src = join34(PKG_DIR, f.from);
+    if (!existsSync31(src)) throw new Error(`Adapter file missing: ${f.from}`);
+    const dest = join34(appDir, f.to);
+    mkdirSync9(dirname18(dest), { recursive: true });
+    writeFileSync11(dest, readFileSync24(src));
     written.push(dest);
   }
   return written;
@@ -83197,7 +83783,7 @@ function listAdapters() {
 }
 var PKG_DIR, ADAPTERS;
 var init_tw12 = __esm({
-  "packages/adapters/tw/index.ts"() {
+  "../../packages/adapters/tw/index.ts"() {
     init_vercel();
     init_vercel();
     PKG_DIR = resolvePkgDir();
@@ -83374,18 +83960,18 @@ var init_tw12 = __esm({
   }
 });
 
-// apps/cli/tw/commands/node-test-runner.ts
+// tw/commands/node-test-runner.ts
 var node_test_runner_exports = {};
 __export(node_test_runner_exports, {
   runNodeTests: () => runNodeTests
 });
-import { join as join36 } from "node:path";
-import { mkdirSync as mkdirSync10, writeFileSync as writeFileSync13, readFileSync as readFileSync25 } from "node:fs";
+import { join as join37 } from "node:path";
+import { mkdirSync as mkdirSync10, writeFileSync as writeFileSync13, readFileSync as readFileSync27 } from "node:fs";
 import { spawnSync as spawnSync6 } from "node:child_process";
 async function runNodeTests(files, rootDir) {
-  const cacheDir = join36(rootDir, ".tw", ".tests");
+  const cacheDir = join37(rootDir, ".tw", ".tests");
   mkdirSync10(cacheDir, { recursive: true });
-  writeFileSync13(join36(cacheDir, "mini-bun-test.cjs"), MINI_BUN_TEST);
+  writeFileSync13(join37(cacheDir, "mini-bun-test.cjs"), MINI_BUN_TEST);
   let esbuildMain = "";
   try {
     const { createRequire } = await import("node:module");
@@ -83395,21 +83981,21 @@ async function runNodeTests(files, rootDir) {
   }
   const runnerSrc = esbuildMain ? `globalThis.__TW_ESBUILD_MODULE = ${JSON.stringify(esbuildMain)};
 ` + RUNNER : RUNNER;
-  writeFileSync13(join36(cacheDir, "runner.cjs"), runnerSrc);
+  writeFileSync13(join37(cacheDir, "runner.cjs"), runnerSrc);
   const esbuild = await import("esbuild");
   const { basename: basename4 } = await import("node:path");
   const compiled = [];
   for (const f of files) {
-    const outPath = join36(cacheDir, basename4(f).replace(/\.(ts|tsx|js)$/, ".cjs"));
-    const adapterPath = join36(cacheDir, "node-adapter.ts");
+    const outPath = join37(cacheDir, basename4(f).replace(/\.(ts|tsx|js)$/, ".cjs"));
+    const adapterPath = join37(cacheDir, "node-adapter.ts");
     try {
-      writeFileSync13(adapterPath, readFileSync25(join36(new URL(".", import.meta.url).pathname, "node-adapter.ts"), "utf-8"));
+      writeFileSync13(adapterPath, readFileSync27(join37(new URL(".", import.meta.url).pathname, "node-adapter.ts"), "utf-8"));
     } catch {
       const bd = globalThis.__TW_BUNDLE_DIR;
-      const src = bd ? join36(bd, "..", "tw", "node-adapter.ts") : "";
+      const src = bd ? join37(bd, "..", "tw", "node-adapter.ts") : "";
       if (src) {
         try {
-          writeFileSync13(adapterPath, readFileSync25(src, "utf-8"));
+          writeFileSync13(adapterPath, readFileSync27(src, "utf-8"));
         } catch {
         }
       }
@@ -83433,14 +84019,14 @@ async function runNodeTests(files, rootDir) {
   }
   const childEnv = { ...process.env };
   try {
-    const envFile = readFileSync25(join36(rootDir, ".env"), "utf-8");
+    const envFile = readFileSync27(join37(rootDir, ".env"), "utf-8");
     for (const line of envFile.split("\n")) {
       const m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
       if (m && !(m[1] in childEnv)) childEnv[m[1]] = m[2].replace(/^["']|["']$/g, "");
     }
   } catch {
   }
-  const proc = spawnSync6("node", [join36(cacheDir, "runner.cjs"), ...compiled], {
+  const proc = spawnSync6("node", [join37(cacheDir, "runner.cjs"), ...compiled], {
     cwd: rootDir,
     stdio: "inherit",
     env: childEnv
@@ -83456,7 +84042,7 @@ async function runNodeTests(files, rootDir) {
 }
 var MINI_BUN_TEST, RUNNER;
 var init_node_test_runner = __esm({
-  "apps/cli/tw/commands/node-test-runner.ts"() {
+  "tw/commands/node-test-runner.ts"() {
     MINI_BUN_TEST = `
 const queue = [];
 let pass = 0, fail = 0, only = null;
@@ -83533,7 +84119,7 @@ const mini = require("./mini-bun-test.cjs");
   }
 });
 
-// packages/lsp/tw/server/json-rpc.ts
+// ../../packages/lsp/tw/server/json-rpc.ts
 function createError(code, message, data) {
   return { code, message, data };
 }
@@ -83554,7 +84140,7 @@ function serializeMessage(msg) {
 }
 var RPCErrorCodes, MessageHandler, StdioTransport;
 var init_json_rpc = __esm({
-  "packages/lsp/tw/server/json-rpc.ts"() {
+  "../../packages/lsp/tw/server/json-rpc.ts"() {
     RPCErrorCodes = {
       ParseError: -32700,
       InvalidRequest: -32600,
@@ -83680,16 +84266,16 @@ ${message}`);
   }
 });
 
-// packages/lsp/tw/types.ts
+// ../../packages/lsp/tw/types.ts
 var init_types5 = __esm({
-  "packages/lsp/tw/types.ts"() {
+  "../../packages/lsp/tw/types.ts"() {
   }
 });
 
-// packages/lsp/tw/server/lifecycle.ts
+// ../../packages/lsp/tw/server/lifecycle.ts
 var DEFAULT_CONFIG, ServerLifecycle;
 var init_lifecycle = __esm({
-  "packages/lsp/tw/server/lifecycle.ts"() {
+  "../../packages/lsp/tw/server/lifecycle.ts"() {
     init_types5();
     DEFAULT_CONFIG = {
       name: "tw-language-server",
@@ -83791,10 +84377,10 @@ var init_lifecycle = __esm({
   }
 });
 
-// packages/lsp/tw/document-sync/manager.ts
+// ../../packages/lsp/tw/document-sync/manager.ts
 var DocumentSyncManager;
 var init_manager = __esm({
-  "packages/lsp/tw/document-sync/manager.ts"() {
+  "../../packages/lsp/tw/document-sync/manager.ts"() {
     DocumentSyncManager = class {
       documents = /* @__PURE__ */ new Map();
       listeners = /* @__PURE__ */ new Set();
@@ -83890,13 +84476,13 @@ var init_manager = __esm({
   }
 });
 
-// packages/lsp/tw/diagnostics/provider.ts
+// ../../packages/lsp/tw/diagnostics/provider.ts
 function makeRange(sl, sc, el, ec) {
   return { start: { line: sl, character: sc }, end: { line: el, character: ec } };
 }
 var BUILTIN_RULES2, VOID_ELEMENTS2, DEPRECATED_DIRECTIVES, DiagnosticsProvider;
 var init_provider = __esm({
-  "packages/lsp/tw/diagnostics/provider.ts"() {
+  "../../packages/lsp/tw/diagnostics/provider.ts"() {
     init_types5();
     BUILTIN_RULES2 = [
       { id: "TW001", name: "unclosed-tag", severity: 1 /* Error */, enabled: true, description: "Unclosed HTML tag" },
@@ -84161,10 +84747,10 @@ var init_provider = __esm({
   }
 });
 
-// packages/lsp/tw/completion/provider.ts
+// ../../packages/lsp/tw/completion/provider.ts
 var HTML_TAGS2, TW_DIRECTIVES, HTML_ATTRS, CompletionProvider;
 var init_provider2 = __esm({
-  "packages/lsp/tw/completion/provider.ts"() {
+  "../../packages/lsp/tw/completion/provider.ts"() {
     init_types5();
     HTML_TAGS2 = ["div", "span", "p", "a", "img", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td", "form", "input", "button", "label", "select", "option", "textarea", "section", "article", "header", "footer", "nav", "aside", "main", "h1", "h2", "h3", "h4", "h5", "h6", "br", "hr", "strong", "em", "code", "pre", "blockquote", "figure", "figcaption", "details", "summary", "dialog", "canvas", "svg", "video", "audio", "source", "track", "picture", "iframe", "script", "style", "link", "meta", "title"].map((t3) => ({ label: t3, kind: 14 /* Keyword */, detail: `HTML <${t3}> element`, insertText: t3 }));
     TW_DIRECTIVES = [
@@ -84261,10 +84847,10 @@ var init_provider2 = __esm({
   }
 });
 
-// packages/lsp/tw/hover/provider.ts
+// ../../packages/lsp/tw/hover/provider.ts
 var TAG_INFO, DIRECTIVE_INFO, HoverProvider;
 var init_provider3 = __esm({
-  "packages/lsp/tw/hover/provider.ts"() {
+  "../../packages/lsp/tw/hover/provider.ts"() {
     TAG_INFO = {
       div: { name: "div", kind: "HTML Element", detail: "Block-level container", documentation: "The <div> tag defines a division or section in an HTML document." },
       span: { name: "span", kind: "HTML Element", detail: "Inline container", documentation: "The <span> tag is an inline container used to mark up text." },
@@ -84336,10 +84922,10 @@ var init_provider3 = __esm({
   }
 });
 
-// packages/lsp/tw/definition/provider.ts
+// ../../packages/lsp/tw/definition/provider.ts
 var DefinitionProvider;
 var init_provider4 = __esm({
-  "packages/lsp/tw/definition/provider.ts"() {
+  "../../packages/lsp/tw/definition/provider.ts"() {
     DefinitionProvider = class {
       docManager;
       constructor(docManager) {
@@ -84392,10 +84978,10 @@ var init_provider4 = __esm({
   }
 });
 
-// packages/lsp/tw/format/formatter.ts
+// ../../packages/lsp/tw/format/formatter.ts
 var DEFAULT_CONFIG2, VOID_ELEMENTS3, CodeFormatter;
 var init_formatter2 = __esm({
-  "packages/lsp/tw/format/formatter.ts"() {
+  "../../packages/lsp/tw/format/formatter.ts"() {
     DEFAULT_CONFIG2 = { tabSize: 2, insertSpaces: true, maxLineLength: 120, sortAttributes: false, trimTrailingWhitespace: true, ensureFinalNewline: true };
     VOID_ELEMENTS3 = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
     CodeFormatter = class {
@@ -84453,10 +85039,10 @@ var init_formatter2 = __esm({
   }
 });
 
-// packages/lsp/tw/semantic-tokens/provider.ts
+// ../../packages/lsp/tw/semantic-tokens/provider.ts
 var KEYWORDS5, SemanticTokensProvider;
 var init_provider5 = __esm({
-  "packages/lsp/tw/semantic-tokens/provider.ts"() {
+  "../../packages/lsp/tw/semantic-tokens/provider.ts"() {
     init_types5();
     KEYWORDS5 = /* @__PURE__ */ new Set(["if", "else", "elif", "for", "each", "in", "while", "true", "false", "null", "undefined", "this", "component", "template", "slot", "ref", "key", "import", "export", "default", "from", "as", "const", "let", "var", "function", "return", "class", "extends", "implements", "new", "delete", "typeof", "instanceof", "void", "of", "async", "await", "yield", "try", "catch", "finally", "throw", "break", "continue", "switch", "case"]);
     SemanticTokensProvider = class {
@@ -84529,10 +85115,10 @@ var init_provider5 = __esm({
   }
 });
 
-// packages/lsp/tw/code-action/provider.ts
+// ../../packages/lsp/tw/code-action/provider.ts
 var CodeActionProvider;
 var init_provider6 = __esm({
-  "packages/lsp/tw/code-action/provider.ts"() {
+  "../../packages/lsp/tw/code-action/provider.ts"() {
     init_types5();
     CodeActionProvider = class {
       getCodeActions(doc, range2, diagnostics) {
@@ -84606,10 +85192,10 @@ var init_provider6 = __esm({
   }
 });
 
-// packages/lsp/tw/signature-help/provider.ts
+// ../../packages/lsp/tw/signature-help/provider.ts
 var BUILTIN_SIGS, SignatureHelpProvider;
 var init_provider7 = __esm({
-  "packages/lsp/tw/signature-help/provider.ts"() {
+  "../../packages/lsp/tw/signature-help/provider.ts"() {
     BUILTIN_SIGS = {
       filter: { label: "filter(callback: (item, index) => boolean)", params: [{ label: "callback", doc: "Function that returns true to keep the item" }], doc: "Filters array elements based on a predicate." },
       map: { label: "map(callback: (item, index) => unknown)", params: [{ label: "callback", doc: "Transform function applied to each item" }], doc: "Transforms each element of an array." },
@@ -84671,10 +85257,10 @@ var init_provider7 = __esm({
   }
 });
 
-// packages/lsp/tw/rename/provider.ts
+// ../../packages/lsp/tw/rename/provider.ts
 var RenameProvider;
 var init_provider8 = __esm({
-  "packages/lsp/tw/rename/provider.ts"() {
+  "../../packages/lsp/tw/rename/provider.ts"() {
     RenameProvider = class {
       docManager;
       constructor(docManager) {
@@ -84714,10 +85300,10 @@ var init_provider8 = __esm({
   }
 });
 
-// packages/lsp/tw/folding/provider.ts
+// ../../packages/lsp/tw/folding/provider.ts
 var VOID_ELEMENTS4, FoldingProvider;
 var init_provider9 = __esm({
-  "packages/lsp/tw/folding/provider.ts"() {
+  "../../packages/lsp/tw/folding/provider.ts"() {
     init_types5();
     VOID_ELEMENTS4 = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
     FoldingProvider = class {
@@ -84796,10 +85382,10 @@ var init_provider9 = __esm({
   }
 });
 
-// packages/lsp/tw/workspace/symbols.ts
+// ../../packages/lsp/tw/workspace/symbols.ts
 var WorkspaceSymbolProvider;
 var init_symbols = __esm({
-  "packages/lsp/tw/workspace/symbols.ts"() {
+  "../../packages/lsp/tw/workspace/symbols.ts"() {
     init_types5();
     WorkspaceSymbolProvider = class {
       docManager;
@@ -84861,10 +85447,10 @@ var init_symbols = __esm({
   }
 });
 
-// packages/lsp/tw/document-link/provider.ts
+// ../../packages/lsp/tw/document-link/provider.ts
 var DocumentLinkProvider;
 var init_provider10 = __esm({
-  "packages/lsp/tw/document-link/provider.ts"() {
+  "../../packages/lsp/tw/document-link/provider.ts"() {
     DocumentLinkProvider = class {
       docManager;
       constructor(docManager) {
@@ -84911,7 +85497,7 @@ var init_provider10 = __esm({
   }
 });
 
-// packages/lsp/tw/color/provider.ts
+// ../../packages/lsp/tw/color/provider.ts
 function parseHex(hex) {
   const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})([\da-f]{2})?$/i.exec(hex);
   if (m) return { red: parseInt(m[1], 16) / 255, green: parseInt(m[2], 16) / 255, blue: parseInt(m[3], 16) / 255, alpha: m[4] ? parseInt(m[4], 16) / 255 : 1 };
@@ -84944,7 +85530,7 @@ function parseColor2(str2) {
 }
 var NAMED_COLORS, ColorProvider;
 var init_provider11 = __esm({
-  "packages/lsp/tw/color/provider.ts"() {
+  "../../packages/lsp/tw/color/provider.ts"() {
     NAMED_COLORS = {
       black: { red: 0, green: 0, blue: 0, alpha: 1 },
       white: { red: 1, green: 1, blue: 1, alpha: 1 },
@@ -84983,10 +85569,10 @@ var init_provider11 = __esm({
   }
 });
 
-// packages/lsp/tw/selection-range/provider.ts
+// ../../packages/lsp/tw/selection-range/provider.ts
 var SelectionRangeProvider;
 var init_provider12 = __esm({
-  "packages/lsp/tw/selection-range/provider.ts"() {
+  "../../packages/lsp/tw/selection-range/provider.ts"() {
     SelectionRangeProvider = class {
       docManager;
       constructor(docManager) {
@@ -85044,10 +85630,10 @@ var init_provider12 = __esm({
   }
 });
 
-// packages/lsp/tw/highlight/provider.ts
+// ../../packages/lsp/tw/highlight/provider.ts
 var HighlightProvider;
 var init_provider13 = __esm({
-  "packages/lsp/tw/highlight/provider.ts"() {
+  "../../packages/lsp/tw/highlight/provider.ts"() {
     HighlightProvider = class {
       docManager;
       constructor(docManager) {
@@ -85078,10 +85664,10 @@ var init_provider13 = __esm({
   }
 });
 
-// packages/lsp/tw/inlay-hints/provider.ts
+// ../../packages/lsp/tw/inlay-hints/provider.ts
 var TYPE_INFERENCE, InlayHintsProvider;
 var init_provider14 = __esm({
-  "packages/lsp/tw/inlay-hints/provider.ts"() {
+  "../../packages/lsp/tw/inlay-hints/provider.ts"() {
     TYPE_INFERENCE = [
       { pattern: /=\s*["'`]/, type: "string" },
       { pattern: /=\s*\d+/, type: "number" },
@@ -85125,7 +85711,7 @@ var init_provider14 = __esm({
   }
 });
 
-// packages/lsp/tw/code-lens/provider.ts
+// ../../packages/lsp/tw/code-lens/provider.ts
 function stripLineComments(src) {
   return src.split("\n").map(function(l) {
     return l.replace(/(^|\s)\/\/.*$/, "");
@@ -85133,7 +85719,7 @@ function stripLineComments(src) {
 }
 var CodeLensProvider;
 var init_provider15 = __esm({
-  "packages/lsp/tw/code-lens/provider.ts"() {
+  "../../packages/lsp/tw/code-lens/provider.ts"() {
     CodeLensProvider = class {
       docManager;
       constructor(docManager) {
@@ -85182,10 +85768,10 @@ var init_provider15 = __esm({
   }
 });
 
-// packages/lsp/tw/declaration/provider.ts
+// ../../packages/lsp/tw/declaration/provider.ts
 var DeclarationProvider;
 var init_provider16 = __esm({
-  "packages/lsp/tw/declaration/provider.ts"() {
+  "../../packages/lsp/tw/declaration/provider.ts"() {
     init_provider4();
     DeclarationProvider = class {
       defProvider;
@@ -85199,10 +85785,10 @@ var init_provider16 = __esm({
   }
 });
 
-// packages/lsp/tw/implementation/provider.ts
+// ../../packages/lsp/tw/implementation/provider.ts
 var ImplementationProvider;
 var init_provider17 = __esm({
-  "packages/lsp/tw/implementation/provider.ts"() {
+  "../../packages/lsp/tw/implementation/provider.ts"() {
     ImplementationProvider = class {
       docManager;
       constructor(docManager) {
@@ -85231,10 +85817,10 @@ var init_provider17 = __esm({
   }
 });
 
-// packages/lsp/tw/type-definition/provider.ts
+// ../../packages/lsp/tw/type-definition/provider.ts
 var TypeDefinitionProvider;
 var init_provider18 = __esm({
-  "packages/lsp/tw/type-definition/provider.ts"() {
+  "../../packages/lsp/tw/type-definition/provider.ts"() {
     init_provider4();
     TypeDefinitionProvider = class {
       defProvider;
@@ -85248,10 +85834,10 @@ var init_provider18 = __esm({
   }
 });
 
-// packages/lsp/tw/call-hierarchy/provider.ts
+// ../../packages/lsp/tw/call-hierarchy/provider.ts
 var CallHierarchyProvider;
 var init_provider19 = __esm({
-  "packages/lsp/tw/call-hierarchy/provider.ts"() {
+  "../../packages/lsp/tw/call-hierarchy/provider.ts"() {
     init_types5();
     CallHierarchyProvider = class {
       docManager;
@@ -85316,10 +85902,10 @@ var init_provider19 = __esm({
   }
 });
 
-// packages/lsp/tw/linked-edit/provider.ts
+// ../../packages/lsp/tw/linked-edit/provider.ts
 var LinkedEditingProvider;
 var init_provider20 = __esm({
-  "packages/lsp/tw/linked-edit/provider.ts"() {
+  "../../packages/lsp/tw/linked-edit/provider.ts"() {
     LinkedEditingProvider = class {
       docManager;
       constructor(docManager) {
@@ -85359,10 +85945,10 @@ var init_provider20 = __esm({
   }
 });
 
-// packages/lsp/tw/config/settings.ts
+// ../../packages/lsp/tw/config/settings.ts
 var DEFAULT_CONFIG3, ConfigurationManager;
 var init_settings = __esm({
-  "packages/lsp/tw/config/settings.ts"() {
+  "../../packages/lsp/tw/config/settings.ts"() {
     DEFAULT_CONFIG3 = {
       formatting: { tabSize: 2, insertSpaces: true, maxLineLength: 120 },
       diagnostics: { enabled: true, rules: {} },
@@ -85405,10 +85991,10 @@ var init_settings = __esm({
   }
 });
 
-// packages/lsp/tw/file-operations/provider.ts
+// ../../packages/lsp/tw/file-operations/provider.ts
 var FileOperationsProvider;
 var init_provider21 = __esm({
-  "packages/lsp/tw/file-operations/provider.ts"() {
+  "../../packages/lsp/tw/file-operations/provider.ts"() {
     FileOperationsProvider = class {
       docManager;
       constructor(docManager) {
@@ -85465,10 +86051,10 @@ var init_provider21 = __esm({
   }
 });
 
-// packages/lsp/tw/progress/reporter.ts
+// ../../packages/lsp/tw/progress/reporter.ts
 var ProgressReporter;
 var init_reporter2 = __esm({
-  "packages/lsp/tw/progress/reporter.ts"() {
+  "../../packages/lsp/tw/progress/reporter.ts"() {
     ProgressReporter = class {
       sendNotification;
       active = /* @__PURE__ */ new Map();
@@ -85509,10 +86095,10 @@ var init_reporter2 = __esm({
   }
 });
 
-// packages/lsp/tw/pull-diagnostics/provider.ts
+// ../../packages/lsp/tw/pull-diagnostics/provider.ts
 var PullDiagnosticsProvider;
 var init_provider22 = __esm({
-  "packages/lsp/tw/pull-diagnostics/provider.ts"() {
+  "../../packages/lsp/tw/pull-diagnostics/provider.ts"() {
     init_provider();
     PullDiagnosticsProvider = class {
       docManager;
@@ -85561,7 +86147,7 @@ var init_provider22 = __esm({
   }
 });
 
-// packages/lsp/tw/server/main.ts
+// ../../packages/lsp/tw/server/main.ts
 var main_exports = {};
 __export(main_exports, {
   TWLanguageServer: () => TWLanguageServer,
@@ -85578,7 +86164,7 @@ function startLanguageServer() {
 }
 var TWLanguageServer;
 var init_main = __esm({
-  "packages/lsp/tw/server/main.ts"() {
+  "../../packages/lsp/tw/server/main.ts"() {
     init_json_rpc();
     init_lifecycle();
     init_manager();
@@ -85825,7 +86411,7 @@ ${msg}`);
   }
 });
 
-// apps/cli/tw/node-adapter.ts
+// tw/node-adapter.ts
 import http from "node:http";
 import fsSync from "node:fs";
 import zlib from "node:zlib";
@@ -86084,6 +86670,22 @@ if (typeof globalThis.Bun === "undefined") {
           console.error("[tw:node] request error:", err2 && err2.message);
         }
       });
+      const ready = new Promise((resolve12, reject) => {
+        server.once("listening", () => resolve12());
+        server.once("error", (err2) => {
+          if (err2?.code === "EADDRINUSE") {
+            console.error(`
+  Port ${port} is already in use. Stop the other process or start with --port <other>.
+`);
+          } else {
+            console.error(`
+  Could not start the server on port ${port}: ${err2?.message ?? err2}
+`);
+          }
+          process.exit(1);
+          reject(err2);
+        });
+      });
       server.listen(port, hostname);
       return {
         port,
@@ -86091,7 +86693,8 @@ if (typeof globalThis.Bun === "undefined") {
         stop() {
           server.close();
         },
-        fetch: opts?.fetch
+        fetch: opts?.fetch,
+        ready
       };
     },
     file(path) {
@@ -86126,7 +86729,7 @@ if (typeof globalThis.Bun === "undefined") {
   };
 }
 
-// apps/cli/tw/commands/create.ts
+// tw/commands/create.ts
 import { mkdir, writeFile } from "node:fs/promises";
 import { join as join11 } from "node:path";
 async function createCommand() {
@@ -86241,7 +86844,7 @@ async function createPackageJson(dir, name) {
       ship: "tw ship"
     },
     dependencies: {
-      "tw-framework": "^2.3.0"
+      "tw-framework": "^2.4.0"
     },
     devDependencies: {
       typescript: "^5.4.0",
@@ -86328,7 +86931,7 @@ dist/
 async function createReadme(dir, name) {
   const content = `# ${name}
 
-Built with TW Framework 2.3.0.
+Built with TW Framework 2.4.0.
 
 ## Getting Started
 
@@ -87716,12 +88319,12 @@ The sidebar and header come from \`home/layout.tw\`.
   console.log("  \u2713 README.md");
 }
 
-// apps/cli/tw/commands/dev.ts
+// tw/commands/dev.ts
 init_tw();
 init_error_paths();
-import { join as join31, resolve as resolve9, dirname as dirname16 } from "node:path";
+import { join as join32, resolve as resolve9, dirname as dirname17 } from "node:path";
 
-// apps/cli/tw/dev-overlay.ts
+// tw/dev-overlay.ts
 var OVERLAY_CSS = [
   "*{box-sizing:border-box}",
   "body.tw-err{margin:0;background:#1a1a1a;color:#e8e8e8;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}",
@@ -87743,10 +88346,10 @@ function devErrorPage(info) {
 }
 var CLIENT_OVERLAY_SCRIPT = '<script id="__tw_error_overlay">(function(){if(window.__twOverlay)return;window.__twOverlay=1;var CSS=' + JSON.stringify(OVERLAY_CSS) + `;function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}function show(title,msg,stack){try{var old=document.getElementById('__tw_error_overlay_ui');if(old)old.remove();var d=document.createElement('div');d.id='__tw_error_overlay_ui';d.setAttribute('style','position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#1a1a1a');var st=document.createElement('style');st.textContent=CSS;d.appendChild(st);var w=document.createElement('div');w.className='tw-err-wrap';w.innerHTML='<span class="tw-err-badge">'+esc(title)+'</span>'+'<h1 class="tw-err-title">Unhandled error in the browser</h1>'+'<div class="tw-err-msg">'+esc(msg)+'</div>'+(stack?'<div class="tw-err-stack"><pre>'+esc(stack)+'</pre></div>':'')+'<p class="tw-err-hint">Fix it and save -- <code>tw dev</code> reloads automatically.</p>';d.appendChild(w);document.body.appendChild(d);}catch(e){}}window.addEventListener('error',function(ev){if(ev&&ev.target&&ev.target!==window&&ev.target.tagName){return}show('Unhandled Runtime Error',(ev&&ev.message)||'Script error',ev&&ev.error&&ev.error.stack);});window.addEventListener('unhandledrejection',function(ev){var r=ev&&ev.reason;show('Unhandled Rejection',(r&&r.message)||String(r),r&&r.stack);});})();</script>`;
 
-// apps/cli/tw/commands/dev.ts
+// tw/commands/dev.ts
 init_components();
 await init_build();
-import { existsSync as existsSync28, readFileSync as readFileSync21, readdirSync as readdirSync10, statSync as statSync10 } from "node:fs";
+import { existsSync as existsSync29, readFileSync as readFileSync23, readdirSync as readdirSync10, statSync as statSync10 } from "node:fs";
 function findCompilerPath2() {
   const fileUrl = import.meta.url.replace("file://", "");
   const cmdDir = fileUrl.substring(0, fileUrl.lastIndexOf("/"));
@@ -87756,7 +88359,7 @@ function findCompilerPath2() {
     resolve9(process.cwd(), "node_modules/tw-framework/packages/compiler/tw/index.ts")
   ];
   for (const p of candidates) {
-    if (existsSync28(p)) return p;
+    if (existsSync29(p)) return p;
   }
   return resolve9(process.cwd(), "packages/compiler/tw/index.ts");
 }
@@ -87794,6 +88397,7 @@ try {
   routeToCssName2 = _m.routeToCssName;
 }
 var DEV_CSS_FILES = /* @__PURE__ */ new Map();
+var DEV_CSR_FILES = /* @__PURE__ */ new Map();
 function injectDevCss(html, route) {
   try {
     if (typeof getCapturedCssRoutes2 !== "function" || typeof getCssChunks2 !== "function") return html;
@@ -87814,14 +88418,14 @@ function resolveHomeFile(homeDir, pathname, leafNames) {
   const segments = pathname.split("/").filter(Boolean).map(decodeURIComponent);
   const isDir = (p) => {
     try {
-      return existsSync28(p) && statSync10(p).isDirectory();
+      return existsSync29(p) && statSync10(p).isDirectory();
     } catch {
       return false;
     }
   };
   const listDir = (p) => {
     try {
-      return existsSync28(p) ? readdirSync10(p) : [];
+      return existsSync29(p) ? readdirSync10(p) : [];
     } catch {
       return [];
     }
@@ -87829,51 +88433,51 @@ function resolveHomeFile(homeDir, pathname, leafNames) {
   function walk3(dir, i, params) {
     if (i >= segments.length) {
       for (const leaf of leafNames) {
-        const f = join31(dir, leaf);
-        if (existsSync28(f)) return { file: f, params };
+        const f = join32(dir, leaf);
+        if (existsSync29(f)) return { file: f, params };
       }
       for (const entry of listDir(dir)) {
         const m = /^\[\[\.\.\.(.+)\]\]$/.exec(entry);
-        if (m && isDir(join31(dir, entry))) {
+        if (m && isDir(join32(dir, entry))) {
           for (const leaf of leafNames) {
-            const f = join31(dir, entry, leaf);
-            if (existsSync28(f)) return { file: f, params: { ...params, [m[1]]: "" } };
+            const f = join32(dir, entry, leaf);
+            if (existsSync29(f)) return { file: f, params: { ...params, [m[1]]: "" } };
           }
         }
       }
       return null;
     }
     const seg = segments[i];
-    const exact = join31(dir, seg);
+    const exact = join32(dir, seg);
     if (isDir(exact)) {
       const r = walk3(exact, i + 1, params);
       if (r) return r;
     }
     for (const entry of listDir(dir)) {
-      if (/^\(.*\)$/.test(entry) && isDir(join31(dir, entry))) {
-        const r = walk3(join31(dir, entry), i, params);
+      if (/^\(.*\)$/.test(entry) && isDir(join32(dir, entry))) {
+        const r = walk3(join32(dir, entry), i, params);
         if (r) return r;
       }
     }
     for (const entry of listDir(dir)) {
       const m = /^\[([^\].]+)\]$/.exec(entry);
-      if (m && isDir(join31(dir, entry))) {
-        const r = walk3(join31(dir, entry), i + 1, { ...params, [m[1]]: seg });
+      if (m && isDir(join32(dir, entry))) {
+        const r = walk3(join32(dir, entry), i + 1, { ...params, [m[1]]: seg });
         if (r) return r;
       }
     }
     for (const entry of listDir(dir)) {
       const m = /^\[\.\.\.(.+)\]$/.exec(entry) || /^\[\[\.\.\.(.+)\]\]$/.exec(entry);
-      if (m && isDir(join31(dir, entry))) {
+      if (m && isDir(join32(dir, entry))) {
         for (const leaf of leafNames) {
-          const f = join31(dir, entry, leaf);
-          if (existsSync28(f)) return { file: f, params: { ...params, [m[1]]: segments.slice(i).join("/") } };
+          const f = join32(dir, entry, leaf);
+          if (existsSync29(f)) return { file: f, params: { ...params, [m[1]]: segments.slice(i).join("/") } };
         }
       }
     }
     if (i === segments.length - 1) {
-      const f = join31(dir, seg + ".tw");
-      if (existsSync28(f)) return { file: f, params };
+      const f = join32(dir, seg + ".tw");
+      if (existsSync29(f)) return { file: f, params };
     }
     return null;
   }
@@ -87883,8 +88487,8 @@ function findLayoutDev(dir, homeDir) {
   let cur = dir;
   const homeAbs = resolve9(homeDir);
   for (let i = 0; i < 16; i++) {
-    const cand = join31(cur, "layout.tw");
-    if (existsSync28(cand)) return cand;
+    const cand = join32(cur, "layout.tw");
+    if (existsSync29(cand)) return cand;
     if (resolve9(cur) === homeAbs) break;
     const parent = resolve9(cur, "..");
     if (parent === resolve9(cur) || !parent.startsWith(homeAbs)) break;
@@ -87906,14 +88510,14 @@ function rescanComponentsIfNeeded(rootDir) {
   const addDir = (dir) => {
     try {
       for (const f of readdirSync10(dir).filter((f2) => f2.endsWith(".tw"))) {
-        sig += dir + "/" + f + ":" + statSync10(join31(dir, f)).mtimeMs + ";";
+        sig += dir + "/" + f + ":" + statSync10(join32(dir, f)).mtimeMs + ";";
       }
     } catch {
     }
   };
-  addDir(join31(rootDir, "components"));
+  addDir(join32(rootDir, "components"));
   const privDirs = [];
-  collectPrivateComponentDirs(join31(rootDir, "home"), privDirs);
+  collectPrivateComponentDirs(join32(rootDir, "home"), privDirs);
   for (const d of privDirs) addDir(d);
   if (sig !== _compSignature) {
     _compSignature = sig;
@@ -88069,7 +88673,7 @@ function destroySession(req) {
 }
 async function loadMiddlewareRules(mwPath) {
   try {
-    const source = readFileSync21(mwPath, "utf-8");
+    const source = readFileSync23(mwPath, "utf-8");
     const { parseRules: parseRules2 } = await Promise.resolve().then(() => (init_twm_rules(), twm_rules_exports));
     return parseRules2(source);
   } catch (e) {
@@ -88095,11 +88699,11 @@ async function devCommand() {
   const rootDir = process.cwd();
   let devOpts = null;
   try {
-    const cfgPath = join31(rootDir, "tw.config.ts");
+    const cfgPath2 = join32(rootDir, "tw.config.ts");
     let rawCfg = null;
-    if (existsSync28(cfgPath)) {
+    if (existsSync29(cfgPath2)) {
       const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
-      const cfgMod = await twImportTs2(cfgPath);
+      const cfgMod = await twImportTs2(cfgPath2);
       rawCfg = cfgMod.default ?? cfgMod;
     }
     const { resolveDevOptions: resolveDevOptions2 } = await Promise.resolve().then(() => (init_tw(), tw_exports));
@@ -88111,9 +88715,9 @@ async function devCommand() {
   if (port === null) port = 3e3;
   let devImageHandler = null;
   try {
-    const cfgPath2 = join31(rootDir, "tw.config.ts");
+    const cfgPath2 = join32(rootDir, "tw.config.ts");
     let cfgImages = null;
-    if (existsSync28(cfgPath2)) {
+    if (existsSync29(cfgPath2)) {
       try {
         const { twImportTs: _twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
         const cfgMod2 = await _twImportTs2(cfgPath2);
@@ -88128,10 +88732,10 @@ async function devCommand() {
     devImageHandler = createImageHandler2({ rootDir, config: cfgImages ?? void 0 });
   } catch {
   }
-  const envPath = join31(rootDir, ".env");
-  if (existsSync28(envPath)) {
+  const envPath = join32(rootDir, ".env");
+  if (existsSync29(envPath)) {
     try {
-      for (const line of readFileSync21(envPath, "utf-8").split("\n")) {
+      for (const line of readFileSync23(envPath, "utf-8").split("\n")) {
         const m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
         if (m && !(m[1] in process.env)) {
           process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
@@ -88141,9 +88745,9 @@ async function devCommand() {
     } catch {
     }
   }
-  let homeDir = join31(rootDir, "home");
-  const publicDir = join31(rootDir, "public");
-  const stylePath = join31(rootDir, "style.css");
+  let homeDir = join32(rootDir, "home");
+  const publicDir = join32(rootDir, "public");
+  const stylePath = join32(rootDir, "style.css");
   const tssWarned = /* @__PURE__ */ new Map();
   const reportTssWarnings = (file, src) => {
     if (typeof _tssDiagnostics !== "function") return;
@@ -88163,35 +88767,35 @@ async function devCommand() {
   };
   let css = DEFAULT_CSS;
   {
-    const styleDir = join31(rootDir, "style");
+    const styleDir = join32(rootDir, "style");
     const parts = [];
-    if (existsSync28(styleDir)) {
+    if (existsSync29(styleDir)) {
       for (const f of readdirSync10(styleDir).filter((f2) => f2.endsWith(".tss")).sort()) {
         try {
-          const src = readFileSync21(join31(styleDir, f), "utf-8");
+          const src = readFileSync23(join32(styleDir, f), "utf-8");
           parts.push(_compileTSS2(src));
-          reportTssWarnings(join31(styleDir, f), src);
+          reportTssWarnings(join32(styleDir, f), src);
         } catch (e) {
           console.log("    Warning: failed to compile " + f + ": " + e.message);
         }
       }
     }
-    if (existsSync28(stylePath)) parts.push(readFileSync21(stylePath, "utf-8"));
+    if (existsSync29(stylePath)) parts.push(readFileSync23(stylePath, "utf-8"));
     if (parts.length) css = parts.join("\n");
   }
-  const mwPath = join31(rootDir, "middleware.twm");
-  const middlewareRules = existsSync28(mwPath) ? await loadMiddlewareRules(mwPath) : [];
+  const mwPath = join32(rootDir, "middleware.twm");
+  const middlewareRules = existsSync29(mwPath) ? await loadMiddlewareRules(mwPath) : [];
   scanComponents3(rootDir);
-  const compDir = join31(rootDir, "components");
-  if (existsSync28(compDir)) {
+  const compDir = join32(rootDir, "components");
+  if (existsSync29(compDir)) {
     const compFiles = readdirSync10(compDir).filter((f) => f.endsWith(".tw"));
     if (compFiles.length > 0) console.log("    Components: " + compFiles.map((f) => f.replace(/\.tw$/, "")).join(", "));
   }
   function findRoutes(dir, prefix) {
     const routes2 = [];
-    if (!existsSync28(dir)) return routes2;
+    if (!existsSync29(dir)) return routes2;
     for (const entry of readdirSync10(dir)) {
-      const fullPath = join31(dir, entry);
+      const fullPath = join32(dir, entry);
       const stat = statSync10(fullPath);
       if (stat.isDirectory()) {
         routes2.push(...findRoutes(fullPath, prefix + "/" + entry));
@@ -88204,10 +88808,10 @@ async function devCommand() {
     return routes2;
   }
   const routes = findRoutes(homeDir, "");
-  const components = existsSync28(compDir) ? readdirSync10(compDir).filter((f) => f.endsWith(".tw")) : [];
-  const libDir = join31(rootDir, "lib");
-  const libFiles = existsSync28(libDir) ? readdirSync10(libDir).filter((f) => f.endsWith(".ts")) : [];
-  const hasConfig = existsSync28(join31(rootDir, "tw.config.ts"));
+  const components = existsSync29(compDir) ? readdirSync10(compDir).filter((f) => f.endsWith(".tw")) : [];
+  const libDir = join32(rootDir, "lib");
+  const libFiles = existsSync29(libDir) ? readdirSync10(libDir).filter((f) => f.endsWith(".ts")) : [];
+  const hasConfig = existsSync29(join32(rootDir, "tw.config.ts"));
   console.log("\n  \x1B[36mtw dev\x1B[0m -- starting development server\n");
   console.log("  Root:  " + rootDir);
   console.log("  Port:  http://" + host + ":" + port + "\n");
@@ -88229,7 +88833,7 @@ async function devCommand() {
     const deps = new Set(own);
     for (const lf of layoutFiles) {
       try {
-        const ls = readFileSync21(lf, "utf-8");
+        const ls = readFileSync23(lf, "utf-8");
         for (const l of collectClientImportsFromSource2(ls)) deps.add(l);
         for (const v of findServerOnlyViolations2(ls)) console.error("  [tw] TW1007 (dev): " + lf + " \u2192 server-only import " + v);
       } catch {
@@ -88255,8 +88859,8 @@ async function devCommand() {
   }
   async function runUserMiddleware(req) {
     try {
-      const mwPath2 = join31(rootDir, "middleware.twm");
-      if (!existsSync28(mwPath2)) return null;
+      const mwPath2 = join32(rootDir, "middleware.twm");
+      if (!existsSync29(mwPath2)) return null;
       const { executeMiddleware: executeMiddleware2, loadTWMModule: loadTWMModule2, shouldMatchMiddleware: shouldMatchMiddleware2 } = await Promise.resolve().then(() => (init_twm_loader(), twm_loader_exports));
       const mod = await loadTWMModule2(mwPath2, rootDir);
       const mwPathname = new URL(req.url).pathname;
@@ -88277,8 +88881,8 @@ async function devCommand() {
     const sec = await Promise.resolve().then(() => (init_tw9(), tw_exports5));
     let devSecMode = "dev";
     try {
-      const cfgFile = join31(rootDir, "tw.config.ts");
-      if (existsSync28(cfgFile)) {
+      const cfgFile = join32(rootDir, "tw.config.ts");
+      if (existsSync29(cfgFile)) {
         const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
         const cfgMod = await twImportTs2(cfgFile);
         devSecMode = (cfgMod.default ?? cfgMod)?.security?.headers ?? "dev";
@@ -88300,12 +88904,12 @@ async function devCommand() {
   let devHydrationOff = false;
   let devSignalTransport = "sse";
   try {
-    const cfgFile = join31(rootDir, "tw.config.ts");
-    if (existsSync28(cfgFile)) {
+    const cfgFile = join32(rootDir, "tw.config.ts");
+    if (existsSync29(cfgFile)) {
       const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
       const cfgMod = await twImportTs2(cfgFile);
       const cfg = cfgMod.default ?? cfgMod;
-      if (typeof cfg?.source === "string" && cfg.source.trim()) homeDir = join31(rootDir, cfg.source);
+      if (typeof cfg?.source === "string" && cfg.source.trim()) homeDir = join32(rootDir, cfg.source);
       try {
         const { resolveRouterOptions: resolveRouterOptions2 } = await Promise.resolve().then(() => (init_tw(), tw_exports));
         const router = resolveRouterOptions2(cfg);
@@ -88372,18 +88976,28 @@ async function devCommand() {
       const _bd = globalThis.__TW_BUNDLE_DIR;
       const runtimeCandidates = _bd ? [resolve9(_bd, "hydration-runtime.js"), resolve9(_srcDir, "../../../..", "packages/runtime/tw/client/hydration-runtime.js")] : [resolve9(_srcDir, "../../../..", "packages/runtime/tw/client/hydration-runtime.js")];
       for (const runtimePath of runtimeCandidates) {
-        if (existsSync28(runtimePath)) {
-          return new Response(readFileSync21(runtimePath, "utf-8"), {
+        if (existsSync29(runtimePath)) {
+          return new Response(readFileSync23(runtimePath, "utf-8"), {
             headers: { "Content-Type": "application/javascript; charset=utf-8" }
           });
         }
       }
       return new Response("// runtime not found", { status: 404 });
     }
+    if (path.startsWith("/__tw_csr_")) {
+      const csrKey = path.slice("/__tw_csr_".length).replace(/\.js$/, "");
+      const csrScript = DEV_CSR_FILES.get(csrKey);
+      if (csrScript) {
+        return new Response(csrScript, {
+          headers: { "Content-Type": "application/javascript; charset=utf-8" }
+        });
+      }
+      return new Response("// csr bundle not found", { status: 404 });
+    }
     if (/^\/js\/(c|p|e|tw-client)-[a-z0-9]+\.js$/.test(path)) {
-      const clientBundlePath = join31(rootDir, ".tw", path.slice(1));
-      if (existsSync28(clientBundlePath)) {
-        return new Response(readFileSync21(clientBundlePath, "utf-8"), {
+      const clientBundlePath = join32(rootDir, ".tw", path.slice(1));
+      if (existsSync29(clientBundlePath)) {
+        return new Response(readFileSync23(clientBundlePath, "utf-8"), {
           headers: { "Content-Type": "application/javascript; charset=utf-8" }
         });
       }
@@ -88399,8 +89013,8 @@ async function devCommand() {
     if (path === "/style.css") {
       return new Response(css, { headers: { "Content-Type": "text/css" } });
     }
-    if (existsSync28(publicDir)) {
-      const publicFile = join31(publicDir, path);
+    if (existsSync29(publicDir)) {
+      const publicFile = join32(publicDir, path);
       const pubFile = Bun.file(publicFile);
       if (await pubFile.exists()) {
         const _ext = (publicFile.split(".").pop() ?? "").toLowerCase();
@@ -88415,9 +89029,9 @@ async function devCommand() {
     const devApiPrefix = "/" + devApiDir;
     let resolvedTwm = resolveHomeFile(homeDir, path, ["route.twm"]);
     if (!resolvedTwm && (path === devApiPrefix || path.startsWith(devApiPrefix + "/"))) {
-      resolvedTwm = resolveHomeFile(join31(homeDir, devApiDir), "/" + path.slice(devApiPrefix.length), ["route.twm"]);
+      resolvedTwm = resolveHomeFile(join32(homeDir, devApiDir), "/" + path.slice(devApiPrefix.length), ["route.twm"]);
     }
-    const twmFile = resolvedTwm ? resolvedTwm.file : join31(homeDir, routePath, "route.twm");
+    const twmFile = resolvedTwm ? resolvedTwm.file : join32(homeDir, routePath, "route.twm");
     if (resolvedTwm) {
       try {
         let requestBody = {};
@@ -88502,10 +89116,10 @@ async function devCommand() {
           delete result.json._render;
           delete result.json._errorMessage;
           const pageRoutePath = renderPath === "/" ? "" : renderPath;
-          const pageFile = join31(homeDir, pageRoutePath, "page.tw");
-          if (existsSync28(pageFile)) {
+          const pageFile = join32(homeDir, pageRoutePath, "page.tw");
+          if (existsSync29(pageFile)) {
             try {
-              const pageSource = readFileSync21(pageFile, "utf-8");
+              const pageSource = readFileSync23(pageFile, "utf-8");
               const pageResult = compileSync3(pageSource, { filePath: pageFile });
               let pageHtml = pageResult.html;
               pageHtml = pageHtml.replace("</head>", "<style>" + css + "</style>\n</head>");
@@ -88564,9 +89178,10 @@ async function devCommand() {
     } else if (resolved) {
       const twFile = resolved.file;
       try {
-        const source = readFileSync21(twFile, "utf-8");
+        const source = readFileSync23(twFile, "utf-8");
         if (typeof beginCssRouteCapture2 === "function") beginCssRouteCapture2(path);
-        let result = compileSync3(source, { filePath: twFile, stateVars: resolved.params, experimental: { serverBlocks: true } });
+        const devImports = await (await Promise.resolve().then(() => (init_tw7(), tw_exports3))).resolvePageImports(source, twFile, rootDir);
+        let result = compileSync3(source, { filePath: twFile, stateVars: resolved.params, imports: devImports, experimental: { serverBlocks: true } });
         try {
           const _c = await Promise.resolve().then(() => (init_tw7(), tw_exports3));
           const blocks = _c.collectServerBlocks(result.ast);
@@ -88591,7 +89206,7 @@ async function devCommand() {
                 params: resolved.params ?? {},
                 ..._c.encodeServerValues(values)
               };
-              result = compileSync3(source, { filePath: twFile, stateVars: merged, experimental: { serverBlocks: true } });
+              result = compileSync3(source, { filePath: twFile, stateVars: merged, imports: devImports, experimental: { serverBlocks: true } });
             }
           }
         } catch (e) {
@@ -88621,8 +89236,8 @@ async function devCommand() {
           let cur = pageDir;
           const homeAbs = resolve9(homeDir);
           for (let i = 0; i < 16; i++) {
-            const cand = join31(cur, "layout.tw");
-            if (existsSync28(cand)) chain2.push(cand);
+            const cand = join32(cur, "layout.tw");
+            if (existsSync29(cand)) chain2.push(cand);
             if (resolve9(cur) === homeAbs) break;
             const parent = resolve9(cur, "..");
             if (parent === resolve9(cur) || !parent.startsWith(homeAbs)) break;
@@ -88631,7 +89246,7 @@ async function devCommand() {
           chain2.reverse();
         }
         if (chain2.length > 0 && generateWithLayoutChain2) {
-          const layoutPrograms = chain2.map((lp) => compileSync3(readFileSync21(lp, "utf-8"), { filePath: lp }).ast).filter(Boolean);
+          const layoutPrograms = chain2.map((lp) => compileSync3(readFileSync23(lp, "utf-8"), { filePath: lp }).ast).filter(Boolean);
           if (layoutPrograms.length > 0) {
             html = generateWithLayoutChain2(layoutPrograms, result.ast, resolved.params);
             const pageTitle = result.html.match(/<title>([^<]*)<\/title>/);
@@ -88650,7 +89265,7 @@ async function devCommand() {
         }
         let devClientTag = "";
         try {
-          const _clockSrc = existsSync28(resolved.file) ? readFileSync21(resolved.file, "utf-8") : "";
+          const _clockSrc = existsSync29(resolved.file) ? readFileSync23(resolved.file, "utf-8") : "";
           devClientTag = await ensureDevClientBundle(rootDir, _clockSrc, chain2);
         } catch {
         }
@@ -88671,14 +89286,14 @@ async function devCommand() {
           const runtimeTag = devHydrationOff ? "" : '  <script src="/__tw_runtime.js"></script>\n';
           html = html.replace("</body>", devClientTag + (devOpts?.overlay === false ? "" : CLIENT_OVERLAY_SCRIPT) + runtimeTag + "</body>");
         }
-        const devGlobalHead = join31(homeDir, "head.tw");
+        const devGlobalHead = join32(homeDir, "head.tw");
         const devHeadSources = [];
-        if (existsSync28(devGlobalHead)) devHeadSources.push(devGlobalHead);
-        const headTw = join31(dirname16(resolved.file), "head.tw");
-        if (headTw !== devGlobalHead && existsSync28(headTw)) devHeadSources.push(headTw);
+        if (existsSync29(devGlobalHead)) devHeadSources.push(devGlobalHead);
+        const headTw = join32(dirname17(resolved.file), "head.tw");
+        if (headTw !== devGlobalHead && existsSync29(headTw)) devHeadSources.push(headTw);
         for (const devHeadTw of devHeadSources) {
           try {
-            const headRes = compileSync3(readFileSync21(devHeadTw, "utf-8"), { filePath: devHeadTw });
+            const headRes = compileSync3(readFileSync23(devHeadTw, "utf-8"), { filePath: devHeadTw });
             const headBody = headRes.html.match(/<body>([\s\S]*)<\/body>/);
             if (headBody && headBody[1].trim()) {
               html = html.replace(
@@ -88700,6 +89315,12 @@ async function devCommand() {
               '  <script id="__TW_SIGNALS__" type="application/json">' + manifest + "</script>\n</body>"
             );
           }
+        }
+        if (extractRenderMode2(source) === "csr") {
+          const csrKey = csrScriptKey(html);
+          const shell = csrifyHtml(html, "/__tw_csr_" + csrKey + ".js");
+          DEV_CSR_FILES.set(csrKey, shell.script);
+          html = shell.html;
         }
         const errors = result.diagnostics.filter((d) => d.severity === "error");
         console.log("    -> 200 OK (" + html.length + " bytes, " + errors.length + " errors)");
@@ -88726,15 +89347,15 @@ async function devCommand() {
     return buildNotFound();
   }
   function buildNotFound() {
-    const nfFile = join31(homeDir, "not-found.tw");
-    if (existsSync28(nfFile)) {
+    const nfFile = join32(homeDir, "not-found.tw");
+    if (existsSync29(nfFile)) {
       try {
-        const nfSource = readFileSync21(nfFile, "utf-8");
+        const nfSource = readFileSync23(nfFile, "utf-8");
         const nfResult = compileSync3(nfSource, { filePath: nfFile });
         let nfHtml = nfResult.html;
         const layoutPath = findLayoutDev(homeDir, homeDir);
         if (layoutPath) {
-          const layoutSource = readFileSync21(layoutPath, "utf-8");
+          const layoutSource = readFileSync23(layoutPath, "utf-8");
           const layoutResult = compileSync3(layoutSource, { filePath: layoutPath });
           if (layoutResult.ast && generateWithLayout2) nfHtml = generateWithLayout2(layoutResult.ast, nfResult.ast);
         }
@@ -88788,7 +89409,12 @@ async function devCommand() {
       const u3 = new URL(req.url);
       if (u3.pathname === "/_tw/stream") {
         const { createSignalStream: createSignalStream2 } = await Promise.resolve().then(() => (init_signal_stream(), signal_stream_exports));
-        return createSignalStream2(req, u3, devSigCfg ? { maxClients: devSigCfg.maxClients, maxHistory: devSigCfg.maxHistory } : void 0);
+        return createSignalStream2(req, u3, {
+          ...devSigCfg ? { maxClients: devSigCfg.maxClients, maxHistory: devSigCfg.maxHistory } : {},
+          ...typeof devSigCfg?.guard === "function" ? { guard: devSigCfg.guard } : {},
+          // dev only: say why a signal was withheld so a broken guard is visible
+          onDeny: (name) => console.log("  [tw] signal guard denied: " + name)
+        });
       }
       if (u3.pathname === "/_tw/signal" && req.method === "POST") {
         const { writeSignalFromClient: writeSignalFromClient2 } = await Promise.resolve().then(() => (init_signal_stream(), signal_stream_exports));
@@ -88860,23 +89486,31 @@ async function devCommand() {
     } catch {
     }
   };
-  try {
-    const { loadPlugins: loadPlugins2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
-    const cfgPath = join31(rootDir, "tw.config.ts");
-    let cfg = void 0;
-    if (existsSync28(cfgPath)) {
-      const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
-      const cfgMod = await twImportTs2(cfgPath);
-      cfg = cfgMod.default ?? cfgMod;
+  const cfgPath = join32(rootDir, "tw.config.ts");
+  let pluginBust = 0;
+  const loadDevPlugins = async (bust) => {
+    try {
+      const { loadPlugins: loadPlugins2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
+      let cfg = void 0;
+      if (existsSync29(cfgPath)) {
+        const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
+        const cfgMod = await twImportTs2(cfgPath, bust);
+        cfg = cfgMod.default ?? cfgMod;
+      }
+      devPlugins = await loadPlugins2(rootDir, cfg, void 0, { bust });
+    } catch (e) {
+      if (e?.name === "PluginDependencyError") {
+        console.error("\n  \x1B[31m\u2717 " + e.message + "\x1B[0m\n");
+        process.exit(1);
+      }
     }
-    devPlugins = await loadPlugins2(rootDir, cfg);
-  } catch {
-  }
+  };
+  await loadDevPlugins(pluginBust);
   if (typeof Bun !== "undefined" && typeof Bun.serve === "function") {
     let devTls = {};
     if (devOpts?.https && devOpts.httpsCert && devOpts.httpsKey) {
       try {
-        devTls = { tls: { cert: readFileSync21(devOpts.httpsCert, "utf-8"), key: readFileSync21(devOpts.httpsKey, "utf-8") } };
+        devTls = { tls: { cert: readFileSync23(devOpts.httpsCert, "utf-8"), key: readFileSync23(devOpts.httpsKey, "utf-8") } };
       } catch (e) {
         console.log("  [tw] dev.https: could not read cert/key -- " + (e?.message ?? e));
       }
@@ -88917,7 +89551,23 @@ async function devCommand() {
         nres.end("Internal dev server error: " + (e?.message ?? e));
       }
     });
-    await new Promise((r) => srv.listen(port, host, () => r()));
+    await new Promise((resolve12, reject) => {
+      const onError = (e) => reject(e);
+      srv.once("error", onError);
+      srv.listen(port, host, () => {
+        srv.removeListener("error", onError);
+        resolve12();
+      });
+    }).catch((e) => {
+      const msg = String(e?.message ?? e);
+      if (/EADDRINUSE|address already in use/i.test(msg)) {
+        console.error(`
+  Port ${port} is busy -- try another: tw dev --port ${port + 1}
+`);
+        process.exit(1);
+      }
+      throw e;
+    });
     console.log("  [tw] runtime: node (Bun not found \u2014 using node:http)");
   }
   try {
@@ -88935,6 +89585,10 @@ async function devCommand() {
       seen.add(name);
       const t3 = setTimeout(() => seen.delete(name), 400);
       if (typeof t3?.unref === "function") t3.unref();
+      if (name.startsWith("plugins/") || name === "tw.config.ts") {
+        pluginBust++;
+        void loadDevPlugins(pluginBust);
+      }
       if (devOpts?.hmr) {
         broadcastReload(name);
         console.log(`  [tw] ${name} changed -- reloading`);
@@ -88965,13 +89619,13 @@ async function devCommand() {
   }
 }
 
-// apps/cli/tw/commands/index.ts
+// tw/commands/index.ts
 await init_build();
 
-// apps/cli/tw/commands/serve.ts
+// tw/commands/serve.ts
 init_error_paths();
-import { join as join32 } from "node:path";
-import { existsSync as existsSync29 } from "node:fs";
+import { join as join33 } from "node:path";
+import { existsSync as existsSync30 } from "node:fs";
 async function serveCommand() {
   const args = process.argv.slice(3);
   if (args.includes("-h") || args.includes("--help")) {
@@ -89005,12 +89659,12 @@ async function serveCommand() {
     }
   }
   const rootDir = process.cwd();
-  let outDir = join32(rootDir, ".tw");
-  const envPath = join32(rootDir, ".env");
-  if (existsSync29(envPath)) {
+  let outDir = join33(rootDir, ".tw");
+  const envPath = join33(rootDir, ".env");
+  if (existsSync30(envPath)) {
     try {
-      const { readFileSync: readFileSync31 } = await import("node:fs");
-      for (const line of readFileSync31(envPath, "utf-8").split("\n")) {
+      const { readFileSync: readFileSync33 } = await import("node:fs");
+      for (const line of readFileSync33(envPath, "utf-8").split("\n")) {
         const m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
         if (m && !(m[1] in process.env)) {
           process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
@@ -89022,8 +89676,8 @@ async function serveCommand() {
   }
   let config = {};
   try {
-    const cfgPath = join32(rootDir, "tw.config.ts");
-    if (existsSync29(cfgPath)) {
+    const cfgPath = join33(rootDir, "tw.config.ts");
+    if (existsSync30(cfgPath)) {
       const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
       const cfgMod = await twImportTs2(cfgPath);
       config = cfgMod.default ?? cfgMod;
@@ -89046,11 +89700,11 @@ async function serveCommand() {
   try {
     const { resolveBuildOptions: resolveBuildOptions2 } = await Promise.resolve().then(() => (init_tw(), tw_exports));
     const buildOpts = resolveBuildOptions2(config);
-    if (buildOpts?.outputDir) outDir = join32(rootDir, buildOpts.outputDir);
+    if (buildOpts?.outputDir) outDir = join33(rootDir, buildOpts.outputDir);
   } catch {
   }
   console.debug("\n  tw serve -- starting production server\n");
-  if (!existsSync29(outDir)) {
+  if (!existsSync30(outDir)) {
     console.debug("  No build found. Run 'tw build' first.\n");
     process.exit(1);
   }
@@ -89067,7 +89721,11 @@ async function serveCommand() {
     try {
       const { loadPlugins: loadPlugins2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
       pluginManager = await loadPlugins2(rootDir, config);
-    } catch {
+    } catch (e) {
+      if (e?.name === "PluginDependencyError") {
+        console.error("\n  \x1B[31m\u2717 " + e.message + "\x1B[0m\n");
+        process.exit(1);
+      }
     }
     const server = new TWServer2({
       rootDir,
@@ -89137,18 +89795,18 @@ function startStaticServer(outDir, port, host) {
       const url = new URL(req.url);
       let path = url.pathname;
       if (path === "/") path = "/index.html";
-      let file = Bun.file(join32(outDir, path));
+      let file = Bun.file(join33(outDir, path));
       if (await file.exists()) {
         return new Response(file);
       }
-      file = Bun.file(join32(outDir, `${path}.html`));
+      file = Bun.file(join33(outDir, `${path}.html`));
       if (await file.exists()) {
         return new Response(file, {
           headers: { "Content-Type": "text/html" }
         });
       }
-      const notFoundPath = join32(outDir, "404.html");
-      if (existsSync29(notFoundPath)) {
+      const notFoundPath = join33(outDir, "404.html");
+      if (existsSync30(notFoundPath)) {
         const nf = Bun.file(notFoundPath);
         return new Response(nf, { status: 404, headers: { "Content-Type": "text/html" } });
       }
@@ -89161,16 +89819,16 @@ function startStaticServer(outDir, port, host) {
   console.debug("  Press Ctrl+C to stop\n");
 }
 
-// apps/cli/tw/commands/ship.ts
-import { join as join34, resolve as resolve10 } from "node:path";
-import { existsSync as existsSync31, readFileSync as readFileSync23, writeFileSync as writeFileSync12 } from "node:fs";
+// tw/commands/ship.ts
+import { join as join35, resolve as resolve10 } from "node:path";
+import { existsSync as existsSync32, readFileSync as readFileSync25, writeFileSync as writeFileSync12 } from "node:fs";
 async function loadAdapters(rootDir) {
   const candidates = [
     resolve10(rootDir, "node_modules", "@tw", "adapters", "tw", "index.ts"),
     resolve10(rootDir, "node_modules", "@tw", "adapters", "tw", "index.js")
   ];
   for (const c of candidates) {
-    if (existsSync31(c)) {
+    if (existsSync32(c)) {
       try {
         return await import(c);
       } catch {
@@ -89187,9 +89845,9 @@ async function shipCommand() {
   const args = process.argv.slice(3);
   const target = args[0] || "auto";
   const rootDir = process.cwd();
-  const outDir = join34(rootDir, ".tw");
+  const outDir = join35(rootDir, ".tw");
   console.log("\n  tw ship -- deploy project\n");
-  if (!existsSync31(outDir)) {
+  if (!existsSync32(outDir)) {
     console.log("  No build found. Running build first...\n");
     try {
       const { buildCommand: buildCommand2 } = await init_build().then(() => build_exports);
@@ -89202,13 +89860,13 @@ async function shipCommand() {
   }
   let deployTarget = target;
   if (target === "auto") {
-    if (existsSync31(join34(rootDir, "vercel.json"))) {
+    if (existsSync32(join35(rootDir, "vercel.json"))) {
       deployTarget = "vercel";
-    } else if (existsSync31(join34(rootDir, "netlify.toml"))) {
+    } else if (existsSync32(join35(rootDir, "netlify.toml"))) {
       deployTarget = "netlify";
-    } else if (existsSync31(join34(rootDir, "wrangler.toml"))) {
+    } else if (existsSync32(join35(rootDir, "wrangler.toml"))) {
       deployTarget = "cloudflare";
-    } else if (existsSync31(join34(rootDir, "Dockerfile"))) {
+    } else if (existsSync32(join35(rootDir, "Dockerfile"))) {
       deployTarget = "docker";
     } else {
       deployTarget = "static";
@@ -89267,14 +89925,14 @@ async function shipCommand() {
 }
 async function generateVercelConfig(rootDir, outDir) {
   const adapters = await loadAdapters(rootDir);
-  const configPath = join34(rootDir, "vercel.json");
-  if (existsSync31(configPath)) {
+  const configPath = join35(rootDir, "vercel.json");
+  if (existsSync32(configPath)) {
     console.log("  OK vercel.json already exists (left unchanged)");
     if (adapters?.readBuildSummary && adapters?.needsServer) {
       if (adapters.needsServer(adapters.readBuildSummary(rootDir))) {
         let raw = "";
         try {
-          raw = readFileSync23(configPath, "utf-8");
+          raw = readFileSync25(configPath, "utf-8");
         } catch {
         }
         if (!/"functions"|"rewrites"/.test(raw)) {
@@ -89300,8 +89958,8 @@ function generateNetlifyConfig(rootDir, outDir) {
 
 [build.environment]
   NODE_VERSION = "20"`;
-  const configPath = join34(rootDir, "netlify.toml");
-  const existing = existsSync31(configPath);
+  const configPath = join35(rootDir, "netlify.toml");
+  const existing = existsSync32(configPath);
   if (!existing) {
     writeFileSync12(configPath, config);
     console.log("  OK Generated netlify.toml");
@@ -89315,8 +89973,8 @@ compatibility_date = "2024-01-01"
 
 [assets]
 directory = ".tw"`;
-  const configPath = join34(rootDir, "wrangler.toml");
-  const existing = existsSync31(configPath);
+  const configPath = join35(rootDir, "wrangler.toml");
+  const existing = existsSync32(configPath);
   if (!existing) {
     writeFileSync12(configPath, config);
     console.log("  OK Generated wrangler.toml");
@@ -89355,8 +90013,8 @@ COPY --from=build /app ./
 
 EXPOSE 8000
 CMD ["bunx", "tw", "serve"]`;
-  const configPath = join34(rootDir, "Dockerfile");
-  const existing = existsSync31(configPath);
+  const configPath = join35(rootDir, "Dockerfile");
+  const existing = existsSync32(configPath);
   if (!existing) {
     writeFileSync12(configPath, dockerfile);
     console.log("  OK Generated Dockerfile");
@@ -89365,9 +90023,9 @@ CMD ["bunx", "tw", "serve"]`;
   }
 }
 
-// apps/cli/tw/commands/adapter.ts
-import { join as join35, resolve as resolve11 } from "node:path";
-import { existsSync as existsSync32, readdirSync as readdirSync11, readFileSync as readFileSync24 } from "node:fs";
+// tw/commands/adapter.ts
+import { join as join36, resolve as resolve11 } from "node:path";
+import { existsSync as existsSync33, readdirSync as readdirSync11, readFileSync as readFileSync26 } from "node:fs";
 async function adapterCommand() {
   const args = process.argv.slice(3);
   const rootDir = process.cwd();
@@ -89378,7 +90036,7 @@ async function adapterCommand() {
   let adaptersMod = null;
   let via = "";
   for (const c of candidates) {
-    if (existsSync32(c)) {
+    if (existsSync33(c)) {
       adaptersMod = await import(c);
       via = c;
       break;
@@ -89414,6 +90072,16 @@ async function adapterCommand() {
 `);
     process.exit(1);
   }
+  if (name === "vercel") {
+    const summary2 = adaptersMod.readBuildSummary?.(rootDir) ?? null;
+    if (!summary2) {
+      console.log("\n  ! no .tw/build-summary.json -- run `tw build` first.");
+      console.log("    Without it the static config is written, and an app with SSR pages,");
+      console.log("    .twm API routes or middleware would answer 404 on Vercel.\n");
+    } else if (adaptersMod.needsServer?.(summary2)) {
+      console.log("\n  serverless config: SSR pages, .twm API routes and middleware run as a function.\n");
+    }
+  }
   const STATIC_ONLY = /* @__PURE__ */ new Set([
     "node",
     "deno",
@@ -89426,16 +90094,15 @@ async function adapterCommand() {
     "render",
     "nginx",
     "caddy",
-    "vercel",
     "static"
   ]);
   if (STATIC_ONLY.has(name)) {
-    const apiRoots = [join35(rootDir, ".tw", "api"), join35(rootDir, "api")];
+    const apiRoots = [join36(rootDir, ".tw", "api"), join36(rootDir, "api")];
     let apiCount = 0;
     const countTwm = (dir) => {
-      if (!existsSync32(dir)) return;
+      if (!existsSync33(dir)) return;
       for (const entry of readdirSync11(dir, { withFileTypes: true })) {
-        const full = join35(dir, entry.name);
+        const full = join36(dir, entry.name);
         if (entry.isDirectory()) countTwm(full);
         else if (entry.name === "route.twm") apiCount++;
       }
@@ -89443,20 +90110,20 @@ async function adapterCommand() {
     for (const r of apiRoots) countTwm(r);
     let ssrCount = 0;
     const countSsr = (dir) => {
-      if (!existsSync32(dir)) return;
+      if (!existsSync33(dir)) return;
       for (const entry of readdirSync11(dir, { withFileTypes: true })) {
-        const full = join35(dir, entry.name);
+        const full = join36(dir, entry.name);
         if (entry.isDirectory()) {
           countSsr(full);
           continue;
         }
         if (entry.name !== "page.tw") continue;
-        const src = readFileSync24(full, "utf-8");
+        const src = readFileSync26(full, "utf-8");
         const m = src.match(/render\s+(ssr|stream|csr|ppr)\b/);
         if (m) ssrCount++;
       }
     };
-    countSsr(join35(rootDir, "home"));
+    countSsr(join36(rootDir, "home"));
     if (apiCount > 0 || ssrCount > 0) {
       const parts = [];
       if (ssrCount > 0) parts.push(ssrCount + " page" + (ssrCount === 1 ? "" : "s") + " rendered per request");
@@ -89476,36 +90143,36 @@ async function adapterCommand() {
   console.log("");
 }
 
-// apps/cli/tw/commands/test.ts
-import { join as join37 } from "node:path";
+// tw/commands/test.ts
+import { join as join38 } from "node:path";
 import { createRequire as _cr } from "node:module";
-import { existsSync as existsSync33, readdirSync as readdirSync12, statSync as statSync11, readFileSync as readFileSync26 } from "node:fs";
+import { existsSync as existsSync34, readdirSync as readdirSync12, statSync as statSync11, readFileSync as readFileSync28 } from "node:fs";
 var _require = _cr(import.meta.url);
 function collectTests(dir, out) {
-  if (!existsSync33(dir)) return;
+  if (!existsSync34(dir)) return;
   for (const entry of readdirSync12(dir)) {
-    const full = join37(dir, entry);
+    const full = join38(dir, entry);
     if (statSync11(full).isDirectory()) collectTests(full, out);
     else if (/\.test\.(ts|tsx|js)$/.test(entry)) out.push(full);
   }
 }
 function ensureTestingShim(rootDir) {
   try {
-    const shimPkgDir = join37(rootDir, "node_modules", "@tw", "server");
-    const marker = join37(shimPkgDir, "package.json");
-    if (existsSync33(marker)) return;
+    const shimPkgDir = join38(rootDir, "node_modules", "@tw", "server");
+    const marker = join38(shimPkgDir, "package.json");
+    if (existsSync34(marker)) return;
     const { mkdirSync: mkdirSync12, writeFileSync: writeFileSync15 } = _require("node:fs");
-    mkdirSync12(join37(shimPkgDir, "tw"), { recursive: true });
-    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.3.0", private: true }, null, 2));
+    mkdirSync12(join38(shimPkgDir, "tw"), { recursive: true });
+    writeFileSync15(marker, JSON.stringify({ name: "@tw/server", version: "2.4.0", private: true }, null, 2));
     let testingBundle = null;
     try {
       const here = new URL(".", import.meta.url).pathname;
       const candidates = [
-        join37(here, "testing.cjs"),
-        join37(here, "..", "..", "dist", "testing.cjs")
+        join38(here, "testing.cjs"),
+        join38(here, "..", "..", "dist", "testing.cjs")
       ];
       for (const c of candidates) {
-        if (existsSync33(c)) {
+        if (existsSync34(c)) {
           testingBundle = c;
           break;
         }
@@ -89517,7 +90184,7 @@ function ensureTestingShim(rootDir) {
       return;
     }
     writeFileSync15(
-      join37(shimPkgDir, "tw", "testing.js"),
+      join38(shimPkgDir, "tw", "testing.js"),
       "// Generated by `tw test` -- shim pointing at the CLI testing bundle.\nmodule.exports = require(" + JSON.stringify(testingBundle) + ");\n"
     );
   } catch {
@@ -89525,19 +90192,19 @@ function ensureTestingShim(rootDir) {
 }
 async function testCommand() {
   const rootDir = process.cwd();
-  const testsDir = join37(rootDir, "tests");
+  const testsDir = join38(rootDir, "tests");
   ensureTestingShim(rootDir);
   const files = [];
   collectTests(testsDir, files);
-  if (existsSync33(rootDir)) {
+  if (existsSync34(rootDir)) {
     for (const f of readdirSync12(rootDir)) {
-      if (/\.test\.(ts|tsx|js)$/.test(f)) files.push(join37(rootDir, f));
+      if (/\.test\.(ts|tsx|js)$/.test(f)) files.push(join38(rootDir, f));
     }
   }
   console.log("\n  tw test -- running " + files.length + " test file" + (files.length === 1 ? "" : "s") + "\n");
   for (const f of files) {
     try {
-      const src = readFileSync26(f, "utf-8");
+      const src = readFileSync28(f, "utf-8");
       const hasBunTest = src.includes("bun:test");
       const hasTestCall = /\b(test|it|describe)\s*\(/.test(src);
       if (!hasBunTest && !hasTestCall) {
@@ -89566,7 +90233,7 @@ async function testCommand() {
     console.log("\n  \x1B[32m\u2713 Tests passed\x1B[0m\n");
     return;
   }
-  const proc = Bun.spawn(["bun", "test", ...files.map((f) => join37(".", f.replace(rootDir + "/", "")))], {
+  const proc = Bun.spawn(["bun", "test", ...files.map((f) => join38(".", f.replace(rootDir + "/", "")))], {
     cwd: rootDir,
     stdout: "inherit",
     stderr: "inherit"
@@ -89576,12 +90243,12 @@ async function testCommand() {
   console.log("\n  \x1B[32m\u2713 Tests passed\x1B[0m\n");
 }
 
-// apps/cli/tw/commands/check.ts
+// tw/commands/check.ts
 init_tw();
 init_error_paths();
 init_components();
-import { join as join38, dirname as dirname18 } from "node:path";
-import { existsSync as existsSync34, readFileSync as readFileSync27, readdirSync as readdirSync13, statSync as statSync12 } from "node:fs";
+import { join as join39, dirname as dirname19 } from "node:path";
+import { existsSync as existsSync35, readFileSync as readFileSync29, readdirSync as readdirSync13, statSync as statSync12 } from "node:fs";
 async function checkCommand() {
   const args = process.argv.slice(3);
   const rootDir = process.cwd();
@@ -89598,10 +90265,10 @@ async function checkCommand() {
       }
     }
   }
-  const srcDir = join38(rootDir, "home");
+  const srcDir = join39(rootDir, "home");
   console.debug("\n  tw check -- running type check and diagnostics\n");
   const twFiles = [];
-  if (existsSync34(srcDir)) {
+  if (existsSync35(srcDir)) {
     collectFiles2(srcDir, ".tw", twFiles);
   }
   if (twFiles.length === 0) {
@@ -89613,8 +90280,8 @@ async function checkCommand() {
   let totalInfo = 0;
   let valueChecksSkipped = 0;
   const cssFiles = [];
-  for (const dir of [srcDir, join38(rootDir, "style"), join38(rootDir, "public")]) {
-    if (!existsSync34(dir)) continue;
+  for (const dir of [srcDir, join39(rootDir, "style"), join39(rootDir, "public")]) {
+    if (!existsSync35(dir)) continue;
     for (const ext of [".tss", ".css", ".scss"]) collectFiles2(dir, ext, cssFiles);
   }
   if (cssFiles.length) {
@@ -89623,7 +90290,7 @@ async function checkCommand() {
       const validate2 = mod.validateCssStructure;
       if (typeof validate2 === "function") {
         for (const f of [...new Set(cssFiles)]) {
-          const src = readFileSync27(f, "utf-8");
+          const src = readFileSync29(f, "utf-8");
           const rel = f.replace(rootDir + "/", "");
           const found = validate2(src, f);
           let compiled = null;
@@ -89691,12 +90358,12 @@ async function checkCommand() {
       const entries = twFiles.slice();
       const reachable = collectClientReachable2(
         entries,
-        (f) => readFileSync27(f, "utf-8"),
-        (f) => existsSync34(f),
+        (f) => readFileSync29(f, "utf-8"),
+        (f) => existsSync35(f),
         (spec, from) => {
-          const base = resolve12(dirname18(from), spec);
+          const base = resolve12(dirname19(from), spec);
           for (const ext of ["", ".ts", ".js", ".tsx", ".jsx", ".tw"]) {
-            if (existsSync34(base + ext) && statSync12(base + ext).isFile()) return base + ext;
+            if (existsSync35(base + ext) && statSync12(base + ext).isFile()) return base + ext;
           }
           return null;
         }
@@ -89704,7 +90371,7 @@ async function checkCommand() {
       const compilerForStrip = await Promise.resolve().then(() => (init_tw7(), tw_exports3)).catch(() => null);
       for (const f of reachable) {
         if (!/\.(tw|ts|js|tsx|jsx)$/.test(f) || f.includes("node_modules")) continue;
-        let src = readFileSync27(f, "utf-8");
+        let src = readFileSync29(f, "utf-8");
         if (f.endsWith(".tw") && compilerForStrip) {
           try {
             const parsed = compilerForStrip.compileSync(src, { filePath: f });
@@ -89734,19 +90401,21 @@ async function checkCommand() {
     for (const filePath of twFiles) {
       const relativePath = filePath.replace(rootDir + "/", "");
       try {
-        const source = readFileSync27(filePath, "utf-8");
+        const source = readFileSync29(filePath, "utf-8");
         registerImportedComponents(filePath, rootDir, { compileSync: compileSync4, registerComponentTemplate: registerComponentTemplate3, clearComponentRegistry: clearComponentRegistry3 }, source);
+        const pageImports = await compilerMod.resolvePageImports?.(source, filePath, rootDir) ?? {};
         const result = await compile2(source, {
           filePath,
           optimize: false,
           diagnostics: true,
-          transforms: false
+          transforms: false,
+          imports: pageImports
         });
         const diagnostics = result.diagnostics || [];
         const errors = diagnostics.filter((d) => d.severity === "error");
         const warnings = diagnostics.filter((d) => d.severity === "warning");
         const info = diagnostics.filter((d) => d.severity === "info");
-        const checkSource = readFileSync27(filePath, "utf-8");
+        const checkSource = readFileSync29(filePath, "utf-8");
         const usedTags = /* @__PURE__ */ new Set();
         const collectUsed = (n) => {
           if (!n) return;
@@ -89772,7 +90441,7 @@ async function checkCommand() {
         const unknownComponents = [];
         for (const tag2 of usedTags) {
           if (SAFE_TAGS.has(tag2) || importedNames.has(tag2)) continue;
-          if (findComponentUp(dirname18(filePath), tag2)) continue;
+          if (findComponentUp(dirname19(filePath), tag2)) continue;
           unknownComponents.push(tag2);
         }
         if (unknownComponents.length > 0) {
@@ -89807,7 +90476,7 @@ async function checkCommand() {
   } else {
     for (const filePath of twFiles) {
       const relativePath = filePath.replace(rootDir + "/", "");
-      const source = readFileSync27(filePath, "utf-8");
+      const source = readFileSync29(filePath, "utf-8");
       const maskedSource = maskSourceStringsAndComments(source);
       const openBraces = (maskedSource.match(/\{/g) || []).length;
       const closeBraces = (maskedSource.match(/\}/g) || []).length;
@@ -89846,11 +90515,11 @@ function findComponentUp(dir, name) {
   let cur = dir;
   for (let i = 0; i < 12 && cur && cur !== "/"; i++) {
     try {
-      const candidate = join38(cur, "components", name + ".tw");
-      if (existsSync34(candidate)) return true;
+      const candidate = join39(cur, "components", name + ".tw");
+      if (existsSync35(candidate)) return true;
     } catch {
     }
-    const parent = dirname18(cur);
+    const parent = dirname19(cur);
     if (parent === cur) break;
     cur = parent;
   }
@@ -89860,7 +90529,7 @@ async function projectCssTreeLoader(rootDir) {
   try {
     const { createRequire } = await import("node:module");
     const { pathToFileURL: pathToFileURL5 } = await import("node:url");
-    const req = createRequire(join38(rootDir, "package.json"));
+    const req = createRequire(join39(rootDir, "package.json"));
     const resolved = req.resolve("css-tree");
     return () => import(pathToFileURL5(resolved).href);
   } catch {
@@ -89870,7 +90539,7 @@ async function projectCssTreeLoader(rootDir) {
 function collectFiles2(dir, ext, results) {
   const entries = readdirSync13(dir);
   for (const entry of entries) {
-    const fullPath = join38(dir, entry);
+    const fullPath = join39(dir, entry);
     const stat = statSync12(fullPath);
     if (stat.isDirectory()) {
       collectFiles2(fullPath, ext, results);
@@ -89880,25 +90549,25 @@ function collectFiles2(dir, ext, results) {
   }
 }
 
-// apps/cli/tw/commands/plugin.ts
+// tw/commands/plugin.ts
 init_tw();
 init_tw8();
-import { join as join39 } from "node:path";
-import { existsSync as existsSync35, readFileSync as readFileSync28, writeFileSync as writeFileSync14, mkdirSync as mkdirSync11, readdirSync as readdirSync14 } from "node:fs";
+import { join as join40 } from "node:path";
+import { existsSync as existsSync36, readFileSync as readFileSync30, writeFileSync as writeFileSync14, mkdirSync as mkdirSync11, readdirSync as readdirSync14 } from "node:fs";
 function readConfigPlugins(cfgPath) {
-  if (!existsSync35(cfgPath)) return [];
-  const src = stripCommentsStringAware(readFileSync28(cfgPath, "utf-8"));
+  if (!existsSync36(cfgPath)) return [];
+  const src = stripCommentsStringAware(readFileSync30(cfgPath, "utf-8"));
   return readPluginSpecs(src);
 }
 function addConfigPlugin(cfgPath, name) {
-  if (!existsSync35(cfgPath)) {
+  if (!existsSync36(cfgPath)) {
     writeFileSync14(cfgPath, `export default {
   plugins: ["${name}"],
 };
 `);
     return true;
   }
-  const src = stripCommentsStringAware(readFileSync28(cfgPath, "utf-8"));
+  const src = stripCommentsStringAware(readFileSync30(cfgPath, "utf-8"));
   if (new RegExp(`["'\`]${name}["'\`]`).test(src)) return false;
   const m = /plugins\s*:\s*\[([^\]]*)\]/s.exec(src);
   if (m) {
@@ -89914,8 +90583,8 @@ function addConfigPlugin(cfgPath, name) {
   return true;
 }
 function removeConfigPlugin(cfgPath, name) {
-  if (!existsSync35(cfgPath)) return false;
-  const src = readFileSync28(cfgPath, "utf-8");
+  if (!existsSync36(cfgPath)) return false;
+  const src = readFileSync30(cfgPath, "utf-8");
   const masked = maskSourceStringsAndComments(src);
   const range2 = pluginsArrayRange(masked);
   if (!range2) return false;
@@ -89927,9 +90596,9 @@ function removeConfigPlugin(cfgPath, name) {
   return true;
 }
 function listPluginFiles(rootDir) {
-  const dir = join39(rootDir, "plugins");
-  if (!existsSync35(dir)) return [];
-  return readdirSync14(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".d.ts"));
+  const dir = join40(rootDir, "plugins");
+  if (!existsSync36(dir)) return [];
+  return readdirSync14(dir).filter((f) => /\.(ts|js|mjs)$/.test(f) && !f.endsWith(".d.ts"));
 }
 async function searchPlugins(term) {
   const q = term ? `keywords:tw-plugin ${term}` : "keywords:tw-plugin";
@@ -89964,7 +90633,7 @@ async function searchPlugins(term) {
 `);
 }
 async function installPlugin(rootDir, pkg) {
-  const cfgPath = join39(rootDir, "tw.config.ts");
+  const cfgPath = join40(rootDir, "tw.config.ts");
   const { detectPackageManager: detectPackageManager2, runInstall: runInstall2 } = await Promise.resolve().then(() => (init_tw(), tw_exports));
   const manager = detectPackageManager2(rootDir).manager;
   console.log(`
@@ -89985,12 +90654,12 @@ async function initPluginPackage(rootDir, name) {
     process.exit(1);
   }
   const pkgName = name.startsWith("tw-plugin-") ? name : `tw-plugin-${name}`;
-  const dir = join39(rootDir, pkgName);
-  if (existsSync35(dir)) {
+  const dir = join40(rootDir, pkgName);
+  if (existsSync36(dir)) {
     console.error(`  Already exists: ${pkgName}/`);
     process.exit(1);
   }
-  mkdirSync11(join39(dir, "src"), { recursive: true });
+  mkdirSync11(join40(dir, "src"), { recursive: true });
   const manifest = {
     name: pkgName,
     version: "0.1.0",
@@ -90005,7 +90674,7 @@ async function initPluginPackage(rootDir, name) {
     peerDependencies: { "tw-framework": ">=2.0.0" },
     license: "MIT"
   };
-  writeFileSync14(join39(dir, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
+  writeFileSync14(join40(dir, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
   const src = `import type { TWPlugin } from "tw-framework/plugins";
 
 /**
@@ -90032,7 +90701,7 @@ const plugin: TWPlugin = {
 
 export default plugin;
 `;
-  writeFileSync14(join39(dir, "src", "index.ts"), src);
+  writeFileSync14(join40(dir, "src", "index.ts"), src);
   const readme = `# ${pkgName}
 
 A TW Framework plugin.
@@ -90050,9 +90719,9 @@ server with Bun (\`tw serve\`) \u2014 plugins load as TypeScript modules.
 
 Describe the hooks and routes this plugin registers.
 `;
-  writeFileSync14(join39(dir, "README.md"), readme);
+  writeFileSync14(join40(dir, "README.md"), readme);
   const gitignore = "node_modules/\ndist/\n*.log\n";
-  writeFileSync14(join39(dir, ".gitignore"), gitignore);
+  writeFileSync14(join40(dir, ".gitignore"), gitignore);
   console.log(`
   Created ${pkgName}/`);
   console.log(`    package.json      name + the "tw-plugin" keyword (required for search)`);
@@ -90066,13 +90735,13 @@ Describe the hooks and routes this plugin registers.
 `);
 }
 async function upgradePlugins(rootDir, opts) {
-  const cfgPath = join39(rootDir, "tw.config.ts");
-  if (!existsSync35(cfgPath)) {
+  const cfgPath = join40(rootDir, "tw.config.ts");
+  if (!existsSync36(cfgPath)) {
     console.error("  No tw.config.ts here. Run this from a project root.\n");
     process.exit(1);
   }
   const { readPluginSpecs: readPluginSpecs2, planUpgrade: planUpgrade2, outdated: outdated2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
-  const specs = readPluginSpecs2(readFileSync28(cfgPath, "utf-8"));
+  const specs = readPluginSpecs2(readFileSync30(cfgPath, "utf-8"));
   if (specs.length === 0) {
     console.log("\n  No plugins in tw.config.ts -- nothing to upgrade.\n");
     return;
@@ -90115,21 +90784,238 @@ async function upgradePlugins(rootDir, opts) {
   console.log(ok3 ? "  Done. Restart the server (tw serve) to pick up the new versions.\n" : "  Some installs failed -- run the command printed above by hand.\n");
   if (!ok3) process.exit(1);
 }
+function isCommentLine(line) {
+  const t3 = line.trim();
+  return t3.startsWith("//") || t3.startsWith("*") || t3.startsWith("/*");
+}
+function auditPluginSource(source, file) {
+  const out = [];
+  const add = (line, severity, category, message) => out.push({ file, line, severity, category, message });
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (isCommentLine(line)) continue;
+    const n = i + 1;
+    if (/\beval\s*\(/.test(line)) add(n, "HIGH", "eval", "eval() runs arbitrary code");
+    if (/\bnew\s+Function\s*\(/.test(line)) add(n, "HIGH", "eval", "new Function() builds a function from a string");
+    if (/\bchild_process\b/.test(line) || /\b(exec|execSync|execFile|spawn|spawnSync)\s*\(/.test(line))
+      add(n, "HIGH", "process", "starts a child process");
+    if (/\bprocess\.env\b/.test(line)) {
+      const m = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/.exec(line);
+      add(n, "MEDIUM", "env", "reads process.env" + (m ? "." + (m[1] ?? m[2]) : ""));
+    }
+    if (/\bfetch\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (fetch)");
+    if (/\bhttps?\s*\.\s*(request|get)\s*\(/.test(line)) add(n, "MEDIUM", "network", "makes a network request (http)");
+    if (/\bnet\s*\.\s*(connect|createConnection)\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a socket (net)");
+    if (/\bnew\s+WebSocket\s*\(/.test(line)) add(n, "MEDIUM", "network", "opens a WebSocket");
+    if (/\bdns\s*\.\s*(lookup|resolve)/.test(line)) add(n, "MEDIUM", "network", "does a DNS lookup");
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\s*\(/.test(line))
+      add(n, "MEDIUM", "fs-write", "writes to the filesystem");
+    if (/\b(rmSync|rm|unlinkSync|unlink|renameSync|rename|mkdirSync|mkdir)\s*\(/.test(line))
+      add(n, "MEDIUM", "fs-write", "changes the filesystem");
+    if (/\batob\s*\(/.test(line) || /Buffer\s*\.\s*from\s*\([^)]*["']base64["']/.test(line))
+      add(n, "MEDIUM", "base64", "decodes base64 (hidden text)");
+    if (/registerRoute\s*\(/.test(line)) {
+      const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
+      if (!rr) {
+        add(n, "MEDIUM", "route", "registers a route whose path is not a literal -- check it");
+      } else if (!rr[1].startsWith("/__")) {
+        add(n, "MEDIUM", "route", `registers a public route: ${rr[1]}`);
+      }
+    }
+    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+    if (rp && /\b(method|handler)\s*:/.test(line) && !rp[1].startsWith("/__")) {
+      add(n, "MEDIUM", "route", `registers a public route: ${rp[1]}`);
+    }
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line))
+      add(n, "LOW", "fs-read", "reads a file");
+  }
+  return out;
+}
+function collectPluginUsage(source) {
+  const u = { envs: [], routes: [], hosts: [], hostUnknown: [], fsWrites: [], fsReads: [] };
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (isCommentLine(line)) continue;
+    const n = i + 1;
+    let m;
+    const envRe = /process\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[\s*["']([^"']+)["']\s*\])/g;
+    while (m = envRe.exec(line)) u.envs.push({ name: m[1] ?? m[2], line: n });
+    const de = /\{([^}]*)\}\s*=\s*process\.env\b/.exec(line);
+    if (de) {
+      for (const raw of de[1].split(",")) {
+        const name = raw.split(":")[0].trim();
+        if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) u.envs.push({ name, line: n });
+      }
+    }
+    const rr = /registerRoute\s*\(\s*["'`][^"'`]*["'`]\s*,\s*["'`]([^"'`]+)["'`]/.exec(line);
+    if (rr) u.routes.push({ path: rr[1], line: n });
+    const rp = /\bpath\s*:\s*["'`](\/[^"'`]*)["'`]/.exec(line);
+    if (rp && /\b(method|handler)\s*:/.test(line)) u.routes.push({ path: rp[1], line: n });
+    const fl = /(?:fetch|https?\.(?:get|request))\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+    const nu = /new\s+URL\s*\(\s*["'`](https?:\/\/([^"'`\/\s]+))/.exec(line);
+    const hn = /\bhost(?:name)?\s*:\s*["'`]([A-Za-z0-9.-]+)["'`]/.exec(line);
+    if (fl) u.hosts.push({ host: fl[2], line: n });
+    else if (nu) u.hosts.push({ host: nu[2], line: n });
+    else if (hn) u.hosts.push({ host: hn[1], line: n });
+    else if (/\b(?:fetch|https?\.(?:get|request))\s*\(/.test(line)) u.hostUnknown.push(n);
+    if (/\b(writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|rmSync|unlinkSync|renameSync|mkdirSync)\s*\(/.test(line))
+      u.fsWrites.push(n);
+    if (/\b(readFile|readFileSync|createReadStream)\s*\(/.test(line)) u.fsReads.push(n);
+  }
+  return u;
+}
+function extractNeeds(source) {
+  const m = /\bneeds\s*:\s*\[([\s\S]*?)\]/.exec(source);
+  if (!m) return [];
+  const out = [];
+  const re = /["'`]([^"'`]+)["'`]/g;
+  let x;
+  while (x = re.exec(m[1])) out.push(x[1]);
+  return out;
+}
+function auditPluginNeeds(source, needs, file) {
+  const out = [];
+  const declared = new Set((needs ?? []).map(String));
+  const u = collectPluginUsage(source);
+  const add = (line, severity, message) => out.push({ file, line, severity, category: "needs", message });
+  for (const need of declared) {
+    if (!parseNeed(need)) {
+      add(0, "LOW", `unknown need "${need}" -- allowed: env:NAME, net:host, fs:read, fs:write, route:/path`);
+    }
+  }
+  for (const e of u.envs) {
+    if (!declared.has("env:" + e.name))
+      add(e.line, "MEDIUM", `uses env ${e.name} but needs does not declare it (add "env:${e.name}")`);
+  }
+  for (const r of u.routes) {
+    if (!declared.has("route:" + r.path))
+      add(r.line, "MEDIUM", `registers route ${r.path} but needs does not declare it (add "route:${r.path}")`);
+  }
+  for (const h3 of u.hosts) {
+    if (!declared.has("net:" + h3.host))
+      add(h3.line, "MEDIUM", `calls ${h3.host} but needs does not declare it (add "net:${h3.host}")`);
+  }
+  for (const line of u.hostUnknown) {
+    add(line, "MEDIUM", "network call to a host that is not a literal -- declare net:<host> and check it by hand");
+  }
+  if (u.fsWrites.length > 0 && !declared.has("fs:write")) {
+    add(u.fsWrites[0], "MEDIUM", 'writes to the filesystem but needs does not declare "fs:write"');
+  }
+  if (u.fsReads.length > 0 && !declared.has("fs:read")) {
+    add(u.fsReads[0], "LOW", 'reads a file but needs does not declare "fs:read"');
+  }
+  for (const need of declared) {
+    const parsed = parseNeed(need);
+    if (!parsed) continue;
+    let used = false;
+    if (parsed.kind === "env") used = u.envs.some((e) => e.name === parsed.value);
+    else if (parsed.kind === "route") used = u.routes.some((r) => r.path === parsed.value);
+    else if (parsed.kind === "net") used = u.hosts.some((h3) => h3.host === parsed.value);
+    else if (parsed.kind === "fs") used = parsed.value === "write" ? u.fsWrites.length > 0 : u.fsReads.length > 0;
+    if (!used) add(0, "LOW", `declared but not used: ${need}`);
+  }
+  return out;
+}
+async function auditPlugins(rootDir, strict) {
+  const cfgPath = join40(rootDir, "tw.config.ts");
+  const enabled = readConfigPlugins(cfgPath);
+  const files = listPluginFiles(rootDir);
+  console.log("\n  tw plugin audit -- enabled plugins\n");
+  if (enabled.length === 0) {
+    console.log("  no plugins enabled -- add names to plugins: [...] in tw.config.ts\n");
+    return;
+  }
+  const { resolvePlugin: resolvePlugin2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
+  const { scanSourceForSecrets: scanSourceForSecrets2 } = await Promise.resolve().then(() => (init_secret_scan(), secret_scan_exports));
+  const findings = [];
+  let audited = 0;
+  for (const spec of enabled) {
+    const resolved = resolvePlugin2(spec, rootDir);
+    if (resolved?.error || !resolved?.file) {
+      console.warn(`  ! plugin not found, skipped: ${spec}`);
+      continue;
+    }
+    let src = "";
+    try {
+      src = readFileSync30(resolved.file, "utf-8");
+    } catch {
+      console.warn(`  ! could not read plugin source: ${spec}`);
+      continue;
+    }
+    audited++;
+    const rel = resolved.file.startsWith(rootDir) ? resolved.file.slice(rootDir.length + 1) : resolved.file;
+    const own = auditPluginSource(src, rel);
+    for (const f of scanSourceForSecrets2(src, rel)) {
+      if (f.code === "TW314" || f.code === "TW315") continue;
+      own.push({
+        file: rel,
+        line: f.line,
+        severity: f.code === "TW311" ? "HIGH" : "MEDIUM",
+        category: "secret",
+        message: f.message.replace(" \u2014 this file reaches the browser", " in the plugin source")
+      });
+    }
+    const declaredNeeds = extractNeeds(src);
+    own.push(...auditPluginNeeds(src, declaredNeeds, rel));
+    for (const need of declaredNeeds) {
+      const parsed = parseNeed(need);
+      if (parsed?.kind === "env" && process.env[parsed.value] === void 0) {
+        own.push({ file: rel, line: 0, severity: "MEDIUM", category: "needs", message: `needs env ${parsed.value} -- it is not set` });
+      }
+    }
+    own.sort((a, b) => a.line - b.line);
+    console.log(`  ${rel}`);
+    console.log(`    needs: ${declaredNeeds.length ? declaredNeeds.join(", ") : "(none declared)"}`);
+    for (const f of own) {
+      const at = f.line > 0 ? `line ${String(f.line).padEnd(4)} ` : "          ";
+      console.log(`    ${f.severity.padEnd(6)} ${at}${f.category.padEnd(9)} ${f.message}`);
+    }
+    if (own.length === 0) console.log("    no findings");
+    findings.push(...own);
+  }
+  const listed = new Set(enabled);
+  const notListed = files.map((f) => f.replace(/\.(ts|js|mjs)$/, "")).filter((n) => !listed.has(n));
+  if (notListed.length > 0) {
+    console.warn(
+      `  plugins/ has ${notListed.length} file${notListed.length === 1 ? "" : "s"} not listed in tw.config.ts -- not loaded: ${notListed.join(", ")}. Add them to plugins in tw.config.ts.`
+    );
+  }
+  const count = (sev) => findings.filter((f) => f.severity === sev).length;
+  console.log(
+    `
+  ${audited} plugin${audited === 1 ? "" : "s"} audited: ${count("HIGH")} HIGH, ${count("MEDIUM")} MEDIUM, ${count("LOW")} LOW`
+  );
+  console.log("  A plugin runs with your server's privileges -- review every finding.\n");
+  if (strict && count("HIGH") > 0) {
+    console.error("  --strict: HIGH findings present\n");
+    process.exit(1);
+  }
+}
 async function pluginCommand() {
   const action = process.argv[3] || "list";
   const rootDir = process.cwd();
-  const cfgPath = join39(rootDir, "tw.config.ts");
+  const cfgPath = join40(rootDir, "tw.config.ts");
   switch (action) {
     case "list": {
       const enabled = readConfigPlugins(cfgPath);
       const files = listPluginFiles(rootDir);
       console.log("\n  tw plugin -- project plugins\n");
+      if (enabled.length === 0) {
+        console.log("  no plugins field in tw.config.ts -- nothing is loaded; add names to plugins: [...]");
+      }
       console.log(`  plugins/ directory: ${files.length === 0 ? "(no plugin files)" : ""}`);
       for (const f of files) {
-        const name = f.replace(/\.ts$/, "");
+        const name = f.replace(/\.(ts|js|mjs)$/, "");
         const on2 = enabled.includes(name);
-        const state = enabled.length > 0 ? on2 ? "enabled" : "disabled (not in tw.config.ts plugins)" : "auto-loaded (no plugins field in tw.config.ts)";
+        const state = on2 ? "enabled" : "disabled (not in tw.config.ts plugins)";
         console.log(`    ${name.padEnd(24)} ${state}`);
+        try {
+          const needs = extractNeeds(readFileSync30(join40(rootDir, "plugins", f), "utf-8"));
+          if (needs.length > 0) console.log(`    ${"".padEnd(24)} needs: ${needs.join(", ")}`);
+        } catch {
+        }
       }
       if (files.length === 0) {
         console.log("    (create one with: tw plugin create <name>)");
@@ -90137,7 +91023,11 @@ async function pluginCommand() {
       console.log(`
   tw.config.ts plugins: [${enabled.map((e) => `"${e}"`).join(", ")}]`);
       console.log("  Config is the authority: a listed plugin runs, an unlisted one does not.");
-      console.log("  Shared plugins: tw plugin search | install <pkg> | init <name>\n");
+      console.log("  Shared plugins: tw plugin search | install <pkg> | init <name> | audit\n");
+      break;
+    }
+    case "audit": {
+      await auditPlugins(rootDir, process.argv.includes("--strict"));
       break;
     }
     case "upgrade": {
@@ -90174,7 +91064,7 @@ async function pluginCommand() {
         console.error("Usage: tw plugin add <name>");
         process.exit(1);
       }
-      if (!existsSync35(join39(rootDir, "plugins", `${name}.ts`))) {
+      if (!existsSync36(join40(rootDir, "plugins", `${name}.ts`))) {
         console.error(`  No file plugins/${name}.ts -- create it first: tw plugin create ${name}`);
         process.exit(1);
       }
@@ -90199,10 +91089,10 @@ async function pluginCommand() {
         process.exit(1);
       }
       const camel = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      const pluginsDir = join39(rootDir, "plugins");
+      const pluginsDir = join40(rootDir, "plugins");
       mkdirSync11(pluginsDir, { recursive: true });
-      const file = join39(pluginsDir, `${name}.ts`);
-      if (existsSync35(file)) {
+      const file = join40(pluginsDir, `${name}.ts`);
+      if (existsSync36(file)) {
         console.error(`  Already exists: plugins/${name}.ts`);
         process.exit(1);
       }
@@ -90250,7 +91140,7 @@ export default ${camel};
   }
 }
 
-// apps/cli/tw/args.ts
+// tw/args.ts
 function parseArgs(argv) {
   const args = argv.slice(2);
   const result = {
@@ -90324,12 +91214,12 @@ var colors = {
   dim: (s) => paint(ANSI2.dim, s)
 };
 
-// apps/cli/tw/commands/lsp.ts
-import { join as join40 } from "node:path";
-import { existsSync as existsSync36 } from "node:fs";
+// tw/commands/lsp.ts
+import { join as join41 } from "node:path";
+import { existsSync as existsSync37 } from "node:fs";
 async function lspCommand() {
   const rootDir = process.cwd();
-  if (!existsSync36(join40(rootDir, "tw.config.ts")) && !existsSync36(join40(rootDir, "home"))) {
+  if (!existsSync37(join41(rootDir, "tw.config.ts")) && !existsSync37(join41(rootDir, "home"))) {
     console.error(`${colors.yellow("!")} Not inside a TW project (no tw.config.ts / home/) \u2014 starting anyway from ${rootDir}`);
   }
   console.error(`  ${colors.bold("tw lsp")} \u2014 language server on stdio`);
@@ -90342,11 +91232,11 @@ async function lspCommand() {
   startLanguageServer2();
 }
 
-// apps/cli/tw/commands/doctor.ts
+// tw/commands/doctor.ts
 init_tw();
 init_tw();
-import { existsSync as existsSync37 } from "node:fs";
-import { join as join41 } from "node:path";
+import { existsSync as existsSync38 } from "node:fs";
+import { join as join42 } from "node:path";
 var C = {
   reset: "\x1B[0m",
   dim: "\x1B[2m",
@@ -90361,7 +91251,7 @@ var warn = (s) => `${C.yellow}!${C.reset} ${s}`;
 var bad = (s) => `${C.red}\u2717${C.reset} ${s}`;
 function hasPackage4(rootDir, name) {
   for (const base of [rootDir, process.cwd()]) {
-    if (existsSync37(join41(base, "node_modules", name))) return true;
+    if (existsSync38(join42(base, "node_modules", name))) return true;
   }
   return false;
 }
@@ -90431,8 +91321,8 @@ async function doctorCommand() {
   const asJson = argv.includes("--json");
   let cfg = null;
   try {
-    const tsPath = join41(rootDir, "tw.config.ts");
-    if (existsSync37(tsPath)) {
+    const tsPath = join42(rootDir, "tw.config.ts");
+    if (existsSync38(tsPath)) {
       const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
       const mod = await twImportTs2(tsPath);
       cfg = mod?.default ?? mod;
@@ -90527,14 +91417,14 @@ async function doctorCommand() {
   process.exit(exitCode);
 }
 
-// apps/cli/tw/help.ts
-import { readFileSync as readFileSync29 } from "node:fs";
-import { join as join42 } from "node:path";
+// tw/help.ts
+import { readFileSync as readFileSync31 } from "node:fs";
+import { join as join43 } from "node:path";
 function cliVersion() {
   try {
     const bd = globalThis.__TW_BUNDLE_DIR;
-    const pj = bd ? join42(bd, "..", "package.json") : new URL("../package.json", import.meta.url).pathname;
-    return JSON.parse(readFileSync29(pj, "utf-8")).version ?? "0.0.0";
+    const pj = bd ? join43(bd, "..", "package.json") : new URL("../package.json", import.meta.url).pathname;
+    return JSON.parse(readFileSync31(pj, "utf-8")).version ?? "0.0.0";
   } catch {
     return "0.0.0";
   }
@@ -90580,6 +91470,12 @@ var helpText = `
       add <name>           Add a new plugin
       remove <name>        Remove a plugin
       create <name>        Create a plugin package
+      audit                Review the enabled plugins' source
+      audit --strict       Same, exit 1 on a HIGH finding
+      search [term]        Find plugins on npm (tw-plugin keyword)
+      install <pkg>        Install a plugin package and enable it
+      init <name>          Scaffold a publishable plugin package
+      upgrade [--all]      Upgrade installed plugin packages
 
     help                   Show this help message
 
@@ -90606,15 +91502,15 @@ var helpText = `
   More info: https://github.com/tw-origin/tw-framework
 `;
 
-// apps/cli/tw/commands/index.ts
+// tw/commands/index.ts
 await init_build();
-import { readFileSync as readFileSync30 } from "node:fs";
-import { join as join43 } from "node:path";
+import { readFileSync as readFileSync32, existsSync as existsSync39 } from "node:fs";
+import { join as join44 } from "node:path";
 var VERSION2 = (() => {
   try {
     const bd = globalThis.__TW_BUNDLE_DIR;
-    const pj = bd ? join43(bd, "..", "package.json") : new URL("../../package.json", import.meta.url).pathname;
-    return JSON.parse(readFileSync30(pj, "utf-8")).version ?? "0.0.0";
+    const pj = bd ? join44(bd, "..", "package.json") : new URL("../../package.json", import.meta.url).pathname;
+    return JSON.parse(readFileSync32(pj, "utf-8")).version ?? "0.0.0";
   } catch {
     return "0.0.0";
   }
@@ -90646,7 +91542,17 @@ async function run() {
   if (!handler) {
     try {
       const { loadPlugins: loadPlugins2 } = await Promise.resolve().then(() => (init_tw8(), tw_exports4));
-      const pm = await loadPlugins2(process.cwd());
+      let pluginCfg = void 0;
+      const cfgPath = join44(process.cwd(), "tw.config.ts");
+      if (existsSync39(cfgPath)) {
+        try {
+          const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
+          const cfgMod = await twImportTs2(cfgPath);
+          pluginCfg = cfgMod?.default ?? cfgMod;
+        } catch {
+        }
+      }
+      const pm = await loadPlugins2(process.cwd(), pluginCfg);
       const cmd = pm?.getCommands?.()[parsed.command];
       if (typeof cmd === "function") {
         handler = async () => {
@@ -90674,5 +91580,5 @@ async function run() {
   }
 }
 
-// apps/cli/tw/node-entry.ts
+// tw/node-entry.ts
 run();

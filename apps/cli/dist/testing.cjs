@@ -4,8 +4,13 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+var __esm = (fn, res, err2) => function __init() {
+  if (err2) throw err2[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err2 = [e], e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -29,7 +34,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// packages/shared/tw/hashing/md5.ts
+// ../../packages/shared/tw/hashing/md5.ts
 function bytesToWords(bytes) {
   const words = [];
   for (let i = 0; i < bytes.length * 8; i += 8) {
@@ -147,11 +152,11 @@ function md5(input) {
   }).join("");
 }
 var init_md5 = __esm({
-  "packages/shared/tw/hashing/md5.ts"() {
+  "../../packages/shared/tw/hashing/md5.ts"() {
   }
 });
 
-// packages/shared/tw/hashing/crc32.ts
+// ../../packages/shared/tw/hashing/crc32.ts
 function crc32(data) {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   let crc = 4294967295;
@@ -162,7 +167,7 @@ function crc32(data) {
 }
 var crc32Table;
 var init_crc32 = __esm({
-  "packages/shared/tw/hashing/crc32.ts"() {
+  "../../packages/shared/tw/hashing/crc32.ts"() {
     crc32Table = (() => {
       const table = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -177,7 +182,7 @@ var init_crc32 = __esm({
   }
 });
 
-// packages/shared/tw/hashing/sha.ts
+// ../../packages/shared/tw/hashing/sha.ts
 function bufferToHex(buffer) {
   const bytes = new Uint8Array(buffer);
   return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -250,7 +255,7 @@ function hashSync(data, algorithm = "sha256") {
 }
 var import_node_crypto, BunHashSync, HASH_INFO;
 var init_sha = __esm({
-  "packages/shared/tw/hashing/sha.ts"() {
+  "../../packages/shared/tw/hashing/sha.ts"() {
     import_node_crypto = require("node:crypto");
     init_md5();
     init_crc32();
@@ -279,13 +284,13 @@ var init_sha = __esm({
   }
 });
 
-// packages/shared/tw/utils.ts
+// ../../packages/shared/tw/utils.ts
 function createObjectUtils() {
   return new ObjectUtils();
 }
 var ObjectUtils;
 var init_utils = __esm({
-  "packages/shared/tw/utils.ts"() {
+  "../../packages/shared/tw/utils.ts"() {
     ObjectUtils = class {
       name = "objectutils";
       config;
@@ -916,7 +921,7 @@ var init_utils = __esm({
   }
 });
 
-// packages/shared/tw/utils/array/manipulate.ts
+// ../../packages/shared/tw/utils/array/manipulate.ts
 function unzip(array) {
   if (array.length === 0) return [];
   const maxLen = Math.max(...array.map((a) => a.length));
@@ -963,12 +968,12 @@ function range(start, end, step = 1) {
 }
 var MAX_RANGE_LENGTH;
 var init_manipulate = __esm({
-  "packages/shared/tw/utils/array/manipulate.ts"() {
+  "../../packages/shared/tw/utils/array/manipulate.ts"() {
     MAX_RANGE_LENGTH = 1e5;
   }
 });
 
-// packages/shared/tw/net/ip.ts
+// ../../packages/shared/tw/net/ip.ts
 function readHeader(bag, name) {
   if (!bag) return void 0;
   if (typeof Request !== "undefined" && bag instanceof Request) return bag.headers.get(name) ?? void 0;
@@ -1126,7 +1131,7 @@ function trustProxy(bag, hops) {
 }
 var IP_HEADERS, trustProxyEnabled;
 var init_ip = __esm({
-  "packages/shared/tw/net/ip.ts"() {
+  "../../packages/shared/tw/net/ip.ts"() {
     IP_HEADERS = [
       "cf-connecting-ip",
       // Cloudflare
@@ -1145,7 +1150,7 @@ var init_ip = __esm({
   }
 });
 
-// packages/shared/tw/net/request-context.ts
+// ../../packages/shared/tw/net/request-context.ts
 function flagFor(country) {
   if (!country || country.length !== 2) return void 0;
   const A = 127462;
@@ -1448,6 +1453,7 @@ async function dynamic(reason = "dynamic()") {
   await connection(reason);
 }
 function staticRoute(reason = "static()") {
+  void reason;
 }
 function dynamicReasons() {
   return [...dynamicRoutes];
@@ -1457,7 +1463,7 @@ function clearDynamicReasons() {
 }
 var clientIp2, EU, pending, waitUntilHook, EnvReader, envSource, env, DEADLINE_MS, metricSink, metricSinkFn, MAX_UA, dynamicRoutes;
 var init_request_context = __esm({
-  "packages/shared/tw/net/request-context.ts"() {
+  "../../packages/shared/tw/net/request-context.ts"() {
     init_ip();
     clientIp2 = clientIp;
     EU = /* @__PURE__ */ new Set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]);
@@ -1466,6 +1472,7 @@ var init_request_context = __esm({
       constructor(source) {
         this.source = source;
       }
+      source;
       get(name) {
         return this.source[name];
       }
@@ -1578,7 +1585,7 @@ var init_request_context = __esm({
   }
 });
 
-// packages/shared/tw/api/response.ts
+// ../../packages/shared/tw/api/response.ts
 function safeHeader(value) {
   return String(value).replace(/[\r\n\u0000]/g, "");
 }
@@ -1656,13 +1663,13 @@ function jsonResponse(data, status = 200, headers = {}) {
 }
 var REDIRECT_PERMANENT, REDIRECT_TEMPORARY;
 var init_response = __esm({
-  "packages/shared/tw/api/response.ts"() {
+  "../../packages/shared/tw/api/response.ts"() {
     REDIRECT_PERMANENT = 308;
     REDIRECT_TEMPORARY = 307;
   }
 });
 
-// packages/shared/tw/api/cache.ts
+// ../../packages/shared/tw/api/cache.ts
 function newStore() {
   return { map: /* @__PURE__ */ new Map(), tags: /* @__PURE__ */ new Map(), hits: 0, misses: 0, evictions: 0 };
 }
@@ -1888,7 +1895,7 @@ async function verifyDraftCookie(value, secret) {
 }
 var stores, globalStore, cachedSeq, inflight, DRAFT_COOKIE, draftSecret;
 var init_cache = __esm({
-  "packages/shared/tw/api/cache.ts"() {
+  "../../packages/shared/tw/api/cache.ts"() {
     init_request_context();
     stores = /* @__PURE__ */ new Map();
     globalStore = newStore();
@@ -1898,7 +1905,7 @@ var init_cache = __esm({
   }
 });
 
-// packages/shared/tw/api/wrappers.ts
+// ../../packages/shared/tw/api/wrappers.ts
 function parseCookieHeader(raw) {
   const out = {};
   if (!raw) return out;
@@ -1916,13 +1923,14 @@ function twRequest(input, init) {
 }
 var CookieJar, TWRequest, TWResponse;
 var init_wrappers = __esm({
-  "packages/shared/tw/api/wrappers.ts"() {
+  "../../packages/shared/tw/api/wrappers.ts"() {
     init_request_context();
     init_response();
     CookieJar = class {
       constructor(incoming = {}) {
         this.incoming = incoming;
       }
+      incoming;
       staged = /* @__PURE__ */ new Map();
       get(name) {
         if (this.staged.has(name)) return this.staged.get(name) ?? void 0;
@@ -2083,7 +2091,7 @@ var init_wrappers = __esm({
   }
 });
 
-// packages/shared/tw/fs/runtime-compat.ts
+// ../../packages/shared/tw/fs/runtime-compat.ts
 function getFs() {
   return nodeFs;
 }
@@ -2092,19 +2100,19 @@ function getFsPromises() {
 }
 var nodeFs;
 var init_runtime_compat = __esm({
-  "packages/shared/tw/fs/runtime-compat.ts"() {
+  "../../packages/shared/tw/fs/runtime-compat.ts"() {
     nodeFs = __toESM(require("node:fs"), 1);
   }
 });
 
-// packages/shared/tw/constants/misc.ts
+// ../../packages/shared/tw/constants/misc.ts
 function withCharset(mime) {
   const base = (mime || "application/octet-stream").split(";")[0].trim();
   return TEXTUAL_MIME.test(base) ? base + "; charset=utf-8" : base;
 }
 var MIME_TYPES, ROUTER_KEYS, FILE_CONVENTIONS, JS_RESERVED, VLQ_BASE_SHIFT, VLQ_BASE, VLQ_BASE_MASK, VLQ_CONTINUATION_BIT, VLQ_BASE64_CHARS, PERF_MARKS, TEXTUAL_MIME;
 var init_misc = __esm({
-  "packages/shared/tw/constants/misc.ts"() {
+  "../../packages/shared/tw/constants/misc.ts"() {
     MIME_TYPES = {
       ".html": "text/html",
       ".htm": "text/html",
@@ -2249,7 +2257,7 @@ var init_misc = __esm({
   }
 });
 
-// packages/runtime/tw/utils/path-utils.ts
+// ../../packages/runtime/tw/utils/path-utils.ts
 function normalizePath(path) {
   const isAbsolute = path.startsWith("/");
   const segments = path.split(/[/\\]/);
@@ -2285,11 +2293,11 @@ function extname(path) {
   return name.slice(index);
 }
 var init_path_utils = __esm({
-  "packages/runtime/tw/utils/path-utils.ts"() {
+  "../../packages/runtime/tw/utils/path-utils.ts"() {
   }
 });
 
-// packages/shared/tw/fs/glob.ts
+// ../../packages/shared/tw/fs/glob.ts
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -2380,14 +2388,14 @@ async function walk(dir, opts) {
 }
 var import_node_path;
 var init_glob = __esm({
-  "packages/shared/tw/fs/glob.ts"() {
+  "../../packages/shared/tw/fs/glob.ts"() {
     import_node_path = require("node:path");
     init_runtime_compat();
     init_path_utils();
   }
 });
 
-// packages/shared/tw/fs/async.ts
+// ../../packages/shared/tw/fs/async.ts
 function readFileSync(path) {
   const fs = getFs();
   return fs.readFileSync(path, "utf-8");
@@ -2545,7 +2553,7 @@ async function readOr(path, fallback) {
 }
 var import_node_path2;
 var init_async = __esm({
-  "packages/shared/tw/fs/async.ts"() {
+  "../../packages/shared/tw/fs/async.ts"() {
     import_node_path2 = require("node:path");
     init_runtime_compat();
     init_runtime_compat();
@@ -2554,7 +2562,7 @@ var init_async = __esm({
   }
 });
 
-// packages/shared/tw/fs/sync.ts
+// ../../packages/shared/tw/fs/sync.ts
 function mkdirSync(path, recursive = true) {
   const fs = getFs();
   fs.mkdirSync(path, { recursive });
@@ -2658,7 +2666,7 @@ function readOrSync(path, fallback) {
 }
 var import_node_path3, FileLock;
 var init_sync = __esm({
-  "packages/shared/tw/fs/sync.ts"() {
+  "../../packages/shared/tw/fs/sync.ts"() {
     import_node_path3 = require("node:path");
     init_runtime_compat();
     init_runtime_compat();
@@ -2721,7 +2729,7 @@ var init_sync = __esm({
   }
 });
 
-// packages/shared/tw/fs/watch.ts
+// ../../packages/shared/tw/fs/watch.ts
 function watch(path, callback, opts) {
   const fs = getFs();
   const exclude = opts?.exclude ?? ["node_modules", ".git", "dist", ".tw-cache"];
@@ -2746,16 +2754,16 @@ function watch(path, callback, opts) {
 }
 var import_node_path4;
 var init_watch = __esm({
-  "packages/shared/tw/fs/watch.ts"() {
+  "../../packages/shared/tw/fs/watch.ts"() {
     import_node_path4 = require("node:path");
     init_sync();
     init_runtime_compat();
   }
 });
 
-// packages/shared/tw/fs/index.ts
+// ../../packages/shared/tw/fs/index.ts
 var init_fs = __esm({
-  "packages/shared/tw/fs/index.ts"() {
+  "../../packages/shared/tw/fs/index.ts"() {
     init_async();
     init_glob();
     init_sync();
@@ -2763,7 +2771,7 @@ var init_fs = __esm({
   }
 });
 
-// packages/shared/tw/config/defaults.ts
+// ../../packages/shared/tw/config/defaults.ts
 function createDefaultConfig(rootDir = process.cwd()) {
   return {
     env: {},
@@ -2945,7 +2953,7 @@ function findConfig(rootDir = process.cwd()) {
 }
 var import_node_path5, CONFIG_FILES;
 var init_defaults = __esm({
-  "packages/shared/tw/config/defaults.ts"() {
+  "../../packages/shared/tw/config/defaults.ts"() {
     init_fs();
     import_node_path5 = require("node:path");
     CONFIG_FILES = [
@@ -2961,10 +2969,10 @@ var init_defaults = __esm({
   }
 });
 
-// packages/shared/tw/logger/levels.ts
+// ../../packages/shared/tw/logger/levels.ts
 var LogLevel, LOG_LEVEL_NAMES;
 var init_levels = __esm({
-  "packages/shared/tw/logger/levels.ts"() {
+  "../../packages/shared/tw/logger/levels.ts"() {
     LogLevel = /* @__PURE__ */ ((LogLevel2) => {
       LogLevel2[LogLevel2["SILENT"] = 0] = "SILENT";
       LogLevel2[LogLevel2["ERROR"] = 1] = "ERROR";
@@ -2978,10 +2986,10 @@ var init_levels = __esm({
   }
 });
 
-// packages/shared/tw/logger/colors.ts
+// ../../packages/shared/tw/logger/colors.ts
 var ANSI, LEVEL_COLORS, LEVEL_ICONS;
 var init_colors = __esm({
-  "packages/shared/tw/logger/colors.ts"() {
+  "../../packages/shared/tw/logger/colors.ts"() {
     init_levels();
     ANSI = {
       reset: "\x1B[0m",
@@ -3037,7 +3045,7 @@ var init_colors = __esm({
   }
 });
 
-// packages/shared/tw/logger/transports.ts
+// ../../packages/shared/tw/logger/transports.ts
 function createConsoleTransport(opts) {
   const colorize = opts?.colorize ?? true;
   const showTimestamp = opts?.showTimestamp ?? true;
@@ -3159,12 +3167,12 @@ function formatPlain(entry) {
   return parts.join(" ");
 }
 var init_transports = __esm({
-  "packages/shared/tw/logger/transports.ts"() {
+  "../../packages/shared/tw/logger/transports.ts"() {
     init_colors();
   }
 });
 
-// packages/shared/tw/logger/logger.ts
+// ../../packages/shared/tw/logger/logger.ts
 function getLogger() {
   if (!defaultLogger) {
     const envLevel = process.env.TW_LOG_LEVEL?.toLowerCase();
@@ -3203,7 +3211,7 @@ function resetLogger() {
 }
 var Logger, defaultLogger;
 var init_logger = __esm({
-  "packages/shared/tw/logger/logger.ts"() {
+  "../../packages/shared/tw/logger/logger.ts"() {
     init_levels();
     init_transports();
     Logger = class _Logger {
@@ -3318,7 +3326,7 @@ var init_logger = __esm({
   }
 });
 
-// packages/shared/tw/logger/progress.ts
+// ../../packages/shared/tw/logger/progress.ts
 function printTable(headers, rows) {
   const widths = headers.map((h3, i) => {
     const maxRowLen = Math.max(...rows.map((r) => String(r[i] ?? "").length));
@@ -3336,7 +3344,7 @@ function printTable(headers, rows) {
 }
 var ProgressBar;
 var init_progress = __esm({
-  "packages/shared/tw/logger/progress.ts"() {
+  "../../packages/shared/tw/logger/progress.ts"() {
     init_logger();
     init_colors();
     ProgressBar = class {
@@ -3387,9 +3395,9 @@ var init_progress = __esm({
   }
 });
 
-// packages/shared/tw/logger/index.ts
+// ../../packages/shared/tw/logger/index.ts
 var init_logger2 = __esm({
-  "packages/shared/tw/logger/index.ts"() {
+  "../../packages/shared/tw/logger/index.ts"() {
     init_colors();
     init_levels();
     init_logger();
@@ -3398,7 +3406,7 @@ var init_logger2 = __esm({
   }
 });
 
-// packages/shared/tw/config/strategies.ts
+// ../../packages/shared/tw/config/strategies.ts
 function setPath(obj2, path, value) {
   const [a, b] = path.split(".");
   obj2[a] = obj2[a] ?? {};
@@ -3512,7 +3520,7 @@ function describeStrategies(resolved) {
 }
 var STRATEGY_OPTIONS, DEFAULT_STRATEGIES, STRATEGY_NOTES;
 var init_strategies = __esm({
-  "packages/shared/tw/config/strategies.ts"() {
+  "../../packages/shared/tw/config/strategies.ts"() {
     STRATEGY_OPTIONS = {
       "signals.transport": ["sse", "ws", "long-poll"],
       "css.engine": ["tss", "tailwind", "css", "scss"],
@@ -3613,7 +3621,7 @@ var init_strategies = __esm({
   }
 });
 
-// packages/shared/tw/config/compat.ts
+// ../../packages/shared/tw/config/compat.ts
 function checkCompatibility(s) {
   const out = [];
   for (const rule of COMPAT_RULES) {
@@ -3638,7 +3646,7 @@ function matrixEntryToConfig(entry) {
 }
 var NON_BUN_RUNTIMES, COMPAT_RULES, SUPPORTED_MATRIX;
 var init_compat = __esm({
-  "packages/shared/tw/config/compat.ts"() {
+  "../../packages/shared/tw/config/compat.ts"() {
     NON_BUN_RUNTIMES = ["node", "deno", "edge"];
     COMPAT_RULES = [
       {
@@ -3724,7 +3732,7 @@ var init_compat = __esm({
   }
 });
 
-// packages/shared/tw/config/validate.ts
+// ../../packages/shared/tw/config/validate.ts
 function validateConfig(config) {
   const errors = [];
   const logger = getLogger().child("config:validate");
@@ -3770,6 +3778,33 @@ function validateConfig(config) {
   if (config.security.csp["script-src"]?.includes("'unsafe-inline'")) {
     logger.warn("CSP allows 'unsafe-inline' for scripts -- consider using nonces instead");
   }
+  const ss = config.signalStream;
+  if (ss !== void 0 && (typeof ss !== "object" || ss === null)) {
+    errors.push({ path: "signalStream", message: "must be an object", value: ss });
+  } else if (ss) {
+    const allowed = /* @__PURE__ */ new Set(["maxClients", "maxHistory", "clientWrites", "guard"]);
+    for (const key2 of Object.keys(ss)) {
+      if (!allowed.has(key2)) {
+        errors.push({
+          path: "signalStream." + key2,
+          message: "unknown option -- allowed: maxClients | maxHistory | clientWrites | guard",
+          value: ss[key2]
+        });
+      }
+    }
+    for (const k of ["maxClients", "maxHistory"]) {
+      const v = ss[k];
+      if (v !== void 0 && (typeof v !== "number" || !Number.isFinite(v) || v <= 0)) {
+        errors.push({ path: "signalStream." + k, message: "must be a positive number", value: v });
+      }
+    }
+    if (ss.clientWrites !== void 0 && typeof ss.clientWrites !== "boolean") {
+      errors.push({ path: "signalStream.clientWrites", message: "must be a boolean", value: ss.clientWrites });
+    }
+    if (ss.guard !== void 0 && typeof ss.guard !== "function") {
+      errors.push({ path: "signalStream.guard", message: "must be a function (name, request) => boolean", value: ss.guard });
+    }
+  }
   for (const err2 of errors) {
     logger.error(`Config validation error: ${err2.path} -- ${err2.message}`);
   }
@@ -3794,14 +3829,14 @@ function toPublicConfig(config) {
   return sanitized;
 }
 var init_validate = __esm({
-  "packages/shared/tw/config/validate.ts"() {
+  "../../packages/shared/tw/config/validate.ts"() {
     init_logger2();
     init_strategies();
     init_compat();
   }
 });
 
-// packages/shared/tw/config/loader.ts
+// ../../packages/shared/tw/config/loader.ts
 async function loadConfig(rootDirOrConfig = process.cwd()) {
   const logger = getLogger().child("config");
   if (typeof rootDirOrConfig === "object" && rootDirOrConfig !== null) {
@@ -4047,7 +4082,7 @@ function resolveEnvVars(config) {
 }
 var import_node_path6, ENV_PATTERN;
 var init_loader = __esm({
-  "packages/shared/tw/config/loader.ts"() {
+  "../../packages/shared/tw/config/loader.ts"() {
     init_defaults();
     init_fs();
     import_node_path6 = require("node:path");
@@ -4057,7 +4092,7 @@ var init_loader = __esm({
   }
 });
 
-// packages/shared/tw/config/effective.ts
+// ../../packages/shared/tw/config/effective.ts
 function resolveDevOptions(cfg) {
   const d = cfg?.dev ?? {};
   return {
@@ -4256,11 +4291,11 @@ function sourcemapVal(v) {
   return true;
 }
 var init_effective = __esm({
-  "packages/shared/tw/config/effective.ts"() {
+  "../../packages/shared/tw/config/effective.ts"() {
   }
 });
 
-// packages/shared/tw/config/package-manager.ts
+// ../../packages/shared/tw/config/package-manager.ts
 var package_manager_exports = {};
 __export(package_manager_exports, {
   commandLine: () => commandLine,
@@ -4397,7 +4432,7 @@ function runInstall(rootDir, manager, packages, opts = {}) {
 }
 var import_node_fs, import_node_path7, import_node_child_process, LOCKFILES;
 var init_package_manager = __esm({
-  "packages/shared/tw/config/package-manager.ts"() {
+  "../../packages/shared/tw/config/package-manager.ts"() {
     import_node_fs = require("node:fs");
     import_node_path7 = require("node:path");
     import_node_child_process = require("node:child_process");
@@ -4411,7 +4446,7 @@ var init_package_manager = __esm({
   }
 });
 
-// packages/shared/tw/config/render-engines.ts
+// ../../packages/shared/tw/config/render-engines.ts
 function renderEnginePackages(engine) {
   if (engine === "preact") return ["preact", "preact-render-to-string"];
   if (engine === "react") return ["react", "react-dom"];
@@ -4480,13 +4515,13 @@ function resolveRenderEngine(cfg) {
 }
 var import_node_fs2, import_node_path8;
 var init_render_engines = __esm({
-  "packages/shared/tw/config/render-engines.ts"() {
+  "../../packages/shared/tw/config/render-engines.ts"() {
     import_node_fs2 = require("node:fs");
     import_node_path8 = require("node:path");
   }
 });
 
-// packages/shared/tw/config/api-runtimes.ts
+// ../../packages/shared/tw/config/api-runtimes.ts
 function detectApiRuntime(runtime) {
   if (runtime === "edge") return { runtime: "edge", detail: "V8 isolate -- no fs, no native modules" };
   return { runtime: "node", detail: "the server process -- every Node/Bun API" };
@@ -4615,7 +4650,7 @@ function stripCommentsAndStrings(src) {
 }
 var EDGE_UNSAFE_MODULES, EDGE_UNSAFE_GLOBALS;
 var init_api_runtimes = __esm({
-  "packages/shared/tw/config/api-runtimes.ts"() {
+  "../../packages/shared/tw/config/api-runtimes.ts"() {
     EDGE_UNSAFE_MODULES = /* @__PURE__ */ new Set([
       "fs",
       "node:fs",
@@ -4664,7 +4699,7 @@ var init_api_runtimes = __esm({
   }
 });
 
-// packages/shared/tw/config/state-models.ts
+// ../../packages/shared/tw/config/state-models.ts
 function resolveStateModel(cfg) {
   const m = cfg?.strategies?.state?.model;
   return m === "hooks" || m === "store" ? m : "signals";
@@ -4682,7 +4717,7 @@ function describeStateModel(model, renderEngine) {
 }
 var STATE_MODELS;
 var init_state_models = __esm({
-  "packages/shared/tw/config/state-models.ts"() {
+  "../../packages/shared/tw/config/state-models.ts"() {
     STATE_MODELS = {
       // `signals` is TW's own model (public/private/serverOnly/derived) and works
       // with no client renderer at all -- e.g. render.engine=none +
@@ -4695,7 +4730,7 @@ var init_state_models = __esm({
   }
 });
 
-// packages/shared/tw/config/data-layers.ts
+// ../../packages/shared/tw/config/data-layers.ts
 function resolveDataLayer(cfg) {
   const l = cfg?.strategies?.data?.layer;
   return l === "graphql" || l === "trpc" ? l : "routes";
@@ -4717,7 +4752,7 @@ function describeDataLayer(layer, rootDir) {
 }
 var import_node_fs3, import_node_path9, DATA_LAYERS;
 var init_data_layers = __esm({
-  "packages/shared/tw/config/data-layers.ts"() {
+  "../../packages/shared/tw/config/data-layers.ts"() {
     import_node_fs3 = require("node:fs");
     import_node_path9 = require("node:path");
     DATA_LAYERS = {
@@ -4728,7 +4763,7 @@ var init_data_layers = __esm({
   }
 });
 
-// packages/shared/tw/config/cache-modes.ts
+// ../../packages/shared/tw/config/cache-modes.ts
 function resolveCacheMode(cfg) {
   const m = cfg?.strategies?.cache?.mode;
   return m === "swr" || m === "none" || m === "cdn" ? m : "isr";
@@ -4751,7 +4786,7 @@ function purgeManifest(routes) {
 }
 var CACHE_MODES;
 var init_cache_modes = __esm({
-  "packages/shared/tw/config/cache-modes.ts"() {
+  "../../packages/shared/tw/config/cache-modes.ts"() {
     CACHE_MODES = {
       isr: { mode: "isr", detail: "incremental static regeneration", serverCache: true },
       swr: { mode: "swr", detail: "stale-while-revalidate", serverCache: true },
@@ -4761,7 +4796,7 @@ var init_cache_modes = __esm({
   }
 });
 
-// packages/shared/tw/config/auth-models.ts
+// ../../packages/shared/tw/config/auth-models.ts
 function resolveAuthModel(cfg) {
   const m = cfg?.strategies?.auth?.model;
   return m === "jwt" || m === "oauth" ? m : "session";
@@ -4783,7 +4818,7 @@ function describeAuthModel(model, rootDir) {
 }
 var import_node_fs4, import_node_path10, AUTH_MODELS;
 var init_auth_models = __esm({
-  "packages/shared/tw/config/auth-models.ts"() {
+  "../../packages/shared/tw/config/auth-models.ts"() {
     import_node_fs4 = require("node:fs");
     import_node_path10 = require("node:path");
     AUTH_MODELS = {
@@ -4794,9 +4829,9 @@ var init_auth_models = __esm({
   }
 });
 
-// packages/shared/tw/config/index.ts
+// ../../packages/shared/tw/config/index.ts
 var init_config = __esm({
-  "packages/shared/tw/config/index.ts"() {
+  "../../packages/shared/tw/config/index.ts"() {
     init_defaults();
     init_loader();
     init_validate();
@@ -4813,7 +4848,7 @@ var init_config = __esm({
   }
 });
 
-// packages/shared/tw/source-mask.ts
+// ../../packages/shared/tw/source-mask.ts
 function blank(s) {
   return s.replace(/[^\n]/g, " ");
 }
@@ -4900,11 +4935,11 @@ function stripCommentsStringAware(src) {
   return out;
 }
 var init_source_mask = __esm({
-  "packages/shared/tw/source-mask.ts"() {
+  "../../packages/shared/tw/source-mask.ts"() {
   }
 });
 
-// packages/shared/tw/cache.ts
+// ../../packages/shared/tw/cache.ts
 function parseCacheBody(body) {
   const meta = {};
   const pairRegex = /\b(life|tag|revalidate|stale|expire)\s*=?\s*(?:"([^"]*)"|'([^']*)'|(\d+))/g;
@@ -5062,7 +5097,7 @@ function parseCacheProfilesSource(src) {
 }
 var BUILTIN_CACHE_PROFILES;
 var init_cache2 = __esm({
-  "packages/shared/tw/cache.ts"() {
+  "../../packages/shared/tw/cache.ts"() {
     init_source_mask();
     BUILTIN_CACHE_PROFILES = {
       seconds: { stale: 1, revalidate: 1, expire: 2 },
@@ -5074,7 +5109,7 @@ var init_cache2 = __esm({
   }
 });
 
-// packages/shared/tw/text/balanced-brace.ts
+// ../../packages/shared/tw/text/balanced-brace.ts
 function findBalancedBraceEnd(src, openIndex) {
   const masked = maskSourceStringsAndComments(src);
   let depth = 0;
@@ -5089,15 +5124,15 @@ function findBalancedBraceEnd(src, openIndex) {
   return src.length;
 }
 var init_balanced_brace = __esm({
-  "packages/shared/tw/text/balanced-brace.ts"() {
+  "../../packages/shared/tw/text/balanced-brace.ts"() {
     init_source_mask();
   }
 });
 
-// packages/shared/tw/constants/aria.ts
+// ../../packages/shared/tw/constants/aria.ts
 var ARIA_ROLES, ARIA_ATTRIBUTES;
 var init_aria = __esm({
-  "packages/shared/tw/constants/aria.ts"() {
+  "../../packages/shared/tw/constants/aria.ts"() {
     ARIA_ROLES = /* @__PURE__ */ new Set([
       "application",
       "banner",
@@ -5237,10 +5272,10 @@ var init_aria = __esm({
   }
 });
 
-// packages/shared/tw/constants/css.ts
+// ../../packages/shared/tw/constants/css.ts
 var CSS_PROPERTIES, CSS_ALIASES, NUMERIC_CSS, CSS_LENGTH_UNITS, CSS_PSEUDO_CLASSES, CSS_PSEUDO_ELEMENTS, CSS_FUNCTIONS, CSS_AT_RULES, CSS_MEDIA_FEATURES;
 var init_css = __esm({
-  "packages/shared/tw/constants/css.ts"() {
+  "../../packages/shared/tw/constants/css.ts"() {
     CSS_PROPERTIES = /* @__PURE__ */ new Set([
       "display",
       "position",
@@ -5991,10 +6026,10 @@ var init_css = __esm({
   }
 });
 
-// packages/shared/tw/constants/events.ts
+// ../../packages/shared/tw/constants/events.ts
 var EVENT_TYPES, RENDER_MODES, REVALIDATE_MODES;
 var init_events = __esm({
-  "packages/shared/tw/constants/events.ts"() {
+  "../../packages/shared/tw/constants/events.ts"() {
     EVENT_TYPES = /* @__PURE__ */ new Set([
       "click",
       "dblclick",
@@ -6141,10 +6176,10 @@ var init_events = __esm({
   }
 });
 
-// packages/shared/tw/constants/html.ts
+// ../../packages/shared/tw/constants/html.ts
 var HTML_ELEMENTS, VOID_TAGS, TEMPLATE_TAGS, RAW_TEXT_TAGS, FOREIGN_ELEMENTS, GLOBAL_ATTRIBUTES, EVENT_HANDLER_ATTRS, BOOLEAN_ATTRS, HTML_ATTRIBUTES;
 var init_html = __esm({
-  "packages/shared/tw/constants/html.ts"() {
+  "../../packages/shared/tw/constants/html.ts"() {
     HTML_ELEMENTS = /* @__PURE__ */ new Set([
       "html",
       "head",
@@ -6692,10 +6727,10 @@ var init_html = __esm({
   }
 });
 
-// packages/shared/tw/constants/http.ts
+// ../../packages/shared/tw/constants/http.ts
 var HTTP_METHODS, HTTP_STATUS_CODES, CSP_DIRECTIVES;
 var init_http = __esm({
-  "packages/shared/tw/constants/http.ts"() {
+  "../../packages/shared/tw/constants/http.ts"() {
     HTTP_METHODS = /* @__PURE__ */ new Set([
       "GET",
       "POST",
@@ -6802,9 +6837,9 @@ var init_http = __esm({
   }
 });
 
-// packages/shared/tw/constants/index.ts
+// ../../packages/shared/tw/constants/index.ts
 var init_constants = __esm({
-  "packages/shared/tw/constants/index.ts"() {
+  "../../packages/shared/tw/constants/index.ts"() {
     init_aria();
     init_css();
     init_events();
@@ -6814,7 +6849,7 @@ var init_constants = __esm({
   }
 });
 
-// packages/shared/tw/crypto/index.ts
+// ../../packages/shared/tw/crypto/index.ts
 function hashSimple(str2) {
   let hash2 = 0;
   for (let i = 0; i < str2.length; i++) {
@@ -8220,7 +8255,7 @@ function sanitizeForDetectability2(input) {
 }
 var import_node_crypto2, CryptoManager;
 var init_crypto = __esm({
-  "packages/shared/tw/crypto/index.ts"() {
+  "../../packages/shared/tw/crypto/index.ts"() {
     import_node_crypto2 = require("node:crypto");
     CryptoManager = class {
       keys = /* @__PURE__ */ new Map();
@@ -8299,7 +8334,7 @@ var init_crypto = __esm({
   }
 });
 
-// packages/shared/tw/env/environment.ts
+// ../../packages/shared/tw/env/environment.ts
 function detectRuntime() {
   if (typeof Bun !== "undefined") return "bun";
   if (typeof Deno !== "undefined") return "deno";
@@ -8386,18 +8421,18 @@ function getEnvironmentInfo() {
   };
 }
 var init_environment = __esm({
-  "packages/shared/tw/env/environment.ts"() {
+  "../../packages/shared/tw/env/environment.ts"() {
   }
 });
 
-// packages/shared/tw/env/index.ts
+// ../../packages/shared/tw/env/index.ts
 var init_env = __esm({
-  "packages/shared/tw/env/index.ts"() {
+  "../../packages/shared/tw/env/index.ts"() {
     init_environment();
   }
 });
 
-// packages/shared/tw/hashing/etag.ts
+// ../../packages/shared/tw/hashing/etag.ts
 function computeETag(data, weak = false) {
   const hash2 = md5(typeof data === "string" ? data : new TextDecoder().decode(data));
   const tag2 = `"${hash2}"`;
@@ -8436,19 +8471,19 @@ function shortHash(data, length = 8) {
   return sha256(data).slice(0, length);
 }
 var init_etag = __esm({
-  "packages/shared/tw/hashing/etag.ts"() {
+  "../../packages/shared/tw/hashing/etag.ts"() {
     init_md5();
     init_sha();
   }
 });
 
-// packages/shared/tw/hashing/hmac.ts
+// ../../packages/shared/tw/hashing/hmac.ts
 var init_hmac = __esm({
-  "packages/shared/tw/hashing/hmac.ts"() {
+  "../../packages/shared/tw/hashing/hmac.ts"() {
   }
 });
 
-// packages/shared/tw/hashing/merkle.ts
+// ../../packages/shared/tw/hashing/merkle.ts
 async function buildMerkleTree(leaves, hashFn = sha256Async) {
   if (leaves.length === 0) {
     const emptyHash = await hashFn("");
@@ -8491,12 +8526,12 @@ async function verifyMerkleProof(leaf, proof, rootHash, hashFn = sha256Async) {
   return currentHash === rootHash;
 }
 var init_merkle = __esm({
-  "packages/shared/tw/hashing/merkle.ts"() {
+  "../../packages/shared/tw/hashing/merkle.ts"() {
     init_sha();
   }
 });
 
-// packages/shared/tw/hashing/uuid.ts
+// ../../packages/shared/tw/hashing/uuid.ts
 function uuid() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -8537,13 +8572,13 @@ function uuidV7(timestamp = Date.now()) {
   return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10, 16).join("")}`;
 }
 var init_uuid = __esm({
-  "packages/shared/tw/hashing/uuid.ts"() {
+  "../../packages/shared/tw/hashing/uuid.ts"() {
   }
 });
 
-// packages/shared/tw/hashing/index.ts
+// ../../packages/shared/tw/hashing/index.ts
 var init_hashing = __esm({
-  "packages/shared/tw/hashing/index.ts"() {
+  "../../packages/shared/tw/hashing/index.ts"() {
     init_crc32();
     init_etag();
     init_hmac();
@@ -8554,7 +8589,7 @@ var init_hashing = __esm({
   }
 });
 
-// packages/shared/tw/routing/constants.ts
+// ../../packages/shared/tw/routing/constants.ts
 function getRouteFileType(baseName) {
   return SPECIAL_FILES[baseName] ?? null;
 }
@@ -8624,7 +8659,7 @@ function resolveRenderMode(raw) {
 }
 var TW_EXTENSION, TWM_EXTENSION, TSS_EXTENSION, ROUTE_EXTENSIONS, SPECIAL_FILES, TW_FILE_TYPES, TWM_FILE_TYPES, VALID_RENDER_MODES, VALID_RUNTIME_TARGETS, RENDER_MODE_ALIASES, RENDER_MODE_NAMES;
 var init_constants2 = __esm({
-  "packages/shared/tw/routing/constants.ts"() {
+  "../../packages/shared/tw/routing/constants.ts"() {
     TW_EXTENSION = ".tw";
     TWM_EXTENSION = ".twm";
     TSS_EXTENSION = ".tss";
@@ -8705,14 +8740,14 @@ var init_constants2 = __esm({
   }
 });
 
-// packages/shared/tw/routing/index.ts
+// ../../packages/shared/tw/routing/index.ts
 var init_routing = __esm({
-  "packages/shared/tw/routing/index.ts"() {
+  "../../packages/shared/tw/routing/index.ts"() {
     init_constants2();
   }
 });
 
-// packages/shared/tw/types/common.ts
+// ../../packages/shared/tw/types/common.ts
 function isSome(val) {
   return val !== null && val !== void 0;
 }
@@ -8733,11 +8768,11 @@ function unwrapOr(result, defaultValue) {
   return result.ok ? result.value : defaultValue;
 }
 var init_common = __esm({
-  "packages/shared/tw/types/common.ts"() {
+  "../../packages/shared/tw/types/common.ts"() {
   }
 });
 
-// packages/shared/tw/types/errors.ts
+// ../../packages/shared/tw/types/errors.ts
 function isError(value) {
   return value instanceof Error;
 }
@@ -8751,7 +8786,7 @@ function toTWError(err2) {
 }
 var TWError, CompileError, ParseError, TypeError_, ValidationError, RuntimeError, ConfigurationError;
 var init_errors = __esm({
-  "packages/shared/tw/types/errors.ts"() {
+  "../../packages/shared/tw/types/errors.ts"() {
     TWError = class extends Error {
       code;
       severity;
@@ -8824,7 +8859,7 @@ var init_errors = __esm({
   }
 });
 
-// packages/shared/tw/types/results.ts
+// ../../packages/shared/tw/types/results.ts
 function unwrapOrElse(result, fn) {
   return result.ok ? result.value : fn(result.error);
 }
@@ -8851,22 +8886,22 @@ async function asyncOk(promise) {
   }
 }
 var init_results = __esm({
-  "packages/shared/tw/types/results.ts"() {
+  "../../packages/shared/tw/types/results.ts"() {
     init_common();
     init_common();
   }
 });
 
-// packages/shared/tw/types/index.ts
+// ../../packages/shared/tw/types/index.ts
 var init_types = __esm({
-  "packages/shared/tw/types/index.ts"() {
+  "../../packages/shared/tw/types/index.ts"() {
     init_common();
     init_errors();
     init_results();
   }
 });
 
-// packages/shared/tw/utils/string/transform.ts
+// ../../packages/shared/tw/utils/string/transform.ts
 function capitalize(str2) {
   if (!str2) return str2;
   return str2.charAt(0).toUpperCase() + str2.slice(1);
@@ -8911,14 +8946,14 @@ function uuidv4() {
   });
 }
 var init_transform = __esm({
-  "packages/shared/tw/utils/string/transform.ts"() {
+  "../../packages/shared/tw/utils/string/transform.ts"() {
     init_crypto();
     init_crypto();
     init_crypto();
   }
 });
 
-// packages/shared/tw/index.ts
+// ../../packages/shared/tw/index.ts
 var tw_exports = {};
 __export(tw_exports, {
   ANSI: () => ANSI,
@@ -9650,7 +9685,7 @@ function hmacVerify(data, key2, signature) {
 }
 var import_node_crypto3, HTML_TAGS;
 var init_tw = __esm({
-  "packages/shared/tw/index.ts"() {
+  "../../packages/shared/tw/index.ts"() {
     import_node_crypto3 = require("node:crypto");
     init_sha();
     init_utils();
@@ -9792,7 +9827,7 @@ var init_tw = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/blocks.ts
+// ../../packages/compiler/tw/lexer/blocks.ts
 function readScriptBlock(source, start) {
   let i = start;
   const scriptTag = source.slice(i, i + 7).toLowerCase();
@@ -10138,12 +10173,12 @@ function readNestedBlocks(source, start, end) {
   return blocks;
 }
 var init_blocks = __esm({
-  "packages/compiler/tw/lexer/blocks.ts"() {
+  "../../packages/compiler/tw/lexer/blocks.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/lexer/char-utils.ts
+// ../../packages/compiler/tw/lexer/char-utils.ts
 function buildTable(fn) {
   const table = new Uint8Array(256);
   for (let i = 0; i < 256; i++) {
@@ -10355,7 +10390,7 @@ function isLineTerm(code) {
 }
 var OP_CHARS, PUNCT_CHARS, TABLE_ALPHA_UPPER, TABLE_ALPHA_LOWER, TABLE_DIGIT, TABLE_HEX_DIGIT, TABLE_OCTAL, TABLE_BINARY, TABLE_WHITESPACE, TABLE_LINE_TERM, TABLE_TAG_CHAR, TABLE_IDENT_START, TABLE_IDENT_PART, TABLE_ATTR_START, TABLE_ATTR_PART, TABLE_OP_CHAR, TABLE_PUNCT, TABLE_STRING_DELIM, TABLE_VOID_TAG, VOID_TAGS2, RAW_TEXT_TAGS2, PositionTracker;
 var init_char_utils = __esm({
-  "packages/compiler/tw/lexer/char-utils.ts"() {
+  "../../packages/compiler/tw/lexer/char-utils.ts"() {
     OP_CHARS = /* @__PURE__ */ new Set([
       43,
       45,
@@ -10488,7 +10523,7 @@ var init_char_utils = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/tokens/types.ts
+// ../../packages/compiler/tw/lexer/tokens/types.ts
 function makeToken(type, value, pos, end, opts) {
   return {
     type,
@@ -10607,7 +10642,7 @@ function describeToken(token) {
 }
 var KEYWORDS, OPERATORS, TokenStream, VLQ_BASE_SHIFT2, VLQ_BASE2, VLQ_BASE_MASK2;
 var init_types2 = __esm({
-  "packages/compiler/tw/lexer/tokens/types.ts"() {
+  "../../packages/compiler/tw/lexer/tokens/types.ts"() {
     KEYWORDS = /* @__PURE__ */ new Set([
       "page",
       "head",
@@ -10901,7 +10936,7 @@ var init_types2 = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/strings.ts
+// ../../packages/compiler/tw/lexer/strings.ts
 function readString(source, start, quote = '"') {
   if (source[start] !== quote) {
     return { value: "", raw: "", end: start, hasNewline: false, isTemplate: false, expressions: [], error: `Expected ${quote}` };
@@ -11270,7 +11305,7 @@ function readNumber(source, start) {
 }
 var ESCAPE_MAP, LINE_TERMINATORS;
 var init_strings = __esm({
-  "packages/compiler/tw/lexer/strings.ts"() {
+  "../../packages/compiler/tw/lexer/strings.ts"() {
     ESCAPE_MAP = {
       "n": "\n",
       "r": "\r",
@@ -11290,7 +11325,7 @@ var init_strings = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/tokenizer/index.ts
+// ../../packages/compiler/tw/lexer/tokenizer/index.ts
 function isDigitCode(c) {
   return c >= 48 && c <= 57;
 }
@@ -11812,7 +11847,7 @@ function tokenizeArray(source, opts) {
 }
 var CH_DASH, CH_DOT, CH_COLON, CH_AT, CH_UNDERSCORE, CH_DOLLAR, OPERATORS3, OPERATORS2, OPERATORS1, OP_TYPE_MAP;
 var init_tokenizer = __esm({
-  "packages/compiler/tw/lexer/tokenizer/index.ts"() {
+  "../../packages/compiler/tw/lexer/tokenizer/index.ts"() {
     init_types2();
     init_strings();
     init_blocks();
@@ -11893,7 +11928,7 @@ var init_tokenizer = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/clustering.ts
+// ../../packages/compiler/tw/lexer/clustering.ts
 function clusterTokens(tokens) {
   const clusters = [];
   let i = 0;
@@ -12113,7 +12148,7 @@ function clusterStyle(tokens, start) {
 }
 var TokenClusterer;
 var init_clustering = __esm({
-  "packages/compiler/tw/lexer/clustering.ts"() {
+  "../../packages/compiler/tw/lexer/clustering.ts"() {
     init_tokenizer();
     TokenClusterer = class {
       cluster(tokens) {
@@ -12144,7 +12179,7 @@ var init_clustering = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/error-recovery.ts
+// ../../packages/compiler/tw/lexer/error-recovery.ts
 function recoverUnclosedTag(recovery, pos, tagName) {
   return recovery.insertToken("Gt", ">", pos);
 }
@@ -12167,7 +12202,7 @@ function panicRecovery(recovery, tokens, start, mode, pos) {
 }
 var ErrorRecovery, SYNC_POINTS;
 var init_error_recovery = __esm({
-  "packages/compiler/tw/lexer/error-recovery.ts"() {
+  "../../packages/compiler/tw/lexer/error-recovery.ts"() {
     init_types2();
     ErrorRecovery = class {
       errors = [];
@@ -12297,13 +12332,13 @@ var init_error_recovery = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/modes.ts
+// ../../packages/compiler/tw/lexer/modes.ts
 function expandTSS(property) {
   return TSS_SHORTHANDS[property] ?? property;
 }
 var ModeStack, ModeRules, HTML_TOKENS, CSS_TOKENS, JS_TOKENS, TSS_TOKENS, DIRECTIVE_TOKENS, TEMPLATE_TOKENS, TSS_SHORTHANDS, LexerModeStack;
 var init_modes = __esm({
-  "packages/compiler/tw/lexer/modes.ts"() {
+  "../../packages/compiler/tw/lexer/modes.ts"() {
     ModeStack = class {
       stack = [];
       current = "html";
@@ -12409,6 +12444,7 @@ var init_modes = __esm({
             return DIRECTIVE_TOKENS.has(tt);
           case "attr_value":
             return true;
+          // attr values accept anything
           case "template":
             return TEMPLATE_TOKENS.has(tt);
           default:
@@ -12709,7 +12745,7 @@ var init_modes = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/source-map.ts
+// ../../packages/compiler/tw/lexer/source-map.ts
 function encodeVLQ(value) {
   let result = "";
   let vlq = value < 0 ? -value << 1 | 1 : value << 1;
@@ -12809,7 +12845,7 @@ function mergeSourceMaps(upstream, downstream) {
 }
 var BASE64_CHARS, BASE64_LOOKUP, SourceMapBuilder;
 var init_source_map = __esm({
-  "packages/compiler/tw/lexer/source-map.ts"() {
+  "../../packages/compiler/tw/lexer/source-map.ts"() {
     BASE64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     BASE64_LOOKUP = /* @__PURE__ */ new Map();
     for (let i = 0; i < BASE64_CHARS.length; i++) {
@@ -12942,7 +12978,7 @@ var init_source_map = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/token-types.ts
+// ../../packages/compiler/tw/lexer/token-types.ts
 function isKeyword2(value) {
   return KEYWORDS2.has(value);
 }
@@ -13653,7 +13689,7 @@ function tokensToCSV(tokens) {
 }
 var TokenType, KeywordType, KEYWORDS2, RESERVED_WORDS, STRICT_MODE_RESERVED, CONTEXTUAL_KEYWORDS, PUNCTUATORS, MULTI_CHAR_PUNCTUATORS, SINGLE_CHAR_PUNCTUATORS;
 var init_token_types = __esm({
-  "packages/compiler/tw/lexer/token-types.ts"() {
+  "../../packages/compiler/tw/lexer/token-types.ts"() {
     TokenType = /* @__PURE__ */ ((TokenType2) => {
       TokenType2["EOF"] = "EOF";
       TokenType2["UNKNOWN"] = "UNKNOWN";
@@ -14045,16 +14081,16 @@ var init_token_types = __esm({
   }
 });
 
-// packages/compiler/tw/lexer/tokens/index.ts
+// ../../packages/compiler/tw/lexer/tokens/index.ts
 var init_tokens = __esm({
-  "packages/compiler/tw/lexer/tokens/index.ts"() {
+  "../../packages/compiler/tw/lexer/tokens/index.ts"() {
     init_types2();
   }
 });
 
-// packages/compiler/tw/lexer/index.ts
+// ../../packages/compiler/tw/lexer/index.ts
 var init_lexer = __esm({
-  "packages/compiler/tw/lexer/index.ts"() {
+  "../../packages/compiler/tw/lexer/index.ts"() {
     init_blocks();
     init_char_utils();
     init_clustering();
@@ -14068,7 +14104,7 @@ var init_lexer = __esm({
   }
 });
 
-// packages/compiler/tw/ast/nodes/types.ts
+// ../../packages/compiler/tw/ast/nodes/types.ts
 function isElement(node) {
   if (!node) return false;
   return node.type === "Element";
@@ -14345,18 +14381,18 @@ function createSlot(name, line, col) {
   };
 }
 var init_types3 = __esm({
-  "packages/compiler/tw/ast/nodes/types.ts"() {
+  "../../packages/compiler/tw/ast/nodes/types.ts"() {
   }
 });
 
-// packages/compiler/tw/ast/nodes/index.ts
+// ../../packages/compiler/tw/ast/nodes/index.ts
 var init_nodes = __esm({
-  "packages/compiler/tw/ast/nodes/index.ts"() {
+  "../../packages/compiler/tw/ast/nodes/index.ts"() {
     init_types3();
   }
 });
 
-// packages/compiler/tw/parser/recovery/index.ts
+// ../../packages/compiler/tw/parser/recovery/index.ts
 function findSyncPoint(stream, maxLookahead = 50) {
   let looked = 0;
   while (!stream.done && looked < maxLookahead) {
@@ -14503,7 +14539,7 @@ function reportInvalidValue(collector, value, line, col, validValues) {
 }
 var CompilerError, ErrorCollector, SYNC_TOKENS, SYNC_KEYWORDS, CompilerState;
 var init_recovery = __esm({
-  "packages/compiler/tw/parser/recovery/index.ts"() {
+  "../../packages/compiler/tw/parser/recovery/index.ts"() {
     CompilerError = class extends Error {
       line;
       col;
@@ -14704,7 +14740,7 @@ var init_recovery = __esm({
   }
 });
 
-// packages/compiler/tw/parser/expressions/index.ts
+// ../../packages/compiler/tw/parser/expressions/index.ts
 function getPrecedence(op) {
   const map2 = {
     "**": PRECEDENCE.EXPONENT,
@@ -14753,7 +14789,7 @@ function getPrecedence(op) {
 }
 var PRECEDENCE, RIGHT_ASSOCIATIVE, TokenCursor, ExpressionParser;
 var init_expressions = __esm({
-  "packages/compiler/tw/parser/expressions/index.ts"() {
+  "../../packages/compiler/tw/parser/expressions/index.ts"() {
     init_tokens();
     init_recovery();
     PRECEDENCE = {
@@ -15419,7 +15455,7 @@ var init_expressions = __esm({
   }
 });
 
-// packages/compiler/tw/ts-loader.ts
+// ../../packages/compiler/tw/ts-loader.ts
 function requireBase() {
   const meta = import_meta;
   if (meta && typeof meta.url === "string" && meta.url) return meta.url;
@@ -15441,14 +15477,14 @@ function getTS() {
 }
 var import_node_module, import_meta, cached2;
 var init_ts_loader = __esm({
-  "packages/compiler/tw/ts-loader.ts"() {
+  "../../packages/compiler/tw/ts-loader.ts"() {
     import_node_module = require("node:module");
     import_meta = {};
     cached2 = null;
   }
 });
 
-// packages/compiler/tw/parser/server-body.ts
+// ../../packages/compiler/tw/parser/server-body.ts
 function analyzeServerBody(body) {
   const imports = [];
   const declaredNames = [];
@@ -15485,12 +15521,12 @@ function collectBindingNames(name, out) {
   }
 }
 var init_server_body = __esm({
-  "packages/compiler/tw/parser/server-body.ts"() {
+  "../../packages/compiler/tw/parser/server-body.ts"() {
     init_ts_loader();
   }
 });
 
-// packages/compiler/tw/parser/directives/index.ts
+// ../../packages/compiler/tw/parser/directives/index.ts
 function isDirectiveKeyword(value) {
   return DIRECTIVE_KEYWORDS.has(value);
 }
@@ -15537,7 +15573,7 @@ function parseDirective(cursor, keywordToken, parseBody) {
         message: `Unknown directive: ${keyword}`,
         line: keywordToken.pos.line,
         col: keywordToken.pos.col,
-        code: "TW006",
+        code: "TW035",
         severity: "error"
       });
       return null;
@@ -15609,7 +15645,7 @@ function parsePageDirective(cursor, token) {
       message: `Invalid render mode: ${renderMode}. Expected one of: ${Array.from(RENDER_MODES).join(", ")}, ssr`,
       line: token.pos.line,
       col: token.pos.col,
-      code: "TW004",
+      code: "TW011",
       severity: "error",
       category: "syntax"
     });
@@ -16488,7 +16524,7 @@ function parseServerDirective(cursor, keywordToken) {
 }
 var DIRECTIVE_KEYWORDS, SIGNAL_FUNCTIONS;
 var init_directives = __esm({
-  "packages/compiler/tw/parser/directives/index.ts"() {
+  "../../packages/compiler/tw/parser/directives/index.ts"() {
     init_server_body();
     init_tw();
     DIRECTIVE_KEYWORDS = /* @__PURE__ */ new Set([
@@ -16521,7 +16557,7 @@ var init_directives = __esm({
   }
 });
 
-// packages/compiler/tw/parser/statements/index.ts
+// ../../packages/compiler/tw/parser/statements/index.ts
 function parseStatements(cursor, errors, opts) {
   const nodes = [];
   const state = opts?.state ?? new CompilerState(errors);
@@ -16608,6 +16644,21 @@ function parseStatements(cursor, errors, opts) {
               col: token.pos.col
             };
           }
+        }
+        const assignNext = cursor.peek(1);
+        if (assignNext && ASSIGN_OPERATORS[assignNext.type]) {
+          const assign = parseAssignmentStatement(cursor, errors);
+          if (assign) return assign;
+        }
+        if (assignNext && assignNext.type === "EQUALS") {
+          errors.add(new CompilerError(
+            "a comparison is not a statement -- use it in a condition, or assign with `=`",
+            token.pos.line,
+            token.pos.col,
+            "TW097",
+            "error"
+          ));
+          return parseText(cursor);
         }
         const nextTok = cursor.peek(1);
         const VOID_HEAD_TAGS = /* @__PURE__ */ new Set(["meta", "link", "base", "area", "col", "embed", "param", "source", "track", "wbr", "hr", "br", "input", "img"]);
@@ -16763,6 +16814,15 @@ function parseStatements(cursor, errors, opts) {
       case "EOF":
         return null;
       default:
+        if (ASSIGN_OPERATORS[token.type]) {
+          errors.add(new CompilerError(
+            "assignment needs a name on the left -- write `n = 1`, not `= 1`",
+            token.pos.line,
+            token.pos.col,
+            "TW097",
+            "error"
+          ));
+        }
         cursor.advance();
         return null;
     }
@@ -17845,6 +17905,44 @@ function parseForStatement(cursor, errors, parseBody) {
   node.body = forBody;
   return node;
 }
+function parseAssignmentStatement(cursor, errors) {
+  const nameTok = cursor.advance();
+  const opTok = cursor.advance();
+  const operator = ASSIGN_OPERATORS[opTok.type];
+  let value = "";
+  let prevWS = false;
+  let lastLine = opTok.pos.line;
+  while (!cursor.done) {
+    const t3 = cursor.peek();
+    if (!t3 || t3.type === "EOF" || t3.type === "RBRACE" || t3.type === "NEWLINE") break;
+    if (t3.pos.line > lastLine) break;
+    const raw = t3.raw ?? t3.value;
+    if (value && prevWS) value += " ";
+    value += raw;
+    prevWS = !!t3.followedByWhitespace;
+    lastLine = t3.pos.line;
+    cursor.advance();
+  }
+  value = value.trim();
+  if (!value) {
+    errors.add(new CompilerError(
+      `assignment to "${String(nameTok.value)}" has no value on the right`,
+      nameTok.pos.line,
+      nameTok.pos.col,
+      "TW097",
+      "error"
+    ));
+    return null;
+  }
+  return {
+    type: "Assignment",
+    name: String(nameTok.value),
+    operator,
+    value,
+    line: nameTok.pos.line,
+    col: nameTok.pos.col
+  };
+}
 function parseWhileStatement(cursor, errors, parseBody) {
   const whileToken = cursor.advance();
   if (!whileToken) return null;
@@ -17976,9 +18074,9 @@ function parseBlockBody2(cursor, parseBody) {
   }
   return parseBody(["KEYWORD", "RBRACE"]);
 }
-var ATTR_PAIR_NAMES, CLASS_BOUNDARY_BOOLEAN_ATTRS;
+var ATTR_PAIR_NAMES, CLASS_BOUNDARY_BOOLEAN_ATTRS, ASSIGN_OPERATORS;
 var init_statements = __esm({
-  "packages/compiler/tw/parser/statements/index.ts"() {
+  "../../packages/compiler/tw/parser/statements/index.ts"() {
     init_nodes();
     init_recovery();
     init_directives();
@@ -18127,10 +18225,18 @@ var init_statements = __esm({
       "formnovalidate",
       "playsinline"
     ]);
+    ASSIGN_OPERATORS = {
+      ASSIGN: "=",
+      PLUS_ASSIGN: "+=",
+      MINUS_ASSIGN: "-=",
+      MULTIPLY_ASSIGN: "*=",
+      DIVIDE_ASSIGN: "/=",
+      MODULO_ASSIGN: "%="
+    };
   }
 });
 
-// packages/compiler/tw/parser/parser-recovery.ts
+// ../../packages/compiler/tw/parser/parser-recovery.ts
 function continueAfterError(recovery, tokens, pos, context, message) {
   const syncTypes = PARSER_SYNC_POINTS[context] ?? ["Eof"];
   return recovery.panicRecovery(tokens, pos, [...syncTypes], message);
@@ -18193,7 +18299,7 @@ function detectCommonError(tokens, pos, expected) {
 }
 var ParserRecovery, PARSER_SYNC_POINTS, SpeculativeParser;
 var init_parser_recovery = __esm({
-  "packages/compiler/tw/parser/parser-recovery.ts"() {
+  "../../packages/compiler/tw/parser/parser-recovery.ts"() {
     ParserRecovery = class {
       errors = [];
       maxBacktracks = 3;
@@ -18400,7 +18506,7 @@ var init_parser_recovery = __esm({
   }
 });
 
-// packages/compiler/tw/parser/precedence-table.ts
+// ../../packages/compiler/tw/parser/precedence-table.ts
 function getPrecedence2(op) {
   return OP_LEVEL.get(op) ?? -1;
 }
@@ -18462,7 +18568,7 @@ function isUnaryPrefixOp(op) {
 }
 var PRECEDENCE2, OP_LEVEL, OP_ASSOC, OP_NODE, MEMBER_OPS, ASSIGNMENT_OPS, COMPARISON_OPS, UNARY_PREFIX_OPS;
 var init_precedence_table = __esm({
-  "packages/compiler/tw/parser/precedence-table.ts"() {
+  "../../packages/compiler/tw/parser/precedence-table.ts"() {
     PRECEDENCE2 = [
       // Level 15: Member access, call, new with args
       // Handled separately in parsePrimary/parsePostfix
@@ -18548,7 +18654,7 @@ var init_precedence_table = __esm({
   }
 });
 
-// packages/compiler/tw/parser/props.ts
+// ../../packages/compiler/tw/parser/props.ts
 function validateProp(value, type) {
   switch (type.kind) {
     case "primitive":
@@ -18671,7 +18777,7 @@ function typeToString(type) {
 }
 var PropParser;
 var init_props = __esm({
-  "packages/compiler/tw/parser/props.ts"() {
+  "../../packages/compiler/tw/parser/props.ts"() {
     PropParser = class {
       tokens;
       pos = 0;
@@ -18884,7 +18990,7 @@ var init_props = __esm({
   }
 });
 
-// packages/compiler/tw/parser/slots-layout.ts
+// ../../packages/compiler/tw/parser/slots-layout.ts
 function extractSlots(layout) {
   const slots = [];
   function walk3(nodes) {
@@ -19034,7 +19140,7 @@ function renderLayoutWithSlots(layoutAst, filled) {
 }
 var LayoutRegistry;
 var init_slots_layout = __esm({
-  "packages/compiler/tw/parser/slots-layout.ts"() {
+  "../../packages/compiler/tw/parser/slots-layout.ts"() {
     LayoutRegistry = class {
       layouts = /* @__PURE__ */ new Map();
       register(name, layout) {
@@ -19060,7 +19166,7 @@ var init_slots_layout = __esm({
   }
 });
 
-// packages/compiler/tw/ast/visitors/index.ts
+// ../../packages/compiler/tw/ast/visitors/index.ts
 function deepClone(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -19283,7 +19389,7 @@ function getPath2(root, target) {
 }
 var DEFAULT_SKIP_PROPERTIES, NodeVisitor, TransformVisitor;
 var init_visitors = __esm({
-  "packages/compiler/tw/ast/visitors/index.ts"() {
+  "../../packages/compiler/tw/ast/visitors/index.ts"() {
     DEFAULT_SKIP_PROPERTIES = /* @__PURE__ */ new Set([
       "sourceLoc",
       "leadingComments",
@@ -19391,7 +19497,7 @@ var init_visitors = __esm({
   }
 });
 
-// packages/compiler/tw/parser/validator.ts
+// ../../packages/compiler/tw/parser/validator.ts
 function validateTagNesting(ast) {
   const errors = [];
   const voidTags = /* @__PURE__ */ new Set([
@@ -19639,7 +19745,7 @@ function extractVarNames(expr) {
 }
 var VALID_DIRECTIVES, BUILTINS;
 var init_validator = __esm({
-  "packages/compiler/tw/parser/validator.ts"() {
+  "../../packages/compiler/tw/parser/validator.ts"() {
     init_tw();
     init_visitors();
     VALID_DIRECTIVES = /* @__PURE__ */ new Set([
@@ -19711,7 +19817,7 @@ var init_validator = __esm({
   }
 });
 
-// packages/compiler/tw/parser/index.ts
+// ../../packages/compiler/tw/parser/index.ts
 var parser_exports = {};
 __export(parser_exports, {
   CompilerError: () => CompilerError,
@@ -20044,7 +20150,7 @@ function getCacheStats() {
 }
 var parseCache, maxCache;
 var init_parser = __esm({
-  "packages/compiler/tw/parser/index.ts"() {
+  "../../packages/compiler/tw/parser/index.ts"() {
     init_lexer();
     init_nodes();
     init_expressions();
@@ -20066,7 +20172,7 @@ var init_parser = __esm({
   }
 });
 
-// packages/compiler/tw/transform/index.ts
+// ../../packages/compiler/tw/transform/index.ts
 function deepClone3(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -20457,11 +20563,11 @@ function transformApplyLayout(program, layoutAST) {
   return result;
 }
 var init_transform2 = __esm({
-  "packages/compiler/tw/transform/index.ts"() {
+  "../../packages/compiler/tw/transform/index.ts"() {
   }
 });
 
-// packages/compiler/tw/ast/walkers/index.ts
+// ../../packages/compiler/tw/ast/walkers/index.ts
 function findElements(program) {
   return findNodes(program, isElement);
 }
@@ -20758,14 +20864,14 @@ function findCircularComponentRefs(program, componentRegistry3) {
   return cycles;
 }
 var init_walkers = __esm({
-  "packages/compiler/tw/ast/walkers/index.ts"() {
+  "../../packages/compiler/tw/ast/walkers/index.ts"() {
     init_nodes();
     init_visitors();
     init_visitors();
   }
 });
 
-// packages/compiler/tw/optimizer/advanced-passes.ts
+// ../../packages/compiler/tw/optimizer/advanced-passes.ts
 function optimizeAdvanced(program) {
   let current2 = deepClone4(program);
   let totalTransforms = 0;
@@ -21256,7 +21362,7 @@ function deepClone4(obj2) {
 }
 var KNOWN_PROPERTIES, JS_KEYWORDS;
 var init_advanced_passes = __esm({
-  "packages/compiler/tw/optimizer/advanced-passes.ts"() {
+  "../../packages/compiler/tw/optimizer/advanced-passes.ts"() {
     KNOWN_PROPERTIES = /* @__PURE__ */ new Map([
       ["Math", { PI: "3.141592653589793", E: "2.718281828459045", LN2: "0.6931471805599453", LN10: "2.302585092994046", SQRT2: "1.4142135623730951" }]
     ]);
@@ -21315,7 +21421,7 @@ var init_advanced_passes = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/ast-transforms.ts
+// ../../packages/compiler/tw/optimizer/ast-transforms.ts
 function optimizeAST(program) {
   let current2 = deepClone5(program);
   let totalTransforms = 0;
@@ -21786,7 +21892,7 @@ function deepClone5(obj2) {
 }
 var VOID_TAGS3, JS_KEYWORDS2;
 var init_ast_transforms = __esm({
-  "packages/compiler/tw/optimizer/ast-transforms.ts"() {
+  "../../packages/compiler/tw/optimizer/ast-transforms.ts"() {
     VOID_TAGS3 = /* @__PURE__ */ new Set([
       "area",
       "base",
@@ -21867,7 +21973,7 @@ var init_ast_transforms = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/dead-code-elimination.ts
+// ../../packages/compiler/tw/optimizer/dead-code-elimination.ts
 function eliminateDeadCode(program) {
   let current2 = deepClone6(program);
   let totalRemoved = 0;
@@ -22540,7 +22646,7 @@ function deepClone6(obj2) {
 }
 var VOID_TAGS4, KEEP_DIRECTIVES, JS_KEYWORDS3;
 var init_dead_code_elimination = __esm({
-  "packages/compiler/tw/optimizer/dead-code-elimination.ts"() {
+  "../../packages/compiler/tw/optimizer/dead-code-elimination.ts"() {
     VOID_TAGS4 = /* @__PURE__ */ new Set([
       "area",
       "base",
@@ -22665,7 +22771,7 @@ var init_dead_code_elimination = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/constant-folding.ts
+// ../../packages/compiler/tw/optimizer/constant-folding.ts
 function parseRadixLiteral(expr) {
   const negative = expr.startsWith("-");
   const magnitude = Number(negative ? expr.slice(1) : expr);
@@ -22743,7 +22849,7 @@ function foldWithConstants(expr, constants) {
 }
 var ConstantFolder;
 var init_constant_folding = __esm({
-  "packages/compiler/tw/optimizer/constant-folding.ts"() {
+  "../../packages/compiler/tw/optimizer/constant-folding.ts"() {
     ConstantFolder = class {
       /** Variables known to be constant (from @state with literal values) */
       constants = /* @__PURE__ */ new Map();
@@ -23691,7 +23797,7 @@ var init_constant_folding = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/tree-shaker.ts
+// ../../packages/compiler/tw/optimizer/tree-shaker.ts
 function buildDependencyGraph(program) {
   const graph = new DependencyGraph();
   registerDeclarations(program, graph);
@@ -24152,7 +24258,7 @@ function walkAST5(node, visitor, parent) {
 }
 var DependencyGraph, JS_KEYWORDS4;
 var init_tree_shaker = __esm({
-  "packages/compiler/tw/optimizer/tree-shaker.ts"() {
+  "../../packages/compiler/tw/optimizer/tree-shaker.ts"() {
     DependencyGraph = class {
       nodes = /* @__PURE__ */ new Map();
       rootCounter = 0;
@@ -24396,7 +24502,7 @@ var init_tree_shaker = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/function-inliner.ts
+// ../../packages/compiler/tw/optimizer/function-inliner.ts
 function splitArgs2(str2) {
   const result = [];
   let depth = 0;
@@ -24479,7 +24585,7 @@ function inlineFunctions(program) {
 }
 var FunctionInliner, PURE_FUNCTIONS;
 var init_function_inliner = __esm({
-  "packages/compiler/tw/optimizer/function-inliner.ts"() {
+  "../../packages/compiler/tw/optimizer/function-inliner.ts"() {
     FunctionInliner = class {
       estimateNodeCount;
       functions = /* @__PURE__ */ new Map();
@@ -24928,7 +25034,7 @@ var init_function_inliner = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/pipeline.ts
+// ../../packages/compiler/tw/optimizer/pipeline.ts
 function optimizeDeep(program, options) {
   const pipeline = new OptimizerPipeline(options);
   return pipeline.run(program);
@@ -25024,7 +25130,7 @@ function formatBytes(bytes) {
 }
 var DEFAULT_PIPELINE_OPTIONS, OptimizerPipeline;
 var init_pipeline = __esm({
-  "packages/compiler/tw/optimizer/pipeline.ts"() {
+  "../../packages/compiler/tw/optimizer/pipeline.ts"() {
     init_dead_code_elimination();
     init_constant_folding();
     init_tree_shaker();
@@ -25197,9 +25303,9 @@ var init_pipeline = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/barrel.ts
+// ../../packages/compiler/tw/optimizer/barrel.ts
 var init_barrel = __esm({
-  "packages/compiler/tw/optimizer/barrel.ts"() {
+  "../../packages/compiler/tw/optimizer/barrel.ts"() {
     init_optimizer();
     init_dead_code_elimination();
     init_constant_folding();
@@ -25211,7 +25317,7 @@ var init_barrel = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/function-hoister.ts
+// ../../packages/compiler/tw/optimizer/function-hoister.ts
 function hoistFunctions(nodes, options = {}) {
   const opts = { ...DEFAULT_OPTIONS, ...options };
   const hoisted = [];
@@ -25359,7 +25465,7 @@ function getHoistStats(nodes, options = {}) {
 }
 var DEFAULT_OPTIONS, FunctionHoister, HoistPass;
 var init_function_hoister = __esm({
-  "packages/compiler/tw/optimizer/function-hoister.ts"() {
+  "../../packages/compiler/tw/optimizer/function-hoister.ts"() {
     DEFAULT_OPTIONS = {
       hoistFunctionDeclarations: true,
       hoistVariableDeclarations: false,
@@ -25448,7 +25554,7 @@ var init_function_hoister = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/loop-unroller.ts
+// ../../packages/compiler/tw/optimizer/loop-unroller.ts
 function canUnroll(node, options = {}) {
   const opts = { ...DEFAULT_OPTIONS2, ...options };
   if (node.type !== "ForStatement" && node.type !== "WhileStatement") {
@@ -25593,7 +25699,7 @@ function createUnrollPass(options) {
 }
 var DEFAULT_OPTIONS2, LoopUnroller, UnrollPass;
 var init_loop_unroller = __esm({
-  "packages/compiler/tw/optimizer/loop-unroller.ts"() {
+  "../../packages/compiler/tw/optimizer/loop-unroller.ts"() {
     DEFAULT_OPTIONS2 = {
       maxUnrollCount: 32,
       minIterations: 2,
@@ -25684,7 +25790,7 @@ var init_loop_unroller = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer/index.ts
+// ../../packages/compiler/tw/optimizer/index.ts
 function deepClone10(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -25868,7 +25974,7 @@ function getStats(program) {
 }
 var DEFAULT_OPTS;
 var init_optimizer = __esm({
-  "packages/compiler/tw/optimizer/index.ts"() {
+  "../../packages/compiler/tw/optimizer/index.ts"() {
     init_walkers();
     init_advanced_passes();
     init_ast_transforms();
@@ -25887,14 +25993,14 @@ var init_optimizer = __esm({
   }
 });
 
-// packages/compiler/tw/optimizer.ts
+// ../../packages/compiler/tw/optimizer.ts
 var init_optimizer2 = __esm({
-  "packages/compiler/tw/optimizer.ts"() {
+  "../../packages/compiler/tw/optimizer.ts"() {
     init_optimizer();
   }
 });
 
-// packages/compiler/tw/codegen/types.ts
+// ../../packages/compiler/tw/codegen/types.ts
 function createContext(mode = "ssr") {
   return {
     mode,
@@ -25914,20 +26020,20 @@ function createContext(mode = "ssr") {
   };
 }
 var init_types4 = __esm({
-  "packages/compiler/tw/codegen/types.ts"() {
+  "../../packages/compiler/tw/codegen/types.ts"() {
   }
 });
 
-// packages/compiler/tw/codegen/version.ts
+// ../../packages/compiler/tw/codegen/version.ts
 var TW_VERSION, TW_GENERATOR_META;
 var init_version = __esm({
-  "packages/compiler/tw/codegen/version.ts"() {
-    TW_VERSION = "2.3.0";
+  "../../packages/compiler/tw/codegen/version.ts"() {
+    TW_VERSION = "2.4.0";
     TW_GENERATOR_META = `<meta name="generator" content="TW Framework ${TW_VERSION}">`;
   }
 });
 
-// packages/image/tw/index.ts
+// ../../packages/image/tw/index.ts
 function optimizedImageUrl(src, opts = {}) {
   const p = new URLSearchParams();
   if (opts.width) p.set("w", String(opts.width));
@@ -26211,7 +26317,7 @@ function createImageHandler(options) {
 }
 var import_node_crypto4, import_node_fs5, import_node_path11, import_node_url, DEFAULT_IMAGE_CONFIG, IMAGE_EXTENSIONS, SHARP_FORMATS;
 var init_tw2 = __esm({
-  "packages/image/tw/index.ts"() {
+  "../../packages/image/tw/index.ts"() {
     import_node_crypto4 = require("node:crypto");
     import_node_fs5 = require("node:fs");
     import_node_path11 = require("node:path");
@@ -26243,7 +26349,7 @@ var init_tw2 = __esm({
   }
 });
 
-// packages/link/tw/index.ts
+// ../../packages/link/tw/index.ts
 function isDangerousHref(href) {
   return DANGEROUS_SCHEME.test(href.replace(/[\u0000-\u0020]/g, ""));
 }
@@ -26289,12 +26395,12 @@ function linkAttributesFor(opts) {
 }
 var DANGEROUS_SCHEME;
 var init_tw3 = __esm({
-  "packages/link/tw/index.ts"() {
+  "../../packages/link/tw/index.ts"() {
     DANGEROUS_SCHEME = /^(javascript|data|vbscript):/i;
   }
 });
 
-// packages/head/tw/index.ts
+// ../../packages/head/tw/index.ts
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -26341,11 +26447,11 @@ function renderHead(opts) {
   return headTagsFor(opts).map((t3) => t3.html).join("\n");
 }
 var init_tw4 = __esm({
-  "packages/head/tw/index.ts"() {
+  "../../packages/head/tw/index.ts"() {
   }
 });
 
-// packages/script/tw/index.ts
+// ../../packages/script/tw/index.ts
 function esc2(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -26380,11 +26486,11 @@ function renderScript(opts) {
   return `<script ${parts.join(" ")}>${body}</script>`;
 }
 var init_tw5 = __esm({
-  "packages/script/tw/index.ts"() {
+  "../../packages/script/tw/index.ts"() {
   }
 });
 
-// packages/form/tw/index.ts
+// ../../packages/form/tw/index.ts
 function formAttributesFor(opts = {}) {
   const attrs = {};
   const method = (opts.method ?? "GET").toUpperCase();
@@ -26410,11 +26516,11 @@ function renderForm(opts, children = "") {
   return `<form ${parts.join(" ")}>${children}</form>`;
 }
 var init_tw6 = __esm({
-  "packages/form/tw/index.ts"() {
+  "../../packages/form/tw/index.ts"() {
   }
 });
 
-// packages/compiler/tw/codegen/builtin-components.ts
+// ../../packages/compiler/tw/codegen/builtin-components.ts
 function setBuiltinImageConfig(cfg) {
   if (cfg && typeof cfg === "object") {
     imageConfig = {
@@ -26615,7 +26721,7 @@ function generateFormTag(props, children = "") {
 }
 var BUILTIN_COMPONENT_SPECIFIERS, imageConfig, TW_NAMED_BUILTINS;
 var init_builtin_components = __esm({
-  "packages/compiler/tw/codegen/builtin-components.ts"() {
+  "../../packages/compiler/tw/codegen/builtin-components.ts"() {
     init_tw2();
     init_tw3();
     init_tw4();
@@ -26640,7 +26746,7 @@ var init_builtin_components = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/foreign-components.ts
+// ../../packages/compiler/tw/codegen/foreign-components.ts
 function key(name, specifier) {
   return name + "\0" + specifier;
 }
@@ -26685,16 +26791,16 @@ function escapeAttr2(s) {
 }
 var registry, nameSpecifiers;
 var init_foreign_components = __esm({
-  "packages/compiler/tw/codegen/foreign-components.ts"() {
+  "../../packages/compiler/tw/codegen/foreign-components.ts"() {
     registry = /* @__PURE__ */ new Map();
     nameSpecifiers = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/compiler/tw/eval/sandbox.ts
+// ../../packages/compiler/tw/eval/sandbox.ts
 var FORBIDDEN_GLOBALS, Sandbox;
 var init_sandbox = __esm({
-  "packages/compiler/tw/eval/sandbox.ts"() {
+  "../../packages/compiler/tw/eval/sandbox.ts"() {
     FORBIDDEN_GLOBALS = /* @__PURE__ */ new Set([
       "globalThis",
       "process",
@@ -26750,7 +26856,7 @@ var init_sandbox = __esm({
   }
 });
 
-// packages/compiler/tw/eval/interpolate.ts
+// ../../packages/compiler/tw/eval/interpolate.ts
 function interpolate(template, vars) {
   if (!template) return "";
   if (!template.includes("{")) return template;
@@ -26797,12 +26903,12 @@ function interpolate(template, vars) {
   return result;
 }
 var init_interpolate = __esm({
-  "packages/compiler/tw/eval/interpolate.ts"() {
+  "../../packages/compiler/tw/eval/interpolate.ts"() {
     init_evaluate();
   }
 });
 
-// packages/compiler/tw/eval/evaluate.ts
+// ../../packages/compiler/tw/eval/evaluate.ts
 function setEvalBindings(bindings) {
   extraBindings = bindings ?? {};
 }
@@ -27180,7 +27286,7 @@ function coerce(value, targetType) {
 }
 var defaultSandbox, extraBindings, SAFE_MEMBERS;
 var init_evaluate = __esm({
-  "packages/compiler/tw/eval/evaluate.ts"() {
+  "../../packages/compiler/tw/eval/evaluate.ts"() {
     init_sandbox();
     init_builtins();
     init_builtins();
@@ -27247,9 +27353,10 @@ var init_evaluate = __esm({
   }
 });
 
-// packages/compiler/tw/eval/builtins.ts
+// ../../packages/compiler/tw/eval/builtins.ts
 function callBuiltin(fn, arg, sandbox) {
   switch (fn) {
+    // String functions
     case "len":
     case "length":
       return String(arg.length);
@@ -27275,24 +27382,35 @@ function callBuiltin(fn, arg, sandbox) {
       return arg.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase().replace(/\s+/g, "_");
     case "repeat":
       return arg;
+    // needs second arg
     case "padStart":
       return arg;
+    // needs second arg
     case "padEnd":
       return arg;
+    // needs second arg
     case "startsWith":
       return arg;
+    // needs second arg
     case "endsWith":
       return arg;
+    // needs second arg
     case "includes":
       return arg;
+    // needs second arg
     case "indexOf":
       return arg;
+    // needs second arg
     case "slice":
       return arg;
+    // needs second arg
     case "split":
       return arg;
+    // needs second arg
     case "replace":
       return arg;
+    // needs second arg
+    // Math functions
     case "round":
       return String(Math.round(parseFloat(arg) || 0));
     case "floor":
@@ -27305,10 +27423,13 @@ function callBuiltin(fn, arg, sandbox) {
       return String(Math.sqrt(parseFloat(arg) || 0));
     case "pow":
       return arg;
+    // needs second arg
     case "min":
       return arg;
+    // needs second arg
     case "max":
       return arg;
+    // needs second arg
     case "random":
       return String(Math.random());
     case "sin":
@@ -27321,6 +27442,7 @@ function callBuiltin(fn, arg, sandbox) {
       return String(Math.log(parseFloat(arg) || 0));
     case "exp":
       return String(Math.exp(parseFloat(arg) || 0));
+    // Type conversion
     case "int":
     case "parseInt":
       return String(parseInt(arg, 10) || 0);
@@ -27336,6 +27458,7 @@ function callBuiltin(fn, arg, sandbox) {
     case "num":
     case "Number":
       return String(parseFloat(arg) || 0);
+    // JSON
     case "json":
       try {
         return JSON.stringify(JSON.parse(arg));
@@ -27350,12 +27473,14 @@ function callBuiltin(fn, arg, sandbox) {
       }
     case "stringify":
       return JSON.stringify(arg);
+    // Date
     case "now":
       return (/* @__PURE__ */ new Date()).toISOString();
     case "date":
       return new Date(arg).toLocaleDateString();
     case "time":
       return new Date(arg).toLocaleTimeString();
+    // Encoding
     case "encodeURI":
       return encodeURIComponent(arg);
     case "decodeURI":
@@ -27364,12 +27489,17 @@ function callBuiltin(fn, arg, sandbox) {
       return btoa(arg);
     case "base64decode":
       return atob(arg);
+    // Regex
     case "match":
       return arg;
+    // needs pattern arg
     case "test":
       return arg;
+    // needs pattern arg
+    // Array functions
     case "join":
       return arg;
+    // needs separator arg
     case "first":
       try {
         const arr2 = JSON.parse(arg);
@@ -27403,7 +27533,7 @@ function isBuiltinName(fn) {
 }
 var BUILTIN_NAMES;
 var init_builtins = __esm({
-  "packages/compiler/tw/eval/builtins.ts"() {
+  "../../packages/compiler/tw/eval/builtins.ts"() {
     init_evaluate();
     BUILTIN_NAMES = /* @__PURE__ */ new Set([
       "Boolean",
@@ -27473,9 +27603,9 @@ var init_builtins = __esm({
   }
 });
 
-// packages/compiler/tw/eval/index.ts
+// ../../packages/compiler/tw/eval/index.ts
 var init_eval = __esm({
-  "packages/compiler/tw/eval/index.ts"() {
+  "../../packages/compiler/tw/eval/index.ts"() {
     init_builtins();
     init_evaluate();
     init_interpolate();
@@ -27483,10 +27613,10 @@ var init_eval = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/css-properties.ts
+// ../../packages/compiler/tw/codegen/css-properties.ts
 var CSS_PROPERTIES2;
 var init_css_properties = __esm({
-  "packages/compiler/tw/codegen/css-properties.ts"() {
+  "../../packages/compiler/tw/codegen/css-properties.ts"() {
     CSS_PROPERTIES2 = /* @__PURE__ */ new Set([
       "accent-color",
       "align-content",
@@ -28001,7 +28131,7 @@ var init_css_properties = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/tss.ts
+// ../../packages/compiler/tw/codegen/tss.ts
 function validatePlainCss(src, filePath) {
   const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "");
   let buf = "";
@@ -28683,7 +28813,7 @@ function compileTSSWithMap(source) {
 }
 var TSS_SHORTHANDS2, KNOWN_AT_RULES, TSS_ALIASES;
 var init_tss = __esm({
-  "packages/compiler/tw/codegen/tss.ts"() {
+  "../../packages/compiler/tw/codegen/tss.ts"() {
     init_css_properties();
     TSS_SHORTHANDS2 = {
       // background / color
@@ -28831,7 +28961,7 @@ var init_tss = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/scss.ts
+// ../../packages/compiler/tw/codegen/scss.ts
 function stripComments(src) {
   let out = "";
   let i = 0;
@@ -29112,8 +29242,10 @@ function evalCond(cond, env2) {
     switch (op) {
       case "==":
         return x == y;
+      // eslint-disable-line eqeqeq
       case "!=":
         return x != y;
+      // eslint-disable-line eqeqeq
       case ">=":
         return x >= y;
       case "<=":
@@ -29316,6 +29448,8 @@ function emit2(items, parent, env2, mixins, out) {
     }
   };
   absorb(ev.items, env2);
+  void prevWasIf;
+  void ifTaken;
   const childCss = [];
   for (const { item: b, benv } of blocks) {
     const sel = (b.selector ?? "").trim();
@@ -29382,14 +29516,14 @@ function compileSCSS(source) {
 }
 var EXTENDS, USER_FNS, BUILTIN_FNS;
 var init_scss = __esm({
-  "packages/compiler/tw/codegen/scss.ts"() {
+  "../../packages/compiler/tw/codegen/scss.ts"() {
     EXTENDS = /* @__PURE__ */ new Map();
     USER_FNS = /* @__PURE__ */ new Map();
     BUILTIN_FNS = /* @__PURE__ */ new Set(["map-get", "map-merge", "nth", "length", "math.div", "unquote"]);
   }
 });
 
-// packages/compiler/tw/codegen/html.ts
+// ../../packages/compiler/tw/codegen/html.ts
 function escapeHTML(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
@@ -29795,6 +29929,9 @@ function generateNode(node, ctx) {
       return generateFor(node, ctx);
     case "While":
       return generateWhile(node, ctx);
+    case "Assignment":
+      return "";
+    // runs inside the loop driver, renders nothing
     case "ScriptBlock":
       return generateScriptBlock(node, ctx);
     case "StyleBlock":
@@ -30282,7 +30419,14 @@ function generateFor(node, ctx) {
     const raw = items[i];
     childCtx.stateVars[node.varName] = typeof raw === "object" && raw !== null ? JSON.stringify(raw) : String(raw);
     if (node.indexName) childCtx.stateVars[node.indexName] = String(i);
-    const itemHtml = node.body.map((c) => generateNode(c, childCtx)).join("");
+    const before = { ...ctx.stateVars };
+    const itemOut = [];
+    renderLoopBody(node.body, childCtx, itemOut);
+    const itemHtml = itemOut.join("");
+    for (const k of Object.keys(childCtx.stateVars)) {
+      if (k === node.varName || k === node.indexName) continue;
+      if (childCtx.stateVars[k] !== before[k]) ctx.stateVars[k] = childCtx.stateVars[k];
+    }
     if (i === 0) firstItemHtml = itemHtml;
     html += itemHtml;
   }
@@ -30301,10 +30445,84 @@ function generateFor(node, ctx) {
   }
   return html;
 }
+function bodyHasAssignment(body) {
+  for (const c of body) {
+    if (c?.type === "Assignment") return true;
+    const inner = c?.body;
+    if (Array.isArray(inner) && bodyHasAssignment(inner)) return true;
+  }
+  return false;
+}
+function applyAssignment(node, ctx) {
+  const name = String(node.name);
+  const current2 = ctx.stateVars[name];
+  if (current2 === void 0) {
+    const seen = ctx.__assignReported ??= /* @__PURE__ */ new Set();
+    if (seen.has(name)) return;
+    seen.add(name);
+    (ctx.tssWarnings ??= []).push({
+      code: "TW097",
+      severity: "error",
+      message: `assignment to "${name}" -- it is not a state variable on this page`,
+      filePath: "",
+      line: node.line ?? 0,
+      col: node.col ?? 0
+    });
+    return;
+  }
+  const rhs = evaluate(String(node.value), ctx.stateVars);
+  const a = Number(current2);
+  const b = Number(rhs);
+  let out;
+  switch (node.operator) {
+    case "+=":
+      out = String(a + b);
+      break;
+    case "-=":
+      out = String(a - b);
+      break;
+    case "*=":
+      out = String(a * b);
+      break;
+    case "/=":
+      out = String(a / b);
+      break;
+    case "%=":
+      out = String(a % b);
+      break;
+    default:
+      out = String(rhs);
+  }
+  ctx.stateVars[name] = out;
+}
+function renderLoopBody(body, ctx, out) {
+  for (const c of body) {
+    if (c?.type === "Assignment") applyAssignment(c, ctx);
+    else out.push(generateNode(c, ctx));
+  }
+}
 function generateWhile(node, ctx) {
-  const condVal = evaluate(node.condition, ctx.stateVars);
-  if (!isTruthy2(condVal)) return "";
-  return node.body.map((c) => generateNode(c, ctx)).join("");
+  const mutable = bodyHasAssignment(node.body);
+  const out = [];
+  let passes = 0;
+  for (; ; ) {
+    if (!isTruthy2(evaluate(node.condition, ctx.stateVars))) break;
+    if (passes >= LOOP_ITERATION_CAP) {
+      (ctx.tssWarnings ??= []).push({
+        code: "TW097",
+        severity: "error",
+        message: `while loop ran ${LOOP_ITERATION_CAP} times without the condition turning false`,
+        filePath: "",
+        line: node.line ?? 0,
+        col: node.col ?? 0
+      });
+      break;
+    }
+    passes++;
+    renderLoopBody(node.body, ctx, out);
+    if (!mutable) break;
+  }
+  return out.join("");
 }
 function generateScriptBlock(node, ctx) {
   if (node.src) {
@@ -30354,9 +30572,9 @@ function generateSlot(node, ctx) {
   const fallback = node.fallback.map((c) => generateNode(c, ctx)).join("");
   return `<!-- tw:slot:${node.name} -->${fallback}<!-- /tw:slot:${node.name} -->`;
 }
-var import_node_fs6, import_node_path12, VOID_TAGS5, BOOLEAN_ATTRS2, CSS_CHUNKS, CSS_ROUTE_CHUNKS, CSS_CAPTURE, activeBuiltinImports, SUSPENSE_BOOT_RUNTIME, suspenseCounter, ctx_global_interactive, ctx_global_inhead, lastStateVars, componentRegistry;
+var import_node_fs6, import_node_path12, VOID_TAGS5, BOOLEAN_ATTRS2, CSS_CHUNKS, CSS_ROUTE_CHUNKS, CSS_CAPTURE, activeBuiltinImports, SUSPENSE_BOOT_RUNTIME, suspenseCounter, ctx_global_interactive, ctx_global_inhead, lastStateVars, componentRegistry, LOOP_ITERATION_CAP;
 var init_html2 = __esm({
-  "packages/compiler/tw/codegen/html.ts"() {
+  "../../packages/compiler/tw/codegen/html.ts"() {
     init_types4();
     init_version();
     init_builtin_components();
@@ -30450,10 +30668,11 @@ var init_html2 = __esm({
     ctx_global_inhead = false;
     lastStateVars = {};
     componentRegistry = /* @__PURE__ */ new Map();
+    LOOP_ITERATION_CAP = 1e4;
   }
 });
 
-// packages/compiler/tw/codegen/css-extract.ts
+// ../../packages/compiler/tw/codegen/css-extract.ts
 function scopeSelector(selector, scopeId) {
   return selector.split(",").map((s) => {
     return s.trim().replace(/([.#]?[\w-]+)/, `$1[data-tw-scope="${scopeId}"]`);
@@ -30492,11 +30711,12 @@ function mergeCSS(cssStrings) {
 }
 var CSSExtractor;
 var init_css_extract = __esm({
-  "packages/compiler/tw/codegen/css-extract.ts"() {
+  "../../packages/compiler/tw/codegen/css-extract.ts"() {
     CSSExtractor = class {
       constructor(ctx) {
         this.ctx = ctx;
       }
+      ctx;
       rules = [];
       removedSelectors = [];
       /**
@@ -30859,7 +31079,7 @@ var init_css_extract = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/js-bundle.ts
+// ../../packages/compiler/tw/codegen/js-bundle.ts
 function generateBundle(program, options, ctx) {
   const builder2 = new JSBundleBuilder(options);
   return builder2.build(program, ctx);
@@ -30874,7 +31094,7 @@ function generateBootstrapCode() {
 }
 var JSBundleBuilder;
 var init_js_bundle = __esm({
-  "packages/compiler/tw/codegen/js-bundle.ts"() {
+  "../../packages/compiler/tw/codegen/js-bundle.ts"() {
     JSBundleBuilder = class {
       components = [];
       stateVars = [];
@@ -31417,7 +31637,7 @@ var init_js_bundle = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/minify.ts
+// ../../packages/compiler/tw/codegen/minify.ts
 function minifyHTML2(html, options) {
   const opts = { ...DEFAULT_OPTIONS3, ...options };
   let result = html;
@@ -31557,7 +31777,7 @@ function minifyHTMLWithStats(html, options) {
 }
 var DEFAULT_OPTIONS3, PRESERVE_OPEN_RE, PRESERVE_CLOSE_RE, BOOL_ATTRS, BOOL_ATTR_SAME_RE, BOOL_ATTR_EMPTY_RE;
 var init_minify = __esm({
-  "packages/compiler/tw/codegen/minify.ts"() {
+  "../../packages/compiler/tw/codegen/minify.ts"() {
     DEFAULT_OPTIONS3 = {
       collapseWhitespace: true,
       removeComments: true,
@@ -31577,7 +31797,7 @@ var init_minify = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/streaming.ts
+// ../../packages/compiler/tw/codegen/streaming.ts
 function streamHTML(program, ctx) {
   const gen = new StreamingHTMLGenerator(ctx);
   gen.doctype();
@@ -31802,7 +32022,7 @@ function isTruthy3(val) {
 }
 var BufferPool, bufferPool, StreamingHTMLGenerator;
 var init_streaming = __esm({
-  "packages/compiler/tw/codegen/streaming.ts"() {
+  "../../packages/compiler/tw/codegen/streaming.ts"() {
     init_version();
     BufferPool = class {
       pool = [];
@@ -31822,6 +32042,7 @@ var init_streaming = __esm({
       constructor(ctx) {
         this.ctx = ctx;
       }
+      ctx;
       chunks = [];
       offset = 0;
       buffer = bufferPool.acquire();
@@ -31996,7 +32217,7 @@ var init_streaming = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/vdom-gen.ts
+// ../../packages/compiler/tw/codegen/vdom-gen.ts
 function sanitizeUrlAttr3(name, value) {
   const URL_ATTRS = /* @__PURE__ */ new Set(["href", "src", "action", "formaction", "xlink:href", "poster", "background"]);
   if (!URL_ATTRS.has(name.toLowerCase())) return value;
@@ -32048,11 +32269,12 @@ function parseIterable(expr, vars) {
 }
 var VDOMCodeBuilder;
 var init_vdom_gen = __esm({
-  "packages/compiler/tw/codegen/vdom-gen.ts"() {
+  "../../packages/compiler/tw/codegen/vdom-gen.ts"() {
     VDOMCodeBuilder = class {
       constructor(ctx) {
         this.ctx = ctx;
       }
+      ctx;
       parts = [];
       indent = 0;
       varCounter = 0;
@@ -32137,8 +32359,10 @@ var init_vdom_gen = __esm({
             return this.visitComment(node);
           case "ScriptBlock":
             return "null";
+          // Scripts handled separately
           case "StyleBlock":
             return "null";
+          // Styles handled separately
           case "Doctype":
             return "null";
           default:
@@ -32382,7 +32606,7 @@ var init_vdom_gen = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/template-gen.ts
+// ../../packages/compiler/tw/codegen/template-gen.ts
 function generateStaticHTML(program, ctx) {
   return generateHTML(program, ctx);
 }
@@ -32405,13 +32629,14 @@ function generatePartials(partials, ctx) {
 }
 var TemplateBuilder;
 var init_template_gen = __esm({
-  "packages/compiler/tw/codegen/template-gen.ts"() {
+  "../../packages/compiler/tw/codegen/template-gen.ts"() {
     init_html2();
     TemplateBuilder = class {
       constructor(dataVar = "data", ctx) {
         this.ctx = ctx;
         this.dataVar = dataVar;
       }
+      ctx;
       parts = [];
       dataVar;
       indent = 0;
@@ -32478,6 +32703,7 @@ var init_template_gen = __esm({
             return this.visitScript(node);
           case "StyleBlock":
             return "";
+          // Handled separately
           case "Doctype":
             return "<!DOCTYPE html>";
           default:
@@ -32706,7 +32932,7 @@ var init_template_gen = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/sourcemap.ts
+// ../../packages/compiler/tw/codegen/sourcemap.ts
 function generateSourceMap(generatedCode, sourceFile, sourceContent) {
   const builder2 = new SourceMapBuilder3();
   builder2.addSource(sourceFile, sourceContent);
@@ -32724,7 +32950,7 @@ function generateSourceMap(generatedCode, sourceFile, sourceContent) {
 }
 var SourceMapBuilder3;
 var init_sourcemap = __esm({
-  "packages/compiler/tw/codegen/sourcemap.ts"() {
+  "../../packages/compiler/tw/codegen/sourcemap.ts"() {
     SourceMapBuilder3 = class _SourceMapBuilder {
       mappings = [];
       sources = [];
@@ -33016,7 +33242,7 @@ var init_sourcemap = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/orchestrator.ts
+// ../../packages/compiler/tw/codegen/orchestrator.ts
 function deepGenerate(program, options) {
   const orchestrator = new CodegenOrchestrator(options);
   return orchestrator.generate(program);
@@ -33107,7 +33333,7 @@ function countComponents(program) {
 }
 var DEFAULT_CODEGEN_OPTIONS, CodegenOrchestrator;
 var init_orchestrator = __esm({
-  "packages/compiler/tw/codegen/orchestrator.ts"() {
+  "../../packages/compiler/tw/codegen/orchestrator.ts"() {
     init_css_extract();
     init_streaming();
     init_vdom_gen();
@@ -33252,7 +33478,7 @@ var init_orchestrator = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/source-map-builder.ts
+// ../../packages/compiler/tw/codegen/source-map-builder.ts
 function createSourceMapBuilder(options) {
   return new SourceMapBuilder4(options);
 }
@@ -33276,7 +33502,7 @@ function createTypeChecker(symbolTable) {
 }
 var SourceMapBuilder4, SourceMapMerger, ASTPrinter, TransformerPass, Pipeline, SymbolTable, TypeChecker;
 var init_source_map_builder = __esm({
-  "packages/compiler/tw/codegen/source-map-builder.ts"() {
+  "../../packages/compiler/tw/codegen/source-map-builder.ts"() {
     SourceMapBuilder4 = class {
       entries = [];
       sources = /* @__PURE__ */ new Set();
@@ -34027,7 +34253,7 @@ ${indentation})` : type;
   }
 });
 
-// packages/compiler/tw/codegen/vdom.ts
+// ../../packages/compiler/tw/codegen/vdom.ts
 function stateLiteralForRender(raw) {
   const evalNum = (v) => typeof v === "number" || typeof v === "boolean" ? String(v) : null;
   try {
@@ -34269,6 +34495,9 @@ function generate(program, stateVars, genOpts2) {
   if (genOpts2?.imports) {
     ctx.imports = genOpts2.imports;
     setEvalBindings(genOpts2.imports);
+    for (const [k, v] of Object.entries(genOpts2.imports)) {
+      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") ctx.stateVars[k] = String(v);
+    }
   } else setEvalBindings({});
   if (genOpts2 && genOpts2.scopedStyles === false) ctx.scopedStyles = false;
   if (genOpts2?.scopeId) ctx.scopeId = genOpts2.scopeId;
@@ -34350,7 +34579,7 @@ function generate(program, stateVars, genOpts2) {
   };
 }
 var init_vdom = __esm({
-  "packages/compiler/tw/codegen/vdom.ts"() {
+  "../../packages/compiler/tw/codegen/vdom.ts"() {
     init_types4();
     init_html2();
     init_builtin_components();
@@ -34358,7 +34587,7 @@ var init_vdom = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/css-values.ts
+// ../../packages/compiler/tw/codegen/css-values.ts
 async function validateCssValues(css, load = defaultLoader, sourceDecls) {
   let csstree;
   try {
@@ -34436,7 +34665,7 @@ async function validateCssValues(css, load = defaultLoader, sourceDecls) {
 }
 var defaultLoader, cached3, cachedFailed, DESCRIPTOR_AT_RULES;
 var init_css_values = __esm({
-  "packages/compiler/tw/codegen/css-values.ts"() {
+  "../../packages/compiler/tw/codegen/css-values.ts"() {
     defaultLoader = () => import("css-tree");
     cached3 = null;
     cachedFailed = false;
@@ -34452,7 +34681,7 @@ var init_css_values = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/css-assets.ts
+// ../../packages/compiler/tw/codegen/css-assets.ts
 function routeToCssName(route) {
   if (route === "/" || route === "") return "app";
   return route.slice(1).replace(/\//g, ".").replace(/\[|\]/g, "");
@@ -34515,12 +34744,12 @@ function hashCssPublic(css) {
 }
 var CRITICAL_CSS_INLINE_LIMIT;
 var init_css_assets = __esm({
-  "packages/compiler/tw/codegen/css-assets.ts"() {
+  "../../packages/compiler/tw/codegen/css-assets.ts"() {
     CRITICAL_CSS_INLINE_LIMIT = 200;
   }
 });
 
-// packages/compiler/tw/codegen/tailwind.ts
+// ../../packages/compiler/tw/codegen/tailwind.ts
 function detectTailwind(rootDir) {
   const pkgPath = (0, import_node_path13.join)(rootDir, "node_modules", "tailwindcss", "package.json");
   const v3Cli = (0, import_node_path13.join)(rootDir, "node_modules", "tailwindcss", "lib", "cli.js");
@@ -34562,7 +34791,7 @@ function runTailwind(opts) {
 }
 var import_node_fs7, import_node_path13, import_node_os, import_node_child_process2;
 var init_tailwind = __esm({
-  "packages/compiler/tw/codegen/tailwind.ts"() {
+  "../../packages/compiler/tw/codegen/tailwind.ts"() {
     import_node_fs7 = require("node:fs");
     import_node_path13 = require("node:path");
     import_node_os = require("node:os");
@@ -34570,7 +34799,7 @@ var init_tailwind = __esm({
   }
 });
 
-// packages/compiler/tw/codegen/index.ts
+// ../../packages/compiler/tw/codegen/index.ts
 var codegen_exports = {};
 __export(codegen_exports, {
   ASTPrinter: () => ASTPrinter,
@@ -34667,7 +34896,7 @@ __export(codegen_exports, {
   validateCssValues: () => validateCssValues
 });
 var init_codegen = __esm({
-  "packages/compiler/tw/codegen/index.ts"() {
+  "../../packages/compiler/tw/codegen/index.ts"() {
     init_html2();
     init_css_extract();
     init_html2();
@@ -34690,10 +34919,10 @@ var init_codegen = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/codes.ts
+// ../../packages/compiler/tw/diagnostics/codes.ts
 var ERROR_CODES;
 var init_codes = __esm({
-  "packages/compiler/tw/diagnostics/codes.ts"() {
+  "../../packages/compiler/tw/diagnostics/codes.ts"() {
     ERROR_CODES = {
       // Syntax
       TW001: { message: "Unexpected token", severity: "error", category: "syntax" },
@@ -34719,28 +34948,28 @@ var init_codes = __esm({
       // Semantic
       TW021: { message: "Undefined variable referenced", severity: "error", category: "semantic" },
       TW022: { message: "Undefined component referenced", severity: "error", category: "semantic" },
-      TW023: { message: "Component prop type mismatch", severity: "warning", category: "semantic", reserved: true },
-      TW024: { message: "Missing required prop", severity: "warning", category: "semantic", reserved: true },
+      TW023: { message: "Slot used outside of a component", severity: "warning", category: "semantic" },
+      TW024: { message: "Type is not assignable to type", severity: "warning", category: "semantic" },
       TW025: { message: "Unused import", severity: "info", category: "best-practice" },
       TW026: { message: "Unused state variable", severity: "info", category: "best-practice" },
-      TW027: { message: "State variable redeclared", severity: "error", category: "semantic" },
-      TW028: { message: "Invalid directive value", severity: "error", category: "semantic" },
-      TW029: { message: "Directive not allowed in this context", severity: "error", category: "semantic" },
-      TW030: { message: "Missing required directive", severity: "warning", category: "semantic" },
-      TW031: { message: "Event handler not defined", severity: "warning", category: "semantic", reserved: true },
+      TW027: { message: "Variable declared but never used", severity: "warning", category: "semantic" },
+      TW028: { message: "Variable shadows an outer declaration", severity: "warning", category: "semantic" },
+      TW029: { message: "Variable used before its declaration", severity: "error", category: "semantic" },
+      TW030: { message: "Variable already declared", severity: "error", category: "semantic" },
+      TW031: { message: "Type is not assignable to declared type", severity: "warning", category: "semantic" },
       TW032: { message: "Binding expression is empty", severity: "error", category: "semantic" },
-      TW033: { message: "Invalid binding type", severity: "error", category: "semantic" },
-      TW034: { message: "Slot name conflicts with component name", severity: "warning", category: "semantic" },
-      TW035: { message: "Template reference variable not used", severity: "info", category: "best-practice" },
+      TW033: { message: "Component requires slot content", severity: "error", category: "semantic" },
+      TW034: { message: "Unknown event name", severity: "warning", category: "semantic" },
+      TW035: { message: "Unknown directive", severity: "warning", category: "semantic" },
       TW036: { message: "Duplicate component definition", severity: "error", category: "semantic" },
-      TW037: { message: "Component extends itself", severity: "error", category: "semantic" },
-      TW038: { message: "Invalid layout reference", severity: "error", category: "semantic" },
-      TW039: { message: "Middleware path is invalid", severity: "error", category: "semantic" },
+      TW037: { message: "State variable has no initial value", severity: "warning", category: "semantic" },
+      TW038: { message: "Unreachable code after a terminator", severity: "warning", category: "semantic" },
+      TW039: { message: "Infinite loop detected", severity: "warning", category: "semantic" },
       // Accessibility
       TW040: { message: "Image missing alt attribute", severity: "warning", category: "accessibility" },
       TW041: { message: "Form input missing label", severity: "warning", category: "accessibility" },
       TW042: { message: "Button missing accessible text", severity: "warning", category: "accessibility" },
-      TW043: { message: "Missing ARIA label on interactive element", severity: "info", category: "accessibility" },
+      TW043: { message: "Unreachable code after a return statement", severity: "warning", category: "semantic" },
       TW044: { message: "Invalid ARIA role", severity: "warning", category: "accessibility" },
       TW045: { message: "Invalid ARIA attribute", severity: "warning", category: "accessibility" },
       TW046: { message: "Heading hierarchy skip detected", severity: "warning", category: "accessibility" },
@@ -34799,7 +35028,7 @@ var init_codes = __esm({
       TW094: { message: "Invalid state literal -- array/object elements must be comma-separated (and objects need colons)", severity: "error", category: "syntax" },
       TW095: { message: "Invalid for-loop iterable -- use {varName} or a valid comma-separated literal", severity: "error", category: "syntax" },
       TW096: { message: "Unknown state variable in interpolation (renders empty)", severity: "warning", category: "semantic" },
-      TW097: { message: "while with a comparison renders its body ONCE at build time (state cannot mutate during SSR) -- use for loops for repetition", severity: "warning", category: "semantic" },
+      TW097: { message: "while with a comparison renders its body ONCE at build time unless the body assigns to state -- use for loops for repetition", severity: "warning", category: "semantic" },
       TW098: { message: "Interpolation cannot be evaluated at build time -- it renders as its source text", severity: "warning", category: "semantic" },
       // Server blocks (TW099-TW101)
       TW099: { message: "Unknown server modifier (only ':defer' is supported)", severity: "error", category: "syntax" },
@@ -34861,7 +35090,7 @@ var init_codes = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/formatter.ts
+// ../../packages/compiler/tw/diagnostics/formatter.ts
 function formatDiagnostic(diag) {
   const sev = diag.severity.toUpperCase().padEnd(5);
   const loc = `${diag.filePath}:${diag.line}:${diag.col}`;
@@ -34907,11 +35136,11 @@ function countBySeverity(diagnostics) {
   return { errors, warnings, info, hints };
 }
 var init_formatter = __esm({
-  "packages/compiler/tw/diagnostics/formatter.ts"() {
+  "../../packages/compiler/tw/diagnostics/formatter.ts"() {
   }
 });
 
-// packages/compiler/tw/diagnostics/rules.ts
+// ../../packages/compiler/tw/diagnostics/rules.ts
 function checkUnknownTags(program, filePath, diags) {
   forEachNode(program, (node, ctx) => {
     if (!isElement(node)) return;
@@ -35247,7 +35476,7 @@ function checkLoopIterables(program, filePath, diags) {
     }
   });
 }
-function checkUnknownStateVars(program, filePath, diags) {
+function checkUnknownStateVars(program, filePath, diags, resolvedImports) {
   const known = /* @__PURE__ */ new Set();
   for (const decl of collectStateDecls(program)) known.add(decl.name);
   for (const d of program.directives ?? []) {
@@ -35255,11 +35484,14 @@ function checkUnknownStateVars(program, filePath, diags) {
       for (const n of d.declaredNames) known.add(n);
     }
     if (d && d.type === "ImportDirective" && !d.isTypeOnly) {
-      if (d.defaultImport) known.add(String(d.defaultImport));
-      if (d.namespaceImport) known.add(String(d.namespaceImport));
+      const add = (nm) => {
+        if (!resolvedImports || resolvedImports.has(nm)) known.add(nm);
+      };
+      if (d.defaultImport) add(String(d.defaultImport));
+      if (d.namespaceImport) add(String(d.namespaceImport));
       for (const it of d.items ?? []) {
         const nm = String(it).split(/\s+as\s+/).pop()?.trim();
-        if (nm) known.add(nm);
+        if (nm) add(nm);
       }
     }
   }
@@ -35374,9 +35606,19 @@ function checkUnknownStateVars(program, filePath, diags) {
     }
   }
 }
+function hasAssignmentNode(nodes) {
+  if (!Array.isArray(nodes)) return false;
+  for (const n of nodes) {
+    if (!n) continue;
+    if (n.type === "Assignment") return true;
+    if (hasAssignmentNode(n.body)) return true;
+  }
+  return false;
+}
 function checkWhileComparisons(program, filePath, diags) {
   forEachNode(program, (node) => {
     if (!node || node.type !== "While") return;
+    if (hasAssignmentNode(node.body)) return;
     const cond = String(node.condition ?? "");
     if (/[<>=!]/.test(cond)) {
       diags.push(createDiagnostic(
@@ -35427,7 +35669,7 @@ function checkDuplicateDefaultSlots(program, filePath, diags) {
 }
 var HTML_ELEMENTS2, HTML_ATTRIBUTES2, GLOBAL_ATTRIBUTES2, CSS_PROPERTIES3, CSS_ALIASES2, EVENT_TYPES2, ARIA_ROLES2, ARIA_ATTRIBUTES2, BUILTIN_COMPONENT_TAGS, DEPRECATED_IMPORTS;
 var init_rules = __esm({
-  "packages/compiler/tw/diagnostics/rules.ts"() {
+  "../../packages/compiler/tw/diagnostics/rules.ts"() {
     init_visitors();
     init_types3();
     init_walkers();
@@ -36387,7 +36629,7 @@ var init_rules = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/reporter.ts
+// ../../packages/compiler/tw/diagnostics/reporter.ts
 function createDiagnostic(code, line, col, filePath, snippet, suggestions, autofix) {
   const info = ERROR_CODES[code];
   return {
@@ -36403,7 +36645,7 @@ function createDiagnostic(code, line, col, filePath, snippet, suggestions, autof
     category: info.category
   };
 }
-function diagnose(program, filePath) {
+function diagnose(program, filePath, resolvedImports) {
   const diagnostics = [];
   checkUnknownTags(program, filePath, diagnostics);
   checkCSSProperties(program, filePath, diagnostics);
@@ -36419,14 +36661,14 @@ function diagnose(program, filePath) {
   checkDeprecatedImports(program, filePath, diagnostics);
   checkStateLiterals(program, filePath, diagnostics);
   checkLoopIterables(program, filePath, diagnostics);
-  checkUnknownStateVars(program, filePath, diagnostics);
+  checkUnknownStateVars(program, filePath, diagnostics, resolvedImports);
   checkWhileComparisons(program, filePath, diagnostics);
   checkDuplicateDefaultSlots(program, filePath, diagnostics);
   return diagnostics;
 }
 var RuleEngine;
 var init_reporter = __esm({
-  "packages/compiler/tw/diagnostics/reporter.ts"() {
+  "../../packages/compiler/tw/diagnostics/reporter.ts"() {
     init_codes();
     init_rules();
     RuleEngine = class {
@@ -36457,7 +36699,7 @@ var init_reporter = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/rules-engine.ts
+// ../../packages/compiler/tw/diagnostics/rules-engine.ts
 function createRulesEngine() {
   return new RulesEngine();
 }
@@ -36520,7 +36762,7 @@ function getDiagnosticStats(report) {
 }
 var RulesEngine, BUILTIN_RULES;
 var init_rules_engine = __esm({
-  "packages/compiler/tw/diagnostics/rules-engine.ts"() {
+  "../../packages/compiler/tw/diagnostics/rules-engine.ts"() {
     RulesEngine = class {
       rules = /* @__PURE__ */ new Map();
       config = {};
@@ -38598,7 +38840,7 @@ var init_rules_engine = __esm({
   }
 });
 
-// packages/compiler/tw/diagnostics/index.ts
+// ../../packages/compiler/tw/diagnostics/index.ts
 var diagnostics_exports = {};
 __export(diagnostics_exports, {
   BUILTIN_RULES: () => BUILTIN_RULES,
@@ -38619,7 +38861,7 @@ __export(diagnostics_exports, {
   getDiagnosticStats: () => getDiagnosticStats
 });
 var init_diagnostics = __esm({
-  "packages/compiler/tw/diagnostics/index.ts"() {
+  "../../packages/compiler/tw/diagnostics/index.ts"() {
     init_codes();
     init_formatter();
     init_reporter();
@@ -38627,7 +38869,229 @@ var init_diagnostics = __esm({
   }
 });
 
-// packages/compiler/tw/server-blocks/serialize.ts
+// ../../packages/shared/tw/error-paths.ts
+var error_paths_exports = {};
+__export(error_paths_exports, {
+  extractInlineSourceMap: () => extractInlineSourceMap,
+  registerNodeMap: () => registerNodeMap,
+  rewriteBunTempPaths: () => rewriteBunTempPaths,
+  rewriteError: () => rewriteError,
+  rewriteNodeBundlePaths: () => rewriteNodeBundlePaths,
+  rewriteTempPaths: () => rewriteTempPaths
+});
+function rewriteBunTempPaths(text) {
+  if (!text.includes("tw-override-")) return text;
+  return text.replace(BUN_TEMP, "$1$2$3");
+}
+function registerNodeMap(bundleUrl, sourceMapJson) {
+  try {
+    const mod = globalThis.__TW_NODE_MODULE ?? null;
+    if (!mod) return;
+    if (typeof mod.SourceMap !== "function") return;
+    const payload = JSON.parse(sourceMapJson);
+    nodeMaps.set(bundleUrl, new mod.SourceMap(payload));
+  } catch {
+  }
+}
+function extractInlineSourceMap(bundleText) {
+  const m = bundleText.match(/\/\/# sourceMappingURL=data:application\/json;base64,([A-Za-z0-9+/=]+)/);
+  if (!m) return null;
+  try {
+    return Buffer.from(m[1], "base64").toString("utf-8");
+  } catch {
+    return null;
+  }
+}
+function rewriteNodeBundlePaths(text) {
+  if (!nodeMaps.size || !text.includes(".mjs")) return text;
+  return text.replace(/(file:\/\/)?([^\s:()]+\.mjs):(\d+):(\d+)/g, (whole, proto, file, line, col) => {
+    const url = (proto ?? "") + file;
+    const sm = nodeMaps.get(url) ?? nodeMaps.get("file://" + file);
+    if (!sm) return whole;
+    let entry = null;
+    try {
+      entry = sm.findEntry(Number(line) - 1, Number(col) - 1);
+    } catch {
+      return whole;
+    }
+    if (!entry?.originalSource) return whole;
+    const orig = String(entry.originalSource).replace(/^file:\/\//, "");
+    return `${orig}:${(entry.originalLine ?? 0) + 1}:${(entry.originalColumn ?? 0) + 1}`;
+  });
+}
+function rewriteTempPaths(text) {
+  return rewriteNodeBundlePaths(rewriteBunTempPaths(text));
+}
+function rewriteError(err2) {
+  if (!err2) return err2;
+  const set = (obj2, key2, value) => {
+    try {
+      obj2[key2] = value;
+    } catch {
+    }
+  };
+  const map2 = (value) => {
+    if (typeof value !== "string") return null;
+    try {
+      return rewriteTempPaths(value);
+    } catch {
+      return null;
+    }
+  };
+  try {
+    const stack = map2(err2.stack);
+    if (stack !== null) set(err2, "stack", stack);
+    const message = map2(err2.message);
+    if (message !== null) set(err2, "message", message);
+    if (Array.isArray(err2.errors)) {
+      for (const inner of err2.errors) {
+        try {
+          const im = map2(inner?.message);
+          if (im !== null) set(inner, "message", im);
+          if (inner?.position?.file) {
+            const f = map2(inner.position.file);
+            if (f !== null) set(inner.position, "file", f);
+          }
+          const ist = map2(inner?.stack);
+          if (ist !== null) set(inner, "stack", ist);
+        } catch {
+        }
+      }
+    }
+  } catch {
+  }
+  return err2;
+}
+var BUN_TEMP, nodeMaps;
+var init_error_paths = __esm({
+  "../../packages/shared/tw/error-paths.ts"() {
+    BUN_TEMP = /(\/|^)\.([^/\s:()]+?)\.tw-override-[a-z0-9]+-[a-z0-9]+-[a-z0-9]+(\.[A-Za-z0-9]+)(?=[:)\s"'>]|$)/g;
+    nodeMaps = /* @__PURE__ */ new Map();
+  }
+});
+
+// ../../packages/shared/tw/node-import.ts
+var node_import_exports = {};
+__export(node_import_exports, {
+  twImportTs: () => twImportTs
+});
+async function twImportTs(tsPath, bust, opts) {
+  const q = bust ? "?v=" + bust : "";
+  const override = opts?.source;
+  if (!globalThis.__TW_NODE) {
+    if (override === void 0) return import(tsPath + q);
+    const ext = (0, import_node_path14.extname)(tsPath) || ".ts";
+    const unique = process.pid + "-" + (overrideSeq++).toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    const tmpPath = (0, import_node_path14.join)((0, import_node_path14.dirname)(tsPath), "." + (0, import_node_path14.basename)(tsPath, ext) + ".tw-override-" + unique + ext);
+    (0, import_node_fs8.writeFileSync)(tmpPath, override, "utf-8");
+    try {
+      return await import(tmpPath + q);
+    } finally {
+      try {
+        (0, import_node_fs8.rmSync)(tmpPath, { force: true });
+      } catch {
+      }
+    }
+  }
+  const esbuildMain = globalThis.__TW_ESBUILD_MODULE;
+  const esbuild = await (esbuildMain ? import(esbuildMain) : import("esbuild"));
+  const safe = tsPath.replace(/[^a-zA-Z0-9]/g, "_").slice(-120);
+  const cachePath = (0, import_node_path14.join)((0, import_node_os2.tmpdir)(), "tw-" + safe + (bust ? "-" + bust : "") + ".mjs");
+  await esbuild.build({
+    // stdin + resolveDir keeps relative imports resolving from the original
+    // file's directory, and sourcefile keeps error locations on the real file.
+    ...override === void 0 ? { entryPoints: [tsPath] } : { stdin: { contents: override, resolveDir: (0, import_node_path14.dirname)(tsPath), sourcefile: tsPath, loader: (0, import_node_path14.extname)(tsPath) === ".js" ? "js" : "ts" } },
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    target: "node18",
+    outfile: cachePath,
+    // The bundle is deleted as soon as it is imported, so the map has to travel
+    // inside the file -- a sibling .map would be gone by the time a stack is
+    // read, and node:module could no longer resolve a late throw.
+    sourcemap: "inline",
+    logLevel: "silent"
+  });
+  try {
+    const nodeModule = await import("node:module");
+    globalThis.__TW_NODE_MODULE = nodeModule;
+    const { extractInlineSourceMap: extractInlineSourceMap2, registerNodeMap: registerNodeMap2 } = await Promise.resolve().then(() => (init_error_paths(), error_paths_exports));
+    const map2 = extractInlineSourceMap2((0, import_node_fs8.readFileSync)(cachePath, "utf-8"));
+    if (map2) registerNodeMap2((0, import_node_url2.pathToFileURL)(cachePath).href, map2);
+  } catch {
+  }
+  try {
+    return await import((0, import_node_url2.pathToFileURL)(cachePath).href + q);
+  } finally {
+    try {
+      (0, import_node_fs8.rmSync)(cachePath, { force: true });
+    } catch {
+    }
+  }
+}
+var import_node_path14, import_node_os2, import_node_url2, import_node_fs8, overrideSeq;
+var init_node_import = __esm({
+  "../../packages/shared/tw/node-import.ts"() {
+    import_node_path14 = require("node:path");
+    import_node_os2 = require("node:os");
+    import_node_url2 = require("node:url");
+    import_node_fs8 = require("node:fs");
+    overrideSeq = 0;
+  }
+});
+
+// ../../packages/compiler/tw/page-imports.ts
+async function resolvePageImports(source, filePath, rootDir) {
+  const out = {};
+  try {
+    const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
+    const parsed = parseWithDetails(source, filePath);
+    const prog = parsed?.program ?? parsed?.ast;
+    for (const d of prog?.directives ?? []) {
+      if (d?.type !== "ImportDirective" || !d.source || d.isTypeOnly) continue;
+      const spec = String(d.source);
+      if (!(spec.startsWith("./") || spec.startsWith("../") || spec.startsWith("@./"))) continue;
+      const abs = spec.startsWith("@./") ? (0, import_node_path15.resolve)(rootDir, spec.slice(3)) : (0, import_node_path15.resolve)((0, import_node_path15.dirname)(filePath), spec);
+      const mod = await twImportTs2(abs);
+      if (d.namespaceImport) out[d.namespaceImport] = mod;
+      if (d.defaultImport) out[d.defaultImport] = mod?.default ?? mod;
+      for (const it of d.items ?? []) {
+        const name = String(it).split(/\s+as\s+/).pop()?.trim();
+        if (name && mod && name in mod) out[name] = mod[name];
+      }
+    }
+  } catch (e) {
+    if (process.env.TW_DEBUG === "1") console.error("[tw] page imports failed:", e?.message ?? e);
+  }
+  return out;
+}
+function pageImportsSync(filePath) {
+  return importCache.get(filePath) ?? {};
+}
+async function preloadPageImports(files, rootDir) {
+  for (const f of files) {
+    if (!f || importCache.has(f)) continue;
+    let src = "";
+    try {
+      src = (0, import_node_fs9.readFileSync)(f, "utf-8");
+    } catch {
+      importCache.set(f, {});
+      continue;
+    }
+    importCache.set(f, await resolvePageImports(src, f, rootDir));
+  }
+}
+var import_node_path15, import_node_fs9, importCache;
+var init_page_imports = __esm({
+  "../../packages/compiler/tw/page-imports.ts"() {
+    import_node_path15 = require("node:path");
+    import_node_fs9 = require("node:fs");
+    init_parser();
+    importCache = /* @__PURE__ */ new Map();
+  }
+});
+
+// ../../packages/compiler/tw/server-blocks/serialize.ts
 function validateSerializable(value, file, variable, path = "", depth = 0, seen = /* @__PURE__ */ new Set()) {
   const bad = (kind) => {
     throw new ServerSerializationError(kind, file, variable, path);
@@ -38804,7 +39268,7 @@ function lintSsrf(body) {
 }
 var ServerSerializationError, MAX_DEPTH;
 var init_serialize = __esm({
-  "packages/compiler/tw/server-blocks/serialize.ts"() {
+  "../../packages/compiler/tw/server-blocks/serialize.ts"() {
     init_ts_loader();
     ServerSerializationError = class extends Error {
       file;
@@ -38824,178 +39288,7 @@ var init_serialize = __esm({
   }
 });
 
-// packages/shared/tw/error-paths.ts
-var error_paths_exports = {};
-__export(error_paths_exports, {
-  extractInlineSourceMap: () => extractInlineSourceMap,
-  registerNodeMap: () => registerNodeMap,
-  rewriteBunTempPaths: () => rewriteBunTempPaths,
-  rewriteError: () => rewriteError,
-  rewriteNodeBundlePaths: () => rewriteNodeBundlePaths,
-  rewriteTempPaths: () => rewriteTempPaths
-});
-function rewriteBunTempPaths(text) {
-  if (!text.includes("tw-override-")) return text;
-  return text.replace(BUN_TEMP, "$1$2$3");
-}
-function registerNodeMap(bundleUrl, sourceMapJson) {
-  try {
-    const mod = globalThis.__TW_NODE_MODULE ?? null;
-    if (!mod) return;
-    if (typeof mod.SourceMap !== "function") return;
-    const payload = JSON.parse(sourceMapJson);
-    nodeMaps.set(bundleUrl, new mod.SourceMap(payload));
-  } catch {
-  }
-}
-function extractInlineSourceMap(bundleText) {
-  const m = bundleText.match(/\/\/# sourceMappingURL=data:application\/json;base64,([A-Za-z0-9+/=]+)/);
-  if (!m) return null;
-  try {
-    return Buffer.from(m[1], "base64").toString("utf-8");
-  } catch {
-    return null;
-  }
-}
-function rewriteNodeBundlePaths(text) {
-  if (!nodeMaps.size || !text.includes(".mjs")) return text;
-  return text.replace(/(file:\/\/)?([^\s:()]+\.mjs):(\d+):(\d+)/g, (whole, proto, file, line, col) => {
-    const url = (proto ?? "") + file;
-    const sm = nodeMaps.get(url) ?? nodeMaps.get("file://" + file);
-    if (!sm) return whole;
-    let entry = null;
-    try {
-      entry = sm.findEntry(Number(line) - 1, Number(col) - 1);
-    } catch {
-      return whole;
-    }
-    if (!entry?.originalSource) return whole;
-    const orig = String(entry.originalSource).replace(/^file:\/\//, "");
-    return `${orig}:${(entry.originalLine ?? 0) + 1}:${(entry.originalColumn ?? 0) + 1}`;
-  });
-}
-function rewriteTempPaths(text) {
-  return rewriteNodeBundlePaths(rewriteBunTempPaths(text));
-}
-function rewriteError(err2) {
-  if (!err2) return err2;
-  const set = (obj2, key2, value) => {
-    try {
-      obj2[key2] = value;
-    } catch {
-    }
-  };
-  const map2 = (value) => {
-    if (typeof value !== "string") return null;
-    try {
-      return rewriteTempPaths(value);
-    } catch {
-      return null;
-    }
-  };
-  try {
-    const stack = map2(err2.stack);
-    if (stack !== null) set(err2, "stack", stack);
-    const message = map2(err2.message);
-    if (message !== null) set(err2, "message", message);
-    if (Array.isArray(err2.errors)) {
-      for (const inner of err2.errors) {
-        try {
-          const im = map2(inner?.message);
-          if (im !== null) set(inner, "message", im);
-          if (inner?.position?.file) {
-            const f = map2(inner.position.file);
-            if (f !== null) set(inner.position, "file", f);
-          }
-          const ist = map2(inner?.stack);
-          if (ist !== null) set(inner, "stack", ist);
-        } catch {
-        }
-      }
-    }
-  } catch {
-  }
-  return err2;
-}
-var BUN_TEMP, nodeMaps;
-var init_error_paths = __esm({
-  "packages/shared/tw/error-paths.ts"() {
-    BUN_TEMP = /(\/|^)\.([^/\s:()]+?)\.tw-override-[a-z0-9]+-[a-z0-9]+-[a-z0-9]+(\.[A-Za-z0-9]+)(?=[:)\s"'>]|$)/g;
-    nodeMaps = /* @__PURE__ */ new Map();
-  }
-});
-
-// packages/shared/tw/node-import.ts
-var node_import_exports = {};
-__export(node_import_exports, {
-  twImportTs: () => twImportTs
-});
-async function twImportTs(tsPath, bust, opts) {
-  const q = bust ? "?v=" + bust : "";
-  const override = opts?.source;
-  if (!globalThis.__TW_NODE) {
-    if (override === void 0) return import(tsPath + q);
-    const ext = (0, import_node_path14.extname)(tsPath) || ".ts";
-    const unique = process.pid + "-" + (overrideSeq++).toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-    const tmpPath = (0, import_node_path14.join)((0, import_node_path14.dirname)(tsPath), "." + (0, import_node_path14.basename)(tsPath, ext) + ".tw-override-" + unique + ext);
-    (0, import_node_fs8.writeFileSync)(tmpPath, override, "utf-8");
-    try {
-      return await import(tmpPath + q);
-    } finally {
-      try {
-        (0, import_node_fs8.rmSync)(tmpPath, { force: true });
-      } catch {
-      }
-    }
-  }
-  const esbuildMain = globalThis.__TW_ESBUILD_MODULE;
-  const esbuild = await (esbuildMain ? import(esbuildMain) : import("esbuild"));
-  const safe = tsPath.replace(/[^a-zA-Z0-9]/g, "_").slice(-120);
-  const cachePath = (0, import_node_path14.join)((0, import_node_os2.tmpdir)(), "tw-" + safe + (bust ? "-" + bust : "") + ".mjs");
-  await esbuild.build({
-    // stdin + resolveDir keeps relative imports resolving from the original
-    // file's directory, and sourcefile keeps error locations on the real file.
-    ...override === void 0 ? { entryPoints: [tsPath] } : { stdin: { contents: override, resolveDir: (0, import_node_path14.dirname)(tsPath), sourcefile: tsPath, loader: (0, import_node_path14.extname)(tsPath) === ".js" ? "js" : "ts" } },
-    bundle: true,
-    format: "esm",
-    platform: "node",
-    target: "node18",
-    outfile: cachePath,
-    // The bundle is deleted as soon as it is imported, so the map has to travel
-    // inside the file -- a sibling .map would be gone by the time a stack is
-    // read, and node:module could no longer resolve a late throw.
-    sourcemap: "inline",
-    logLevel: "silent"
-  });
-  try {
-    const nodeModule = await import("node:module");
-    globalThis.__TW_NODE_MODULE = nodeModule;
-    const { extractInlineSourceMap: extractInlineSourceMap2, registerNodeMap: registerNodeMap2 } = await Promise.resolve().then(() => (init_error_paths(), error_paths_exports));
-    const map2 = extractInlineSourceMap2((0, import_node_fs8.readFileSync)(cachePath, "utf-8"));
-    if (map2) registerNodeMap2((0, import_node_url2.pathToFileURL)(cachePath).href, map2);
-  } catch {
-  }
-  try {
-    return await import((0, import_node_url2.pathToFileURL)(cachePath).href + q);
-  } finally {
-    try {
-      (0, import_node_fs8.rmSync)(cachePath, { force: true });
-    } catch {
-    }
-  }
-}
-var import_node_path14, import_node_os2, import_node_url2, import_node_fs8, overrideSeq;
-var init_node_import = __esm({
-  "packages/shared/tw/node-import.ts"() {
-    import_node_path14 = require("node:path");
-    import_node_os2 = require("node:os");
-    import_node_url2 = require("node:url");
-    import_node_fs8 = require("node:fs");
-    overrideSeq = 0;
-  }
-});
-
-// packages/compiler/tw/server-blocks/index.ts
+// ../../packages/compiler/tw/server-blocks/index.ts
 function encodeServerValue(v) {
   if (v === void 0) return "";
   if (v === null) return "null";
@@ -39285,7 +39578,7 @@ async function resolveServerImports(block, pageFile, opts = {}) {
   if (!block.imports.length) return {};
   const out = {};
   const { twImportTs: twImportTs2 } = await Promise.resolve().then(() => (init_node_import(), node_import_exports));
-  const { dirname: dirname12, resolve: resolve4 } = await import("node:path");
+  const { dirname: dirname13, resolve: resolve4 } = await import("node:path");
   const { statSync: statSync7 } = await import("node:fs");
   for (const imp of block.imports) {
     if (!imp.specifier) continue;
@@ -39294,7 +39587,7 @@ async function resolveServerImports(block, pageFile, opts = {}) {
     let mod;
     if (spec.startsWith("./") || spec.startsWith("../") || spec.startsWith("@./")) {
       const rel = spec.startsWith("@./") ? spec.slice(2) : spec;
-      const abs = resolve4(dirname12(pageFile), rel);
+      const abs = resolve4(dirname13(pageFile), rel);
       let bust;
       if (opts.dev) {
         try {
@@ -39305,15 +39598,15 @@ async function resolveServerImports(block, pageFile, opts = {}) {
       let override;
       try {
         let realAbs = abs;
-        if (!(0, import_node_fs9.existsSync)(realAbs)) {
+        if (!(0, import_node_fs10.existsSync)(realAbs)) {
           for (const ext of [".js", ".mjs", ".cjs", ".ts", ".mts", ".cts"]) {
-            if ((0, import_node_fs9.existsSync)(realAbs + ext)) {
+            if ((0, import_node_fs10.existsSync)(realAbs + ext)) {
               realAbs = realAbs + ext;
               break;
             }
           }
         }
-        const raw = (0, import_node_fs9.readFileSync)(realAbs, "utf-8");
+        const raw = (0, import_node_fs10.readFileSync)(realAbs, "utf-8");
         MARKER_IMPORT_RE.lastIndex = 0;
         if (MARKER_IMPORT_RE.test(raw)) {
           MARKER_IMPORT_RE.lastIndex = 0;
@@ -39535,22 +39828,23 @@ function parsePageCache(source) {
   const rv = revalidate ?? 60;
   return { revalidate: rv, expire: expire ?? rv, tag: tagM ? tagM[1] : void 0 };
 }
-var import_node_fs9, REQUEST_IDENTIFIERS, SERVER_REDIRECT_BRAND, SERVER_NOT_FOUND_BRAND, ServerRedirect, ServerNotFound, isServerRedirect, isServerNotFound, DEFAULT_SERVER_BLOCK_TIMEOUT_MS, MARKER_IMPORT_RE, RESERVED_BLOCK_BINDINGS;
+var import_node_fs10, REQUEST_IDENTIFIERS, SERVER_REDIRECT_BRAND, SERVER_NOT_FOUND_BRAND, ServerRedirect, ServerNotFound, isServerRedirect, isServerNotFound, DEFAULT_SERVER_BLOCK_TIMEOUT_MS, MARKER_IMPORT_RE, RESERVED_BLOCK_BINDINGS;
 var init_server_blocks = __esm({
-  "packages/compiler/tw/server-blocks/index.ts"() {
+  "../../packages/compiler/tw/server-blocks/index.ts"() {
     init_codes();
     init_serialize();
     init_ts_loader();
-    import_node_fs9 = require("node:fs");
+    import_node_fs10 = require("node:fs");
     REQUEST_IDENTIFIERS = /* @__PURE__ */ new Set(["headers", "cookies", "query", "params"]);
-    SERVER_REDIRECT_BRAND = Symbol.for("tw.serverRedirect");
-    SERVER_NOT_FOUND_BRAND = Symbol.for("tw.serverNotFound");
+    SERVER_REDIRECT_BRAND = /* @__PURE__ */ Symbol.for("tw.serverRedirect");
+    SERVER_NOT_FOUND_BRAND = /* @__PURE__ */ Symbol.for("tw.serverNotFound");
     ServerRedirect = class extends Error {
       constructor(target) {
         super("TW server redirect: " + target);
         this.target = target;
         this.name = "ServerRedirect";
       }
+      target;
       [SERVER_REDIRECT_BRAND] = true;
     };
     ServerNotFound = class extends Error {
@@ -39579,7 +39873,7 @@ var init_server_blocks = __esm({
   }
 });
 
-// packages/compiler/tw/parallel.ts
+// ../../packages/compiler/tw/parallel.ts
 async function compileParallel(files, options) {
   const start = performance.now();
   const numWorkers = options?.workers ?? detectCoreCount();
@@ -39726,12 +40020,12 @@ function createHMRMessage(patch) {
   });
 }
 var init_parallel = __esm({
-  "packages/compiler/tw/parallel.ts"() {
+  "../../packages/compiler/tw/parallel.ts"() {
     init_tw7();
   }
 });
 
-// packages/compiler/tw/profiler.ts
+// ../../packages/compiler/tw/profiler.ts
 function startStage(name, files = 0) {
   timers.set(name, { start: performance.now(), files });
 }
@@ -39837,14 +40131,14 @@ function formatReport(report) {
 }
 var timers, stageResults, fileResults;
 var init_profiler = __esm({
-  "packages/compiler/tw/profiler.ts"() {
+  "../../packages/compiler/tw/profiler.ts"() {
     timers = /* @__PURE__ */ new Map();
     stageResults = [];
     fileResults = [];
   }
 });
 
-// packages/compiler/tw/server-components.ts
+// ../../packages/compiler/tw/server-components.ts
 function safeJsonParse(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -39958,14 +40252,14 @@ function parseClientDirective(source) {
 }
 var componentRegistry2;
 var init_server_components = __esm({
-  "packages/compiler/tw/server-components.ts"() {
+  "../../packages/compiler/tw/server-components.ts"() {
     init_tw();
     init_tw7();
     componentRegistry2 = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/compiler/tw/suspense.ts
+// ../../packages/compiler/tw/suspense.ts
 function createSuspense(fallback, children, options) {
   return {
     id: options?.id ?? generateId(),
@@ -40010,7 +40304,7 @@ function generateId() {
 }
 var SUSPENSE_CLIENT_RUNTIME;
 var init_suspense = __esm({
-  "packages/compiler/tw/suspense.ts"() {
+  "../../packages/compiler/tw/suspense.ts"() {
     SUSPENSE_CLIENT_RUNTIME = `
 // TW Suspense + ErrorBoundary Client Runtime (~800 bytes)
 window.__TW_RESOLVE__ = function(id, content) {
@@ -40033,7 +40327,7 @@ window.__TW_ERROR__ = function(id, err) {
   }
 });
 
-// packages/compiler/tw/ast/builders/index.ts
+// ../../packages/compiler/tw/ast/builders/index.ts
 function builder(filePath) {
   return new ASTBuilder(filePath);
 }
@@ -40047,7 +40341,7 @@ function mergeElements(...elements) {
 }
 var ASTBuilder, ElementBuilder, ComponentBuilder, IfBuilder, ForBuilder, FragmentBuilder;
 var init_builders = __esm({
-  "packages/compiler/tw/ast/builders/index.ts"() {
+  "../../packages/compiler/tw/ast/builders/index.ts"() {
     init_nodes();
     ASTBuilder = class {
       program;
@@ -40498,7 +40792,7 @@ var init_builders = __esm({
   }
 });
 
-// packages/compiler/tw/ast/printers/index.ts
+// ../../packages/compiler/tw/ast/printers/index.ts
 function safeJsonParse2(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -40774,14 +41068,14 @@ function dumpTree(node, indent = 0) {
   return lines.join("\n");
 }
 var init_printers = __esm({
-  "packages/compiler/tw/ast/printers/index.ts"() {
+  "../../packages/compiler/tw/ast/printers/index.ts"() {
     init_nodes();
   }
 });
 
-// packages/compiler/tw/ast/index.ts
+// ../../packages/compiler/tw/ast/index.ts
 var init_ast = __esm({
-  "packages/compiler/tw/ast/index.ts"() {
+  "../../packages/compiler/tw/ast/index.ts"() {
     init_builders();
     init_nodes();
     init_printers();
@@ -40790,7 +41084,7 @@ var init_ast = __esm({
   }
 });
 
-// packages/compiler/tw/server-blocks/server-fetch.ts
+// ../../packages/compiler/tw/server-blocks/server-fetch.ts
 function hostPath(url) {
   try {
     const u = new URL(url);
@@ -40917,7 +41211,7 @@ function wrapJsonErrors(res) {
 }
 var SERVER_FETCH_BUILD_ID, ServerFetchError, CACHE, TAG_INDEX, DEDUPE_HEADER_NAMES;
 var init_server_fetch = __esm({
-  "packages/compiler/tw/server-blocks/server-fetch.ts"() {
+  "../../packages/compiler/tw/server-blocks/server-fetch.ts"() {
     init_tw();
     SERVER_FETCH_BUILD_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     ServerFetchError = class extends Error {
@@ -40934,10 +41228,10 @@ var init_server_fetch = __esm({
   }
 });
 
-// packages/compiler/tw/cache/memory.ts
+// ../../packages/compiler/tw/cache/memory.ts
 var MemoryCache;
 var init_memory = __esm({
-  "packages/compiler/tw/cache/memory.ts"() {
+  "../../packages/compiler/tw/cache/memory.ts"() {
     MemoryCache = class {
       entries = /* @__PURE__ */ new Map();
       maxSize;
@@ -41030,25 +41324,26 @@ var init_memory = __esm({
   }
 });
 
-// packages/compiler/tw/cache/disk.ts
-var import_node_fs10, import_node_path15, DiskCache;
+// ../../packages/compiler/tw/cache/disk.ts
+var import_node_fs11, import_node_path16, DiskCache;
 var init_disk = __esm({
-  "packages/compiler/tw/cache/disk.ts"() {
-    import_node_fs10 = require("node:fs");
-    import_node_path15 = require("node:path");
+  "../../packages/compiler/tw/cache/disk.ts"() {
+    import_node_fs11 = require("node:fs");
+    import_node_path16 = require("node:path");
     init_tw();
     DiskCache = class {
       constructor(cacheDir) {
         this.cacheDir = cacheDir;
-        if (!(0, import_node_fs10.existsSync)(cacheDir)) {
-          (0, import_node_fs10.mkdirSync)(cacheDir, { recursive: true });
+        if (!(0, import_node_fs11.existsSync)(cacheDir)) {
+          (0, import_node_fs11.mkdirSync)(cacheDir, { recursive: true });
         }
       }
+      cacheDir;
       get(key2) {
         const path = this.keyToPath(key2);
-        if (!(0, import_node_fs10.existsSync)(path)) return null;
+        if (!(0, import_node_fs11.existsSync)(path)) return null;
         try {
-          const data = JSON.parse((0, import_node_fs10.readFileSync)(path, "utf-8"));
+          const data = JSON.parse((0, import_node_fs11.readFileSync)(path, "utf-8"));
           return data.value;
         } catch {
           return null;
@@ -41056,27 +41351,27 @@ var init_disk = __esm({
       }
       set(key2, value, hash2) {
         const path = this.keyToPath(key2);
-        (0, import_node_fs10.mkdirSync)((0, import_node_path15.dirname)(path), { recursive: true });
+        (0, import_node_fs11.mkdirSync)((0, import_node_path16.dirname)(path), { recursive: true });
         const entry = { key: key2, value, hash: hash2, createdAt: Date.now() };
-        (0, import_node_fs10.writeFileSync)(path, JSON.stringify(entry));
+        (0, import_node_fs11.writeFileSync)(path, JSON.stringify(entry));
       }
       has(key2) {
-        return (0, import_node_fs10.existsSync)(this.keyToPath(key2));
+        return (0, import_node_fs11.existsSync)(this.keyToPath(key2));
       }
       delete(key2) {
         const path = this.keyToPath(key2);
         try {
-          (0, import_node_fs10.unlinkSync)(path);
+          (0, import_node_fs11.unlinkSync)(path);
         } catch {
         }
       }
       clear() {
         try {
-          const files = (0, import_node_fs10.readdirSync)(this.cacheDir);
+          const files = (0, import_node_fs11.readdirSync)(this.cacheDir);
           for (const f of files) {
             if (f.endsWith(".json")) {
               try {
-                (0, import_node_fs10.unlinkSync)((0, import_node_path15.join)(this.cacheDir, f));
+                (0, import_node_fs11.unlinkSync)((0, import_node_path16.join)(this.cacheDir, f));
               } catch {
               }
             }
@@ -41086,7 +41381,7 @@ var init_disk = __esm({
       }
       keys() {
         try {
-          return (0, import_node_fs10.readdirSync)(this.cacheDir).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
+          return (0, import_node_fs11.readdirSync)(this.cacheDir).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
         } catch {
           return [];
         }
@@ -41096,16 +41391,16 @@ var init_disk = __esm({
       }
       keyToPath(key2) {
         const safeKey = sha256(key2).slice(0, 32);
-        return (0, import_node_path15.join)(this.cacheDir, `${safeKey}.json`);
+        return (0, import_node_path16.join)(this.cacheDir, `${safeKey}.json`);
       }
     };
   }
 });
 
-// packages/compiler/tw/cache/cache.ts
+// ../../packages/compiler/tw/cache/cache.ts
 var UnifiedCache;
 var init_cache3 = __esm({
-  "packages/compiler/tw/cache/cache.ts"() {
+  "../../packages/compiler/tw/cache/cache.ts"() {
     init_memory();
     init_disk();
     UnifiedCache = class {
@@ -41154,7 +41449,7 @@ var init_cache3 = __esm({
   }
 });
 
-// packages/compiler/tw/cache/keys.ts
+// ../../packages/compiler/tw/cache/keys.ts
 function makeKey(filePath, source) {
   return sha256(`${filePath}:${source}`).slice(0, 16);
 }
@@ -41168,14 +41463,14 @@ function makeConfigKey(config) {
   return sha256(JSON.stringify(config)).slice(0, 16);
 }
 var init_keys = __esm({
-  "packages/compiler/tw/cache/keys.ts"() {
+  "../../packages/compiler/tw/cache/keys.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/cache/index.ts
+// ../../packages/compiler/tw/cache/index.ts
 var init_cache4 = __esm({
-  "packages/compiler/tw/cache/index.ts"() {
+  "../../packages/compiler/tw/cache/index.ts"() {
     init_cache3();
     init_disk();
     init_keys();
@@ -41183,7 +41478,7 @@ var init_cache4 = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/grammar.ts
+// ../../packages/compiler/tw/grammar/grammar.ts
 function getGrammarRule(name) {
   return TW_GRAMMAR.find((r) => r.name === name) ?? null;
 }
@@ -41192,7 +41487,7 @@ function getAllRules() {
 }
 var TW_GRAMMAR;
 var init_grammar = __esm({
-  "packages/compiler/tw/grammar/grammar.ts"() {
+  "../../packages/compiler/tw/grammar/grammar.ts"() {
     TW_GRAMMAR = [
       {
         name: "Program",
@@ -41230,7 +41525,7 @@ var init_grammar = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/precedence.ts
+// ../../packages/compiler/tw/grammar/precedence.ts
 function getPrecedence3(op) {
   const entry = PRECEDENCE_TABLE.find((e) => e.operator === op);
   return entry?.precedence ?? -1;
@@ -41250,7 +41545,7 @@ function hasEqualPrecedence2(op1, op2) {
 }
 var PRECEDENCE_TABLE;
 var init_precedence = __esm({
-  "packages/compiler/tw/grammar/precedence.ts"() {
+  "../../packages/compiler/tw/grammar/precedence.ts"() {
     PRECEDENCE_TABLE = [
       { operator: "**", precedence: 12, associativity: "right" },
       { operator: "*", precedence: 11, associativity: "left" },
@@ -41297,7 +41592,7 @@ var init_precedence = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/rules.ts
+// ../../packages/compiler/tw/grammar/rules.ts
 function validateSyntax(token, ruleName) {
   const rule = SYNTAX_RULES.find((r) => r.name === ruleName);
   if (!rule) return true;
@@ -41308,7 +41603,7 @@ function getRule(name) {
 }
 var SYNTAX_RULES;
 var init_rules2 = __esm({
-  "packages/compiler/tw/grammar/rules.ts"() {
+  "../../packages/compiler/tw/grammar/rules.ts"() {
     SYNTAX_RULES = [
       {
         name: "valid-tag-name",
@@ -41349,16 +41644,16 @@ var init_rules2 = __esm({
   }
 });
 
-// packages/compiler/tw/grammar/index.ts
+// ../../packages/compiler/tw/grammar/index.ts
 var init_grammar2 = __esm({
-  "packages/compiler/tw/grammar/index.ts"() {
+  "../../packages/compiler/tw/grammar/index.ts"() {
     init_grammar();
     init_precedence();
     init_rules2();
   }
 });
 
-// packages/compiler/tw/incremental/index.ts
+// ../../packages/compiler/tw/incremental/index.ts
 function deepClone11(obj2) {
   if (typeof structuredClone !== "undefined") {
     try {
@@ -41550,12 +41845,12 @@ function removeFile(graph, file) {
   }
 }
 var init_incremental = __esm({
-  "packages/compiler/tw/incremental/index.ts"() {
+  "../../packages/compiler/tw/incremental/index.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/native/child-process.ts
+// ../../packages/compiler/tw/native/child-process.ts
 function safeJsonParse3(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -41567,12 +41862,12 @@ function findRustBinary() {
   if (cachedBinaryPath !== void 0) return cachedBinaryPath;
   const candidates = [
     // Local build
-    (0, import_node_path16.join)(process.cwd(), "rust/target/release/tw-rust"),
-    (0, import_node_path16.join)(process.cwd(), "rust/target/debug/tw-rust"),
+    (0, import_node_path17.join)(process.cwd(), "rust/target/release/tw-rust"),
+    (0, import_node_path17.join)(process.cwd(), "rust/target/debug/tw-rust"),
     // .tw directory
-    (0, import_node_path16.join)(process.cwd(), ".tw/native/tw-rust"),
+    (0, import_node_path17.join)(process.cwd(), ".tw/native/tw-rust"),
     // node_modules
-    (0, import_node_path16.join)(process.cwd(), "node_modules/.bin/tw-rust"),
+    (0, import_node_path17.join)(process.cwd(), "node_modules/.bin/tw-rust"),
     // Global
     "tw-rust"
   ];
@@ -41582,7 +41877,7 @@ function findRustBinary() {
   }
   for (const candidate of candidates) {
     if (candidate.includes("/") || candidate.includes("\\")) {
-      if ((0, import_node_fs11.existsSync)(candidate)) {
+      if ((0, import_node_fs12.existsSync)(candidate)) {
         cachedBinaryPath = candidate;
         return candidate;
       }
@@ -41671,12 +41966,12 @@ function destroyPool() {
   pool?.destroy();
   pool = null;
 }
-var import_node_child_process3, import_node_fs11, import_node_path16, cachedBinaryPath, POOL_SIZE, pool, ProcessPool;
+var import_node_child_process3, import_node_fs12, import_node_path17, cachedBinaryPath, POOL_SIZE, pool, ProcessPool;
 var init_child_process = __esm({
-  "packages/compiler/tw/native/child-process.ts"() {
+  "../../packages/compiler/tw/native/child-process.ts"() {
     import_node_child_process3 = require("node:child_process");
-    import_node_fs11 = require("node:fs");
-    import_node_path16 = require("node:path");
+    import_node_fs12 = require("node:fs");
+    import_node_path17 = require("node:path");
     cachedBinaryPath = void 0;
     POOL_SIZE = 1;
     pool = null;
@@ -41688,6 +41983,8 @@ var init_child_process = __esm({
           this.spawnWorker();
         }
       }
+      binaryPath;
+      size;
       workers = [];
       queue = [];
       spawnWorker() {
@@ -41769,7 +42066,7 @@ var init_child_process = __esm({
   }
 });
 
-// packages/compiler/tw/native/loader.ts
+// ../../packages/compiler/tw/native/loader.ts
 function loadNative() {
   if (cachedModule !== void 0) return cachedModule;
   try {
@@ -41818,12 +42115,12 @@ function compileHtmlNative(source) {
 }
 var cachedModule;
 var init_loader2 = __esm({
-  "packages/compiler/tw/native/loader.ts"() {
+  "../../packages/compiler/tw/native/loader.ts"() {
     cachedModule = void 0;
   }
 });
 
-// packages/compiler/tw/native/hybrid.ts
+// ../../packages/compiler/tw/native/hybrid.ts
 function safeJsonParse4(json2, fallback) {
   try {
     return JSON.parse(json2);
@@ -41959,7 +42256,7 @@ function shutdown() {
 }
 var detectedBackend, detectionCache;
 var init_hybrid = __esm({
-  "packages/compiler/tw/native/hybrid.ts"() {
+  "../../packages/compiler/tw/native/hybrid.ts"() {
     init_tw7();
     init_loader2();
     init_child_process();
@@ -41968,16 +42265,16 @@ var init_hybrid = __esm({
   }
 });
 
-// packages/compiler/tw/native/index.ts
+// ../../packages/compiler/tw/native/index.ts
 var init_native = __esm({
-  "packages/compiler/tw/native/index.ts"() {
+  "../../packages/compiler/tw/native/index.ts"() {
     init_child_process();
     init_hybrid();
     init_loader2();
   }
 });
 
-// packages/compiler/tw/semantic/scope-deep.ts
+// ../../packages/compiler/tw/semantic/scope-deep.ts
 function createScope(kind, name, parent = null, node = null) {
   return {
     kind,
@@ -42618,7 +42915,7 @@ function scopeToString(scope, indent = 0) {
 }
 var KEYWORDS3;
 var init_scope_deep = __esm({
-  "packages/compiler/tw/semantic/scope-deep.ts"() {
+  "../../packages/compiler/tw/semantic/scope-deep.ts"() {
     KEYWORDS3 = /* @__PURE__ */ new Set([
       "if",
       "else",
@@ -42686,7 +42983,7 @@ var init_scope_deep = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/type-system-deep.ts
+// ../../packages/compiler/tw/semantic/type-system-deep.ts
 function prim(name) {
   let t3 = _primCache.get(name);
   if (!t3) {
@@ -43395,7 +43692,7 @@ function isStringLiteralValue(s) {
 }
 var _primCache, STRING, NUMBER, BOOLEAN, NULL, UNDEFINED, VOID, NEVER, ANY, UNKNOWN, OBJECT, BIGINT, SYMBOL, BUILTIN_TYPES;
 var init_type_system_deep = __esm({
-  "packages/compiler/tw/semantic/type-system-deep.ts"() {
+  "../../packages/compiler/tw/semantic/type-system-deep.ts"() {
     _primCache = /* @__PURE__ */ new Map();
     STRING = prim("string");
     NUMBER = prim("number");
@@ -43465,7 +43762,7 @@ var init_type_system_deep = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/inference-deep.ts
+// ../../packages/compiler/tw/semantic/inference-deep.ts
 function createInferenceContext(scope) {
   return {
     scope,
@@ -43500,6 +43797,7 @@ function inferNode(node, ctx) {
   const nodeType = node.type;
   let result;
   switch (nodeType) {
+    // Literals
     case "Text":
       result = STRING;
       break;
@@ -43519,6 +43817,7 @@ function inferNode(node, ctx) {
     case "UndefinedLiteral":
       result = UNDEFINED;
       break;
+    // Structural types
     case "Element":
       result = inferElement(node, ctx);
       break;
@@ -43531,6 +43830,7 @@ function inferNode(node, ctx) {
     case "Slot":
       result = inferSlot(node, ctx);
       break;
+    // Control flow
     case "If":
       result = inferIf(node, ctx);
       break;
@@ -43543,6 +43843,7 @@ function inferNode(node, ctx) {
     case "Switch":
       result = inferSwitch(node, ctx);
       break;
+    // Expressions
     case "BinaryExpr":
     case "BinaryExpression":
       result = inferBinaryExpr(node, ctx);
@@ -43607,6 +43908,7 @@ function inferNode(node, ctx) {
     case "SequenceExpression":
       result = inferSequenceExpr(node, ctx);
       break;
+    // Directives
     case "StateDirective":
       result = inferStateDirective(node, ctx);
       break;
@@ -44040,7 +44342,7 @@ function inferAssignmentExpr(node, ctx) {
       message: `Type '${typeToString2(right)}' is not assignable to type '${typeToString2(left)}'`,
       line: node.line ?? 0,
       col: node.col ?? 0,
-      code: "TW040",
+      code: "TW024",
       severity: "warning",
       expected: typeToString2(left),
       actual: typeToString2(right)
@@ -44404,7 +44706,7 @@ function getBuiltinProperty(objType, propName) {
 }
 var BUILTIN_FN_RETURN, GLOBAL_TYPES;
 var init_inference_deep = __esm({
-  "packages/compiler/tw/semantic/inference-deep.ts"() {
+  "../../packages/compiler/tw/semantic/inference-deep.ts"() {
     init_type_system_deep();
     init_scope_deep();
     BUILTIN_FN_RETURN = /* @__PURE__ */ new Map([
@@ -44496,7 +44798,7 @@ var init_inference_deep = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/checker.ts
+// ../../packages/compiler/tw/semantic/checker.ts
 function check(program) {
   const errors = [];
   const warnings = [];
@@ -45095,7 +45397,7 @@ function checkSlotUsage(program, warnings) {
         message: `Slot used outside of a component`,
         line: node.line ?? 0,
         col: node.col ?? 0,
-        code: "TW040",
+        code: "TW023",
         severity: "warning",
         rule: "slot-in-component",
         suggestion: `Slots should only be used inside components`
@@ -45162,7 +45464,7 @@ function checkComponentRegistration(program, scope, warnings) {
       message: `Component '${name}' is used but not defined`,
       line: pos.line,
       col: pos.col,
-      code: "TW041",
+      code: "TW022",
       severity: "warning",
       rule: "no-undefined-component",
       suggestion: `Define or import '${name}'`
@@ -45182,7 +45484,7 @@ function checkTypeAnnotations(program, scope, inference, warnings) {
             message: `Type '${typeToString2(inferred)}' is not assignable to declared type '${annotated}'`,
             line: binding.declarationLine,
             col: binding.declarationCol,
-            code: "TW042",
+            code: "TW031",
             severity: "warning",
             rule: "type-assignable",
             context: `variable '${name}'`
@@ -45387,7 +45689,7 @@ function parseSimpleType(typeStr) {
 }
 var KEYWORDS4;
 var init_checker = __esm({
-  "packages/compiler/tw/semantic/checker.ts"() {
+  "../../packages/compiler/tw/semantic/checker.ts"() {
     init_scope_deep();
     init_inference_deep();
     init_type_system_deep();
@@ -45505,7 +45807,7 @@ var init_checker = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/inference.ts
+// ../../packages/compiler/tw/semantic/inference.ts
 function inferNodeType(node) {
   if (!node) return "any";
   switch (node.type) {
@@ -45584,11 +45886,11 @@ function inferLiteralType(value) {
   return "any";
 }
 var init_inference = __esm({
-  "packages/compiler/tw/semantic/inference.ts"() {
+  "../../packages/compiler/tw/semantic/inference.ts"() {
   }
 });
 
-// packages/compiler/tw/semantic/scope.ts
+// ../../packages/compiler/tw/semantic/scope.ts
 function createScope2(kind, name, parent = null, node = null) {
   return { kind, name, parent, bindings: /* @__PURE__ */ new Map(), children: [], node };
 }
@@ -45735,11 +46037,11 @@ function buildScopeTree2(program) {
   return root;
 }
 var init_scope = __esm({
-  "packages/compiler/tw/semantic/scope.ts"() {
+  "../../packages/compiler/tw/semantic/scope.ts"() {
   }
 });
 
-// packages/compiler/tw/semantic/symbol-table.ts
+// ../../packages/compiler/tw/semantic/symbol-table.ts
 function buildSymbolTable(scope) {
   const table = new SymbolTable2(scope);
   for (const b of getAllBindings2(scope)) {
@@ -45749,12 +46051,13 @@ function buildSymbolTable(scope) {
 }
 var SymbolTable2;
 var init_symbol_table = __esm({
-  "packages/compiler/tw/semantic/symbol-table.ts"() {
+  "../../packages/compiler/tw/semantic/symbol-table.ts"() {
     init_scope();
     SymbolTable2 = class {
       constructor(rootScope) {
         this.rootScope = rootScope;
       }
+      rootScope;
       symbols = /* @__PURE__ */ new Map();
       allRefs = [];
       declare(name, kind, type, node, scope, isExported = false, isImported = false) {
@@ -45813,7 +46116,7 @@ var init_symbol_table = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/resolver.ts
+// ../../packages/compiler/tw/semantic/resolver.ts
 function resolveReferences(program) {
   const scope = buildScopeTree2(program);
   const symbolTable = buildSymbolTable(scope);
@@ -45956,14 +46259,14 @@ function isLiteral6(name) {
   return name === "true" || name === "false" || name === "null" || name === "undefined" || name === "NaN" || name === "Infinity" || /^-?\d+(\.\d+)?$/.test(name);
 }
 var init_resolver = __esm({
-  "packages/compiler/tw/semantic/resolver.ts"() {
+  "../../packages/compiler/tw/semantic/resolver.ts"() {
     init_nodes();
     init_scope();
     init_symbol_table();
   }
 });
 
-// packages/compiler/tw/semantic/type-system.ts
+// ../../packages/compiler/tw/semantic/type-system.ts
 function isAssignable(source, target) {
   if (source === target) return true;
   if (target === "any") return true;
@@ -45988,11 +46291,11 @@ function parseType(typeStr) {
   return { type: "any" };
 }
 var init_type_system = __esm({
-  "packages/compiler/tw/semantic/type-system.ts"() {
+  "../../packages/compiler/tw/semantic/type-system.ts"() {
   }
 });
 
-// packages/compiler/tw/semantic/validator.ts
+// ../../packages/compiler/tw/semantic/validator.ts
 function validate(program) {
   const errors = [];
   const scope = buildScopeTree2(program);
@@ -46101,7 +46404,7 @@ function isLiteral7(name) {
   return name === "true" || name === "false" || name === "null" || name === "undefined" || name === "NaN" || name === "Infinity" || /^-?\d+(\.\d+)?$/.test(name);
 }
 var init_validator2 = __esm({
-  "packages/compiler/tw/semantic/validator.ts"() {
+  "../../packages/compiler/tw/semantic/validator.ts"() {
     init_nodes();
     init_scope();
     init_symbol_table();
@@ -46109,9 +46412,9 @@ var init_validator2 = __esm({
   }
 });
 
-// packages/compiler/tw/semantic/index.ts
+// ../../packages/compiler/tw/semantic/index.ts
 var init_semantic = __esm({
-  "packages/compiler/tw/semantic/index.ts"() {
+  "../../packages/compiler/tw/semantic/index.ts"() {
     init_checker();
     init_inference_deep();
     init_inference();
@@ -46125,23 +46428,23 @@ var init_semantic = __esm({
   }
 });
 
-// packages/compiler/tw/utils/string/escape.ts
+// ../../packages/compiler/tw/utils/string/escape.ts
 function escapeHTML3(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
 var init_escape = __esm({
-  "packages/compiler/tw/utils/string/escape.ts"() {
+  "../../packages/compiler/tw/utils/string/escape.ts"() {
   }
 });
 
-// packages/compiler/tw/utils/string/case.ts
+// ../../packages/compiler/tw/utils/string/case.ts
 var init_case = __esm({
-  "packages/compiler/tw/utils/string/case.ts"() {
+  "../../packages/compiler/tw/utils/string/case.ts"() {
     init_tw();
   }
 });
 
-// packages/compiler/tw/index.ts
+// ../../packages/compiler/tw/index.ts
 var tw_exports2 = {};
 __export(tw_exports2, {
   ANY: () => ANY,
@@ -46789,6 +47092,7 @@ __export(tw_exports2, {
   optimizeInline: () => optimizeInline,
   optimizeShake: () => optimizeShake,
   optimizeTransform: () => optimizeTransform,
+  pageImportsSync: () => pageImportsSync,
   pairwiseTokens: () => pairwiseTokens,
   panicRecovery: () => panicRecovery,
   parse: () => parse,
@@ -46802,6 +47106,7 @@ __export(tw_exports2, {
   parseTokens: () => parseTokens,
   parseType: () => parseType,
   parseWithDetails: () => parseWithDetails,
+  preloadPageImports: () => preloadPageImports,
   printAST: () => printAST,
   printMinified: () => printMinified,
   query: () => query,
@@ -46838,6 +47143,7 @@ __export(tw_exports2, {
   resolveConditional: () => resolveConditional,
   resolveForeignComponent: () => resolveForeignComponent,
   resolveLayoutChain: () => resolveLayoutChain,
+  resolvePageImports: () => resolvePageImports,
   resolveReferences: () => resolveReferences,
   resolveRenderMode: () => resolveRenderMode,
   resolveServerImports: () => resolveServerImports,
@@ -47045,7 +47351,7 @@ async function compile(source, opts) {
   let diagnostics = [];
   if (opts?.diagnostics !== false) {
     const { diagnose: diagnose2 } = await Promise.resolve().then(() => (init_diagnostics(), diagnostics_exports));
-    diagnostics = diagnose2(ast, filePath);
+    diagnostics = diagnose2(ast, filePath, opts?.imports ? new Set(Object.keys(opts.imports)) : void 0);
     const parseErrors = parseResult.errors ?? [];
     for (const err2 of parseErrors) {
       diagnostics.push({
@@ -47112,7 +47418,7 @@ function compileSync(source, opts) {
   const codegenTime = performance.now() - codegenStart;
   let diagnostics = [];
   if (opts?.diagnostics !== false) {
-    diagnostics = diagnose(ast, filePath);
+    diagnostics = diagnose(ast, filePath, opts?.imports ? new Set(Object.keys(opts.imports)) : void 0);
     const parseErrors = parseResult.errors ?? [];
     for (const err2 of parseErrors) {
       diagnostics.push({
@@ -47164,12 +47470,13 @@ function compileSync(source, opts) {
   };
 }
 var init_tw7 = __esm({
-  "packages/compiler/tw/index.ts"() {
+  "../../packages/compiler/tw/index.ts"() {
     init_parser();
     init_transform2();
     init_optimizer2();
     init_codegen();
     init_diagnostics();
+    init_page_imports();
     init_server_blocks();
     init_optimizer2();
     init_parallel();
@@ -47203,7 +47510,7 @@ var init_tw7 = __esm({
   }
 });
 
-// packages/server/tw/routing/revalidate.ts
+// ../../packages/server/tw/routing/revalidate.ts
 function setActivePipeline(p) {
   activePipeline = p;
 }
@@ -47228,14 +47535,14 @@ function revalidateTag(tag2) {
 }
 var activePipeline, twmTagInvalidator;
 var init_revalidate = __esm({
-  "packages/server/tw/routing/revalidate.ts"() {
+  "../../packages/server/tw/routing/revalidate.ts"() {
     init_tw7();
     activePipeline = null;
     twmTagInvalidator = null;
   }
 });
 
-// packages/server/tw/routing/signal-stream.ts
+// ../../packages/server/tw/routing/signal-stream.ts
 function getSignalHub() {
   if (!hub) hub = new SignalHub();
   return hub;
@@ -47264,6 +47571,43 @@ function sseFrameWithId(payload) {
   } catch {
   }
   return "data: " + payload + "\n\n";
+}
+function loadPageSignals(staticDir, route) {
+  if (!staticDir || !route) return void 0;
+  const key2 = staticDir + "|" + route;
+  if (pageSignalCache.has(key2)) return pageSignalCache.get(key2);
+  let res;
+  try {
+    const rel = route === "/" ? "index.html" : route.replace(/^\/+/, "") + "/index.html";
+    const file = (0, import_node_path18.join)(staticDir, rel);
+    if ((0, import_node_fs13.existsSync)(file)) {
+      const html = (0, import_node_fs13.readFileSync)(file, "utf-8");
+      const st = /<script id="__tw_state" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+      const sg = /<script id="__TW_SIGNALS__" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+      res = {
+        defaults: st ? JSON.parse(st[1]) : {},
+        kinds: sg ? JSON.parse(sg[1]).signals ?? {} : {}
+      };
+    }
+  } catch {
+  }
+  pageSignalCache.set(key2, res);
+  return res;
+}
+async function resolveAllowedSignals(guard, request, names, onDeny) {
+  if (!guard) return void 0;
+  const allowed = /* @__PURE__ */ new Set();
+  for (const name of new Set(names)) {
+    let ok2 = false;
+    try {
+      ok2 = await guard(name, request) === true;
+    } catch {
+      ok2 = false;
+    }
+    if (ok2) allowed.add(name);
+    else onDeny?.(name);
+  }
+  return allowed;
 }
 function createSignalStream(request, url, opts) {
   const hub2 = getSignalHub();
@@ -47306,8 +47650,16 @@ function createSignalStream(request, url, opts) {
   let registered = null;
   let keepAlive = null;
   const stream = new ReadableStream({
-    start(controller) {
+    async start(controller) {
+      const page = loadPageSignals(opts?.staticDir, url.searchParams.get("route") ?? void 0);
+      const allowed = await resolveAllowedSignals(
+        opts?.guard,
+        request,
+        [...declared.keys(), ...hub2.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+        opts?.onDeny
+      );
       const client = hub2.register(declared, session);
+      client.allowed = allowed;
       registered = client;
       const cleanup = () => {
         if (keepAlive) clearInterval(keepAlive);
@@ -47325,7 +47677,7 @@ function createSignalStream(request, url, opts) {
         }
       };
       client.close = cleanup;
-      for (const payload of hub2.connectPayloads(since, declared, session)) {
+      for (const payload of hub2.connectPayloads(since, declared, session, page, allowed)) {
         try {
           controller.enqueue(sse(payload));
         } catch {
@@ -47400,9 +47752,11 @@ async function writeSignalFromClient(request, opts) {
     headers: { "Content-Type": "application/json" }
   });
 }
-var BATCH_MS, HISTORY_LIMIT, MAX_CLIENTS, MAX_VALUE_BYTES, MAX_NAME_LEN, NAME_RE, SignalHub, hub;
+var import_node_fs13, import_node_path18, BATCH_MS, HISTORY_LIMIT, MAX_CLIENTS, MAX_VALUE_BYTES, MAX_NAME_LEN, NAME_RE, SignalHub, hub, pageSignalCache;
 var init_signal_stream = __esm({
-  "packages/server/tw/routing/signal-stream.ts"() {
+  "../../packages/server/tw/routing/signal-stream.ts"() {
+    import_node_fs13 = require("node:fs");
+    import_node_path18 = require("node:path");
     BATCH_MS = 100;
     HISTORY_LIMIT = 1e3;
     MAX_CLIENTS = 500;
@@ -47477,7 +47831,8 @@ var init_signal_stream = __esm({
         if (!NAME_RE.test(name)) return "signal name has invalid characters";
         if (value === void 0) return "signal value is undefined";
         try {
-          const size = typeof value === "string" ? value.length : JSON.stringify(value)?.length ?? 0;
+          const raw = typeof value === "string" ? value : JSON.stringify(value) ?? "";
+          const size = new TextEncoder().encode(raw).length;
           if (size > MAX_VALUE_BYTES) return "signal value exceeds " + MAX_VALUE_BYTES + " bytes";
         } catch {
           return "signal value is not serializable";
@@ -47534,29 +47889,34 @@ var init_signal_stream = __esm({
         this.clients.delete(id);
       }
       /** Build the replay/snapshot preamble for a connecting client. */
-      connectPayloads(since, declared, session) {
+      connectPayloads(since, declared, session, page, allowed) {
         const out = [];
-        if (since <= 0 && this.values.size > 0) {
+        if (since <= 0) {
           const snap = {};
           for (const [name, value] of this.values) {
-            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name])) snap[name] = value;
+            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name], allowed)) snap[name] = value;
           }
-          if (Object.keys(snap).length > 0) {
-            out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
+          for (const [name, value] of Object.entries(page?.defaults ?? {})) {
+            if (name in snap) continue;
+            if (allowed && !allowed.has(name)) continue;
+            const kind = page?.kinds?.[name] ?? this.kinds.get(name) ?? "public";
+            if (kind !== "public" && !declared.has(name)) continue;
+            snap[name] = value;
           }
+          out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
           return out;
         }
         const hasCoverage = since <= this.seq && this.history.length > 0 && since >= this.history[0].seq - 1;
         if (hasCoverage) {
           for (const entry of this.history) {
-            if (entry.seq > since && this.sessionMatches(session, entry) && this.deliversTo(declared, entry.names)) {
+            if (entry.seq > since && this.sessionMatches(session, entry) && this.deliversTo(declared, entry.names, allowed)) {
               out.push(entry.payload);
             }
           }
         } else if (this.values.size > 0) {
           const snap = {};
           for (const [name, value] of this.values) {
-            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name])) snap[name] = value;
+            if (this.sessionMatches(session, { names: [name], session: this.valueSessions.get(name) }) && this.deliversTo(declared, [name], allowed)) snap[name] = value;
           }
           if (Object.keys(snap).length > 0) {
             out.push(this.frame({ v: 1, seq: this.seq, snapshot: snap }));
@@ -47570,11 +47930,16 @@ var init_signal_stream = __esm({
         if (!entry.session) return true;
         return entry.session === clientSession;
       }
-      deliversTo(declared, names) {
+      deliversTo(declared, names, allowed) {
         return names.some((n) => {
+          if (allowed && !allowed.has(n)) return false;
           const kind = this.kinds.get(n) ?? "public";
           return kind === "public" || declared.has(n);
         });
+      }
+      /** Every signal name the hub knows about (values and kinds). */
+      knownSignalNames() {
+        return [.../* @__PURE__ */ new Set([...this.values.keys(), ...this.kinds.keys()])];
       }
       flush() {
         this.timer = null;
@@ -47592,7 +47957,7 @@ var init_signal_stream = __esm({
         this.batchesFlushed++;
         if (this.history.length > this.historyLimit) this.history.shift();
         for (const client of this.clients.values()) {
-          if (this.sessionMatches(client.session, { names, session }) && this.deliversTo(client.declared, names)) client.send(payload);
+          if (this.sessionMatches(client.session, { names, session }) && this.deliversTo(client.declared, names, client.allowed)) client.send(payload);
         }
       }
       frame(obj2) {
@@ -47600,10 +47965,11 @@ var init_signal_stream = __esm({
       }
     };
     hub = null;
+    pageSignalCache = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/server/tw/routing/twm-rules.ts
+// ../../packages/server/tw/routing/twm-rules.ts
 var twm_rules_exports = {};
 __export(twm_rules_exports, {
   corsHeadersFor: () => corsHeadersFor,
@@ -47888,7 +48254,7 @@ function evaluateRules(rules, request) {
 }
 var import_node_crypto5, Parser, rateBuckets, RATE_BUCKETS_MAX;
 var init_twm_rules = __esm({
-  "packages/server/tw/routing/twm-rules.ts"() {
+  "../../packages/server/tw/routing/twm-rules.ts"() {
     init_tw();
     import_node_crypto5 = require("node:crypto");
     Parser = class {
@@ -47896,6 +48262,8 @@ var init_twm_rules = __esm({
         this.toks = toks;
         this.file = file;
       }
+      toks;
+      file;
       pos = 0;
       peek() {
         return this.toks[this.pos];
@@ -48091,7 +48459,7 @@ var init_twm_rules = __esm({
   }
 });
 
-// packages/server/tw/i18n.ts
+// ../../packages/server/tw/i18n.ts
 function normalizeI18nStrategy(s) {
   if (s === "prefix") return "subpath";
   if (s === "subpath" || s === "domain" || s === "cookie" || s === "header") return s;
@@ -48201,7 +48569,7 @@ function getHtmlDir(locale) {
 }
 var DEFAULT_I18N_CONFIG, activeConfig, translationCache, currentLocale, RTL_LOCALES;
 var init_i18n = __esm({
-  "packages/server/tw/i18n.ts"() {
+  "../../packages/server/tw/i18n.ts"() {
     DEFAULT_I18N_CONFIG = {
       locales: ["en"],
       defaultLocale: "en",
@@ -48216,10 +48584,10 @@ var init_i18n = __esm({
   }
 });
 
-// packages/server/tw/websocket-manager.ts
+// ../../packages/server/tw/websocket-manager.ts
 var DEFAULT_MAX_ROOMS, DEFAULT_MAX_ROOM_SIZE, WebSocketManager;
 var init_websocket_manager = __esm({
-  "packages/server/tw/websocket-manager.ts"() {
+  "../../packages/server/tw/websocket-manager.ts"() {
     DEFAULT_MAX_ROOMS = 1e3;
     DEFAULT_MAX_ROOM_SIZE = 1e4;
     WebSocketManager = class {
@@ -48346,7 +48714,7 @@ var init_websocket_manager = __esm({
   }
 });
 
-// packages/server/tw/routing/layout-chain.ts
+// ../../packages/server/tw/routing/layout-chain.ts
 function resolveLayoutChain2(matchResult) {
   const { node, chain: chain2, params } = matchResult;
   const layouts = [];
@@ -48472,14 +48840,14 @@ function extractRenderMode(page) {
 }
 var renderModeCache;
 var init_layout_chain = __esm({
-  "packages/server/tw/routing/layout-chain.ts"() {
+  "../../packages/server/tw/routing/layout-chain.ts"() {
     renderModeCache = /* @__PURE__ */ new Map();
   }
 });
 
-// packages/server/tw/routing/scanner.ts
+// ../../packages/server/tw/routing/scanner.ts
 function scanRouteTree(opts) {
-  if (!(0, import_node_fs12.existsSync)(opts.homeDir)) return null;
+  if (!(0, import_node_fs14.existsSync)(opts.homeDir)) return null;
   const root = {
     segment: "",
     relativePath: "",
@@ -48497,23 +48865,23 @@ function scanRouteTree(opts) {
 function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
   let entries;
   try {
-    entries = (0, import_node_fs12.readdirSync)(dirPath);
+    entries = (0, import_node_fs14.readdirSync)(dirPath);
   } catch {
     console.warn(`[scanner] Cannot read directory: ${dirPath}`);
     return;
   }
   for (const entry of entries) {
-    const fullPath = (0, import_node_path17.join)(dirPath, entry);
-    const ext = (0, import_node_path17.extname)(entry);
+    const fullPath = (0, import_node_path19.join)(dirPath, entry);
+    const ext = (0, import_node_path19.extname)(entry);
     if (!ROUTE_EXTENSIONS.has(ext)) continue;
     let stat;
     try {
-      stat = (0, import_node_fs12.statSync)(fullPath);
+      stat = (0, import_node_fs14.statSync)(fullPath);
     } catch {
       continue;
     }
     if (!stat.isFile()) continue;
-    const baseName = (0, import_node_path17.basename)(entry, ext);
+    const baseName = (0, import_node_path19.basename)(entry, ext);
     const fileType = getRouteFileType(baseName);
     if (fileType === null) {
       continue;
@@ -48523,15 +48891,15 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
       baseName,
       extension: ext,
       absolutePath: fullPath,
-      relativePath: (0, import_node_path17.relative)(opts.rootDir, fullPath)
+      relativePath: (0, import_node_path19.relative)(opts.rootDir, fullPath)
     };
     parentNode.files.push(routeFile);
   }
   for (const entry of entries) {
-    const fullPath = (0, import_node_path17.join)(dirPath, entry);
+    const fullPath = (0, import_node_path19.join)(dirPath, entry);
     let stat;
     try {
-      stat = (0, import_node_fs12.statSync)(fullPath);
+      stat = (0, import_node_fs14.statSync)(fullPath);
     } catch {
       continue;
     }
@@ -48543,7 +48911,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     if (groupName) {
       const child2 = {
         segment: "",
-        relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+        relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
         absolutePath: fullPath,
         kind: "group",
         groupName,
@@ -48562,7 +48930,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
       const interceptedPath = goUp(urlPath, intercept.levels);
       const child2 = {
         segment: intercept.target,
-        relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+        relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
         absolutePath: fullPath,
         kind: "intercepting",
         interceptLevels: intercept.levels,
@@ -48581,7 +48949,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     if (slotName) {
       const child2 = {
         segment: entry,
-        relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+        relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
         absolutePath: fullPath,
         kind: "parallel",
         slotName,
@@ -48599,7 +48967,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     if (parsed.type === "dynamic") {
       const child2 = {
         segment: ":" + parsed.name,
-        relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+        relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
         absolutePath: fullPath,
         kind: "dynamic",
         paramName: parsed.name,
@@ -48617,7 +48985,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     if (parsed.type === "catch-all") {
       const child2 = {
         segment: "*",
-        relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+        relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
         absolutePath: fullPath,
         kind: "catch-all",
         paramName: parsed.name,
@@ -48635,7 +49003,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     if (parsed.type === "optional-catch-all") {
       const child2 = {
         segment: "*",
-        relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+        relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
         absolutePath: fullPath,
         kind: "optional-catch-all",
         paramName: parsed.name,
@@ -48652,7 +49020,7 @@ function scanDirectory(dirPath, urlPath, groups, parentNode, opts) {
     }
     const child = {
       segment: entry,
-      relativePath: (0, import_node_path17.relative)(opts.homeDir, fullPath),
+      relativePath: (0, import_node_path19.relative)(opts.homeDir, fullPath),
       absolutePath: fullPath,
       kind: "static",
       isCatchAll: false,
@@ -48822,17 +49190,17 @@ function printNode(node, prefix, isLast, lines) {
     printNode(node.children[i], childPrefix, i === node.children.length - 1, lines);
   }
 }
-var import_node_fs12, import_node_path17;
+var import_node_fs14, import_node_path19;
 var init_scanner = __esm({
-  "packages/server/tw/routing/scanner.ts"() {
-    import_node_fs12 = require("node:fs");
-    import_node_path17 = require("node:path");
+  "../../packages/server/tw/routing/scanner.ts"() {
+    import_node_fs14 = require("node:fs");
+    import_node_path19 = require("node:path");
     init_tw();
   }
 });
 
-// packages/sdk/tw/helpers.ts
-function join16(...paths) {
+// ../../packages/sdk/tw/helpers.ts
+function join17(...paths) {
   return paths.filter(Boolean).join("/");
 }
 function corsMiddlewareFactory(opts) {
@@ -48882,14 +49250,14 @@ function loggingMiddlewareFactory(opts) {
 }
 var loggingMiddleware, corsMiddleware;
 var init_helpers = __esm({
-  "packages/sdk/tw/helpers.ts"() {
+  "../../packages/sdk/tw/helpers.ts"() {
     init_tw();
     loggingMiddleware = loggingMiddlewareFactory();
     corsMiddleware = corsMiddlewareFactory({ origin: "*" });
   }
 });
 
-// packages/server/tw/routing/render-pipeline.ts
+// ../../packages/server/tw/routing/render-pipeline.ts
 function getCacheProfiles(rootDir) {
   if (__profilesCache && __profilesCache.rootDir === rootDir) return __profilesCache.profiles;
   let profiles = {};
@@ -48903,11 +49271,11 @@ function getCacheProfiles(rootDir) {
 function createRenderPipeline(opts) {
   return new RenderPipeline(opts);
 }
-var import_node_fs13, import_node_path18, __profilesCache, RenderPipeline;
+var import_node_fs15, import_node_path20, __profilesCache, RenderPipeline;
 var init_render_pipeline = __esm({
-  "packages/server/tw/routing/render-pipeline.ts"() {
-    import_node_fs13 = require("node:fs");
-    import_node_path18 = require("node:path");
+  "../../packages/server/tw/routing/render-pipeline.ts"() {
+    import_node_fs15 = require("node:fs");
+    import_node_path20 = require("node:path");
     init_tw7();
     init_tw();
     init_twm_loader();
@@ -48915,9 +49283,9 @@ var init_render_pipeline = __esm({
     init_layout_chain();
     init_signal_stream();
     init_helpers();
-    init_tw9();
+    init_index();
     init_twm_loader();
-    init_tw9();
+    init_index();
     __profilesCache = null;
     RenderPipeline = class {
       /**
@@ -49007,10 +49375,10 @@ var init_render_pipeline = __esm({
       /** Read a route file, memoised outside dev. See `sourceCache`. */
       readSource(file) {
         const key2 = file.absolutePath;
-        if (this.dev) return (0, import_node_fs13.readFileSync)(key2, "utf-8");
+        if (this.dev) return (0, import_node_fs15.readFileSync)(key2, "utf-8");
         const hit = this.sourceCache.get(key2);
         if (hit !== void 0) return hit;
-        const src = (0, import_node_fs13.readFileSync)(key2, "utf-8");
+        const src = (0, import_node_fs15.readFileSync)(key2, "utf-8");
         this.sourceCache.set(key2, src);
         return src;
       }
@@ -49029,12 +49397,28 @@ var init_render_pipeline = __esm({
        * @returns RouteRenderResult with complete HTML
        */
       async renderWithServerBlocks(pathname, request) {
-        if (!this.serverBlocksFlag) return this.render(pathname);
+        if (!this.serverBlocksFlag) {
+          const t0 = this.getRouteTree();
+          const m0 = t0 ? matchRoute(t0, pathname) : null;
+          const c0 = m0 ? resolveLayoutChain2(m0) : null;
+          const pf0 = c0?.page?.absolutePath;
+          if (pf0) {
+            await preloadPageImports(
+              [pf0, ...(c0?.layouts ?? []).map((l) => l?.absolutePath)].filter(Boolean),
+              this.rootDir
+            );
+          }
+          return this.render(pathname);
+        }
         const tree = this.getRouteTree();
         const match = tree ? matchRoute(tree, pathname) : null;
         const ctx = match ? resolveLayoutChain2(match) : null;
         const pageFile = ctx?.page?.absolutePath;
         if (!pageFile) return this.render(pathname);
+        await preloadPageImports(
+          [pageFile, ...(ctx?.layouts ?? []).map((l) => l?.absolutePath)].filter(Boolean),
+          this.rootDir
+        );
         try {
           if (await this.isUnenumeratedParam(pageFile, match?.params ?? {})) {
             this.__forceNotFound = true;
@@ -49469,10 +49853,10 @@ ${bodyHTML}`;
           let headExtra = "";
           try {
             const headCandidates = [];
-            const globalHead = join16(this.rootDir, "home", "head.tw");
-            if ((0, import_node_fs13.existsSync)(globalHead)) headCandidates.push(globalHead);
-            const siblingHead = join16((0, import_node_path18.dirname)(ctx.page.absolutePath), "head.tw");
-            if (siblingHead !== globalHead && (0, import_node_fs13.existsSync)(siblingHead)) headCandidates.push(siblingHead);
+            const globalHead = join17(this.rootDir, "home", "head.tw");
+            if ((0, import_node_fs15.existsSync)(globalHead)) headCandidates.push(globalHead);
+            const siblingHead = join17((0, import_node_path20.dirname)(ctx.page.absolutePath), "head.tw");
+            if (siblingHead !== globalHead && (0, import_node_fs15.existsSync)(siblingHead)) headCandidates.push(siblingHead);
             for (const hp of headCandidates) {
               const headCompiled = this.compileFile({ absolutePath: hp, type: "head" });
               const m = headCompiled.html.match(/<body>([\s\S]*)<\/body>/);
@@ -49570,13 +49954,13 @@ ${bodyHTML}`;
         this.__compsRegistered = true;
         try {
           const { readdirSync: readdirSync6 } = require("node:fs");
-          const { join: join23 } = require("node:path");
-          const dir = join23(this.rootDir, "components");
+          const { join: join24 } = require("node:path");
+          const dir = join24(this.rootDir, "components");
           if (!require("node:fs").existsSync(dir)) return;
           for (const f of readdirSync6(dir).filter((f2) => f2.endsWith(".tw"))) {
             try {
-              const src = require("node:fs").readFileSync(join23(dir, f), "utf-8");
-              const r = compileSync(src, { filePath: join23(dir, f), transforms: false, optimize: false, diagnostics: false });
+              const src = require("node:fs").readFileSync(join24(dir, f), "utf-8");
+              const r = compileSync(src, { filePath: join24(dir, f), transforms: false, optimize: false, diagnostics: false });
               if (r.ast) registerComponentTemplate(f.replace(/\.tw$/, ""), r.ast);
             } catch {
             }
@@ -49606,7 +49990,7 @@ ${bodyHTML}`;
             }
           };
         }
-        if (!(0, import_node_fs13.existsSync)(file.absolutePath)) {
+        if (!(0, import_node_fs15.existsSync)(file.absolutePath)) {
           throw new Error(`Route file not found: ${file.absolutePath}`);
         }
         const source = this.readSource(file);
@@ -49617,6 +50001,7 @@ ${bodyHTML}`;
           diagnostics: false,
           transforms: true,
           stateVars,
+          imports: pageImportsSync(file.absolutePath),
           serverBlocks: true
         });
         const isServerModule = file.extension === ".twm";
@@ -49999,8 +50384,8 @@ ${devScript}
        * Returns a Response if middleware intercepted, or void to continue.
        */
       async runMiddleware(pathname, request) {
-        const middlewarePath = join16(this.rootDir, "middleware.twm");
-        if (!(0, import_node_fs13.existsSync)(middlewarePath)) return;
+        const middlewarePath = join17(this.rootDir, "middleware.twm");
+        if (!(0, import_node_fs15.existsSync)(middlewarePath)) return;
         const mod = await loadTWMModule(middlewarePath, this.rootDir);
         if (mod.config?.matcher && !shouldMatchMiddleware(mod.config.matcher, pathname)) {
           return;
@@ -50031,7 +50416,7 @@ ${devScript}
   }
 });
 
-// packages/server/tw/routing/parallel-slots.ts
+// ../../packages/server/tw/routing/parallel-slots.ts
 function parseSlots(layout) {
   const names = [];
   const re = new RegExp(SLOT_TAG_RE.source, SLOT_TAG_RE.flags);
@@ -50081,12 +50466,12 @@ function matchFlatRoute(pathname, routes) {
 }
 var SLOT_TAG_RE;
 var init_parallel_slots = __esm({
-  "packages/server/tw/routing/parallel-slots.ts"() {
+  "../../packages/server/tw/routing/parallel-slots.ts"() {
     SLOT_TAG_RE = /<slot\s+name=["']([^"']+)["']\s*\/?>(?:<\/slot>)?/gi;
   }
 });
 
-// packages/server/tw/routing/index.ts
+// ../../packages/server/tw/routing/index.ts
 var routing_exports = {};
 __export(routing_exports, {
   RenderPipeline: () => RenderPipeline,
@@ -50118,7 +50503,7 @@ __export(routing_exports, {
   shouldMatchMiddleware: () => shouldMatchMiddleware
 });
 var init_routing2 = __esm({
-  "packages/server/tw/routing/index.ts"() {
+  "../../packages/server/tw/routing/index.ts"() {
     init_signal_stream();
     init_layout_chain();
     init_render_pipeline();
@@ -50129,7 +50514,7 @@ var init_routing2 = __esm({
   }
 });
 
-// packages/server/tw/fs-compat.ts
+// ../../packages/server/tw/fs-compat.ts
 async function readTextFile(path) {
   if (BUN?.file) return await BUN.file(path).text();
   return await (0, import_promises.readFile)(path, "utf-8");
@@ -50144,20 +50529,20 @@ function gzipBytes(bytes) {
 }
 var import_promises, import_node_zlib, BUN;
 var init_fs_compat = __esm({
-  "packages/server/tw/fs-compat.ts"() {
+  "../../packages/server/tw/fs-compat.ts"() {
     import_promises = require("node:fs/promises");
     import_node_zlib = require("node:zlib");
     BUN = globalThis.Bun;
   }
 });
 
-// packages/server/tw/router/index.ts
-var import_node_fs14, import_node_path19, RouteRegistry;
+// ../../packages/server/tw/router/index.ts
+var import_node_fs16, import_node_path21, RouteRegistry;
 var init_router = __esm({
-  "packages/server/tw/router/index.ts"() {
-    import_node_fs14 = require("node:fs");
+  "../../packages/server/tw/router/index.ts"() {
+    import_node_fs16 = require("node:fs");
     init_fs_compat();
-    import_node_path19 = require("node:path");
+    import_node_path21 = require("node:path");
     RouteRegistry = class {
       routes = [];
       notFoundHandler = null;
@@ -50221,7 +50606,7 @@ var init_router = __esm({
         return [...this.routes];
       }
       loadFromDir(pagesDir, basePath = "/") {
-        if (!(0, import_node_fs14.existsSync)(pagesDir)) return;
+        if (!(0, import_node_fs16.existsSync)(pagesDir)) return;
         const files = [];
         this.collectFiles(pagesDir, ".tw", files, "");
         for (const file of files) {
@@ -50239,7 +50624,7 @@ var init_router = __esm({
           }
           if (!routePath.startsWith("/")) routePath = "/" + routePath;
           const fullPattern = basePath === "/" ? routePath : `${basePath}${routePath}`;
-          const filePath = (0, import_node_path19.join)(pagesDir, file + ".tw");
+          const filePath = (0, import_node_path21.join)(pagesDir, file + ".tw");
           this.get(fullPattern, async (ctx) => {
             try {
               const { compile: compile2 } = await Promise.resolve().then(() => (init_tw7(), tw_exports2));
@@ -50255,14 +50640,14 @@ var init_router = __esm({
         }
       }
       collectFiles(dir, ext, results, relPath) {
-        const entries = (0, import_node_fs14.readdirSync)(dir);
+        const entries = (0, import_node_fs16.readdirSync)(dir);
         for (const entry of entries) {
-          const fullPath = (0, import_node_path19.join)(dir, entry);
-          const stat = (0, import_node_fs14.statSync)(fullPath);
+          const fullPath = (0, import_node_path21.join)(dir, entry);
+          const stat = (0, import_node_fs16.statSync)(fullPath);
           if (stat.isDirectory()) {
-            this.collectFiles(fullPath, ext, results, (0, import_node_path19.join)(relPath, entry));
+            this.collectFiles(fullPath, ext, results, (0, import_node_path21.join)(relPath, entry));
           } else if (entry.endsWith(ext)) {
-            results.push((0, import_node_path19.join)(relPath, entry.replace(ext, "")));
+            results.push((0, import_node_path21.join)(relPath, entry.replace(ext, "")));
           }
         }
       }
@@ -50365,7 +50750,7 @@ var init_router = __esm({
   }
 });
 
-// packages/server/tw/middleware/express.ts
+// ../../packages/server/tw/middleware/express.ts
 function asMiddleware(expressMw) {
   return async (ctx, next) => {
     const setCookies = [];
@@ -50414,11 +50799,11 @@ function asMiddleware(expressMw) {
   };
 }
 var init_express = __esm({
-  "packages/server/tw/middleware/express.ts"() {
+  "../../packages/server/tw/middleware/express.ts"() {
   }
 });
 
-// packages/server/tw/middleware/body-parser.ts
+// ../../packages/server/tw/middleware/body-parser.ts
 function setRequestBody(req, value) {
   Object.defineProperty(req, "body", {
     value,
@@ -51400,7 +51785,7 @@ function combinedSecurityMiddleware(options = {}) {
 }
 var DEFAULT_LIMIT, BodyParser, MemoryStore;
 var init_body_parser = __esm({
-  "packages/server/tw/middleware/body-parser.ts"() {
+  "../../packages/server/tw/middleware/body-parser.ts"() {
     init_tw();
     DEFAULT_LIMIT = 1024 * 1024;
     BodyParser = class {
@@ -51471,7 +51856,7 @@ var init_body_parser = __esm({
   }
 });
 
-// packages/server/tw/middleware/index.ts
+// ../../packages/server/tw/middleware/index.ts
 function corsMiddleware2(opts) {
   const origin = opts.origin ?? "*";
   const methods = (opts.methods ?? ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]).join(", ");
@@ -51652,7 +52037,7 @@ function bodyParserMiddleware(opts) {
 }
 var MiddlewarePipeline;
 var init_middleware = __esm({
-  "packages/server/tw/middleware/index.ts"() {
+  "../../packages/server/tw/middleware/index.ts"() {
     init_express();
     init_body_parser();
     MiddlewarePipeline = class {
@@ -51707,14 +52092,14 @@ var init_middleware = __esm({
   }
 });
 
-// packages/server/tw/middleware.ts
+// ../../packages/server/tw/middleware.ts
 var init_middleware2 = __esm({
-  "packages/server/tw/middleware.ts"() {
+  "../../packages/server/tw/middleware.ts"() {
     init_middleware();
   }
 });
 
-// packages/server/tw/compression.ts
+// ../../packages/server/tw/compression.ts
 function shouldCompress(contentType, options = {}) {
   const opts = { ...DEFAULT_OPTIONS4, ...options };
   const ct = contentType.split(";")[0].trim();
@@ -51809,7 +52194,7 @@ async function compressResponse(body, contentType, acceptEncoding, options = {})
 }
 var DEFAULT_OPTIONS4, StreamingCompressor;
 var init_compression = __esm({
-  "packages/server/tw/compression.ts"() {
+  "../../packages/server/tw/compression.ts"() {
     DEFAULT_OPTIONS4 = {
       level: 6,
       threshold: 1024,
@@ -51869,7 +52254,7 @@ var init_compression = __esm({
   }
 });
 
-// packages/server/tw/routing/signal-transports.ts
+// ../../packages/server/tw/routing/signal-transports.ts
 function parseStreamQuery(request, url) {
   const names = (url.searchParams.get("s") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
   let since = Number(url.searchParams.get("since") ?? "0") || 0;
@@ -51886,7 +52271,8 @@ function parseStreamQuery(request, url) {
     if (m) session = decodeURIComponent(m[1].trim().replace(/^"|"$/g, ""));
   } catch {
   }
-  return { names, since, declared, session };
+  const route = url.searchParams.get("route") ?? void 0;
+  return { names, since, declared, session, route };
 }
 async function createSignalLongPoll(request, url, opts) {
   const hub2 = getSignalHub();
@@ -51899,11 +52285,19 @@ async function createSignalLongPoll(request, url, opts) {
       headers: { "Content-Type": "text/plain", "Retry-After": "5" }
     });
   }
-  const { since, declared, session } = parseStreamQuery(request, url);
+  const { since, declared, session, route } = parseStreamQuery(request, url);
+  const page = loadPageSignals(opts?.staticDir, route);
   const frames = [];
-  for (const p of hub2.connectPayloads(since, declared, session)) frames.push(p);
+  const allowed = await resolveAllowedSignals(
+    opts?.guard,
+    request,
+    [...declared.keys(), ...hub2.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+    opts?.onDeny
+  );
+  for (const p of hub2.connectPayloads(since, declared, session, page, allowed)) frames.push(p);
   const maxWaitMs = opts?.maxWaitMs ?? 25e3;
   const client = hub2.register(declared, session);
+  client.allowed = allowed;
   try {
     if (frames.length === 0) {
       await new Promise((resolve4) => {
@@ -51927,12 +52321,11 @@ async function createSignalLongPoll(request, url, opts) {
   }
   return json({ v: 1, frames });
 }
-function attachSignalSocket(ws, url) {
+function attachSignalSocket(ws, url, staticDir, guard, onDeny) {
   const hub2 = getSignalHub();
-  const { since, declared, session } = parseStreamQuery(
-    { headers: { get: () => null } },
-    url
-  );
+  const request = { headers: { get: () => null } };
+  const { since, declared, session, route } = parseStreamQuery(request, url);
+  const page = loadPageSignals(staticDir, route);
   const client = hub2.register(declared, session);
   client.send = (payload) => {
     try {
@@ -51950,7 +52343,20 @@ function attachSignalSocket(ws, url) {
     } catch {
     }
   };
-  for (const p of hub2.connectPayloads(since, declared, session)) client.send(p);
+  if (!guard) {
+    for (const p of hub2.connectPayloads(since, declared, session, page)) client.send(p);
+    return client;
+  }
+  void (async () => {
+    const allowed = await resolveAllowedSignals(
+      guard,
+      request,
+      [...declared.keys(), ...hub2.knownSignalNames(), ...Object.keys(page?.defaults ?? {})],
+      onDeny
+    );
+    client.allowed = allowed;
+    for (const p of hub2.connectPayloads(since, declared, session, page, allowed)) client.send(p);
+  })();
   return client;
 }
 function detachSignalSocket(client) {
@@ -51970,18 +52376,18 @@ function json(body) {
   });
 }
 var init_signal_transports = __esm({
-  "packages/server/tw/routing/signal-transports.ts"() {
+  "../../packages/server/tw/routing/signal-transports.ts"() {
     init_signal_stream();
   }
 });
 
-// packages/server/tw/static/index.ts
-var import_node_fs15, import_node_path20, StaticHandler;
+// ../../packages/server/tw/static/index.ts
+var import_node_fs17, import_node_path22, StaticHandler;
 var init_static = __esm({
-  "packages/server/tw/static/index.ts"() {
-    import_node_fs15 = require("node:fs");
+  "../../packages/server/tw/static/index.ts"() {
+    import_node_fs17 = require("node:fs");
     init_fs_compat();
-    import_node_path20 = require("node:path");
+    import_node_path22 = require("node:path");
     init_tw();
     init_tw();
     StaticHandler = class {
@@ -51994,7 +52400,7 @@ var init_static = __esm({
       spa;
       cache = /* @__PURE__ */ new Map();
       constructor(opts) {
-        this.root = (0, import_node_path20.normalize)(opts.root);
+        this.root = (0, import_node_path22.normalize)(opts.root);
         this.maxAge = opts.maxAge ?? 3600;
         this.etag = opts.etag ?? true;
         this.lastModified = opts.lastModified ?? true;
@@ -52003,10 +52409,10 @@ var init_static = __esm({
         this.spa = opts.spa ?? false;
       }
       async serve(pathname, request) {
-        const safePath = (0, import_node_path20.normalize)(pathname).replace(/^(\.\.[/\\])+/, "");
-        const rootResolved = (0, import_node_path20.resolve)(this.root);
-        const candidate = (0, import_node_path20.resolve)((0, import_node_path20.join)(this.root, safePath));
-        if (candidate !== rootResolved && !candidate.startsWith(rootResolved + import_node_path20.sep)) {
+        const safePath = (0, import_node_path22.normalize)(pathname).replace(/^(\.\.[/\\])+/, "");
+        const rootResolved = (0, import_node_path22.resolve)(this.root);
+        const candidate = (0, import_node_path22.resolve)((0, import_node_path22.join)(this.root, safePath));
+        if (candidate !== rootResolved && !candidate.startsWith(rootResolved + import_node_path22.sep)) {
           return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
         }
         const segments = safePath.split("/").filter(Boolean);
@@ -52016,33 +52422,33 @@ var init_static = __esm({
         if (isServerFile || hasDotSegment) {
           return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
         }
-        let filePath = (0, import_node_path20.join)(this.root, safePath);
-        if ((0, import_node_fs15.existsSync)(filePath) && (0, import_node_fs15.statSync)(filePath).isDirectory()) {
-          filePath = (0, import_node_path20.join)(filePath, this.indexFile);
+        let filePath = (0, import_node_path22.join)(this.root, safePath);
+        if ((0, import_node_fs17.existsSync)(filePath) && (0, import_node_fs17.statSync)(filePath).isDirectory()) {
+          filePath = (0, import_node_path22.join)(filePath, this.indexFile);
         }
-        if (!(0, import_node_fs15.existsSync)(filePath)) {
-          filePath = (0, import_node_path20.join)(this.root, safePath + ".html");
+        if (!(0, import_node_fs17.existsSync)(filePath)) {
+          filePath = (0, import_node_path22.join)(this.root, safePath + ".html");
         }
         let notFoundFallback = false;
-        if (!(0, import_node_fs15.existsSync)(filePath)) {
-          filePath = (0, import_node_path20.join)(this.root, safePath, this.indexFile);
+        if (!(0, import_node_fs17.existsSync)(filePath)) {
+          filePath = (0, import_node_path22.join)(this.root, safePath, this.indexFile);
         }
-        if (!(0, import_node_fs15.existsSync)(filePath)) {
+        if (!(0, import_node_fs17.existsSync)(filePath)) {
           if (this.spa) {
-            filePath = (0, import_node_path20.join)(this.root, this.indexFile);
-            if (!(0, import_node_fs15.existsSync)(filePath)) {
+            filePath = (0, import_node_path22.join)(this.root, this.indexFile);
+            if (!(0, import_node_fs17.existsSync)(filePath)) {
               return new Response("Not Found", { status: 404 });
             }
           } else {
-            filePath = (0, import_node_path20.join)(this.root, "404.html");
+            filePath = (0, import_node_path22.join)(this.root, "404.html");
             notFoundFallback = true;
-            if (!(0, import_node_fs15.existsSync)(filePath)) {
+            if (!(0, import_node_fs17.existsSync)(filePath)) {
               return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
             }
           }
         }
-        const stat = (0, import_node_fs15.statSync)(filePath);
-        const ext = (0, import_node_path20.extname)(filePath).toLowerCase();
+        const stat = (0, import_node_fs17.statSync)(filePath);
+        const ext = (0, import_node_path22.extname)(filePath).toLowerCase();
         const contentType = withCharset(MIME_TYPES[ext] ?? "application/octet-stream");
         const bytes = await readBytes(filePath);
         let etagValue = "";
@@ -52160,10 +52566,10 @@ var init_static = __esm({
   }
 });
 
-// packages/security/tw/policy.ts
+// ../../packages/security/tw/policy.ts
 var import_node_crypto6, CSPBuilder, XSSSanitizer, RateLimiter, CSRFProtection, InputValidator;
 var init_policy = __esm({
-  "packages/security/tw/policy.ts"() {
+  "../../packages/security/tw/policy.ts"() {
     import_node_crypto6 = require("node:crypto");
     CSPBuilder = class _CSPBuilder {
       directives = /* @__PURE__ */ new Map();
@@ -52581,7 +52987,7 @@ var init_policy = __esm({
   }
 });
 
-// packages/security/tw/xss-detector.ts
+// ../../packages/security/tw/xss-detector.ts
 function createXSSDetector() {
   return new XSSDetector();
 }
@@ -52593,7 +52999,7 @@ function createPasswordPolicy() {
 }
 var XSSDetector, SQLInjectionDetector, PasswordPolicy;
 var init_xss_detector = __esm({
-  "packages/security/tw/xss-detector.ts"() {
+  "../../packages/security/tw/xss-detector.ts"() {
     XSSDetector = class {
       patterns;
       stats = { totalScans: 0, totalFindings: 0, criticalFindings: 0, highFindings: 0, mediumFindings: 0, lowFindings: 0 };
@@ -53266,13 +53672,13 @@ var init_xss_detector = __esm({
   }
 });
 
-// packages/security/tw/audit/logger.ts
+// ../../packages/security/tw/audit/logger.ts
 function createAuditLogger(config) {
   return new AuditLogger(config);
 }
 var AuditLogger;
 var init_logger3 = __esm({
-  "packages/security/tw/audit/logger.ts"() {
+  "../../packages/security/tw/audit/logger.ts"() {
     AuditLogger = class {
       events = [];
       maxEvents;
@@ -53417,14 +53823,14 @@ var init_logger3 = __esm({
   }
 });
 
-// packages/security/tw/audit/index.ts
+// ../../packages/security/tw/audit/index.ts
 var init_audit = __esm({
-  "packages/security/tw/audit/index.ts"() {
+  "../../packages/security/tw/audit/index.ts"() {
     init_logger3();
   }
 });
 
-// packages/security/tw/auth/jwt.ts
+// ../../packages/security/tw/auth/jwt.ts
 function base64urlEncode(data) {
   const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
   let binary = "";
@@ -53474,7 +53880,7 @@ function createJWTManager(config) {
 }
 var JWTManager;
 var init_jwt = __esm({
-  "packages/security/tw/auth/jwt.ts"() {
+  "../../packages/security/tw/auth/jwt.ts"() {
     JWTManager = class {
       secret;
       algorithm;
@@ -53654,7 +54060,7 @@ var init_jwt = __esm({
   }
 });
 
-// packages/security/tw/auth/password.ts
+// ../../packages/security/tw/auth/password.ts
 function generateSalt(length) {
   const bytes = new Uint8Array(length);
   crypto.getRandomValues(bytes);
@@ -53696,7 +54102,7 @@ function createPasswordManager(config) {
 }
 var DEFAULTS, PasswordManager;
 var init_password = __esm({
-  "packages/security/tw/auth/password.ts"() {
+  "../../packages/security/tw/auth/password.ts"() {
     DEFAULTS = {
       minEntropy: 50,
       minLength: 8,
@@ -53800,7 +54206,7 @@ var init_password = __esm({
   }
 });
 
-// packages/security/tw/auth/session.ts
+// ../../packages/security/tw/auth/session.ts
 async function hashString2(str2) {
   const data = new TextEncoder().encode(str2);
   const hash2 = await crypto.subtle.digest("SHA-256", data);
@@ -53816,7 +54222,7 @@ function createSessionManager(config) {
 }
 var MemorySessionStore, SessionManager;
 var init_session = __esm({
-  "packages/security/tw/auth/session.ts"() {
+  "../../packages/security/tw/auth/session.ts"() {
     MemorySessionStore = class {
       sessions = /* @__PURE__ */ new Map();
       maxSessions;
@@ -54023,22 +54429,22 @@ var init_session = __esm({
   }
 });
 
-// packages/security/tw/auth/index.ts
+// ../../packages/security/tw/auth/index.ts
 var init_auth = __esm({
-  "packages/security/tw/auth/index.ts"() {
+  "../../packages/security/tw/auth/index.ts"() {
     init_jwt();
     init_password();
     init_session();
   }
 });
 
-// packages/security/tw/bot-detection/detector.ts
+// ../../packages/security/tw/bot-detection/detector.ts
 function createBotDetector(config) {
   return new BotDetector(config);
 }
 var BOT_PATTERNS, SUSPICIOUS_PATTERNS, BotDetector;
 var init_detector = __esm({
-  "packages/security/tw/bot-detection/detector.ts"() {
+  "../../packages/security/tw/bot-detection/detector.ts"() {
     BOT_PATTERNS = [
       { pattern: /googlebot/i, name: "Googlebot", type: "search-engine" },
       { pattern: /bingbot/i, name: "Bingbot", type: "search-engine" },
@@ -54261,14 +54667,14 @@ var init_detector = __esm({
   }
 });
 
-// packages/security/tw/bot-detection/index.ts
+// ../../packages/security/tw/bot-detection/index.ts
 var init_bot_detection = __esm({
-  "packages/security/tw/bot-detection/index.ts"() {
+  "../../packages/security/tw/bot-detection/index.ts"() {
     init_detector();
   }
 });
 
-// packages/security/tw/content-security/protector.ts
+// ../../packages/security/tw/content-security/protector.ts
 function sanitizeFilename(filename) {
   const basename4 = filename.replace(/^.*[\\/]/, "");
   let clean = basename4.replace(/\x00/g, "");
@@ -54309,7 +54715,7 @@ function createContentProtector(options) {
 }
 var FILE_SIGNATURES, DANGEROUS_EXTENSIONS, DANGEROUS_MIME_TYPES, ContentSecurityProtector;
 var init_protector = __esm({
-  "packages/security/tw/content-security/protector.ts"() {
+  "../../packages/security/tw/content-security/protector.ts"() {
     FILE_SIGNATURES = [
       // Executables and HTML: without these, content renamed to an image extension
       // had no detected type, the signature check was skipped, and the upload was
@@ -54577,14 +54983,14 @@ var init_protector = __esm({
   }
 });
 
-// packages/security/tw/content-security/index.ts
+// ../../packages/security/tw/content-security/index.ts
 var init_content_security = __esm({
-  "packages/security/tw/content-security/index.ts"() {
+  "../../packages/security/tw/content-security/index.ts"() {
     init_protector();
   }
 });
 
-// packages/security/tw/encryption/hashing.ts
+// ../../packages/security/tw/encryption/hashing.ts
 function bytesToHex(bytes) {
   return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -54605,7 +55011,7 @@ function randomToken2(length) {
 }
 var Hashing;
 var init_hashing2 = __esm({
-  "packages/security/tw/encryption/hashing.ts"() {
+  "../../packages/security/tw/encryption/hashing.ts"() {
     Hashing = class {
       /** Computes a hash of the input string. */
       static async hash(input, algorithm = "SHA-256") {
@@ -54718,13 +55124,13 @@ var init_hashing2 = __esm({
   }
 });
 
-// packages/security/tw/cookies/secure-cookie.ts
+// ../../packages/security/tw/cookies/secure-cookie.ts
 function createCookieManager(config) {
   return new SecureCookieManager(config);
 }
 var SecureCookieManager;
 var init_secure_cookie = __esm({
-  "packages/security/tw/cookies/secure-cookie.ts"() {
+  "../../packages/security/tw/cookies/secure-cookie.ts"() {
     init_hashing2();
     SecureCookieManager = class {
       secret;
@@ -54840,14 +55246,14 @@ var init_secure_cookie = __esm({
   }
 });
 
-// packages/security/tw/cookies/index.ts
+// ../../packages/security/tw/cookies/index.ts
 var init_cookies = __esm({
-  "packages/security/tw/cookies/index.ts"() {
+  "../../packages/security/tw/cookies/index.ts"() {
     init_secure_cookie();
   }
 });
 
-// packages/security/tw/cors/handler.ts
+// ../../packages/security/tw/cors/handler.ts
 function createCORSHandler(config) {
   return new CORSHandler(config);
 }
@@ -54870,7 +55276,7 @@ function strictCORS(allowedOrigins) {
 }
 var DEFAULT_METHODS, DEFAULT_HEADERS, DEFAULT_MAX_AGE, CORSHandler;
 var init_handler = __esm({
-  "packages/security/tw/cors/handler.ts"() {
+  "../../packages/security/tw/cors/handler.ts"() {
     DEFAULT_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
     DEFAULT_HEADERS = [
       "Content-Type",
@@ -55023,14 +55429,14 @@ var init_handler = __esm({
   }
 });
 
-// packages/security/tw/cors/index.ts
+// ../../packages/security/tw/cors/index.ts
 var init_cors = __esm({
-  "packages/security/tw/cors/index.ts"() {
+  "../../packages/security/tw/cors/index.ts"() {
     init_handler();
   }
 });
 
-// packages/security/tw/csp/content-security-policy.ts
+// ../../packages/security/tw/csp/content-security-policy.ts
 function createCSPManager(options) {
   return new CSPManager(options);
 }
@@ -55042,7 +55448,7 @@ function createRateLimiter(options) {
 }
 var DEFAULT_DIRECTIVES, CSPManager, CSRFProtection2, RateLimiter2;
 var init_content_security_policy = __esm({
-  "packages/security/tw/csp/content-security-policy.ts"() {
+  "../../packages/security/tw/csp/content-security-policy.ts"() {
     DEFAULT_DIRECTIVES = {
       "default-src": ["'self'"],
       "script-src": ["'self'"],
@@ -55536,7 +55942,7 @@ var init_content_security_policy = __esm({
   }
 });
 
-// packages/security/tw/csp/nonce-manager.ts
+// ../../packages/security/tw/csp/nonce-manager.ts
 function createNonceManager(options) {
   return new NonceManager(options);
 }
@@ -55553,7 +55959,7 @@ function nonceMiddleware(manager) {
 }
 var NonceManager;
 var init_nonce_manager = __esm({
-  "packages/security/tw/csp/nonce-manager.ts"() {
+  "../../packages/security/tw/csp/nonce-manager.ts"() {
     NonceManager = class {
       nonces = /* @__PURE__ */ new Map();
       nonceLength;
@@ -55716,7 +56122,7 @@ var init_nonce_manager = __esm({
   }
 });
 
-// packages/security/tw/csp/policy-builder.ts
+// ../../packages/security/tw/csp/policy-builder.ts
 function escapeSource(src) {
   const trimmed = src.trim();
   if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
@@ -55808,7 +56214,7 @@ function devCSP() {
 }
 var CSPPolicyBuilder;
 var init_policy_builder = __esm({
-  "packages/security/tw/csp/policy-builder.ts"() {
+  "../../packages/security/tw/csp/policy-builder.ts"() {
     CSPPolicyBuilder = class _CSPPolicyBuilder {
       directives;
       reportOnly;
@@ -55991,13 +56397,13 @@ var init_policy_builder = __esm({
   }
 });
 
-// packages/security/tw/csp/violation-reporter.ts
+// ../../packages/security/tw/csp/violation-reporter.ts
 function createViolationReporter(options) {
   return new CSPViolationReporter(options);
 }
 var CSPViolationReporter;
 var init_violation_reporter = __esm({
-  "packages/security/tw/csp/violation-reporter.ts"() {
+  "../../packages/security/tw/csp/violation-reporter.ts"() {
     CSPViolationReporter = class {
       violations = [];
       maxReports;
@@ -56162,9 +56568,9 @@ var init_violation_reporter = __esm({
   }
 });
 
-// packages/security/tw/csp/index.ts
+// ../../packages/security/tw/csp/index.ts
 var init_csp = __esm({
-  "packages/security/tw/csp/index.ts"() {
+  "../../packages/security/tw/csp/index.ts"() {
     init_content_security_policy();
     init_nonce_manager();
     init_policy_builder();
@@ -56172,13 +56578,13 @@ var init_csp = __esm({
   }
 });
 
-// packages/security/tw/csrf/middleware.ts
+// ../../packages/security/tw/csrf/middleware.ts
 function createCSRFMiddleware(options) {
   return new CSRFMiddleware(options);
 }
 var MUTATING_METHODS, CSRFMiddleware;
 var init_middleware3 = __esm({
-  "packages/security/tw/csrf/middleware.ts"() {
+  "../../packages/security/tw/csrf/middleware.ts"() {
     MUTATING_METHODS = /* @__PURE__ */ new Set(["POST", "PUT", "PATCH", "DELETE"]);
     CSRFMiddleware = class {
       manager;
@@ -56366,7 +56772,7 @@ var init_middleware3 = __esm({
   }
 });
 
-// packages/security/tw/csrf/token-manager.ts
+// ../../packages/security/tw/csrf/token-manager.ts
 async function hmacSign3(secret, data) {
   const encoder2 = new TextEncoder();
   const key2 = await crypto.subtle.importKey(
@@ -56398,7 +56804,7 @@ function createCSRFManager(options) {
 }
 var CSRFTokenManager;
 var init_token_manager = __esm({
-  "packages/security/tw/csrf/token-manager.ts"() {
+  "../../packages/security/tw/csrf/token-manager.ts"() {
     CSRFTokenManager = class {
       secret;
       tokenLength;
@@ -56642,15 +57048,15 @@ var init_token_manager = __esm({
   }
 });
 
-// packages/security/tw/csrf/index.ts
+// ../../packages/security/tw/csrf/index.ts
 var init_csrf = __esm({
-  "packages/security/tw/csrf/index.ts"() {
+  "../../packages/security/tw/csrf/index.ts"() {
     init_middleware3();
     init_token_manager();
   }
 });
 
-// packages/security/tw/encryption/aes.ts
+// ../../packages/security/tw/encryption/aes.ts
 function strToBytes2(str2) {
   return new TextEncoder().encode(str2);
 }
@@ -56670,7 +57076,7 @@ function createAESEncryption(config) {
 }
 var AESEncryption;
 var init_aes = __esm({
-  "packages/security/tw/encryption/aes.ts"() {
+  "../../packages/security/tw/encryption/aes.ts"() {
     AESEncryption = class {
       keyLength;
       ivLength;
@@ -56794,21 +57200,21 @@ var init_aes = __esm({
   }
 });
 
-// packages/security/tw/encryption/index.ts
+// ../../packages/security/tw/encryption/index.ts
 var init_encryption = __esm({
-  "packages/security/tw/encryption/index.ts"() {
+  "../../packages/security/tw/encryption/index.ts"() {
     init_aes();
     init_hashing2();
   }
 });
 
-// packages/security/tw/headers/hsts.ts
+// ../../packages/security/tw/headers/hsts.ts
 function createHSTSManager(config) {
   return new HSTSManager(config);
 }
 var DEFAULT_HSTS, HSTSManager;
 var init_hsts = __esm({
-  "packages/security/tw/headers/hsts.ts"() {
+  "../../packages/security/tw/headers/hsts.ts"() {
     DEFAULT_HSTS = {
       maxAge: 31536e3,
       // 1 year
@@ -56893,7 +57299,7 @@ var init_hsts = __esm({
   }
 });
 
-// packages/security/tw/headers/security-headers.ts
+// ../../packages/security/tw/headers/security-headers.ts
 function buildHSTS(config) {
   const parts = [`max-age=${config.hstsMaxAge}`];
   if (config.hstsIncludeSubdomains) parts.push("includeSubDomains");
@@ -56945,7 +57351,7 @@ function devSecurityHeaders() {
 }
 var BASELINE_CSP, DEFAULTS2, SecurityHeaders2;
 var init_security_headers = __esm({
-  "packages/security/tw/headers/security-headers.ts"() {
+  "../../packages/security/tw/headers/security-headers.ts"() {
     BASELINE_CSP = // 'unsafe-eval' is needed: the client runtime evaluates state expressions and event handlers with new Function (packages/runtime/tw/client/hydration-runtime.js). Apps that precompile can drop it via the csp option.
     "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
     DEFAULTS2 = {
@@ -57064,15 +57470,15 @@ var init_security_headers = __esm({
   }
 });
 
-// packages/security/tw/headers/index.ts
+// ../../packages/security/tw/headers/index.ts
 var init_headers = __esm({
-  "packages/security/tw/headers/index.ts"() {
+  "../../packages/security/tw/headers/index.ts"() {
     init_hsts();
     init_security_headers();
   }
 });
 
-// packages/security/tw/injection/command-detector.ts
+// ../../packages/security/tw/injection/command-detector.ts
 function escapeShellArg(input) {
   return "'" + input.replace(/'/g, "'\\''") + "'";
 }
@@ -57088,7 +57494,7 @@ function createCommandDetector(options) {
 }
 var SHELL_METACHARACTERS, DANGEROUS_COMMANDS, ENV_PATTERNS, CommandInjectionDetector;
 var init_command_detector = __esm({
-  "packages/security/tw/injection/command-detector.ts"() {
+  "../../packages/security/tw/injection/command-detector.ts"() {
     SHELL_METACHARACTERS = [
       { char: ";", name: "Command separator", severity: 9 },
       { char: "|", name: "Pipe", severity: 8 },
@@ -57253,7 +57659,7 @@ var init_command_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/ldap-detector.ts
+// ../../packages/security/tw/injection/ldap-detector.ts
 function escapeLDAP(input) {
   let result = "";
   for (const char of input) {
@@ -57278,7 +57684,7 @@ function createLDAPDetector() {
 }
 var LDAP_PATTERNS, LDAP_SPECIAL_CHARS, LDAPInjectionDetector;
 var init_ldap_detector = __esm({
-  "packages/security/tw/injection/ldap-detector.ts"() {
+  "../../packages/security/tw/injection/ldap-detector.ts"() {
     LDAP_PATTERNS = [
       // LDAP filter manipulation
       { pattern: /\)\(/, name: "Filter closing + opening", severity: 9 },
@@ -57368,7 +57774,7 @@ var init_ldap_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/nosql-detector.ts
+// ../../packages/security/tw/injection/nosql-detector.ts
 function sanitizeValue(value) {
   if (value === null || value === void 0) return value;
   if (typeof value === "string") return value;
@@ -57399,7 +57805,7 @@ function createNoSQLDetector() {
 }
 var MONGO_OPERATORS, NOSQL_PATTERNS, NoSQLInjectionDetector;
 var init_nosql_detector = __esm({
-  "packages/security/tw/injection/nosql-detector.ts"() {
+  "../../packages/security/tw/injection/nosql-detector.ts"() {
     MONGO_OPERATORS = [
       { name: "$gt", severity: 8 },
       { name: "$gte", severity: 8 },
@@ -57554,7 +57960,7 @@ var init_nosql_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/sql-detector.ts
+// ../../packages/security/tw/injection/sql-detector.ts
 function escapeForSQL(input) {
   return input.replace(/'/g, "''").replace(/\\/g, "\\\\").replace(/\x00/g, "\\0").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\x1a/g, "\\Z");
 }
@@ -57570,7 +57976,7 @@ function createSQLDetector(options) {
 }
 var SQL_KEYWORDS, SQL_COMMENTS, INJECTION_PATTERNS, SQLInjectionDetector2;
 var init_sql_detector = __esm({
-  "packages/security/tw/injection/sql-detector.ts"() {
+  "../../packages/security/tw/injection/sql-detector.ts"() {
     SQL_KEYWORDS = [
       "SELECT",
       "INSERT",
@@ -57797,7 +58203,7 @@ var init_sql_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/xpath-detector.ts
+// ../../packages/security/tw/injection/xpath-detector.ts
 function escapeXPathString(input) {
   if (!input.includes("'")) {
     return `'${input}'`;
@@ -57820,7 +58226,7 @@ function createXPathDetector() {
 }
 var XPATH_PATTERNS, XPathInjectionDetector;
 var init_xpath_detector = __esm({
-  "packages/security/tw/injection/xpath-detector.ts"() {
+  "../../packages/security/tw/injection/xpath-detector.ts"() {
     XPATH_PATTERNS = [
       // XPath query manipulation
       { pattern: /'\s*\]/, name: "Quote + bracket", severity: 8 },
@@ -57908,9 +58314,9 @@ var init_xpath_detector = __esm({
   }
 });
 
-// packages/security/tw/injection/index.ts
+// ../../packages/security/tw/injection/index.ts
 var init_injection = __esm({
-  "packages/security/tw/injection/index.ts"() {
+  "../../packages/security/tw/injection/index.ts"() {
     init_command_detector();
     init_ldap_detector();
     init_nosql_detector();
@@ -57919,7 +58325,7 @@ var init_injection = __esm({
   }
 });
 
-// packages/security/tw/path-traversal/preventer.ts
+// ../../packages/security/tw/path-traversal/preventer.ts
 function normalizePath2(path) {
   let normalized = path.replace(/\\/g, "/");
   try {
@@ -57981,7 +58387,7 @@ function createPathPreventer(options) {
 }
 var TRAVERSAL_PATTERNS, DANGEROUS_EXTENSIONS2, SENSITIVE_PATHS, PathTraversalPreventer;
 var init_preventer = __esm({
-  "packages/security/tw/path-traversal/preventer.ts"() {
+  "../../packages/security/tw/path-traversal/preventer.ts"() {
     TRAVERSAL_PATTERNS = [
       // Basic traversal
       { pattern: /\.\.\//, name: "../ traversal", severity: 9 },
@@ -58160,20 +58566,20 @@ var init_preventer = __esm({
   }
 });
 
-// packages/security/tw/path-traversal/index.ts
+// ../../packages/security/tw/path-traversal/index.ts
 var init_path_traversal = __esm({
-  "packages/security/tw/path-traversal/index.ts"() {
+  "../../packages/security/tw/path-traversal/index.ts"() {
     init_preventer();
   }
 });
 
-// packages/security/tw/permissions/acl.ts
+// ../../packages/security/tw/permissions/acl.ts
 function createACL() {
   return new ACLManager();
 }
 var ACLManager;
 var init_acl = __esm({
-  "packages/security/tw/permissions/acl.ts"() {
+  "../../packages/security/tw/permissions/acl.ts"() {
     ACLManager = class {
       entries = [];
       indexByResource = /* @__PURE__ */ new Map();
@@ -58303,7 +58709,7 @@ var init_acl = __esm({
   }
 });
 
-// packages/security/tw/permissions/rbac.ts
+// ../../packages/security/tw/permissions/rbac.ts
 function createRBAC() {
   return new RBACManager();
 }
@@ -58312,7 +58718,7 @@ function perm(resource, action) {
 }
 var RBACManager;
 var init_rbac = __esm({
-  "packages/security/tw/permissions/rbac.ts"() {
+  "../../packages/security/tw/permissions/rbac.ts"() {
     RBACManager = class {
       roles = /* @__PURE__ */ new Map();
       userAssignments = /* @__PURE__ */ new Map();
@@ -58482,21 +58888,21 @@ var init_rbac = __esm({
   }
 });
 
-// packages/security/tw/permissions/index.ts
+// ../../packages/security/tw/permissions/index.ts
 var init_permissions = __esm({
-  "packages/security/tw/permissions/index.ts"() {
+  "../../packages/security/tw/permissions/index.ts"() {
     init_acl();
     init_rbac();
   }
 });
 
-// packages/security/tw/rate-limit/fixed-window.ts
+// ../../packages/security/tw/rate-limit/fixed-window.ts
 function createFixedWindow(options) {
   return new FixedWindowLimiter(options);
 }
 var FixedWindowLimiter;
 var init_fixed_window = __esm({
-  "packages/security/tw/rate-limit/fixed-window.ts"() {
+  "../../packages/security/tw/rate-limit/fixed-window.ts"() {
     FixedWindowLimiter = class {
       counters = /* @__PURE__ */ new Map();
       maxRequests;
@@ -58606,7 +59012,7 @@ var init_fixed_window = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/middleware.ts
+// ../../packages/security/tw/rate-limit/middleware.ts
 function apiKeyKeyExtractor(headerName = "x-api-key") {
   return (req) => req.headers.get(headerName) ?? "anonymous";
 }
@@ -58625,7 +59031,7 @@ function createRateLimitMiddleware(options) {
 }
 var RATE_LIMIT_HEADERS, RateLimitMiddleware, defaultKeyExtractor;
 var init_middleware4 = __esm({
-  "packages/security/tw/rate-limit/middleware.ts"() {
+  "../../packages/security/tw/rate-limit/middleware.ts"() {
     init_tw();
     RATE_LIMIT_HEADERS = {
       limit: "X-RateLimit-Limit",
@@ -58728,13 +59134,13 @@ var init_middleware4 = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/sliding-window.ts
+// ../../packages/security/tw/rate-limit/sliding-window.ts
 function createSlidingWindow(options) {
   return new SlidingWindowLimiter(options);
 }
 var WindowEntry, SlidingWindowLimiter;
 var init_sliding_window = __esm({
-  "packages/security/tw/rate-limit/sliding-window.ts"() {
+  "../../packages/security/tw/rate-limit/sliding-window.ts"() {
     WindowEntry = class {
       timestamps = [];
       maxRequests;
@@ -58897,13 +59303,13 @@ var init_sliding_window = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/token-bucket.ts
+// ../../packages/security/tw/rate-limit/token-bucket.ts
 function createTokenBucket(options) {
   return new TokenBucketLimiter(options);
 }
 var Bucket, TokenBucketLimiter;
 var init_token_bucket = __esm({
-  "packages/security/tw/rate-limit/token-bucket.ts"() {
+  "../../packages/security/tw/rate-limit/token-bucket.ts"() {
     Bucket = class {
       capacity;
       refillRate;
@@ -59052,9 +59458,9 @@ var init_token_bucket = __esm({
   }
 });
 
-// packages/security/tw/rate-limit/index.ts
+// ../../packages/security/tw/rate-limit/index.ts
 var init_rate_limit = __esm({
-  "packages/security/tw/rate-limit/index.ts"() {
+  "../../packages/security/tw/rate-limit/index.ts"() {
     init_fixed_window();
     init_middleware4();
     init_sliding_window();
@@ -59062,13 +59468,13 @@ var init_rate_limit = __esm({
   }
 });
 
-// packages/security/tw/redirect/preventer.ts
+// ../../packages/security/tw/redirect/preventer.ts
 function createRedirectPreventer(config) {
   return new RedirectPreventer(config);
 }
 var DANGEROUS_PATTERNS, RedirectPreventer;
 var init_preventer2 = __esm({
-  "packages/security/tw/redirect/preventer.ts"() {
+  "../../packages/security/tw/redirect/preventer.ts"() {
     DANGEROUS_PATTERNS = [
       { pattern: /javascript:/i, name: "javascript: protocol" },
       { pattern: /data:/i, name: "data: protocol" },
@@ -59239,14 +59645,14 @@ var init_preventer2 = __esm({
   }
 });
 
-// packages/security/tw/redirect/index.ts
+// ../../packages/security/tw/redirect/index.ts
 var init_redirect = __esm({
-  "packages/security/tw/redirect/index.ts"() {
+  "../../packages/security/tw/redirect/index.ts"() {
     init_preventer2();
   }
 });
 
-// packages/security/tw/sanitize/escape.ts
+// ../../packages/security/tw/sanitize/escape.ts
 function escapeHtml(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/\//g, "&#x2F;");
 }
@@ -59280,11 +59686,11 @@ function escapeUrl2(url) {
   return escapeAttribute(url);
 }
 var init_escape2 = __esm({
-  "packages/security/tw/sanitize/escape.ts"() {
+  "../../packages/security/tw/sanitize/escape.ts"() {
   }
 });
 
-// packages/security/tw/sanitize/html-sanitizer.ts
+// ../../packages/security/tw/sanitize/html-sanitizer.ts
 function escapeHtml2(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
@@ -59341,7 +59747,7 @@ function createSanitizer(config) {
 }
 var ALLOWED_TAGS, GLOBAL_ATTRIBUTES3, TAG_ATTRIBUTES, ALLOWED_PROTOCOLS, DANGEROUS_TAGS, URL_ATTRIBUTES, ALLOWED_CSS_PROPS, HTMLSanitizer;
 var init_html_sanitizer = __esm({
-  "packages/security/tw/sanitize/html-sanitizer.ts"() {
+  "../../packages/security/tw/sanitize/html-sanitizer.ts"() {
     ALLOWED_TAGS = /* @__PURE__ */ new Set([
       "a",
       "abbr",
@@ -59724,13 +60130,13 @@ var init_html_sanitizer = __esm({
   }
 });
 
-// packages/security/tw/sanitize/url-sanitizer.ts
+// ../../packages/security/tw/sanitize/url-sanitizer.ts
 function createURLSanitizer(options) {
   return new URLSanitizer(options);
 }
 var SAFE_PROTOCOLS, IMAGE_SAFE_PROTOCOLS, URLSanitizer;
 var init_url_sanitizer = __esm({
-  "packages/security/tw/sanitize/url-sanitizer.ts"() {
+  "../../packages/security/tw/sanitize/url-sanitizer.ts"() {
     SAFE_PROTOCOLS = /* @__PURE__ */ new Set([
       "http:",
       "https:",
@@ -59844,22 +60250,22 @@ var init_url_sanitizer = __esm({
   }
 });
 
-// packages/security/tw/sanitize/index.ts
+// ../../packages/security/tw/sanitize/index.ts
 var init_sanitize = __esm({
-  "packages/security/tw/sanitize/index.ts"() {
+  "../../packages/security/tw/sanitize/index.ts"() {
     init_escape2();
     init_html_sanitizer();
     init_url_sanitizer();
   }
 });
 
-// packages/security/tw/smuggling/preventer.ts
+// ../../packages/security/tw/smuggling/preventer.ts
 function createSmugglingPreventer(config) {
   return new SmugglingPreventer(config);
 }
 var SmugglingPreventer;
 var init_preventer3 = __esm({
-  "packages/security/tw/smuggling/preventer.ts"() {
+  "../../packages/security/tw/smuggling/preventer.ts"() {
     SmugglingPreventer = class {
       rejectAmbiguousCL;
       rejectMultipleCL;
@@ -60002,14 +60408,14 @@ var init_preventer3 = __esm({
   }
 });
 
-// packages/security/tw/smuggling/index.ts
+// ../../packages/security/tw/smuggling/index.ts
 var init_smuggling = __esm({
-  "packages/security/tw/smuggling/index.ts"() {
+  "../../packages/security/tw/smuggling/index.ts"() {
     init_preventer3();
   }
 });
 
-// packages/security/tw/ssrf/protector.ts
+// ../../packages/security/tw/ssrf/protector.ts
 function isAlwaysLocalHostname(hostname) {
   if (ALWAYS_LOCAL_HOSTNAMES.has(hostname)) return true;
   if (hostname.endsWith(".localhost")) return true;
@@ -60051,7 +60457,7 @@ function createSSRFProtector(config) {
 }
 var PRIVATE_RANGES, LOOPBACK_RANGES, LINK_LOCAL_RANGES, CLOUD_METADATA_HOSTS, ALWAYS_LOCAL_HOSTNAMES, SSRFProtector;
 var init_protector2 = __esm({
-  "packages/security/tw/ssrf/protector.ts"() {
+  "../../packages/security/tw/ssrf/protector.ts"() {
     PRIVATE_RANGES = [
       "10.0.0.0/8",
       "172.16.0.0/12",
@@ -60300,14 +60706,14 @@ var init_protector2 = __esm({
   }
 });
 
-// packages/security/tw/ssrf/index.ts
+// ../../packages/security/tw/ssrf/index.ts
 var init_ssrf = __esm({
-  "packages/security/tw/ssrf/index.ts"() {
+  "../../packages/security/tw/ssrf/index.ts"() {
     init_protector2();
   }
 });
 
-// packages/security/tw/timing/protector.ts
+// ../../packages/security/tw/timing/protector.ts
 function constantTimeCompare2(a, b) {
   if (a.length !== b.length) {
     const maxLen = Math.max(a.length, b.length);
@@ -60346,7 +60752,7 @@ function createTimingProtector(config) {
 }
 var TimingProtector;
 var init_protector3 = __esm({
-  "packages/security/tw/timing/protector.ts"() {
+  "../../packages/security/tw/timing/protector.ts"() {
     TimingProtector = class {
       normalizeResponseTime;
       minResponseTime;
@@ -60396,12 +60802,12 @@ var init_protector3 = __esm({
        */
       wrap(fn) {
         const self2 = this;
-        return async (...args) => {
+        return (async (...args) => {
           const start = Date.now();
           const result = await fn(...args);
           await self2.normalize(start);
           return result;
-        };
+        });
       }
       /**
        * Creates a middleware that normalizes response timing.
@@ -60421,20 +60827,20 @@ var init_protector3 = __esm({
   }
 });
 
-// packages/security/tw/timing/index.ts
+// ../../packages/security/tw/timing/index.ts
 var init_timing = __esm({
-  "packages/security/tw/timing/index.ts"() {
+  "../../packages/security/tw/timing/index.ts"() {
     init_protector3();
   }
 });
 
-// packages/security/tw/validation/schema.ts
+// ../../packages/security/tw/validation/schema.ts
 function createValidator(schema, sanitize) {
   return new SchemaValidator(schema, sanitize);
 }
 var SchemaValidator, patterns, validators;
 var init_schema = __esm({
-  "packages/security/tw/validation/schema.ts"() {
+  "../../packages/security/tw/validation/schema.ts"() {
     SchemaValidator = class {
       schema;
       sanitize;
@@ -60668,20 +61074,20 @@ var init_schema = __esm({
   }
 });
 
-// packages/security/tw/validation/index.ts
+// ../../packages/security/tw/validation/index.ts
 var init_validation = __esm({
-  "packages/security/tw/validation/index.ts"() {
+  "../../packages/security/tw/validation/index.ts"() {
     init_schema();
   }
 });
 
-// packages/security/tw/xss/detector.ts
+// ../../packages/security/tw/xss/detector.ts
 var init_detector2 = __esm({
-  "packages/security/tw/xss/detector.ts"() {
+  "../../packages/security/tw/xss/detector.ts"() {
   }
 });
 
-// packages/security/tw/xss/prevention.ts
+// ../../packages/security/tw/xss/prevention.ts
 function validateUrl(url) {
   const trimmed = url.trim();
   if (!trimmed) return "";
@@ -60703,7 +61109,7 @@ function createXSSPrevention(options) {
 }
 var URL_ATTRIBUTES2, SAFE_PROTOCOLS2, XSSPrevention;
 var init_prevention = __esm({
-  "packages/security/tw/xss/prevention.ts"() {
+  "../../packages/security/tw/xss/prevention.ts"() {
     init_escape2();
     URL_ATTRIBUTES2 = /* @__PURE__ */ new Set(["href", "src", "action", "formaction", "data", "poster"]);
     SAFE_PROTOCOLS2 = /* @__PURE__ */ new Set(["http:", "https:", "mailto:", "tel:", "blob:"]);
@@ -60858,15 +61264,15 @@ var init_prevention = __esm({
   }
 });
 
-// packages/security/tw/xss/index.ts
+// ../../packages/security/tw/xss/index.ts
 var init_xss = __esm({
-  "packages/security/tw/xss/index.ts"() {
+  "../../packages/security/tw/xss/index.ts"() {
     init_detector2();
     init_prevention();
   }
 });
 
-// packages/security/tw/index.ts
+// ../../packages/security/tw/index.ts
 var tw_exports3 = {};
 __export(tw_exports3, {
   ACLManager: () => ACLManager,
@@ -60984,7 +61390,7 @@ __export(tw_exports3, {
   validators: () => validators
 });
 var init_tw8 = __esm({
-  "packages/security/tw/index.ts"() {
+  "../../packages/security/tw/index.ts"() {
     init_policy();
     init_xss_detector();
     init_audit();
@@ -61011,7 +61417,7 @@ var init_tw8 = __esm({
   }
 });
 
-// packages/server/tw/ssr/index.ts
+// ../../packages/server/tw/ssr/index.ts
 function escapeHtml3(str2) {
   return str2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -61020,9 +61426,9 @@ function getCachedSSR(pathname) {
   if (mem && mem.expires > Date.now()) {
     return { html: mem.html, etag: mem.etag };
   }
-  const diskPath = (0, import_node_path21.join)(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
-  if ((0, import_node_fs17.existsSync)(diskPath)) {
-    const content = (0, import_node_fs16.readFileSync)(diskPath, "utf-8");
+  const diskPath = (0, import_node_path23.join)(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
+  if ((0, import_node_fs19.existsSync)(diskPath)) {
+    const content = (0, import_node_fs18.readFileSync)(diskPath, "utf-8");
     const etag = (0, import_node_crypto7.createHash)("sha256").update(content).digest("hex").slice(0, 16);
     _ssrCache.set(pathname, { html: content, etag, expires: Date.now() + 6e4 });
     return { html: content, etag };
@@ -61033,9 +61439,9 @@ function setCachedSSR(pathname, html) {
   const etag = (0, import_node_crypto7.createHash)("sha256").update(html).digest("hex").slice(0, 16);
   _ssrCache.set(pathname, { html, etag, expires: Date.now() + 6e4 });
   try {
-    if (!(0, import_node_fs17.existsSync)(_diskCacheDir)) (0, import_node_fs16.mkdirSync)(_diskCacheDir, { recursive: true });
-    const diskPath = (0, import_node_path21.join)(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
-    (0, import_node_fs16.writeFileSync)(diskPath, html);
+    if (!(0, import_node_fs19.existsSync)(_diskCacheDir)) (0, import_node_fs18.mkdirSync)(_diskCacheDir, { recursive: true });
+    const diskPath = (0, import_node_path23.join)(_diskCacheDir, pathname.replace(/[\/]/g, "_") + ".html");
+    (0, import_node_fs18.writeFileSync)(diskPath, html);
   } catch {
   }
   return etag;
@@ -61062,15 +61468,15 @@ function generatePreloadHints(assets) {
   }
   return hints.join("\n");
 }
-var import_node_fs16, import_node_crypto7, import_node_path21, import_node_fs17, SSRRenderer, _ssrCache, _diskCacheDir;
+var import_node_fs18, import_node_crypto7, import_node_path23, import_node_fs19, SSRRenderer, _ssrCache, _diskCacheDir;
 var init_ssr = __esm({
-  "packages/server/tw/ssr/index.ts"() {
-    import_node_fs16 = require("node:fs");
+  "../../packages/server/tw/ssr/index.ts"() {
+    import_node_fs18 = require("node:fs");
     init_fs_compat();
     init_tw();
     import_node_crypto7 = require("node:crypto");
-    import_node_path21 = require("node:path");
-    import_node_fs17 = require("node:fs");
+    import_node_path23 = require("node:path");
+    import_node_fs19 = require("node:fs");
     SSRRenderer = class {
       pagesDir;
       cacheDir;
@@ -61142,9 +61548,9 @@ var init_ssr = __esm({
           }
         }
         const filePath = this.resolveRoute(pathname);
-        if (!filePath || !(0, import_node_fs16.existsSync)(filePath)) return null;
+        if (!filePath || !(0, import_node_fs18.existsSync)(filePath)) return null;
         try {
-          const source = (0, import_node_fs16.readFileSync)(filePath, "utf-8");
+          const source = (0, import_node_fs18.readFileSync)(filePath, "utf-8");
           return {
             html: `<html><body>SSR sync not available</body></html>`,
             css: "",
@@ -61178,52 +61584,52 @@ var init_ssr = __esm({
         const segments = pathname.split("/").filter(Boolean);
         let currentDir = this.pagesDir;
         if (segments.length === 0) {
-          const pagePath = (0, import_node_path21.join)(this.pagesDir, "page.tw");
-          if ((0, import_node_fs16.existsSync)(pagePath)) return pagePath;
-          const indexPath = (0, import_node_path21.join)(this.pagesDir, "index.tw");
-          if ((0, import_node_fs16.existsSync)(indexPath)) return indexPath;
+          const pagePath = (0, import_node_path23.join)(this.pagesDir, "page.tw");
+          if ((0, import_node_fs18.existsSync)(pagePath)) return pagePath;
+          const indexPath = (0, import_node_path23.join)(this.pagesDir, "index.tw");
+          if ((0, import_node_fs18.existsSync)(indexPath)) return indexPath;
           return null;
         }
         for (let i = 0; i < segments.length; i++) {
           const seg = segments[i];
           const isLast = i === segments.length - 1;
-          const entries = (0, import_node_fs16.existsSync)(currentDir) ? require("node:fs").readdirSync(currentDir) : [];
+          const entries = (0, import_node_fs18.existsSync)(currentDir) ? require("node:fs").readdirSync(currentDir) : [];
           if (isLast) {
-            const exactPath = (0, import_node_path21.join)(currentDir, seg + ".tw");
-            if ((0, import_node_fs16.existsSync)(exactPath)) return exactPath;
-            const dirPage = (0, import_node_path21.join)(currentDir, seg, "page.tw");
-            if ((0, import_node_fs16.existsSync)(dirPage)) return dirPage;
+            const exactPath = (0, import_node_path23.join)(currentDir, seg + ".tw");
+            if ((0, import_node_fs18.existsSync)(exactPath)) return exactPath;
+            const dirPage = (0, import_node_path23.join)(currentDir, seg, "page.tw");
+            if ((0, import_node_fs18.existsSync)(dirPage)) return dirPage;
             const paramFile = entries.find((e) => e.match(/^\[([^\]]+)\]\.tw$/));
-            if (paramFile) return (0, import_node_path21.join)(currentDir, paramFile);
+            if (paramFile) return (0, import_node_path23.join)(currentDir, paramFile);
             const paramDir = entries.find((e) => e.match(/^\[([^\]]+)\]$/));
             if (paramDir) {
-              const p = (0, import_node_path21.join)(currentDir, paramDir, "page.tw");
-              if ((0, import_node_fs16.existsSync)(p)) return p;
-              const pIdx = (0, import_node_path21.join)(currentDir, paramDir, "index.tw");
-              if ((0, import_node_fs16.existsSync)(pIdx)) return pIdx;
+              const p = (0, import_node_path23.join)(currentDir, paramDir, "page.tw");
+              if ((0, import_node_fs18.existsSync)(p)) return p;
+              const pIdx = (0, import_node_path23.join)(currentDir, paramDir, "index.tw");
+              if ((0, import_node_fs18.existsSync)(pIdx)) return pIdx;
             }
-            const idx = (0, import_node_path21.join)(currentDir, seg, "index.tw");
-            if ((0, import_node_fs16.existsSync)(idx)) return idx;
+            const idx = (0, import_node_path23.join)(currentDir, seg, "index.tw");
+            if ((0, import_node_fs18.existsSync)(idx)) return idx;
             return null;
           }
-          const dirPath = (0, import_node_path21.join)(currentDir, seg);
-          if ((0, import_node_fs16.existsSync)(dirPath) && require("node:fs").statSync(dirPath).isDirectory()) {
+          const dirPath = (0, import_node_path23.join)(currentDir, seg);
+          if ((0, import_node_fs18.existsSync)(dirPath) && require("node:fs").statSync(dirPath).isDirectory()) {
             currentDir = dirPath;
           } else {
             const paramDir = entries.find((e) => e.match(/^\[([^\]]+)\]$/));
             if (!paramDir) return null;
-            currentDir = (0, import_node_path21.join)(currentDir, paramDir);
+            currentDir = (0, import_node_path23.join)(currentDir, paramDir);
           }
         }
         return null;
       }
     };
     _ssrCache = /* @__PURE__ */ new Map();
-    _diskCacheDir = (0, import_node_path21.join)(process.cwd(), ".tw", "ssr-cache");
+    _diskCacheDir = (0, import_node_path23.join)(process.cwd(), ".tw", "ssr-cache");
   }
 });
 
-// packages/server/tw/edge.ts
+// ../../packages/server/tw/edge.ts
 function createEdgeHandler(config) {
   const cache2 = /* @__PURE__ */ new Map();
   return async function handle(request) {
@@ -61321,11 +61727,11 @@ function createDenoHandler(config) {
   };
 }
 var init_edge = __esm({
-  "packages/server/tw/edge.ts"() {
+  "../../packages/server/tw/edge.ts"() {
   }
 });
 
-// packages/server/tw/font.ts
+// ../../packages/server/tw/font.ts
 function optimizeFont(config) {
   const display = config.display ?? "swap";
   const fallback = config.fallback ?? ["system-ui", "sans-serif"];
@@ -61412,11 +61818,11 @@ function getFallbackMetrics(family) {
   return metrics[family.toLowerCase()] ?? { ascent: 1854, descent: -434, lineGap: 0, unitsPerEm: 2048, capHeight: 1491, xHeight: 1092 };
 }
 var init_font = __esm({
-  "packages/server/tw/font.ts"() {
+  "../../packages/server/tw/font.ts"() {
   }
 });
 
-// packages/server/tw/image.ts
+// ../../packages/server/tw/image.ts
 function optimizeImage(src, options, config = DEFAULT_IMAGE_CONFIG2) {
   const width = options.width ?? 0;
   const height = options.height ?? 0;
@@ -61472,7 +61878,7 @@ function imgTag(opt, alt = "") {
 }
 var DEFAULT_IMAGE_CONFIG2;
 var init_image = __esm({
-  "packages/server/tw/image.ts"() {
+  "../../packages/server/tw/image.ts"() {
     DEFAULT_IMAGE_CONFIG2 = {
       sourceDir: "./public",
       outputDir: "./.tw/img",
@@ -61486,7 +61892,7 @@ var init_image = __esm({
   }
 });
 
-// packages/server/tw/security-headers.ts
+// ../../packages/server/tw/security-headers.ts
 function generateNonce2(length = 32) {
   const bytes = new Uint8Array(length);
   if (typeof crypto !== "undefined" && crypto.getRandomValues) {
@@ -61612,7 +62018,7 @@ function createProdCSP() {
 }
 var import_node_crypto8, DEFAULT_CSP, DEFAULT_OPTIONS5, nonceCounter;
 var init_security_headers2 = __esm({
-  "packages/server/tw/security-headers.ts"() {
+  "../../packages/server/tw/security-headers.ts"() {
     import_node_crypto8 = require("node:crypto");
     DEFAULT_CSP = {
       "default-src": ["'self'"],
@@ -61650,7 +62056,7 @@ var init_security_headers2 = __esm({
   }
 });
 
-// packages/server/tw/i18n-runtime.ts
+// ../../packages/server/tw/i18n-runtime.ts
 function interpolate6(value, vars) {
   if (!vars) return value;
   let out = value;
@@ -61742,11 +62148,11 @@ function createI18n(config) {
   return instance;
 }
 var init_i18n_runtime = __esm({
-  "packages/server/tw/i18n-runtime.ts"() {
+  "../../packages/server/tw/i18n-runtime.ts"() {
   }
 });
 
-// packages/server/tw/plugin-host.ts
+// ../../packages/server/tw/plugin-host.ts
 function createPluginHost(opts = {}) {
   const dev = opts.dev ?? false;
   const log = opts.log ?? ((m) => console.log(m));
@@ -61813,14 +62219,15 @@ function createPluginHost(opts = {}) {
       initialised = false;
     }
   };
+  void initialised;
   return host;
 }
 var init_plugin_host = __esm({
-  "packages/server/tw/plugin-host.ts"() {
+  "../../packages/server/tw/plugin-host.ts"() {
   }
 });
 
-// packages/server/tw/db-runtime.ts
+// ../../packages/server/tw/db-runtime.ts
 async function createSqlAdapter(opts = {}) {
   let db = null;
   try {
@@ -61997,11 +62404,11 @@ async function createDb(config = {}) {
   return { adapter, sql, store: sql, close: () => sql.close() };
 }
 var init_db_runtime = __esm({
-  "packages/server/tw/db-runtime.ts"() {
+  "../../packages/server/tw/db-runtime.ts"() {
   }
 });
 
-// packages/server/tw/image-loader.ts
+// ../../packages/server/tw/image-loader.ts
 function isAllowedSource(src, allowHosts = []) {
   if (!/^https?:\/\//i.test(src)) return true;
   let host;
@@ -62084,11 +62491,11 @@ function createImageLoader(config = {}) {
   };
 }
 var init_image_loader = __esm({
-  "packages/server/tw/image-loader.ts"() {
+  "../../packages/server/tw/image-loader.ts"() {
   }
 });
 
-// packages/server/tw/edge-runtime.ts
+// ../../packages/server/tw/edge-runtime.ts
 var edge_runtime_exports = {};
 __export(edge_runtime_exports, {
   EDGE_BLOCKED_GLOBALS: () => EDGE_BLOCKED_GLOBALS,
@@ -62196,7 +62603,7 @@ function createEdgeAdapter(handler, limits = {}) {
 }
 var EDGE_BLOCKED_GLOBALS, chain;
 var init_edge_runtime = __esm({
-  "packages/server/tw/edge-runtime.ts"() {
+  "../../packages/server/tw/edge-runtime.ts"() {
     EDGE_BLOCKED_GLOBALS = [
       "process",
       "require",
@@ -62212,7 +62619,7 @@ var init_edge_runtime = __esm({
   }
 });
 
-// packages/server/tw/data-runtime.ts
+// ../../packages/server/tw/data-runtime.ts
 function tokenize3(src) {
   const out = [];
   const re = /([A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|"[^"]*"|\$[A-Za-z_][A-Za-z0-9_]*|[{}\[\]():,!])/g;
@@ -62380,11 +62787,11 @@ function createTrpcRouter(procedures) {
   };
 }
 var init_data_runtime = __esm({
-  "packages/server/tw/data-runtime.ts"() {
+  "../../packages/server/tw/data-runtime.ts"() {
   }
 });
 
-// packages/server/tw/auth-runtime.ts
+// ../../packages/server/tw/auth-runtime.ts
 function readCookie2(request, name) {
   const header = request?.headers?.get?.("cookie") ?? request?.headers?.cookie ?? "";
   for (const part of String(header).split(";")) {
@@ -62502,13 +62909,13 @@ function createAuth(config = {}) {
   };
 }
 var init_auth_runtime = __esm({
-  "packages/server/tw/auth-runtime.ts"() {
+  "../../packages/server/tw/auth-runtime.ts"() {
   }
 });
 
-// packages/server/tw/index.ts
-var tw_exports4 = {};
-__export(tw_exports4, {
+// ../../packages/server/tw/index.ts
+var index_exports = {};
+__export(index_exports, {
   BodyParser: () => BodyParser,
   CookieJar: () => CookieJar,
   DEFAULT_I18N_CONFIG: () => DEFAULT_I18N_CONFIG,
@@ -62690,6 +63097,7 @@ __export(tw_exports4, {
   scanRouteTree: () => scanRouteTree,
   scanRoutes: () => scanRouteTree,
   securityHeadersMiddleware: () => securityHeadersMiddleware2,
+  serveScheme: () => serveScheme,
   sessionMiddleware: () => sessionMiddleware,
   setCachedSSR: () => setCachedSSR,
   setDraftSecret: () => setDraftSecret,
@@ -62760,17 +63168,20 @@ function applyRewrites(rewrites, pathname) {
   }
   return null;
 }
-var import_node_path22, import_node_fs18, TWServer;
-var init_tw9 = __esm({
-  "packages/server/tw/index.ts"() {
+function serveScheme(ssl) {
+  return ssl?.cert && ssl?.key ? "https" : "http";
+}
+var import_node_path24, import_node_fs20, TWServer;
+var init_index = __esm({
+  "../../packages/server/tw/index.ts"() {
     init_tw();
     init_tw2();
     init_i18n();
     init_websocket_manager();
     init_routing2();
     init_error_paths();
-    import_node_path22 = require("node:path");
-    import_node_fs18 = require("node:fs");
+    import_node_path24 = require("node:path");
+    import_node_fs20 = require("node:fs");
     init_twm_rules();
     init_router();
     init_middleware2();
@@ -63013,12 +63424,12 @@ var init_tw9 = __esm({
           } catch {
           }
         }
-        const staticDir = this.options.staticDir ?? (0, import_node_path22.join)(options.rootDir, ".tw");
-        if ((0, import_node_fs18.existsSync)(staticDir)) {
+        const staticDir = this.options.staticDir ?? (0, import_node_path24.join)(options.rootDir, ".tw");
+        if ((0, import_node_fs20.existsSync)(staticDir)) {
           try {
-            const manifestPath = (0, import_node_path22.join)(staticDir, "routes.json");
-            if ((0, import_node_fs18.existsSync)(manifestPath)) {
-              const manifest = JSON.parse((0, import_node_fs18.readFileSync)(manifestPath, "utf-8"));
+            const manifestPath = (0, import_node_path24.join)(staticDir, "routes.json");
+            if ((0, import_node_fs20.existsSync)(manifestPath)) {
+              const manifest = JSON.parse((0, import_node_fs20.readFileSync)(manifestPath, "utf-8"));
               for (const [route, secs] of Object.entries(manifest)) {
                 this.isrRoutes.set(route, secs);
               }
@@ -63035,8 +63446,8 @@ var init_tw9 = __esm({
             spa: false
           });
         }
-        const homeDir = this.options.pagesDir ?? (0, import_node_path22.join)(options.rootDir, "home");
-        if ((0, import_node_fs18.existsSync)(homeDir)) {
+        const homeDir = this.options.pagesDir ?? (0, import_node_path24.join)(options.rootDir, "home");
+        if ((0, import_node_fs20.existsSync)(homeDir)) {
           this.ssr = new SSRRenderer({ pagesDir: homeDir, enableCache: true, cacheTTL: 6e4 });
         }
       }
@@ -63075,19 +63486,19 @@ var init_tw9 = __esm({
       }
       // Load routes from home directory
       loadRoutes(pagesDir) {
-        const dir = pagesDir ?? (0, import_node_path22.join)(this.options.rootDir, "home");
+        const dir = pagesDir ?? (0, import_node_path24.join)(this.options.rootDir, "home");
         this.router.loadFromDir(dir);
         return this;
       }
       // Load root-level middleware.twm file
       middlewarePath = null;
       loadMiddleware() {
-        const middlewarePath = (0, import_node_path22.join)(this.options.rootDir, "middleware.twm");
-        if ((0, import_node_fs18.existsSync)(middlewarePath)) {
+        const middlewarePath = (0, import_node_path24.join)(this.options.rootDir, "middleware.twm");
+        if ((0, import_node_fs20.existsSync)(middlewarePath)) {
           this.middlewarePath = middlewarePath;
           console.log("  Middleware: middleware.twm loaded");
           try {
-            const src = (0, import_node_fs18.readFileSync)(middlewarePath, "utf-8");
+            const src = (0, import_node_fs20.readFileSync)(middlewarePath, "utf-8");
             const rules = parseRules(src, "middleware.twm");
             for (const r of rules) {
               const conds = [];
@@ -63152,7 +63563,13 @@ var init_tw9 = __esm({
                 open: (ws) => {
                   try {
                     const u = new URL(ws.data?.url ?? "http://localhost/_tw/ws");
-                    ws.data.signalClient = attachSignalSocket(ws, u);
+                    const wsCfg = this.options.config?.signalStream;
+                    ws.data.signalClient = attachSignalSocket(
+                      ws,
+                      u,
+                      this.options.staticDir ?? (0, import_node_path24.join)(this.options.rootDir, ".tw"),
+                      typeof wsCfg?.guard === "function" ? wsCfg.guard : void 0
+                    );
                   } catch {
                   }
                 },
@@ -63197,6 +63614,13 @@ var init_tw9 = __esm({
 `);
           throw lastErr ?? new Error("could not start server");
         }
+        if (bound?.ready) {
+          try {
+            await bound.ready;
+          } catch {
+            process.exit(1);
+          }
+        }
         this.server = bound;
         this.options.port = port;
         this.isRunning = true;
@@ -63212,7 +63636,7 @@ var init_tw9 = __esm({
         } catch {
         }
         console.log(`
-  TW Server running at ${tlsOpt ? "https" : "http"}://${host}:${port}
+  TW Server running at ${serveScheme(this.options.ssl)}://${host}:${port}
 `);
         try {
           await this.pluginManager?.runHook?.("server:start", { host, port, rootDir: this.options.rootDir });
@@ -63539,7 +63963,11 @@ var init_tw9 = __esm({
        */
       handleSignalStream(request, url) {
         const cfg = this.options.config?.signalStream;
-        return createSignalStream(request, url, cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : void 0);
+        return createSignalStream(request, url, {
+          ...cfg ? { maxClients: cfg.maxClients, maxHistory: cfg.maxHistory } : {},
+          staticDir: this.options.staticDir ?? (0, import_node_path24.join)(this.options.rootDir, ".tw"),
+          ...typeof cfg?.guard === "function" ? { guard: cfg.guard } : {}
+        });
       }
       async handleClientSignalWrite(request) {
         const cfg = this.options.config?.signalStream;
@@ -63577,8 +64005,8 @@ var init_tw9 = __esm({
         if (!boundaryId || !/^[A-Za-z0-9_-]+$/.test(boundaryId)) {
           return new Response("Bad Request", { status: 400 });
         }
-        const homeDir = (0, import_node_path22.join)(this.options.rootDir, "home");
-        if (!(0, import_node_fs18.existsSync)(homeDir)) return new Response("Not Found", { status: 404 });
+        const homeDir = (0, import_node_path24.join)(this.options.rootDir, "home");
+        if (!(0, import_node_fs20.existsSync)(homeDir)) return new Response("Not Found", { status: 404 });
         try {
           const { createRenderPipeline: createRenderPipeline2 } = await Promise.resolve().then(() => (init_routing2(), routing_exports));
           if (!this.renderPipeline) {
@@ -63702,7 +64130,11 @@ var init_tw9 = __esm({
           return this.handleSignalStream(request, url);
         }
         if (pathname === "/_tw/poll") {
-          return createSignalLongPoll(request, url);
+          const lpCfg = this.options.config?.signalStream;
+          return createSignalLongPoll(request, url, {
+            staticDir: this.options.staticDir ?? (0, import_node_path24.join)(this.options.rootDir, ".tw"),
+            ...typeof lpCfg?.guard === "function" ? { guard: lpCfg.guard } : {}
+          });
         }
         if (pathname === "/_tw/signal" && method === "POST") {
           return this.handleClientSignalWrite(request);
@@ -63726,8 +64158,8 @@ var init_tw9 = __esm({
         if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/api.")) {
           try {
             const { createRenderPipeline: createRenderPipeline2 } = await Promise.resolve().then(() => (init_routing2(), routing_exports));
-            const homeDir = (0, import_node_path22.join)(this.options.rootDir, "home");
-            if ((0, import_node_fs18.existsSync)(homeDir)) {
+            const homeDir = (0, import_node_path24.join)(this.options.rootDir, "home");
+            if ((0, import_node_fs20.existsSync)(homeDir)) {
               const pipeline = createRenderPipeline2({
                 rootDir: this.options.rootDir,
                 homeDir,
@@ -63786,8 +64218,8 @@ ${err2.stack ?? ""}`));
           if (!ext || !["js", "css", "png", "jpg", "jpeg", "gif", "svg", "woff", "woff2", "ttf", "ico", "webp", "avif", "mp4", "webm"].includes(ext)) {
             try {
               const { createRenderPipeline: createRenderPipeline2, setActivePipeline: setActivePipeline2 } = await Promise.resolve().then(() => (init_routing2(), routing_exports));
-              const homeDir = (0, import_node_path22.join)(this.options.rootDir, "home");
-              if ((0, import_node_fs18.existsSync)(homeDir)) {
+              const homeDir = (0, import_node_path24.join)(this.options.rootDir, "home");
+              if ((0, import_node_fs20.existsSync)(homeDir)) {
                 if (!this.renderPipeline) {
                   this.renderPipeline = createRenderPipeline2({
                     rootDir: this.options.rootDir,
@@ -63905,7 +64337,7 @@ ${err2.stack ?? ""}`));
   }
 });
 
-// packages/runtime/tw/dependency-graph.ts
+// ../../packages/runtime/tw/dependency-graph.ts
 function flushPendingSubs() {
   if (isFlushing || !pendingSubs) return;
   isFlushing = true;
@@ -63954,7 +64386,7 @@ function batch(fn) {
 }
 function signal(value, equals) {
   const impl = new SignalImpl(value, equals);
-  const getter = () => impl.get();
+  const getter = (() => impl.get());
   getter.set = (v) => impl.set(v);
   getter.update = (fn) => impl.update(fn);
   getter.peek = () => impl.peek();
@@ -63962,7 +64394,7 @@ function signal(value, equals) {
 }
 function computed(fn, equals) {
   const impl = new ComputedImpl(fn, equals);
-  const getter = () => impl.get();
+  const getter = (() => impl.get());
   getter.set = (v) => impl.set(v);
   getter.update = (fn2) => impl.update(fn2);
   getter.peek = () => impl.peek();
@@ -64125,7 +64557,7 @@ function createScope3() {
 }
 var currentEffect, batchDepth, batchedEffects, pendingSubs, isFlushing, SignalImpl, ComputedImpl, watchEffect, currentCleanup, ReactiveScope;
 var init_dependency_graph = __esm({
-  "packages/runtime/tw/dependency-graph.ts"() {
+  "../../packages/runtime/tw/dependency-graph.ts"() {
     currentEffect = null;
     batchDepth = 0;
     batchedEffects = /* @__PURE__ */ new Set();
@@ -64273,7 +64705,7 @@ var init_dependency_graph = __esm({
   }
 });
 
-// packages/runtime/tw/animation-frame.ts
+// ../../packages/runtime/tw/animation-frame.ts
 function getAnimationLoop() {
   if (!globalAnimLoop) globalAnimLoop = new AnimationLoop();
   return globalAnimLoop;
@@ -64349,7 +64781,7 @@ function animateProperty(obj2, property, from, to, duration, options) {
 }
 var easings, AnimationLoop, globalAnimLoop;
 var init_animation_frame = __esm({
-  "packages/runtime/tw/animation-frame.ts"() {
+  "../../packages/runtime/tw/animation-frame.ts"() {
     easings = {
       linear: (t3) => t3,
       easeInQuad: (t3) => t3 * t3,
@@ -64578,7 +65010,7 @@ var init_animation_frame = __esm({
   }
 });
 
-// packages/runtime/tw/async-components.ts
+// ../../packages/runtime/tw/async-components.ts
 function defineAsyncComponent(options) {
   const loader = new AsyncComponentLoader(options);
   const factory = () => {
@@ -64613,7 +65045,7 @@ async function withSuspense(fallback, fn) {
 }
 var AsyncComponentLoader, asyncLoaders, SuspenseManager, globalSuspenseManager;
 var init_async_components = __esm({
-  "packages/runtime/tw/async-components.ts"() {
+  "../../packages/runtime/tw/async-components.ts"() {
     AsyncComponentLoader = class {
       _timeoutTimer = null;
       options;
@@ -64737,6 +65169,7 @@ var init_async_components = __esm({
         });
         this.boundaries.push(boundary);
         this.currentBoundary = boundary;
+        void promise;
         return boundary;
       }
       /**
@@ -64789,7 +65222,7 @@ var init_async_components = __esm({
   }
 });
 
-// packages/runtime/tw/cache-manager.ts
+// ../../packages/runtime/tw/cache-manager.ts
 function getCacheManager() {
   if (!globalCacheManager) globalCacheManager = new CacheManager();
   return globalCacheManager;
@@ -64814,7 +65247,7 @@ function cacheStats() {
 }
 var MemoryCache2, PersistentCache, CacheManager, globalCacheManager;
 var init_cache_manager = __esm({
-  "packages/runtime/tw/cache-manager.ts"() {
+  "../../packages/runtime/tw/cache-manager.ts"() {
     MemoryCache2 = class {
       cache = /* @__PURE__ */ new Map();
       maxSize;
@@ -65087,7 +65520,7 @@ var init_cache_manager = __esm({
   }
 });
 
-// packages/runtime/tw/clipboard-utils.ts
+// ../../packages/runtime/tw/clipboard-utils.ts
 function getClipboardManager() {
   if (!globalClipboard) globalClipboard = new ClipboardManager();
   return globalClipboard;
@@ -65109,7 +65542,7 @@ async function pasteFromClipboard() {
 }
 var ClipboardManager, globalClipboard;
 var init_clipboard_utils = __esm({
-  "packages/runtime/tw/clipboard-utils.ts"() {
+  "../../packages/runtime/tw/clipboard-utils.ts"() {
     ClipboardManager = class {
       isSupported = false;
       constructor() {
@@ -65268,7 +65701,7 @@ var init_clipboard_utils = __esm({
   }
 });
 
-// packages/runtime/tw/performance/metrics.ts
+// ../../packages/runtime/tw/performance/metrics.ts
 function getRating(value, thresholds) {
   if (value <= thresholds.good) return "good";
   if (value <= thresholds.poor) return "needs-improvement";
@@ -65416,7 +65849,7 @@ function observeAllVitals(callback) {
 }
 var LCP_THRESHOLDS, FID_THRESHOLDS, CLS_THRESHOLDS, INP_THRESHOLDS, TTFB_THRESHOLDS, FCP_THRESHOLDS, clsValue, sessionValue, sessionEntries;
 var init_metrics = __esm({
-  "packages/runtime/tw/performance/metrics.ts"() {
+  "../../packages/runtime/tw/performance/metrics.ts"() {
     LCP_THRESHOLDS = { good: 2500, poor: 4e3 };
     FID_THRESHOLDS = { good: 100, poor: 300 };
     CLS_THRESHOLDS = { good: 0.1, poor: 0.25 };
@@ -65429,7 +65862,7 @@ var init_metrics = __esm({
   }
 });
 
-// packages/runtime/tw/hooks.ts
+// ../../packages/runtime/tw/hooks.ts
 function stateFor(instance) {
   let st = states.get(instance);
   if (!st) {
@@ -65549,13 +65982,13 @@ function sameDeps(a, b) {
 }
 var states, current;
 var init_hooks = __esm({
-  "packages/runtime/tw/hooks.ts"() {
+  "../../packages/runtime/tw/hooks.ts"() {
     states = /* @__PURE__ */ new WeakMap();
     current = null;
   }
 });
 
-// packages/runtime/tw/ssr-streaming.ts
+// ../../packages/runtime/tw/ssr-streaming.ts
 function toUint8(chunk) {
   return encoder.encode(chunk);
 }
@@ -65723,6 +66156,7 @@ function renderToReadableStream(node, options = {}) {
       }
     },
     cancel(reason) {
+      void reason;
     }
   });
 }
@@ -65732,14 +66166,14 @@ async function renderStreamToString(node, options = {}) {
 }
 var encoder;
 var init_ssr_streaming = __esm({
-  "packages/runtime/tw/ssr-streaming.ts"() {
+  "../../packages/runtime/tw/ssr-streaming.ts"() {
     init_render();
     init_render();
     encoder = new TextEncoder();
   }
 });
 
-// packages/runtime/tw/vdom.ts
+// ../../packages/runtime/tw/vdom.ts
 function nextId() {
   return ++_vnodeId;
 }
@@ -65926,13 +66360,13 @@ function markVNode(vnode) {
 }
 var _vnodeId, VNODE_SYMBOL;
 var init_vdom2 = __esm({
-  "packages/runtime/tw/vdom.ts"() {
+  "../../packages/runtime/tw/vdom.ts"() {
     _vnodeId = 0;
-    VNODE_SYMBOL = Symbol("vnode");
+    VNODE_SYMBOL = /* @__PURE__ */ Symbol("vnode");
   }
 });
 
-// packages/runtime/tw/render.ts
+// ../../packages/runtime/tw/render.ts
 function escapeHtml4(value) {
   const str2 = value == null ? "" : String(value);
   return str2.replace(/[&<>"'`]/g, (ch) => ATTR_ESCAPE_MAP[ch] ?? ch);
@@ -66075,7 +66509,7 @@ function renderToStreamAsync(node) {
 }
 var VOID_ELEMENTS, TEXT_ESCAPE_MAP, ATTR_ESCAPE_MAP, UNITLESS, INTERNAL_PROP_RE;
 var init_render = __esm({
-  "packages/runtime/tw/render.ts"() {
+  "../../packages/runtime/tw/render.ts"() {
     init_ssr_streaming();
     init_vdom2();
     init_ssr_streaming();
@@ -66128,7 +66562,7 @@ var init_render = __esm({
   }
 });
 
-// packages/runtime/tw/component.ts
+// ../../packages/runtime/tw/component.ts
 function defineComponent(options) {
   const factory = (props) => {
     class OptionsComponent extends TWComponent {
@@ -66296,7 +66730,7 @@ function shallowEqual(a, b) {
   return true;
 }
 function memo(component, compare2 = shallowEqual) {
-  const memoized = (props) => {
+  const memoized = ((props) => {
     if (memoized._lastProps !== void 0 && memoized._lastResult !== void 0 && compare2(memoized._lastProps, props)) {
       return memoized._lastResult;
     }
@@ -66304,7 +66738,7 @@ function memo(component, compare2 = shallowEqual) {
     memoized._lastProps = props;
     memoized._lastResult = result;
     return result;
-  };
+  });
   memoized._wrapped = component;
   memoized._compare = compare2;
   return memoized;
@@ -66333,7 +66767,7 @@ function h2(tag2, props, ...children) {
 }
 var TWComponent, scopeStack, ErrorBoundary, Suspense, Fragment;
 var init_component = __esm({
-  "packages/runtime/tw/component.ts"() {
+  "../../packages/runtime/tw/component.ts"() {
     init_hooks();
     init_render();
     TWComponent = class {
@@ -66438,7 +66872,7 @@ var init_component = __esm({
   }
 });
 
-// packages/runtime/tw/context.ts
+// ../../packages/runtime/tw/context.ts
 function useContext(context) {
   for (let i = contextStack.length - 1; i >= 0; i--) {
     const layer = contextStack[i];
@@ -66508,14 +66942,14 @@ function clearAllContexts() {
 }
 var contextRegistry, contextStack;
 var init_context = __esm({
-  "packages/runtime/tw/context.ts"() {
+  "../../packages/runtime/tw/context.ts"() {
     init_dependency_graph();
     contextRegistry = /* @__PURE__ */ new Map();
     contextStack = [];
   }
 });
 
-// packages/runtime/tw/debug-utils.ts
+// ../../packages/runtime/tw/debug-utils.ts
 function getDebugger() {
   if (!globalDebugger) globalDebugger = new Debugger();
   return globalDebugger;
@@ -66552,7 +66986,7 @@ function inspectObject(obj2, depth) {
 }
 var LEVEL_PRIORITY, COLORS, RESET, Debugger, TaggedLogger, globalDebugger;
 var init_debug_utils = __esm({
-  "packages/runtime/tw/debug-utils.ts"() {
+  "../../packages/runtime/tw/debug-utils.ts"() {
     LEVEL_PRIORITY = {
       trace: 0,
       debug: 1,
@@ -66940,7 +67374,7 @@ var init_debug_utils = __esm({
   }
 });
 
-// packages/runtime/tw/devtools.ts
+// ../../packages/runtime/tw/devtools.ts
 function getDevTools() {
   if (!globalDevTools) globalDevTools = new TWDevTools();
   return globalDevTools;
@@ -66956,7 +67390,7 @@ function isDevToolsEnabled() {
 }
 var TWDevTools, globalDevTools;
 var init_devtools = __esm({
-  "packages/runtime/tw/devtools.ts"() {
+  "../../packages/runtime/tw/devtools.ts"() {
     TWDevTools = class {
       enabled = false;
       componentTree = /* @__PURE__ */ new Map();
@@ -67086,7 +67520,7 @@ var init_devtools = __esm({
   }
 });
 
-// packages/runtime/tw/diff.ts
+// ../../packages/runtime/tw/diff.ts
 function diffTextNode(oldNode, newText) {
   if (oldNode.text === newText) return null;
   return { kind: "text", text: newText };
@@ -67403,7 +67837,7 @@ function removeAllEventListeners(vnode) {
 }
 var HTML_ESCAPE_MAP, HTML_ESCAPE_REGEX, EVENT_HANDLERS_KEY, _detachedDiffEl;
 var init_diff = __esm({
-  "packages/runtime/tw/diff.ts"() {
+  "../../packages/runtime/tw/diff.ts"() {
     init_vdom2();
     HTML_ESCAPE_MAP = {
       // These four mapped to THEMSELVES, so a <script> tag passed through
@@ -67420,7 +67854,7 @@ var init_diff = __esm({
   }
 });
 
-// packages/runtime/tw/diff-optimized.ts
+// ../../packages/runtime/tw/diff-optimized.ts
 function diffKeyed(oldChildren, newChildren, _options) {
   const oldLen = oldChildren.length;
   const newLen = newChildren.length;
@@ -67581,7 +68015,7 @@ function generateKeyedPatches(oldChildren, newChildren) {
 }
 var KEYED_OP_KIND, DEFAULT_POOL_CONFIG, VNodePool, globalPool;
 var init_diff_optimized = __esm({
-  "packages/runtime/tw/diff-optimized.ts"() {
+  "../../packages/runtime/tw/diff-optimized.ts"() {
     init_vdom2();
     init_diff();
     KEYED_OP_KIND = {
@@ -67661,13 +68095,13 @@ var init_diff_optimized = __esm({
   }
 });
 
-// packages/runtime/tw/diff-engine.ts
+// ../../packages/runtime/tw/diff-engine.ts
 function createDiffEngine(domOps) {
   return new DiffEngine(domOps);
 }
 var defaultDOMOps, DiffEngine;
 var init_diff_engine = __esm({
-  "packages/runtime/tw/diff-engine.ts"() {
+  "../../packages/runtime/tw/diff-engine.ts"() {
     init_vdom2();
     init_diff();
     init_diff_optimized();
@@ -68255,7 +68689,7 @@ var init_diff_engine = __esm({
   }
 });
 
-// packages/runtime/tw/directives.ts
+// ../../packages/runtime/tw/directives.ts
 function getDirectiveRegistry() {
   return globalRegistry;
 }
@@ -68278,7 +68712,7 @@ function registerBuiltinDirectives() {
 }
 var DirectiveRegistry, globalRegistry, focusDirective, intersectionDirective, clickOutsideDirective, resizeDirective, mutationDirective, clipboardDirective, debounceDirective, longpressDirective, lazyDirective;
 var init_directives2 = __esm({
-  "packages/runtime/tw/directives.ts"() {
+  "../../packages/runtime/tw/directives.ts"() {
     DirectiveRegistry = class {
       directives = /* @__PURE__ */ new Map();
       instances = /* @__PURE__ */ new Map();
@@ -68537,7 +68971,7 @@ var init_directives2 = __esm({
   }
 });
 
-// packages/runtime/tw/dom-utils.ts
+// ../../packages/runtime/tw/dom-utils.ts
 function addClass(el, ...classes) {
   el.classList.add(...classes);
 }
@@ -68713,14 +69147,14 @@ function getScrollParent(el) {
 }
 var readQueue, writeQueue, isScheduled;
 var init_dom_utils = __esm({
-  "packages/runtime/tw/dom-utils.ts"() {
+  "../../packages/runtime/tw/dom-utils.ts"() {
     readQueue = [];
     writeQueue = [];
     isScheduled = false;
   }
 });
 
-// packages/runtime/tw/drag-drop.ts
+// ../../packages/runtime/tw/drag-drop.ts
 function makeDraggable(element, options) {
   return new DraggableManager(element, options);
 }
@@ -68729,7 +69163,7 @@ function makeSortable(container, options) {
 }
 var DraggableManager, SortableManager;
 var init_drag_drop = __esm({
-  "packages/runtime/tw/drag-drop.ts"() {
+  "../../packages/runtime/tw/drag-drop.ts"() {
     DraggableManager = class {
       element;
       options;
@@ -69034,7 +69468,7 @@ var init_drag_drop = __esm({
   }
 });
 
-// packages/runtime/tw/error-recovery.ts
+// ../../packages/runtime/tw/error-recovery.ts
 function getErrorRecovery() {
   if (!globalErrorRecovery) globalErrorRecovery = new ErrorRecoveryManager();
   return globalErrorRecovery;
@@ -69077,7 +69511,7 @@ function createErrorBoundary(fallback, onError) {
 }
 var ErrorRecoveryManager, globalErrorRecovery;
 var init_error_recovery2 = __esm({
-  "packages/runtime/tw/error-recovery.ts"() {
+  "../../packages/runtime/tw/error-recovery.ts"() {
     ErrorRecoveryManager = class {
       instances = /* @__PURE__ */ new Map();
       errorLog = [];
@@ -69227,7 +69661,7 @@ var init_error_recovery2 = __esm({
   }
 });
 
-// packages/runtime/tw/event-bus.ts
+// ../../packages/runtime/tw/event-bus.ts
 function patternToRegex(pattern) {
   const escaped = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
   return new RegExp(`^${escaped}$`);
@@ -69253,7 +69687,7 @@ function createEventBus() {
 }
 var EventBus, globalEventBus;
 var init_event_bus = __esm({
-  "packages/runtime/tw/event-bus.ts"() {
+  "../../packages/runtime/tw/event-bus.ts"() {
     EventBus = class {
       listeners = /* @__PURE__ */ new Map();
       wildcardListeners = [];
@@ -69277,11 +69711,11 @@ var init_event_bus = __esm({
         if (event.includes("*")) {
           const regex = patternToRegex(event);
           const patternListener = {
-            handler: (data, meta) => {
+            handler: ((data, meta) => {
               if (regex.test(meta.name)) {
                 handler(data, meta.name);
               }
-            },
+            }),
             priority: options.priority ?? 0,
             once: options.once ?? false,
             namespace: options.namespace ?? "default"
@@ -69428,7 +69862,7 @@ var init_event_bus = __esm({
   }
 });
 
-// packages/runtime/tw/event-delegation.ts
+// ../../packages/runtime/tw/event-delegation.ts
 function initEventDelegation(root) {
   if (globalDelegator) {
     globalDelegator.destroy();
@@ -69502,7 +69936,7 @@ function buildSelector(event, handlerId) {
 }
 var EventDelegator, globalDelegator;
 var init_event_delegation = __esm({
-  "packages/runtime/tw/event-delegation.ts"() {
+  "../../packages/runtime/tw/event-delegation.ts"() {
     EventDelegator = class {
       root;
       handlers = /* @__PURE__ */ new Map();
@@ -69681,7 +70115,7 @@ var init_event_delegation = __esm({
   }
 });
 
-// packages/runtime/tw/fetch-utils.ts
+// ../../packages/runtime/tw/fetch-utils.ts
 function getHttpClient() {
   if (!globalHttpClient) globalHttpClient = new HttpClient();
   return globalHttpClient;
@@ -69742,7 +70176,7 @@ async function uploadFile(url, file, options = {}) {
 }
 var HttpClient, globalHttpClient;
 var init_fetch_utils = __esm({
-  "packages/runtime/tw/fetch-utils.ts"() {
+  "../../packages/runtime/tw/fetch-utils.ts"() {
     init_cache_manager();
     HttpClient = class {
       baseURL;
@@ -69965,7 +70399,7 @@ var init_fetch_utils = __esm({
   }
 });
 
-// packages/runtime/tw/focus-trap.ts
+// ../../packages/runtime/tw/focus-trap.ts
 function createFocusTrap(container, options) {
   return new FocusTrap(container, options);
 }
@@ -69992,7 +70426,7 @@ function autoFocus(container, selector) {
 }
 var FocusTrap, FocusStack, globalFocusStack;
 var init_focus_trap = __esm({
-  "packages/runtime/tw/focus-trap.ts"() {
+  "../../packages/runtime/tw/focus-trap.ts"() {
     FocusTrap = class {
       container;
       options;
@@ -70178,7 +70612,7 @@ var init_focus_trap = __esm({
   }
 });
 
-// packages/runtime/tw/form-validation.ts
+// ../../packages/runtime/tw/form-validation.ts
 function createForm(config) {
   return new TWForm(config);
 }
@@ -70187,7 +70621,7 @@ function createFormFromSchema(schema) {
 }
 var validators2, TWForm;
 var init_form_validation = __esm({
-  "packages/runtime/tw/form-validation.ts"() {
+  "../../packages/runtime/tw/form-validation.ts"() {
     init_dependency_graph();
     validators2 = {
       required: (message = "This field is required") => (value) => {
@@ -70526,7 +70960,7 @@ var init_form_validation = __esm({
   }
 });
 
-// packages/runtime/tw/gesture-recognition.ts
+// ../../packages/runtime/tw/gesture-recognition.ts
 function createGestureRecognizer(element, options) {
   return new GestureRecognizer(element, options);
 }
@@ -70555,7 +70989,7 @@ function onPinch(element, handler, options) {
 }
 var GestureRecognizer;
 var init_gesture_recognition = __esm({
-  "packages/runtime/tw/gesture-recognition.ts"() {
+  "../../packages/runtime/tw/gesture-recognition.ts"() {
     GestureRecognizer = class {
       element;
       options;
@@ -70787,7 +71221,7 @@ var init_gesture_recognition = __esm({
   }
 });
 
-// packages/runtime/tw/hydration.ts
+// ../../packages/runtime/tw/hydration.ts
 function findHydrationTargets(root, selector) {
   const list2 = root.querySelectorAll(selector);
   const seen = /* @__PURE__ */ new Set();
@@ -70962,14 +71396,14 @@ function unmarkForHydration(element) {
 }
 var DEFAULT_SELECTOR, HYDRATE_ATTR, mountVNode;
 var init_hydration = __esm({
-  "packages/runtime/tw/hydration.ts"() {
+  "../../packages/runtime/tw/hydration.ts"() {
     DEFAULT_SELECTOR = "[data-tw-hydrate]";
     HYDRATE_ATTR = "data-tw-hydrate";
     mountVNode = null;
   }
 });
 
-// packages/runtime/tw/i18n-runtime.ts
+// ../../packages/runtime/tw/i18n-runtime.ts
 function initI18n(options) {
   globalI18n = new I18n(options);
   return globalI18n;
@@ -71019,7 +71453,7 @@ function useTranslation(key2, params) {
 }
 var I18n, globalI18n;
 var init_i18n_runtime2 = __esm({
-  "packages/runtime/tw/i18n-runtime.ts"() {
+  "../../packages/runtime/tw/i18n-runtime.ts"() {
     init_dependency_graph();
     I18n = class {
       locale;
@@ -71229,7 +71663,7 @@ var init_i18n_runtime2 = __esm({
   }
 });
 
-// packages/runtime/tw/id-generator.ts
+// ../../packages/runtime/tw/id-generator.ts
 function uuid2() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -71387,7 +71821,7 @@ function clearRegisteredIds() {
 }
 var NANO_ALPHABET, NANO_DEFAULT_SIZE, ULID_ALPHABET, ULID_TIME_LEN, ULID_RANDOM_LEN, sequentialCounter, EPOCH, WORKER_ID_BITS, SEQUENCE_BITS, MAX_SEQUENCE, snowflakeWorkerId, snowflakeSequence, snowflakeLastTimestamp, HASH_ALPHABET, usedIds;
 var init_id_generator = __esm({
-  "packages/runtime/tw/id-generator.ts"() {
+  "../../packages/runtime/tw/id-generator.ts"() {
     NANO_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-";
     NANO_DEFAULT_SIZE = 21;
     ULID_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -71406,7 +71840,7 @@ var init_id_generator = __esm({
   }
 });
 
-// packages/runtime/tw/image-optimizer.ts
+// ../../packages/runtime/tw/image-optimizer.ts
 function getImageOptimizer() {
   if (!globalImageOptimizer) globalImageOptimizer = new ImageOptimizer();
   return globalImageOptimizer;
@@ -71422,7 +71856,7 @@ function preloadImage(url) {
 }
 var ImageOptimizer, globalImageOptimizer;
 var init_image_optimizer = __esm({
-  "packages/runtime/tw/image-optimizer.ts"() {
+  "../../packages/runtime/tw/image-optimizer.ts"() {
     ImageOptimizer = class {
       supportedFormats = /* @__PURE__ */ new Set();
       preloadedUrls = /* @__PURE__ */ new Set();
@@ -71613,7 +72047,7 @@ var init_image_optimizer = __esm({
   }
 });
 
-// packages/runtime/tw/intersection-observer.ts
+// ../../packages/runtime/tw/intersection-observer.ts
 function getVisibilityManager() {
   if (!globalVisibilityManager) globalVisibilityManager = new VisibilityManager();
   return globalVisibilityManager;
@@ -71638,7 +72072,7 @@ function getScrollDirection() {
 }
 var VisibilityManager, globalVisibilityManager, ScrollDirectionDetector, globalScrollDetector;
 var init_intersection_observer = __esm({
-  "packages/runtime/tw/intersection-observer.ts"() {
+  "../../packages/runtime/tw/intersection-observer.ts"() {
     init_dependency_graph();
     VisibilityManager = class {
       observers = /* @__PURE__ */ new Map();
@@ -71800,13 +72234,13 @@ var init_intersection_observer = __esm({
   }
 });
 
-// packages/runtime/tw/keep-alive.ts
+// ../../packages/runtime/tw/keep-alive.ts
 function createKeepAlive(options) {
   return new KeepAlive(options);
 }
 var KeepAlive;
 var init_keep_alive = __esm({
-  "packages/runtime/tw/keep-alive.ts"() {
+  "../../packages/runtime/tw/keep-alive.ts"() {
     KeepAlive = class {
       cache = /* @__PURE__ */ new Map();
       options;
@@ -72013,7 +72447,7 @@ var init_keep_alive = __esm({
   }
 });
 
-// packages/runtime/tw/keyboard-shortcuts.ts
+// ../../packages/runtime/tw/keyboard-shortcuts.ts
 function getKeyboardManager() {
   if (!globalKeyboardManager) globalKeyboardManager = new KeyboardShortcutManager();
   return globalKeyboardManager;
@@ -72029,7 +72463,7 @@ function getShortcutHelp() {
 }
 var KeyboardShortcutManager, globalKeyboardManager;
 var init_keyboard_shortcuts = __esm({
-  "packages/runtime/tw/keyboard-shortcuts.ts"() {
+  "../../packages/runtime/tw/keyboard-shortcuts.ts"() {
     KeyboardShortcutManager = class {
       shortcuts = /* @__PURE__ */ new Map();
       sequences = /* @__PURE__ */ new Map();
@@ -72254,7 +72688,7 @@ var init_keyboard_shortcuts = __esm({
   }
 });
 
-// packages/runtime/tw/logger.ts
+// ../../packages/runtime/tw/logger.ts
 function consoleTransport() {
   return (record) => {
     const parts = [];
@@ -72339,7 +72773,7 @@ function createLogger(options) {
 }
 var LEVELS, Logger2, globalLogger;
 var init_logger4 = __esm({
-  "packages/runtime/tw/logger.ts"() {
+  "../../packages/runtime/tw/logger.ts"() {
     LEVELS = {
       trace: 0,
       debug: 1,
@@ -72487,7 +72921,7 @@ var init_logger4 = __esm({
   }
 });
 
-// packages/runtime/tw/media-query.ts
+// ../../packages/runtime/tw/media-query.ts
 function useMediaQuery(query2) {
   const result = signal(false);
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -72611,7 +73045,7 @@ function useConnectionType() {
 }
 var defaultBreakpoints;
 var init_media_query = __esm({
-  "packages/runtime/tw/media-query.ts"() {
+  "../../packages/runtime/tw/media-query.ts"() {
     init_dependency_graph();
     defaultBreakpoints = {
       xs: 0,
@@ -72624,7 +73058,7 @@ var init_media_query = __esm({
   }
 });
 
-// packages/runtime/tw/memory-pool.ts
+// ../../packages/runtime/tw/memory-pool.ts
 function createVNode2() {
   return {
     type: "element",
@@ -72681,7 +73115,7 @@ function destroyMemoryManager() {
 }
 var ObjectPool, vnodePool, DOMElementPool, globalDOMPool, MemoryManager, globalMemoryManager;
 var init_memory_pool = __esm({
-  "packages/runtime/tw/memory-pool.ts"() {
+  "../../packages/runtime/tw/memory-pool.ts"() {
     ObjectPool = class {
       pool = [];
       factory;
@@ -72838,7 +73272,7 @@ var init_memory_pool = __esm({
   }
 });
 
-// packages/runtime/tw/modal-dialog.ts
+// ../../packages/runtime/tw/modal-dialog.ts
 function getModalManager() {
   if (!globalModalManager) globalModalManager = new ModalManager();
   return globalModalManager;
@@ -72863,7 +73297,7 @@ function closeAllModals() {
 }
 var ModalManager, globalModalManager;
 var init_modal_dialog = __esm({
-  "packages/runtime/tw/modal-dialog.ts"() {
+  "../../packages/runtime/tw/modal-dialog.ts"() {
     init_focus_trap();
     ModalManager = class {
       modals = /* @__PURE__ */ new Map();
@@ -73101,7 +73535,7 @@ var init_modal_dialog = __esm({
   }
 });
 
-// packages/runtime/tw/pagination.ts
+// ../../packages/runtime/tw/pagination.ts
 function createPagination(options) {
   return new OffsetPagination(options);
 }
@@ -73110,7 +73544,7 @@ function createCursorPagination(fetchFn, pageSize) {
 }
 var OffsetPagination, CursorPagination;
 var init_pagination = __esm({
-  "packages/runtime/tw/pagination.ts"() {
+  "../../packages/runtime/tw/pagination.ts"() {
     init_dependency_graph();
     OffsetPagination = class {
       currentPage;
@@ -73290,7 +73724,7 @@ var init_pagination = __esm({
   }
 });
 
-// packages/runtime/tw/plugin-system.ts
+// ../../packages/runtime/tw/plugin-system.ts
 function getPluginManager() {
   if (!globalPluginManager) globalPluginManager = new PluginManager();
   return globalPluginManager;
@@ -73323,7 +73757,7 @@ function createAnalyticsPlugin(trackFn) {
 }
 var PluginManager, globalPluginManager, devtoolsPlugin;
 var init_plugin_system = __esm({
-  "packages/runtime/tw/plugin-system.ts"() {
+  "../../packages/runtime/tw/plugin-system.ts"() {
     PluginManager = class {
       plugins = /* @__PURE__ */ new Map();
       components = /* @__PURE__ */ new Map();
@@ -73466,7 +73900,7 @@ var init_plugin_system = __esm({
   }
 });
 
-// packages/runtime/tw/portal.ts
+// ../../packages/runtime/tw/portal.ts
 function createPortal(id, options) {
   if (portalRegistry.has(id)) {
     const portal2 = portalRegistry.get(id);
@@ -73496,7 +73930,7 @@ function createTeleportNode(target, children) {
 }
 var Portal, portalRegistry, teleport, Teleport;
 var init_portal = __esm({
-  "packages/runtime/tw/portal.ts"() {
+  "../../packages/runtime/tw/portal.ts"() {
     Portal = class {
       id;
       target;
@@ -73605,7 +74039,7 @@ var init_portal = __esm({
   }
 });
 
-// packages/runtime/tw/profiler.ts
+// ../../packages/runtime/tw/profiler.ts
 function getProfiler() {
   if (!globalProfiler) globalProfiler = new Profiler();
   return globalProfiler;
@@ -73624,7 +74058,7 @@ function getProfilerStats() {
 }
 var Profiler, globalProfiler;
 var init_profiler2 = __esm({
-  "packages/runtime/tw/profiler.ts"() {
+  "../../packages/runtime/tw/profiler.ts"() {
     Profiler = class {
       enabled = false;
       sessions = [];
@@ -73857,7 +74291,7 @@ var init_profiler2 = __esm({
   }
 });
 
-// packages/runtime/tw/provide-inject.ts
+// ../../packages/runtime/tw/provide-inject.ts
 function initProviderTree() {
   rootNode = new ProviderNode("root");
   currentNode = rootNode;
@@ -73914,7 +74348,7 @@ function disposeProviderTree() {
 }
 var ProviderNode, rootNode, currentNode, nodeStack;
 var init_provide_inject = __esm({
-  "packages/runtime/tw/provide-inject.ts"() {
+  "../../packages/runtime/tw/provide-inject.ts"() {
     init_dependency_graph();
     ProviderNode = class _ProviderNode {
       id;
@@ -74000,7 +74434,7 @@ var init_provide_inject = __esm({
   }
 });
 
-// packages/runtime/tw/reactivity.ts
+// ../../packages/runtime/tw/reactivity.ts
 function isReactive(v) {
   return v !== null && typeof v === "object" && v.__isReactive === true;
 }
@@ -74037,13 +74471,13 @@ function blueprintToHydrationData(bp, state = {}) {
 }
 var CLIENT_RUNTIME;
 var init_reactivity = __esm({
-  "packages/runtime/tw/reactivity.ts"() {
+  "../../packages/runtime/tw/reactivity.ts"() {
     init_hydration();
     CLIENT_RUNTIME = "tw-vdom-client-v1";
   }
 });
 
-// packages/runtime/tw/router.ts
+// ../../packages/runtime/tw/router.ts
 function compilePath(path, caseSensitive = false) {
   const keys = [];
   const normalised = path === "/" ? "/" : path.replace(/\/$/, "");
@@ -74209,6 +74643,7 @@ function createRouter(options) {
         const from = current2;
         current2 = next;
         for (const listener of listeners) listener(next);
+        void from;
       });
     }
   }
@@ -74483,13 +74918,13 @@ function redirectTo(path) {
 }
 var activeRouter;
 var init_router2 = __esm({
-  "packages/runtime/tw/router.ts"() {
+  "../../packages/runtime/tw/router.ts"() {
     init_render();
     activeRouter = null;
   }
 });
 
-// packages/runtime/tw/scheduler.ts
+// ../../packages/runtime/tw/scheduler.ts
 function nextTick(cb) {
   return new Promise((resolve4) => {
     queueJob(() => {
@@ -74651,7 +75086,7 @@ function flushSync() {
 }
 var PRIORITY_RANK, lastStats, queues, seqCounter, flushScheduled, dedupedSinceFlush, autoIdCounter;
 var init_scheduler = __esm({
-  "packages/runtime/tw/scheduler.ts"() {
+  "../../packages/runtime/tw/scheduler.ts"() {
     PRIORITY_RANK = Object.freeze({
       high: 3,
       normal: 2,
@@ -74676,7 +75111,7 @@ var init_scheduler = __esm({
   }
 });
 
-// packages/runtime/tw/service-worker.ts
+// ../../packages/runtime/tw/service-worker.ts
 function getServiceWorkerManager() {
   if (!globalSWManager) globalSWManager = new ServiceWorkerManager();
   return globalSWManager;
@@ -74765,7 +75200,7 @@ self.addEventListener("message", (event) => {
 }
 var ServiceWorkerManager, globalSWManager;
 var init_service_worker = __esm({
-  "packages/runtime/tw/service-worker.ts"() {
+  "../../packages/runtime/tw/service-worker.ts"() {
     ServiceWorkerManager = class {
       registration = null;
       options;
@@ -74934,7 +75369,7 @@ var init_service_worker = __esm({
   }
 });
 
-// packages/runtime/tw/slots.ts
+// ../../packages/runtime/tw/slots.ts
 function getSlotRegistry() {
   return globalRegistry2;
 }
@@ -74977,7 +75412,7 @@ function createFallback(text) {
 }
 var SlotRegistry, globalRegistry2;
 var init_slots = __esm({
-  "packages/runtime/tw/slots.ts"() {
+  "../../packages/runtime/tw/slots.ts"() {
     SlotRegistry = class {
       slots = /* @__PURE__ */ new Map();
       currentComponent = "";
@@ -75044,7 +75479,7 @@ var init_slots = __esm({
   }
 });
 
-// packages/runtime/tw/store.ts
+// ../../packages/runtime/tw/store.ts
 function computed4(deps, fn) {
   const rv = new ReactiveValue(fn());
   for (const dep of deps) {
@@ -75248,7 +75683,7 @@ function createGlobalState(initial) {
 }
 var ReactiveValue, storeRegistry, currentRenderingComponent;
 var init_store = __esm({
-  "packages/runtime/tw/store.ts"() {
+  "../../packages/runtime/tw/store.ts"() {
     ReactiveValue = class {
       _value;
       _listeners = /* @__PURE__ */ new Set();
@@ -75295,7 +75730,7 @@ var init_store = __esm({
   }
 });
 
-// packages/runtime/tw/theme-manager.ts
+// ../../packages/runtime/tw/theme-manager.ts
 function getThemeManager() {
   if (!globalThemeManager) globalThemeManager = new ThemeManager();
   return globalThemeManager;
@@ -75322,7 +75757,7 @@ function isDarkMode() {
 }
 var lightTheme, darkTheme, ThemeManager, globalThemeManager;
 var init_theme_manager = __esm({
-  "packages/runtime/tw/theme-manager.ts"() {
+  "../../packages/runtime/tw/theme-manager.ts"() {
     init_dependency_graph();
     lightTheme = {
       name: "light",
@@ -75562,7 +75997,7 @@ var init_theme_manager = __esm({
   }
 });
 
-// packages/runtime/tw/toast-notifications.ts
+// ../../packages/runtime/tw/toast-notifications.ts
 function getToastManager() {
   if (!globalToastManager) globalToastManager = new ToastManager();
   return globalToastManager;
@@ -75590,7 +76025,7 @@ function dismissAllToasts() {
 }
 var ToastManager, globalToastManager;
 var init_toast_notifications = __esm({
-  "packages/runtime/tw/toast-notifications.ts"() {
+  "../../packages/runtime/tw/toast-notifications.ts"() {
     ToastManager = class {
       clickHandlers = [];
       toasts = [];
@@ -75822,7 +76257,7 @@ var init_toast_notifications = __esm({
   }
 });
 
-// packages/runtime/tw/transitions.ts
+// ../../packages/runtime/tw/transitions.ts
 function createBuiltinTransitions() {
   return {
     fade: {
@@ -75933,7 +76368,7 @@ function initTransitionManager(root) {
 }
 var TransitionManager, globalTransitionManager;
 var init_transitions = __esm({
-  "packages/runtime/tw/transitions.ts"() {
+  "../../packages/runtime/tw/transitions.ts"() {
     TransitionManager = class {
       root;
       definitions = /* @__PURE__ */ new Map();
@@ -76212,7 +76647,7 @@ var init_transitions = __esm({
   }
 });
 
-// packages/runtime/tw/virtual-list.ts
+// ../../packages/runtime/tw/virtual-list.ts
 function createVirtualList(container, options) {
   const list2 = new VirtualList(container, options);
   list2.attachScrollListener();
@@ -76220,7 +76655,7 @@ function createVirtualList(container, options) {
 }
 var VirtualList;
 var init_virtual_list = __esm({
-  "packages/runtime/tw/virtual-list.ts"() {
+  "../../packages/runtime/tw/virtual-list.ts"() {
     VirtualList = class {
       container;
       options;
@@ -76516,7 +76951,7 @@ var init_virtual_list = __esm({
   }
 });
 
-// packages/runtime/tw/watch-deep.ts
+// ../../packages/runtime/tw/watch-deep.ts
 function deepEqual(a, b) {
   if (a === b) return true;
   if (a === null || b === null) return false;
@@ -76656,13 +77091,13 @@ function watchOnce(source, callback, options) {
   return watch3(source, callback, { ...options, once: true });
 }
 var init_watch_deep = __esm({
-  "packages/runtime/tw/watch-deep.ts"() {
+  "../../packages/runtime/tw/watch-deep.ts"() {
     init_dependency_graph();
     init_scheduler();
   }
 });
 
-// packages/runtime/tw/websocket-manager.ts
+// ../../packages/runtime/tw/websocket-manager.ts
 function createConnection(name, options) {
   if (connections.has(name)) {
     const conn2 = connections.get(name);
@@ -76690,7 +77125,7 @@ function closeAllConnections() {
 }
 var TWWebSocket, connections;
 var init_websocket_manager2 = __esm({
-  "packages/runtime/tw/websocket-manager.ts"() {
+  "../../packages/runtime/tw/websocket-manager.ts"() {
     init_dependency_graph();
     TWWebSocket = class {
       name;
@@ -76920,7 +77355,7 @@ var init_websocket_manager2 = __esm({
   }
 });
 
-// packages/runtime/tw/worker-pool.ts
+// ../../packages/runtime/tw/worker-pool.ts
 function createWorkerPool(name, options) {
   const pool2 = new WorkerPool(options);
   pools.set(name, pool2);
@@ -76952,7 +77387,7 @@ function createInlineWorker(fn) {
 }
 var WorkerPool, pools;
 var init_worker_pool = __esm({
-  "packages/runtime/tw/worker-pool.ts"() {
+  "../../packages/runtime/tw/worker-pool.ts"() {
     WorkerPool = class {
       workers = [];
       availableWorkers = [];
@@ -77138,7 +77573,7 @@ var init_worker_pool = __esm({
   }
 });
 
-// packages/runtime/tw/i18n/index.ts
+// ../../packages/runtime/tw/i18n/index.ts
 function createI18n2(options) {
   return new I18nManager(options);
 }
@@ -77153,7 +77588,7 @@ function createDragDropManager() {
 }
 var DEFAULT_OPTIONS6, I18nManager, ThemeManager2, FormValidator, DragDropManager, GestureRecognizer2;
 var init_i18n2 = __esm({
-  "packages/runtime/tw/i18n/index.ts"() {
+  "../../packages/runtime/tw/i18n/index.ts"() {
     DEFAULT_OPTIONS6 = {
       defaultLocale: "en",
       fallbackLocale: "en",
@@ -78003,9 +78438,9 @@ var init_i18n2 = __esm({
   }
 });
 
-// packages/runtime/tw/index.ts
-var tw_exports5 = {};
-__export(tw_exports5, {
+// ../../packages/runtime/tw/index.ts
+var tw_exports4 = {};
+__export(tw_exports4, {
   CLIENT_RUNTIME: () => CLIENT_RUNTIME,
   DiffEngine: () => DiffEngine,
   DragDropManager: () => DragDropManager,
@@ -78462,8 +78897,8 @@ function createReactive(value) {
   return reactive(value);
 }
 var VERSION, VDOM;
-var init_tw10 = __esm({
-  "packages/runtime/tw/index.ts"() {
+var init_tw9 = __esm({
+  "../../packages/runtime/tw/index.ts"() {
     init_dependency_graph();
     init_animation_frame();
     init_async_components();
@@ -78542,7 +78977,7 @@ var init_tw10 = __esm({
   }
 });
 
-// packages/server/tw/routing/twm-loader.ts
+// ../../packages/server/tw/routing/twm-loader.ts
 var twm_loader_exports = {};
 __export(twm_loader_exports, {
   clearRouteCache: () => clearRouteCache,
@@ -78563,7 +78998,7 @@ function clearTWMCache() {
 function validateTWMSyntax(filePath) {
   let source;
   try {
-    source = (0, import_node_fs19.readFileSync)(filePath, "utf-8");
+    source = (0, import_node_fs21.readFileSync)(filePath, "utf-8");
   } catch (err2) {
     return "cannot read: " + (err2?.message ?? err2);
   }
@@ -78662,8 +79097,8 @@ async function loadLibModule(rootDir, name) {
   if (rel.endsWith(".ts")) rel = rel.slice(0, -3);
   const cacheKey = rootDir + "/" + rel;
   if (libCache.has(cacheKey)) return libCache.get(cacheKey);
-  const libPath = (0, import_node_path23.join)(rootDir, "lib", rel + ".ts");
-  if (!(0, import_node_fs19.existsSync)(libPath)) {
+  const libPath = (0, import_node_path25.join)(rootDir, "lib", rel + ".ts");
+  if (!(0, import_node_fs21.existsSync)(libPath)) {
     throw new Error("Module '" + name + "' not found. Create lib/" + name + ".ts");
   }
   try {
@@ -78705,10 +79140,10 @@ async function loadTWMModule(filePath, rootDir) {
   const cacheKey = filePath;
   const cached4 = moduleCache.get(cacheKey);
   if (cached4) return cached4;
-  if (!(0, import_node_fs19.existsSync)(filePath)) {
+  if (!(0, import_node_fs21.existsSync)(filePath)) {
     throw new Error("TWM module not found: " + filePath);
   }
-  const source = (0, import_node_fs19.readFileSync)(filePath, "utf-8");
+  const source = (0, import_node_fs21.readFileSync)(filePath, "utf-8");
   const rd = rootDir || process.cwd();
   if (isRuleDsl(source)) {
     try {
@@ -78745,7 +79180,7 @@ async function loadTWMModule(filePath, rootDir) {
         else if (name === "setSignal") injected.setSignal = setSignal;
       }
       try {
-        const server = await Promise.resolve().then(() => (init_tw9(), tw_exports4));
+        const server = await Promise.resolve().then(() => (init_index(), index_exports));
         for (const name of imp.names) {
           if (!(name in injected) && name in server) injected[name] = server[name];
         }
@@ -78764,15 +79199,15 @@ async function loadTWMModule(filePath, rootDir) {
       if (!runtime) {
         try {
           const { pathToFileURL: pathToFileURL3 } = await import("node:url");
-          const { join: join23 } = await import("node:path");
-          runtime = await import(pathToFileURL3(join23(rd, "node_modules", "tw-framework", "dist", "tw-runtime-client.mjs")).href);
+          const { join: join24 } = await import("node:path");
+          runtime = await import(pathToFileURL3(join24(rd, "node_modules", "tw-framework", "dist", "tw-runtime-client.mjs")).href);
         } catch {
           runtime = null;
         }
       }
       if (!runtime) {
         try {
-          runtime = await Promise.resolve().then(() => (init_tw10(), tw_exports5));
+          runtime = await Promise.resolve().then(() => (init_tw9(), tw_exports4));
         } catch {
           runtime = null;
         }
@@ -79238,8 +79673,8 @@ function shouldMatchMiddleware(matchers, pathname) {
 }
 async function isUnenumeratedParam(pageFile, params, rootDir) {
   if (!/\[[^\]]+\]/.test(pageFile)) return false;
-  const paramsTwm = (0, import_node_path23.dirname)(pageFile) + "/params.twm";
-  if (!(0, import_node_fs19.existsSync)(paramsTwm)) return false;
+  const paramsTwm = (0, import_node_path25.dirname)(pageFile) + "/params.twm";
+  if (!(0, import_node_fs21.existsSync)(paramsTwm)) return false;
   try {
     const pmod = await loadTWMModule(paramsTwm, rootDir);
     if (typeof pmod?.generate !== "function") return false;
@@ -79254,13 +79689,13 @@ async function isUnenumeratedParam(pageFile, params, rootDir) {
     return false;
   }
 }
-var import_node_fs19, import_node_path23, moduleCache, libCache, apiRuntime, routeCache, IMPURE_PATTERNS, NONDET_PATTERN, __twmProfiles, handlerCache, pendingHandlerRefresh;
+var import_node_fs21, import_node_path25, moduleCache, libCache, apiRuntime, routeCache, IMPURE_PATTERNS, NONDET_PATTERN, __twmProfiles, handlerCache, pendingHandlerRefresh;
 var init_twm_loader = __esm({
-  "packages/server/tw/routing/twm-loader.ts"() {
-    import_node_fs19 = require("node:fs");
+  "../../packages/server/tw/routing/twm-loader.ts"() {
+    import_node_fs21 = require("node:fs");
     init_revalidate();
     init_signal_stream();
-    import_node_path23 = require("node:path");
+    import_node_path25 = require("node:path");
     init_twm_rules();
     init_tw();
     moduleCache = /* @__PURE__ */ new Map();
@@ -79290,52 +79725,52 @@ var init_twm_loader = __esm({
   }
 });
 
-// packages/server/tw/testing/index.ts
-var testing_exports = {};
-__export(testing_exports, {
+// ../../packages/server/tw/testing/index.ts
+var index_exports2 = {};
+__export(index_exports2, {
   testPage: () => testPage,
   testRoute: () => testRoute
 });
-module.exports = __toCommonJS(testing_exports);
-var import_node_path24 = require("node:path");
-var import_node_fs20 = require("node:fs");
+module.exports = __toCommonJS(index_exports2);
+var import_node_path26 = require("node:path");
+var import_node_fs22 = require("node:fs");
 init_tw7();
 function resolveRouteFile(rootDir, pathname) {
-  const homeDir = (0, import_node_path24.join)(rootDir, "home");
-  if (!(0, import_node_fs20.existsSync)(homeDir)) return null;
+  const homeDir = (0, import_node_path26.join)(rootDir, "home");
+  if (!(0, import_node_fs22.existsSync)(homeDir)) return null;
   const segments = pathname.split("/").filter(Boolean).map(decodeURIComponent);
   const isDir = (p) => {
     try {
-      return (0, import_node_fs20.existsSync)(p) && (0, import_node_fs20.statSync)(p).isDirectory();
+      return (0, import_node_fs22.existsSync)(p) && (0, import_node_fs22.statSync)(p).isDirectory();
     } catch {
       return false;
     }
   };
   function walk3(dir, i, params) {
     if (i >= segments.length) {
-      const f = (0, import_node_path24.join)(dir, "route.twm");
-      return (0, import_node_fs20.existsSync)(f) ? { file: f, params } : null;
+      const f = (0, import_node_path26.join)(dir, "route.twm");
+      return (0, import_node_fs22.existsSync)(f) ? { file: f, params } : null;
     }
     const seg = segments[i];
-    const exact = (0, import_node_path24.join)(dir, seg);
+    const exact = (0, import_node_path26.join)(dir, seg);
     if (isDir(exact)) {
       const r = walk3(exact, i + 1, params);
       if (r) return r;
     }
-    for (const entry of (0, import_node_fs20.readdirSync)(dir)) {
-      if (/^\(.*\)$/.test(entry) && isDir((0, import_node_path24.join)(dir, entry))) {
-        const r = walk3((0, import_node_path24.join)(dir, entry), i, params);
+    for (const entry of (0, import_node_fs22.readdirSync)(dir)) {
+      if (/^\(.*\)$/.test(entry) && isDir((0, import_node_path26.join)(dir, entry))) {
+        const r = walk3((0, import_node_path26.join)(dir, entry), i, params);
         if (r) return r;
       }
       const m = /^\[([^\].]+)\]$/.exec(entry);
-      if (m && isDir((0, import_node_path24.join)(dir, entry))) {
-        const r = walk3((0, import_node_path24.join)(dir, entry), i + 1, { ...params, [m[1]]: seg });
+      if (m && isDir((0, import_node_path26.join)(dir, entry))) {
+        const r = walk3((0, import_node_path26.join)(dir, entry), i + 1, { ...params, [m[1]]: seg });
         if (r) return r;
       }
       const c = /^\[\.\.\.(.+)\]$/.exec(entry) || /^\[\[\.\.\.(.+)\]\]$/.exec(entry);
-      if (c && isDir((0, import_node_path24.join)(dir, entry))) {
-        const f = (0, import_node_path24.join)(dir, entry, "route.twm");
-        if ((0, import_node_fs20.existsSync)(f)) return { file: f, params: { ...params, [c[1]]: segments.slice(i).join("/") } };
+      if (c && isDir((0, import_node_path26.join)(dir, entry))) {
+        const f = (0, import_node_path26.join)(dir, entry, "route.twm");
+        if ((0, import_node_fs22.existsSync)(f)) return { file: f, params: { ...params, [c[1]]: segments.slice(i).join("/") } };
       }
     }
     return null;
@@ -79361,40 +79796,40 @@ async function testRoute(rootDir, method, pathname, init = {}) {
   return executeRouteHandler2(resolved.file, method.toUpperCase(), request, rootDir);
 }
 async function testPage(rootDir, pathname) {
-  const homeDir = (0, import_node_path24.join)(rootDir, "home");
+  const homeDir = (0, import_node_path26.join)(rootDir, "home");
   const segments = pathname.split("/").filter(Boolean);
   const isDir = (p) => {
     try {
-      return (0, import_node_fs20.existsSync)(p) && (0, import_node_fs20.statSync)(p).isDirectory();
+      return (0, import_node_fs22.existsSync)(p) && (0, import_node_fs22.statSync)(p).isDirectory();
     } catch {
       return false;
     }
   };
   function walk3(dir, i, params) {
     if (i >= segments.length) {
-      const f = (0, import_node_path24.join)(dir, "page.tw");
-      return (0, import_node_fs20.existsSync)(f) ? { file: f, params } : null;
+      const f = (0, import_node_path26.join)(dir, "page.tw");
+      return (0, import_node_fs22.existsSync)(f) ? { file: f, params } : null;
     }
     const seg = segments[i];
-    const exact = (0, import_node_path24.join)(dir, seg);
+    const exact = (0, import_node_path26.join)(dir, seg);
     if (isDir(exact)) {
       const r = walk3(exact, i + 1, params);
       if (r) return r;
     }
-    for (const entry of (0, import_node_fs20.readdirSync)(dir)) {
-      if (/^\(.*\)$/.test(entry) && isDir((0, import_node_path24.join)(dir, entry))) {
-        const r = walk3((0, import_node_path24.join)(dir, entry), i, params);
+    for (const entry of (0, import_node_fs22.readdirSync)(dir)) {
+      if (/^\(.*\)$/.test(entry) && isDir((0, import_node_path26.join)(dir, entry))) {
+        const r = walk3((0, import_node_path26.join)(dir, entry), i, params);
         if (r) return r;
       }
       const m = /^\[([^\].]+)\]$/.exec(entry);
-      if (m && isDir((0, import_node_path24.join)(dir, entry))) {
-        const r = walk3((0, import_node_path24.join)(dir, entry), i + 1, { ...params, [m[1]]: seg });
+      if (m && isDir((0, import_node_path26.join)(dir, entry))) {
+        const r = walk3((0, import_node_path26.join)(dir, entry), i + 1, { ...params, [m[1]]: seg });
         if (r) return r;
       }
       const c = /^\[\.\.\.(.+)\]$/.exec(entry);
-      if (c && isDir((0, import_node_path24.join)(dir, entry))) {
-        const f = (0, import_node_path24.join)(dir, entry, "page.tw");
-        if ((0, import_node_fs20.existsSync)(f)) return { file: f, params: { ...params, [c[1]]: segments.slice(i).join("/") } };
+      if (c && isDir((0, import_node_path26.join)(dir, entry))) {
+        const f = (0, import_node_path26.join)(dir, entry, "page.tw");
+        if ((0, import_node_fs22.existsSync)(f)) return { file: f, params: { ...params, [c[1]]: segments.slice(i).join("/") } };
       }
     }
     return null;
@@ -79403,29 +79838,29 @@ async function testPage(rootDir, pathname) {
   if (!resolved) return { status: 404, html: "" };
   const { compileSync: compileSync3, generateWithLayoutChain: generateWithLayoutChain2, registerComponentTemplate: registerComponentTemplate2, clearComponentRegistry: clearComponentRegistry2 } = getCompiler();
   clearComponentRegistry2();
-  const compDir = (0, import_node_path24.join)(rootDir, "components");
-  if ((0, import_node_fs20.existsSync)(compDir)) {
-    for (const f of (0, import_node_fs20.readdirSync)(compDir).filter((f2) => f2.endsWith(".tw"))) {
-      const fp = (0, import_node_path24.join)(compDir, f);
-      const r = compileSync3((0, import_node_fs20.readFileSync)(fp, "utf-8"), { filePath: fp, transforms: false, diagnostics: false });
+  const compDir = (0, import_node_path26.join)(rootDir, "components");
+  if ((0, import_node_fs22.existsSync)(compDir)) {
+    for (const f of (0, import_node_fs22.readdirSync)(compDir).filter((f2) => f2.endsWith(".tw"))) {
+      const fp = (0, import_node_path26.join)(compDir, f);
+      const r = compileSync3((0, import_node_fs22.readFileSync)(fp, "utf-8"), { filePath: fp, transforms: false, diagnostics: false });
       if (r.ast) registerComponentTemplate2(f.replace(/\.tw$/, ""), r.ast);
     }
   }
-  const result = compileSync3((0, import_node_fs20.readFileSync)(resolved.file, "utf-8"), { filePath: resolved.file, stateVars: resolved.params });
+  const result = compileSync3((0, import_node_fs22.readFileSync)(resolved.file, "utf-8"), { filePath: resolved.file, stateVars: resolved.params });
   let html = result.html;
   const pageProgram = result.ast;
   const layouts = [];
-  let d = (0, import_node_path24.dirname)(resolved.file);
+  let d = (0, import_node_path26.dirname)(resolved.file);
   while (true) {
-    const lp = (0, import_node_path24.join)(d, "layout.tw");
-    if ((0, import_node_fs20.existsSync)(lp) && d.startsWith(homeDir)) layouts.unshift(lp);
+    const lp = (0, import_node_path26.join)(d, "layout.tw");
+    if ((0, import_node_fs22.existsSync)(lp) && d.startsWith(homeDir)) layouts.unshift(lp);
     if (d === homeDir || !d.startsWith(homeDir)) break;
-    const parent = (0, import_node_path24.dirname)(d);
+    const parent = (0, import_node_path26.dirname)(d);
     if (parent === d) break;
     d = parent;
   }
   if (layouts.length > 0) {
-    const progs = layouts.map((lp) => compileSync3((0, import_node_fs20.readFileSync)(lp, "utf-8"), { filePath: lp }).ast).filter(Boolean);
+    const progs = layouts.map((lp) => compileSync3((0, import_node_fs22.readFileSync)(lp, "utf-8"), { filePath: lp }).ast).filter(Boolean);
     if (progs.length > 0 && generateWithLayoutChain2) {
       html = generateWithLayoutChain2(progs, pageProgram, resolved.params);
     }
