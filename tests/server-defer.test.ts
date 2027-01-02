@@ -111,12 +111,19 @@ console.log("READY");
   const reader = proc.stdout.getReader();
   const dec = new TextDecoder();
   let buf = "";
+  // Keep reading after READY: the server logs one line per request and blocks
+  // on write once the pipe buffer is full.
+  const drain = (r: any) => {
+    void (async () => {
+      try { for (;;) { const x = await r.read(); if (x.done) break; } } catch { /* stream closed */ }
+    })();
+  };
   const deadline = Date.now() + 20000;
   while (Date.now() < deadline) {
     const { value, done } = await reader.read();
     if (done) break;
     buf += dec.decode(value);
-    if (buf.includes("READY")) return;
+    if (buf.includes("READY")) { drain(reader); drain(proc.stderr.getReader()); return; }
   }
   throw new Error("server did not become ready: " + buf);
 }, 60000);
