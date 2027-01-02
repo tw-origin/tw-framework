@@ -209,9 +209,17 @@ of them can be changed from `tw.config.ts`.
   than that and it gets a snapshot instead.
 - **Signals per page**: no count limit in code — each name is capped at 64
   chars, and the declared list travels in the `?s=` query string, so the URL
-  length is the practical ceiling.
-- **Memory per connection is not measured.** Each client holds its declared
-  map and the allowed set; the hub holds one value per signal.
+  length is the practical ceiling. Measured on Bun 1.5.0 (default header
+  limit): a request line of 15 344 bytes works — 465 names of 32 characters —
+  and 466 answers `431`. With 64-character names the last that works is 243
+  (15 794 bytes). That is a URL limit, not a signal limit: a page with more
+  signals than that cannot list them all in one stream request.
+- **Memory per connection**: about **5–10 KB per open stream**, measured on
+  Bun 1.5.0 by opening N `/_tw/stream?s=price,secret` connections and reading
+  the server's `VmRSS` from `/proc/<pid>/status` before and after: 100
+  connections +504 kB (~5.2 KB each), 300 +2.5 MB (~8.6 KB each), 400 +3.7 MB
+  (~9.6 KB each). Each client holds its declared map and the allowed set; the
+  hub holds one value per signal.
 - **`server.maxConnections` is a different layer** — it caps in-flight HTTP
   requests through a middleware (`index.ts:364-366`), not streams.
 
