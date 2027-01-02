@@ -294,7 +294,7 @@ The first official plugins ship in this repo — **[@tw/plugin-sitemap](packages
 
 **Lead Developer — Kanishk Kumar**
 
-Developers: Aslam Alam · Rohit Kumar · Badal Kumar · tw-team
+Developers: Arisu · Aslam · Rohit · Badal · Rishu · Sanjna · Nishu · Alok
 
 TW Framework has been in development for 8–12 months, from the first line of the parser to the
 current 2.4.1 release — compiler, VDOM, styling engine, server and toolchain all built in-house.
