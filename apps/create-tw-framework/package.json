@@ -29,7 +29,7 @@
   "bugs": {
     "url": "https://github.com/tw-origin/tw-framework/issues"
   },
-  "author": "Mlk Raj",
+  "author": "tw-origin/tw-team",
   "license": "MIT",
   "dependencies": {
     "tw-framework": "^2.4.1"

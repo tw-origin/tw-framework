@@ -1,6 +1,6 @@
 {
   "name": "tw-framework",
-  "owner": { "name": "Mlkraj" },
+  "owner": { "name": "tw-origin/tw-team" },
   "plugins": [
     {
       "name": "tw-dev",
