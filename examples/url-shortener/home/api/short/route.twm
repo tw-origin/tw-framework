@@ -1,4 +1,4 @@
-let links = new Map([["tw", "https://github.com/mlkraj159"]])
+let links = new Map([["tw", "https://github.com/tw-origin"]])
 
 fn post(request) {
   const url = String(request.query?.url ?? "")

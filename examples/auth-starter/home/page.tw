@@ -12,7 +12,7 @@ div.login {
 
   form.loginbox {
     label "Username" { }
-    input type "text" placeholder "e.g. mlkraj" { }
+    input type "text" placeholder "e.g. tw-team" { }
     label "Password" { }
     input type "password" placeholder "not stored, not logged" { }
     button "Log in" { }

@@ -3,7 +3,7 @@ fn get(request) {
     status: 200,
     json: { ok: true, note: "check the headers, not just the body" },
     headers: {
-      "x-tw-demo-author": "mlkraj",
+      "x-tw-demo-author": "tw-team",
       "x-tw-demo-purpose": "make custom headers visible",
     },
   }

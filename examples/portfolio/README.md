@@ -43,16 +43,16 @@ curl -s http://127.0.0.1:8123/ | head -20
 ```tw
 import "./../style/global.tss"
 
-page { title "Mlkraj -- Full-stack Developer" render static }
+page { title "tw-team -- Full-stack Developer" render static }
 
 div.hero {
   p.eyebrow "Portfolio -- static build"
-  h1 "Mlkraj"
+  h1 "tw-team"
   h2 "Full-stack developer. Frameworks, compilers, and chai."
   p.lede "I build web frameworks end to end: template languages, compilers, render pipelines, and the tooling around them. This site is one of my own -- compiled to static files, served as pure HTML."
   div.cta {
     a "See my work" { href "/work" }
-    a "Read the framework" { href "https://github.com/mlkraj159" }
+    a "Read the framework" { href "https://github.com/tw-origin" }
   }
 }
 
@@ -75,7 +75,7 @@ section.now {
 section.elsewhere {
   h3 "Elsewhere"
   ul.links {
-    li { a "GitHub" { href "https://github.com/mlkraj159" } }
+    li { a "GitHub" { href "https://github.com/tw-origin" } }
     li { a "Writing" { href "/work" } }
   }
 }
@@ -114,7 +114,7 @@ h3 { fs 15px; uppercase; ls 1px; c #778; mb 12px }
 ```tw
 import "./../../style/global.tss"
 
-page { title "Work -- Mlkraj" render static }
+page { title "Work -- tw-team" render static }
 
 div.work {
   header.head {

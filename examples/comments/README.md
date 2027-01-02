@@ -11,6 +11,6 @@ that tag: the write flow users actually build.
 
 ```sh
 tw build && (tw serve --port 8123 & sleep 2
-curl -sX POST -d "{'name':'mlkraj'}" http://127.0.0.1:8123/api/comment
-curl -s http://127.0.0.1:8121/ | grep -c mlkraj; kill %1)
+curl -sX POST -d "{'name':'tw-team'}" http://127.0.0.1:8123/api/comment
+curl -s http://127.0.0.1:8121/ | grep -c tw-team; kill %1)
 ```

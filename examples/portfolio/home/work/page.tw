@@ -1,6 +1,6 @@
 import "./../../style/global.tss"
 
-page { title "Work -- Mlkraj" render static }
+page { title "Work -- tw-team" render static }
 
 div.work {
   header.head {

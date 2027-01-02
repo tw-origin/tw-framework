@@ -6,7 +6,7 @@ resolver = "2"
 version = "0.0.1"
 edition = "2021"
 license = "MIT"
-authors = ["Mlk Raj"]
+authors = ["tw-origin/tw-team"]
 description = "TW Framework — Rust compiler core"
 repository = "https://github.com/ffakraj-ui/twlang"
 

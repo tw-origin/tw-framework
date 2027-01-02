@@ -1,5 +1,5 @@
 let comments = [
-  { name: "mlkraj", text: "the stale window is basically HTTP 103 done right" },
+  { name: "tw-team", text: "the stale window is basically HTTP 103 done right" },
   { name: "anon", text: "wait, so expire is a hard limit?" },
 ]
 
