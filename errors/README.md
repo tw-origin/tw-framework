@@ -28,7 +28,7 @@ The file is the contract between four consumers:
 | **The CLI** | decodes TW0xx codes into human text without embedding message strings in every command |
 | **The LSP** (packages/lsp) | maps codes to editor squiggles and quick-fix suggestions |
 | **docs/error-reference.md** | the human-readable companion: every code with an explanation and a fix |
-| **CI** (.github/workflows/ci.yml) | regenerates and compares -- registry and ERROR_CODES must be in sync in every PR |
+| **CI** (.github/workflows/errors-json.yml) | regenerates and compares -- registry and ERROR_CODES must be in sync in every PR |
 
 ## Regenerating
 

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tw-origin/tw-framework/actions/workflows/ci.yml"><img src="https://github.com/tw-origin/tw-framework/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/tw-origin/tw-framework/actions/workflows/test.yml"><img src="https://github.com/tw-origin/tw-framework/actions/workflows/test.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/version-2.4.1-22c55e" alt="version 2.4.1" />
   <img src="https://img.shields.io/badge/runtime-Bun%20%7C%20Node-22c55e" alt="Bun and Node runtimes" />
   <img src="https://img.shields.io/badge/language-TypeScript-3178c6" alt="TypeScript" />
@@ -294,7 +294,7 @@ The first official plugins ship in this repo — **[@tw/plugin-sitemap](packages
 
 **Lead Developer — Kanishk Kumar**
 
-Developers: Aslam Alam · Rohit Kumar · Badal Kumar · TW Mlkraj
+Developers: Aslam Alam · Rohit Kumar · Badal Kumar · tw-team
 
 TW Framework has been in development for 8–12 months, from the first line of the parser to the
 current 2.4.1 release — compiler, VDOM, styling engine, server and toolchain all built in-house.
@@ -324,7 +324,7 @@ backgrounds and the dark banner on dark ones:
 
 ## Contact
 
-- **Email:** mlkraj290@gmail.com
+- **Email:** tw-origin/tw-team
 
 ## License
 

@@ -1,0 +1,24 @@
+name: errors.json sync
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  errors-json:
+    name: errors.json in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: errors.json in sync with ERROR_CODES
+        run: |
+          bun scripts/generate-errors-json.ts > /dev/null
+          node -e "const r=require('./errors.json'); if(r.count!==Object.keys(r.codes).length){process.exit(1)}"

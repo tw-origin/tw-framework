@@ -60,7 +60,7 @@ protocol. A bench without a RESULT line does not gate anything.
 five recorded runs stayed well inside it, while real regressions (the
 profiles-per-iteration bug) blew far past it.
 
-The gate runs in CI (`.github/workflows/ci.yml`, "Bench regression gate")
+The gate runs in CI (`.github/workflows/bench.yml`, "Bench regression gate")
 and in the master gate (`bun run verify`, step 5/6). It was proven live:
 inflating a baseline to an impossible value produced exactly
 `render.hit_per_sec FAIL ... 1 regression(s)` and exit 1.
