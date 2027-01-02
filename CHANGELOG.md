@@ -4,6 +4,32 @@ Notable changes to TW Framework. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.4.1]
+
+A patch release. `tw plugin audit` reads code now — a string or a comment that
+merely mentions `eval(` is no longer reported. The signal streaming docs carry
+measured numbers for the memory one connection costs and for how many signals
+a `?s=` request can list, and the benchmark numbers were re-measured on Bun
+1.5.0.
+
+```bash
+npm install tw-framework@2.4.1
+```
+
+### Fixed
+
+- `tw plugin audit` masked strings and comments before scanning, so `eval(`,
+  a URL or a route path written inside a string (or a comment) is not a
+  finding. Line numbers are unchanged.
+
+### Changed
+
+- `docs/signal-streaming.md`: memory per open stream is measured — about 5–10 KB
+  per connection (100 connections +504 kB, 300 +2.5 MB, 400 +3.7 MB) — and the
+  `?s=` ceiling is measured too: a 15 344-byte query works (465 names of 32
+  characters), 466 answers `431`.
+- `docs/benchmarks.md`: numbers re-measured on Bun 1.5.0 at commit `ac68abc`.
+
 ## [2.4.0]
 
 A minor release. Plugins become something you can review and compose: `tw

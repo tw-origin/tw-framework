@@ -1,7 +1,7 @@
 {
   "name": "@tw/client-safe",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "TW Framework client-safe marker \u2014 importing this module marks the importer as safe for both server and client",
   "type": "module",
   "main": "./tw/index.ts",

@@ -1,7 +1,7 @@
 {
   "name": "@tw/server",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "TW Framework production server \u2014 routing, middleware, static serving, SSR",
   "type": "module",
   "main": "./tw/index.ts",

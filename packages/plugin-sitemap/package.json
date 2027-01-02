@@ -1,6 +1,6 @@
 {
   "name": "@tw/plugin-sitemap",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Official TW plugin \u2014 serves /sitemap.xml and /robots.txt built from your pages",
   "type": "module",
   "main": "./src/index.ts",
