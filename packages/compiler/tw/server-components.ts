@@ -141,8 +141,6 @@ export async function renderServerComponent(
 ): Promise<ServerRenderResult> {
   const start = performance.now();
   const islands: IslandManifest[] = [];
-  let cssOutput = "";
-  let jsOutput = "";
 
   // Compile the .tw source
   const result = await compile(source, { filePath: ctx.url.pathname });
@@ -163,58 +161,25 @@ export async function renderServerComponent(
     }
   }
 
-  // Extract islands from the rendered HTML
-  // Islands are marked with data-tw-island attribute
-  const islandRegex = /<tw-island\s+data-component="([^"]+)"\s+data-id="([^"]+)"\s+data-props='([^']*)'\s+data-hydrate="([^"]+)"[^>]*><\/tw-island>/g;
-  let match;
-  while ((match = islandRegex.exec(html)) !== null) {
-    const [, component, id, propsJson, hydrate] = match;
-    const props = propsJson ? safeJsonParse(propsJson, null) : {};
-    islands.push({
-      id,
-      component,
-      selector: `[data-tw-island-id="${id}"]`,
-      props,
-      hydrate: hydrate as IslandManifest["hydrate"],
-    });
-
-    // Replace island placeholder marker with actual rendered content (streaming SSR)
-    const islandHtml = await renderIslandContent(component, props, ctx);
-    html = html.replace(match[0], islandHtml.html);
-    cssOutput += islandHtml.css;
-    jsOutput += islandHtml.js;
-  }
+  // Islands are the <tw-island> wrappers the code generator writes (see
+  // islandWrapper): data-tw-island is the component name and data-tw-props the
+  // HTML-escaped props JSON. The content is already rendered inside the tag.
+  islands.push(...extractIslands(html));
 
   const elapsed = performance.now() - start;
 
   return {
     html,
-    css: cssOutput || result.css,
-    js: jsOutput || result.js,
+    css: result.css,
+    js: result.js,
     islands,
     meta: {
       durationMs: elapsed,
       serverComponents: countServerComponents(source),
       clientComponents: islands.length,
-      bytesSentToClient: jsOutput.length + cssOutput.length,
+      bytesSentToClient: 0,
     },
   };
-}
-
-async function renderIslandContent(
-  component: string,
-  props: Record<string, unknown>,
-  ctx: ServerContext
-): Promise<{ html: string; css: string; js: string }> {
-  // In a real implementation, this would load the component module
-  // and render it. For now, compile from source.
-  const comp = getComponent(component);
-  if (!comp) {
-    return { html: `<!-- Component ${component} not found -->`, css: "", js: "" };
-  }
-
-  const result = await compile(comp.source);
-  return { html: result.html, css: result.css, js: result.js };
 }
 
 function countServerComponents(source: string): number {
@@ -366,17 +331,40 @@ function splitIntoChunks(html: string): string[] {
   return chunks.length > 0 ? chunks : [html];
 }
 
+function unescapeAttr(s: string): string {
+  return s
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+/**
+ * Read the island wrappers out of rendered HTML. The code generator writes
+ *   <tw-island data-tw-island="Name" data-tw-props="{&quot;a&quot;:1}"
+ *              style="display:contents">...</tw-island>
+ * The props attribute is HTML-escaped. A deferred island carries
+ * data-tw-defer="visible"; any other island hydrates eagerly.
+ */
 function extractIslands(html: string): IslandManifest[] {
   const islands: IslandManifest[] = [];
-  const regex = /data-tw-island-id="([^"]+)"[^>]*data-component="([^"]+)"/g;
-  let match;
-  while ((match = regex.exec(html)) !== null) {
+  const tagRe = /<tw-island\b([^>]*)>/g;
+  let match: RegExpExecArray | null;
+  while ((match = tagRe.exec(html)) !== null) {
+    const attrs = match[1];
+    const name = /\bdata-tw-island="([^"]+)"/.exec(attrs);
+    if (!name) continue;
+    const propsAttr = /\bdata-tw-props="([^"]*)"/.exec(attrs);
+    const propsJson = propsAttr ? unescapeAttr(propsAttr[1]) : "";
+    const parsed = propsJson ? safeJsonParse<Record<string, unknown> | null>(propsJson, null) : null;
+    const component = name[1];
     islands.push({
-      id: match[1],
-      component: match[2],
-      selector: `[data-tw-island-id="${match[1]}"]`,
-      props: {},
-      hydrate: "lazy",
+      id: `${component}-${islands.length}`,
+      component,
+      selector: `tw-island[data-tw-island="${component}"]`,
+      props: parsed && typeof parsed === "object" ? parsed : {},
+      hydrate: /\bdata-tw-defer=/.test(attrs) ? "visible" : "eager",
     });
   }
   return islands;
