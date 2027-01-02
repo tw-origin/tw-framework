@@ -25,6 +25,9 @@ jobs:
       - name: Build node bundle
         run: cd apps/cli && bun scripts/build-node.ts
 
+      - name: Build hello-tw
+        run: cd examples/hello-tw && node $GITHUB_WORKSPACE/apps/cli/dist/tw.mjs build
+
       - name: Serve smoke (hello-tw + kitchen-sink)
         run: |
           cd examples/hello-tw
