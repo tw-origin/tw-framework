@@ -214,8 +214,8 @@ const inflight = new Map<string, Promise<unknown>>();
 /**
  * Memoize an async function, with tags and stale-while-revalidate.
  *
- * A stable name, unlike Next's `unstable_cache`, plus two things it does not
- * do: serve stale while refreshing, and report hits and misses.
+ * A stable name, plus two things a plain memo does not do: serve stale while
+ * refreshing, and report hits and misses.
  */
 export function cached<A extends unknown[], R>(
   fn: (...args: A) => Promise<R> | R,
@@ -301,8 +301,8 @@ export interface DraftMode {
 }
 
 /**
- * Preview mode. Unlike Next's, the enabling cookie is **signed** when a secret
- * is configured, so preview mode cannot be turned on by guessing the name.
+ * Preview mode. The enabling cookie is **signed** when a secret is configured,
+ * so preview mode cannot be turned on by guessing the name.
  */
 export function draftMode(req?: Request | { headers: Record<string, string> | Headers }): DraftMode {
   const cookieHeader = readCookieHeader(req);

@@ -1,10 +1,10 @@
 /**
  * @tw/Form — the TW Framework form component.
  *
- * Next's `next/form` assumes JavaScript: it prefetches and intercepts, and a
- * plain HTML POST is the fallback you get by accident. TW's form is the other
- * way round — it emits a real `<form>` that submits correctly with JS off, and
- * marks itself so the runtime can upgrade it when JS is available.
+ * A framework that assumes JavaScript prefetches and intercepts the form, and
+ * a plain HTML POST is the fallback you get by accident. TW's form is the
+ * other way round — it emits a real `<form>` that submits correctly with JS
+ * off, and marks itself so the runtime can upgrade it when JS is available.
  *
  * The tag compiles to plain HTML. Nothing from this package ships to the browser.
  */

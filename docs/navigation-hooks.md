@@ -40,7 +40,7 @@ sp.update({ page: 2, sort: "latest", tag: ["a", "b"], drop: null });
 await sp.commit();
 ```
 
-Next's version is read-only — changing a param means calling `router.replace`
+A read-only param API means changing a param is calling `router.replace`
 yourself. Here `set()` / `update()` stage the change and `commit()` performs
 **one** navigation. Staging matters: mutating the URL on every `set()` would
 fire a navigation per call.
