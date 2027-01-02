@@ -79,12 +79,20 @@ async function startServer(rootDir: string, port: number): Promise<any> {
   const reader = proc.stdout.getReader();
   const dec = new TextDecoder();
   let buf = "";
+  // The server logs one line per request. Once the pipe buffer is full it
+  // blocks on write, so stdout has to keep being read after READY -- the load
+  // test makes 1000 requests, enough to fill it.
+  const drain = (r: any) => {
+    void (async () => {
+      try { for (;;) { const x = await r.read(); if (x.done) break; } } catch { /* stream closed */ }
+    })();
+  };
   const deadline = Date.now() + 20000;
   while (Date.now() < deadline) {
     const { value, done } = await reader.read();
     if (done) break;
     buf += dec.decode(value);
-    if (buf.includes("READY")) return proc;
+    if (buf.includes("READY")) { drain(reader); drain(proc.stderr.getReader()); return proc; }
   }
   throw new Error("server did not become ready: " + buf);
 }
