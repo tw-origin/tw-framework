@@ -87188,7 +87188,7 @@ div.post {
   await writeFile(join11(dir, "home", "api", "hello", "route.twm"), apiHelloTwm);
   console.log("  \u2713 home/api/hello/route.twm (plain endpoint)");
   const apiUsersListTwm = T(`const USERS = [
-  { id: "1", name: "Mlkraj", role: "maintainer" },
+  { id: "1", name: "tw-team", role: "maintainer" },
   { id: "2", name: "Aisha", role: "editor" },
   { id: "3", name: "Dev", role: "reader" },
 ]
@@ -87200,7 +87200,7 @@ fn get(request) {
   await writeFile(join11(dir, "home", "api", "users", "route.twm"), apiUsersListTwm);
   console.log("  \u2713 home/api/users/route.twm (list)");
   const apiUsersTwm = T(`const USERS = [
-  { id: "1", name: "Mlkraj", role: "maintainer" },
+  { id: "1", name: "tw-team", role: "maintainer" },
   { id: "2", name: "Aisha", role: "editor" },
   { id: "3", name: "Dev", role: "reader" },
 ]
