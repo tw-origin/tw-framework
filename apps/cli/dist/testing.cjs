@@ -40078,20 +40078,6 @@ function generateReport(routes, bundles, cache2) {
     suggestions
   };
 }
-function generateComparison(twMs, twBundleKB) {
-  const nextMs = twMs * 5;
-  const nextBundleKB = twBundleKB + 37;
-  return {
-    twCompileMs: twMs,
-    nextJsCompileMs: nextMs,
-    twBundleKB,
-    nextJsBundleKB: nextBundleKB,
-    twRuntimeMs: 1,
-    nextJsRuntimeMs: 8,
-    speedup: nextMs / twMs,
-    bundleReduction: (1 - twBundleKB / nextBundleKB) * 100
-  };
-}
 function formatReport(report) {
   const lines = [];
   lines.push("\n+- TW Build Report -----------------------------+");
@@ -40117,14 +40103,6 @@ function formatReport(report) {
     for (const s of report.suggestions) {
       lines.push(`|   * ${s}`);
     }
-  }
-  if (report.comparison) {
-    const c = report.comparison;
-    lines.push("| ");
-    lines.push("| vs Next.js:");
-    lines.push(`|   Compile: ${c.twCompileMs.toFixed(0)}ms vs ${c.nextJsCompileMs.toFixed(0)}ms (${c.speedup.toFixed(1)}x faster)`);
-    lines.push(`|   Bundle:  ${c.twBundleKB.toFixed(0)}KB vs ${c.nextJsBundleKB.toFixed(0)}KB (${c.bundleReduction.toFixed(0)}% smaller)`);
-    lines.push(`|   Runtime: ${c.twRuntimeMs}ms vs ${c.nextJsRuntimeMs}ms (${(c.nextJsRuntimeMs / c.twRuntimeMs).toFixed(1)}x faster)`);
   }
   lines.push("+--------------------------------------------------+");
   return lines.join("\n");
@@ -40158,8 +40136,6 @@ function clearRegistry() {
 async function renderServerComponent(source, ctx, options) {
   const start = performance.now();
   const islands = [];
-  let cssOutput = "";
-  let jsOutput = "";
   const result = await compile(source, { filePath: ctx.url.pathname });
   let html = result.html;
   {
@@ -40170,44 +40146,20 @@ async function renderServerComponent(source, ctx, options) {
       html = html.replace(/<\/?html[^>]*>/gi, "").replace(/<\/?body[^>]*>/gi, "").replace(/^<!DOCTYPE[^>]*>/i, "");
     }
   }
-  const islandRegex = /<tw-island\s+data-component="([^"]+)"\s+data-id="([^"]+)"\s+data-props='([^']*)'\s+data-hydrate="([^"]+)"[^>]*><\/tw-island>/g;
-  let match;
-  while ((match = islandRegex.exec(html)) !== null) {
-    const [, component, id, propsJson, hydrate2] = match;
-    const props = propsJson ? safeJsonParse(propsJson, null) : {};
-    islands.push({
-      id,
-      component,
-      selector: `[data-tw-island-id="${id}"]`,
-      props,
-      hydrate: hydrate2
-    });
-    const islandHtml = await renderIslandContent(component, props, ctx);
-    html = html.replace(match[0], islandHtml.html);
-    cssOutput += islandHtml.css;
-    jsOutput += islandHtml.js;
-  }
+  islands.push(...extractIslands(html));
   const elapsed = performance.now() - start;
   return {
     html,
-    css: cssOutput || result.css,
-    js: jsOutput || result.js,
+    css: result.css,
+    js: result.js,
     islands,
     meta: {
       durationMs: elapsed,
       serverComponents: countServerComponents(source),
       clientComponents: islands.length,
-      bytesSentToClient: jsOutput.length + cssOutput.length
+      bytesSentToClient: 0
     }
   };
-}
-async function renderIslandContent(component, props, ctx) {
-  const comp = getComponent(component);
-  if (!comp) {
-    return { html: `<!-- Component ${component} not found -->`, css: "", js: "" };
-  }
-  const result = await compile(comp.source);
-  return { html: result.html, css: result.css, js: result.js };
 }
 function countServerComponents(source) {
   let cleaned = source;
@@ -40249,6 +40201,31 @@ function parseClientDirective(source) {
     return { kind: "client", hydrate: "eager" };
   }
   return { kind: "server", hydrate: void 0 };
+}
+function unescapeAttr(s) {
+  return s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+function extractIslands(html) {
+  const islands = [];
+  const tagRe = /<tw-island\b([^>]*)>/g;
+  let match;
+  while ((match = tagRe.exec(html)) !== null) {
+    const attrs = match[1];
+    const name = /\bdata-tw-island="([^"]+)"/.exec(attrs);
+    if (!name) continue;
+    const propsAttr = /\bdata-tw-props="([^"]*)"/.exec(attrs);
+    const propsJson = propsAttr ? unescapeAttr(propsAttr[1]) : "";
+    const parsed = propsJson ? safeJsonParse(propsJson, null) : null;
+    const component = name[1];
+    islands.push({
+      id: `${component}-${islands.length}`,
+      component,
+      selector: `tw-island[data-tw-island="${component}"]`,
+      props: parsed && typeof parsed === "object" ? parsed : {},
+      hydrate: /\bdata-tw-defer=/.test(attrs) ? "visible" : "eager"
+    });
+  }
+  return islands;
 }
 var componentRegistry2;
 var init_server_components = __esm({
@@ -46781,7 +46758,6 @@ __export(tw_exports2, {
   generateBuiltinTag: () => generateBuiltinTag,
   generateBundle: () => generateBundle,
   generateCSSOnly: () => generateCSSOnly,
-  generateComparison: () => generateComparison,
   generateHTML: () => generateHTML,
   generateHTMLOnly: () => generateHTMLOnly,
   generateImageTag: () => generateImageTag,
