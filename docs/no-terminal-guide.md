@@ -68,7 +68,7 @@ my-app/
     "ship": "tw ship"
   },
   "dependencies": {
-    "tw-framework": "^2.4.0"
+    "tw-framework": "^2.4.1"
   },
   "devDependencies": {
     "typescript": "^5.4.0",
