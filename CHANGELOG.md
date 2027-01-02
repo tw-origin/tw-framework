@@ -21,6 +21,14 @@ npm install tw-framework@2.4.1
 - `tw plugin audit` masked strings and comments before scanning, so `eval(`,
   a URL or a route path written inside a string (or a comment) is not a
   finding. Line numbers are unchanged.
+- `renderServerComponent` and `streamServerComponent` read the `<tw-island>`
+  wrapper the code generator writes (`data-tw-island`, `data-tw-props`). The
+  old regex expected attributes that are never emitted, so the islands list was
+  always empty, `clientComponents` was 0 and the hydration script was never
+  emitted. The props attribute is unescaped, and `data-tw-defer` sets the
+  hydration strategy to `visible`.
+- The build report's "vs" lines are gone: the comparison type, its generator
+  and the printed lines were removed — the report shows TW's own numbers only.
 
 ### Changed
 
@@ -29,6 +37,8 @@ npm install tw-framework@2.4.1
   `?s=` ceiling is measured too: a 15 344-byte query works (465 names of 32
   characters), 466 answers `431`.
 - `docs/benchmarks.md`: numbers re-measured on Bun 1.5.0 at commit `ac68abc`.
+- The remaining comments and docs that named another framework were reworded
+  to describe the behaviour instead.
 
 ## [2.4.0]
 
