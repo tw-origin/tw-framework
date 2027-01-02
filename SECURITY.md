@@ -8,7 +8,7 @@ This document covers one thing completely: how security is handled in TW Framewo
 
 Found something that looks like a security issue? Report it privately — do not open a public issue.
 
-**Contact:** mlkraj290@gmail.com
+**Contact:** tw-origin/tw-team
 
 Include what you can: the component involved (compiler, server, runtime, adapter), steps to reproduce, affected behavior, and your assessment of impact. Reports are acknowledged, and fixes ship with release notes crediting the reporter (unless you prefer to stay anonymous).
 

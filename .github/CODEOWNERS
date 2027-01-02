@@ -1,9 +1,9 @@
 # Default owner: the TW Framework maintainers
-* @mlkraj159
+* @tw-origin/tw-team
 
 # Compiler surface needs a maintainer review
-/packages/compiler/ @mlkraj159
-/packages/server/tw/routing/render-pipeline.ts @mlkraj159
+/packages/compiler/ @tw-origin/tw-team
+/packages/server/tw/routing/render-pipeline.ts @tw-origin/tw-team
 
 # Docs -- anyone on the team may own these
-/docs/ @mlkraj159
+/docs/ @tw-origin/tw-team

@@ -29,7 +29,7 @@ describe("stripCommentsSafe (the https:// regression)", () => {
   });
 
   test("URL in a Map constructor (the exact repro)", () => {
-    const src = `let links = new Map([["tw", "https://github.com/mlkraj159"]])`;
+    const src = `let links = new Map([["tw", "https://github.com/tw-origin"]])`;
     const out = stripCommentsSafe(src);
     expect(out).toBe(src);
   });

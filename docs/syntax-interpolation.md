@@ -12,7 +12,7 @@ Interpolation inserts the value of a variable or the result of an expression int
 h1 "Hello {name}"
 ```
 
-When `name` is `"Mlkraj"`, this renders `<h1>Hello Mlkraj</h1>`.
+When `name` is `"tw-team"`, this renders `<h1>Hello tw-team</h1>`.
 
 The compiler distinguishes four situations:
 
@@ -29,13 +29,13 @@ The compiler distinguishes four situations:
 
 ```tw
 state {
-  name = "Mlkraj"
+  name = "tw-team"
   count = 0
   user = { id: 1, name: "Aarav", role: "admin" }
   items = ["Apple", "Banana", "Cherry"]
 }
 
-h1 "Hello {name}"                  // Hello Mlkraj
+h1 "Hello {name}"                  // Hello tw-team
 p "You clicked {count} times"      // You clicked 0 times
 span "{user.name}"                 // Aarav — nested property
 span "{items.length}"              // 3 — array property

@@ -33,7 +33,7 @@ page {
 // ─── 3. STATE ───────────────────────────────────
 state {
   count = 0
-  name = "Mlkraj"
+  name = "tw-team"
   items = ["Apple", "Banana", "Cherry"]
   user = { id: 1, name: "Aarav", role: "admin" }
 }
@@ -99,7 +99,7 @@ page {
 }
 
 state {
-  user = { id: 1, name: "Mlkraj", role: "admin" }
+  user = { id: 1, name: "tw-team", role: "admin" }
   sidebarOpen = true
   stats = [
     { label: "Revenue", value: "₹2,50,000", change: "+12%" },

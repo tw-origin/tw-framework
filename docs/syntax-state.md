@@ -15,7 +15,7 @@ This document covers one thing completely: the `state { }` block in `.tw` files 
 ```tw
 state {
   count = 0
-  name = "Mlkraj"
+  name = "tw-team"
 }
 ```
 
@@ -55,7 +55,7 @@ Signals stream on `render signalStream` pages — see [Signal Streaming](./signa
 ```tw
 state {
   count = 0                                    // number
-  name = "Mlkraj"                              // string
+  name = "tw-team"                              // string
   isActive = true                             // boolean
   items = ["Apple", "Banana", "Cherry"]        // array
   user = { id: 1, name: "Aarav", role: "admin" } // object
@@ -69,7 +69,7 @@ state {
 | Type | Example | Use |
 |------|---------|-----|
 | Number | `count = 0` | counters, quantities, indexes |
-| String | `name = "Mlkraj"` | text, labels |
+| String | `name = "tw-team"` | text, labels |
 | Boolean | `isActive = true` | toggles, visibility |
 | Array | `items = ["A", "B"]` | lists, loops |
 | Object | `user = { id: 1 }` | grouped data |
@@ -87,7 +87,7 @@ state {
 Use interpolation — braces inside a quoted string:
 
 ```tw
-h1 "Hello {name}"                 // → Hello Mlkraj
+h1 "Hello {name}"                 // → Hello tw-team
 p "You clicked {count} times"     // → You clicked 0 times
 span "{user.name}"                // nested property
 span "{items.length}"             // array property

@@ -15,7 +15,7 @@ div.posts {
     h2 "Why the cache has three windows"
     p "Fresh, stale-but-serving, and gone. The middle window is the whole trick: the visitor never waits, the refresh happens behind them."
     ul.comments {
-      li { strong "mlkraj" span " -- the stale window is basically HTTP 103 done right" }
+      li { strong "tw-team" span " -- the stale window is basically HTTP 103 done right" }
       li { strong "anon" span " -- wait, so expire is a hard limit?" }
     }
   }
