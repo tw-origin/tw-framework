@@ -5,11 +5,8 @@ import { join } from "node:path";
 // safeJsonParse called itself instead of JSON.parse, so every call recursed
 // until the stack overflowed and the catch returned the fallback.
 //
-// The island-props path in renderServerComponent cannot be asserted end to end:
-// its regex expects data-props='...' with single quotes, but the HTML is
-// attribute-normalised to data-props="&quot;..." before the regex runs, so it
-// never matches and the islands array is always empty. That is a separate bug;
-// this guard covers the parser itself.
+// This guard covers the parser itself; the island-props path is asserted in
+// tests/server-components-islands.test.ts.
 
 describe("every safeJsonParse uses JSON.parse", () => {
   test("no copy calls itself", () => {
