@@ -507,6 +507,9 @@
     var names = Object.keys(manifest.signals || {});
     if (!names.length) return;
     var lastSeq = 0;
+    // The server reads this page's built __tw_state for the default values, so
+    // the very first snapshot frame can carry them.
+    var routeParam = manifest.route ? "&route=" + encodeURIComponent(manifest.route) : "";
 
     function apply(payload) {
       if (!payload || payload.v !== 1) return;
@@ -542,7 +545,7 @@
 
     function openSSE() {
       var es = new EventSource(
-        "/_tw/stream?s=" + encodeURIComponent(names.join(",")) + "&since=" + lastSeq
+        "/_tw/stream?s=" + encodeURIComponent(names.join(",")) + "&since=" + lastSeq + routeParam
       );
       es.onmessage = function (ev) {
         try { apply(JSON.parse(ev.data)); backoffMs = 1000; } catch (e) { /* malformed */ }
@@ -559,7 +562,7 @@
       var proto = location.protocol === "https:" ? "wss" : "ws";
       var ws = new WebSocket(
         proto + "://" + location.host + "/_tw/ws?s=" +
-        encodeURIComponent(names.join(",")) + "&since=" + lastSeq
+        encodeURIComponent(names.join(",")) + "&since=" + lastSeq + routeParam
       );
       ws.onmessage = function (ev) {
         try { apply(JSON.parse(ev.data)); backoffMs = 1000; } catch (e) { /* malformed */ }
@@ -577,7 +580,7 @@
       function tick() {
         if (stopped) return;
         ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-        fetch("/_tw/poll?s=" + encodeURIComponent(names.join(",")) + "&since=" + lastSeq, {
+        fetch("/_tw/poll?s=" + encodeURIComponent(names.join(",")) + "&since=" + lastSeq + routeParam, {
           signal: ctl ? ctl.signal : undefined,
           cache: "no-store",
         })
